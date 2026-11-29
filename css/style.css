@@ -448,3 +448,10 @@ svg.staff .ghostlab.big { font-size: 18px; }
 .kjq .wt { font: 600 12px Inter, sans-serif; color: var(--accent2); text-transform: uppercase; letter-spacing: .05em; }
 .choice.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 @media (max-width: 640px) { .jchart { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jbar b { font-size: 16px; } }
+/* diktáty */
+.chip.ng { min-width: 46px; } .chip.ng span { font-family: Bravura; font-size: 22px; line-height: 1; letter-spacing: 2px; } .chip.ng small { font-weight: 700; }
+.dedit .qstaff { border: 1px solid transparent; border-radius: 10px; }
+.dedit .qstaff.act { border: 1px dashed var(--rule); }
+svg.staff .caret { stroke: var(--accent2); stroke-width: 2; opacity: .7; }
+.dpad .btn { min-width: 46px; }
+.tap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; direction: rtl; } .tap2 .tapzone { direction: ltr; text-align: center; padding: 6px; }

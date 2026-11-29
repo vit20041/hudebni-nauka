@@ -5,7 +5,8 @@ const PARTS = [
   { n: 'I', title: 'Hudební nauka', sub: 'základy' },
   { n: 'II', title: 'Harmonie', sub: 'funkční harmonie, čtyřhlas' },
   { n: 'III', title: 'Hudební formy', sub: 'stavba, písňové formy, sonáta, fuga, cykly' },
-  { n: 'IV', title: 'Jazz a populární hudba', sub: 'podle osnov KJJ: žánrová harmonie, sluch, improvizace, dějiny' },
+  { n: 'IV', title: 'Jazz a populární hudba', sub: 'podle osnov KJJ: žánrová harmonie, improvizace, dějiny' },
+  { n: 'V', title: 'Intonace, rytmus a sluch', sub: 'diktáty, paměť, zpěv z listu podle osnov KJJ' },
 ];
 
 /* stavební kameny textu kapitol */
