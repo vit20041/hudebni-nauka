@@ -111,7 +111,7 @@ Chapters.push({
 Chapters.push({
   id: 'h-alterace', part: 2, n: 8, title: 'Alterace a neapolský sextakord', short: 'mollová subdominanta v dur, N⁶, zmenšený septakord, zvětšené sextakordy',
   lead: 'Chromaticky změněné (alterované) akordy zostřují tah k cíli. Snížené tóny táhnou dolů, zvýšené nahoru.',
-  quizzes: ['h-bas6', 'h-alt-urci', 'h-rozbor6'],
+  quizzes: ['h-bas6', 'h-bas8', 'h-alt-urci', 'h-rozbor6'],
   render(b) {
     b.append(Sec('princip', 'Co je alterace',
       P_('<b>Alterace</b> je chromatická změna tónu akordu o půltón. Zvýšený tón se chová jako citlivý tón a pokračuje <b>nahoru</b>, snížený tón pokračuje <b>dolů</b>. Alterované akordy vznikají také <b>přejímáním</b> ze stejnojmenné tóniny (mixtura dur–moll).')));
@@ -142,11 +142,17 @@ Chapters.push({
         HX2.show(K, [lab('It⁺⁶'), lab('D')], [It, D], 'italský zvětšený sextakord → D'),
         HX2.show(K, [lab('Fr⁺⁶'), lab('D')], [Fr, D], 'francouzský → D'),
         HX2.show(K, [lab('Ger⁺⁶'), lab('D⁶₄'), lab('D')], [Ger, K64, Dg], 'německý → D⁶₄ → D')),
-      Box('pozor', '<p>Zvětšené sextakordy jsou zde jen jako ukázka. Editor je zatím automaticky nekontroluje.</p>')));
+      Box('tip', '<p>Editor zvětšené sextakordy kontroluje: bas klesá o půltón, zvýšený IV. stupeň stoupá o půltón, tóny zvětšené sexty se nezdvojují. V italském se zdvojuje I. stupeň.</p>')));
+    b.append(Sec('dominanta', 'Nónový akord a alterovaná kvinta dominanty',
+      P_('<b>Dominantní nónový akord (D⁹)</b> má pět tónů, ve čtyřhlasu se proto vynechává <b>kvinta</b>. Nona leží aspoň o nonu nad základním tónem, nejlépe nad tercií, a rozvádí se o stupeň <b>dolů</b> stejně jako septima. V dur je velká (v C dur a), v moll malá (v c moll as).'),
+      P_('<b>Kvinta dominanty</b> se dá alterovat: <b>zvýšená</b> (v C dur g – h – dis) jde nahoru do tercie tóniky, <b>snížená</b> (g – h – des – f) dolů do základního tónu tóniky. Alterovaný tón se nezdvojuje.'),
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D9', 'T'], 0, 'dur', 'C dur: T – S – D⁹ – T'), HX.demo(['T', 'S', 'D9', 'T'], -3, 'moll', 'c moll: t – s – D⁹ – t'), HX.demo(['T', 'Dz', 'T'], 0, 'dur', 'zvýšená kvinta: T – D(5♯) – T'), HX.demo(['T', 'S', 'D7sn', 'T'], 0, 'dur', 'snížená kvinta: T – S – D⁷(5♭) – T'))));
+
 
     const TYPES = ['neapolský sextakord', 'mollová subdominanta v dur', 'zmenšený septakord', 'vedlejší dominanta', 'zvětšený sextakord'];
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas6', title: 'Harmonizace basu s alterovanými akordy', level: 6, given: 'B' })),
+      Ex(Satb.quiz({ id: 'h-bas8', title: 'Harmonizace basu – zvětšené sextakordy, D⁹ a alterovaná dominanta', level: 8, given: 'B' })),
       Ex({
         id: 'h-alt-urci', title: 'Urči alterovaný akord', desc: 'Podívej se na akord (a poslechni si ho) a urči, o jaký alterovaný akord jde.',
         gen: () => {

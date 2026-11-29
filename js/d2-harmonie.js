@@ -231,7 +231,7 @@ Chapters.push({
 Chapters.push({
   id: 'h-obraty', part: 2, n: 3, title: 'Sextakordy a kvartsextakordy', short: 'zdvojení v obratech, kadenční K⁶₄',
   lead: 'Obraty hlavních funkcí zpestřují basovou linku. Kvartsextakord se používá jen ve třech přesně daných situacích.',
-  quizzes: ['h-bas2', 'h-chyba2', 'h-rozbor2'],
+  quizzes: ['h-bas2', 'h-bas7', 'h-chyba2', 'h-rozbor2'],
   render(b) {
     b.append(Sec('sextakordy', 'Sextakordy',
       P_('V sextakordu je v basu tercie. Při zdvojení platí: <b>v durovém sextakordu nezdvojujeme tercii</b> (basový tón). Zdvojujeme základní tón nebo kvintu. V mollovém sextakordu je zdvojení tercie možné.'),
@@ -244,10 +244,16 @@ Chapters.push({
         h('li', { html: '<b>kadenční kvartsextakord</b> – tónický kvintakord nad dominantním basem před dominantou (D⁶₄ – D⁵₃). Sexta a kvarta nad basem klesají o stupeň do kvinty a tercie dominanty. Stojí na těžké době,' }),
         h('li', { html: '<b>průchodný</b> – vznikne na lehké době mezi dvěma polohami téže funkce při krokovém pohybu basu (např. T – D⁶₄ – T⁶),' }),
         h('li', { html: '<b>prodlevový</b> – nad ležícím basem (např. T – S⁶₄ – T).' })),
-      HX.demo(['T', 'S', 'K64', 'D', 'T'], 0, 'dur', 'Kadenční kvartsextakord: T – S – D⁶₄ – D – T.'),
+      h('div', { class: 'rgrid' },
+        HX.demo(['T', 'S', 'K64', 'D', 'T'], 0, 'dur', 'Kadenční: T – S – D⁶₄ – D – T.'),
+        HX.demo(['T', 'pD64', 'T6'], 0, 'dur', 'Průchodný: T – D⁶₄ – T⁶, bas c – d – e.'),
+        HX.demo(['S', 'pT64', 'S6'], 0, 'dur', 'Průchodný: S – T⁶₄ – S⁶, bas f – g – a.'),
+        HX.demo(['T', 'nS64', 'T'], 0, 'dur', 'Prodlevový: T – S⁶₄ – T, bas leží.')),
+
       Box('def', '<p>Kadenční kvartsextakord se v české literatuře značí jako <b>D⁶₄ – ⁵₃</b>: chápe se jako zdržení dominanty. V některých učebnicích se značí jako T⁶₄. Funkčně ale patří k dominantě.</p>')));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas2', title: 'Harmonizace basu – obraty a K⁶₄', level: 2, given: 'B', dur: true, options: [{ key: 'n', label: 'Počet akordů', values: [[5, '5'], [6, '6'], [8, '8']], def: 6 }] })),
+      Ex(Satb.quiz({ id: 'h-bas7', title: 'Harmonizace basu – průchodný a prodlevový kvartsextakord', level: 7, given: 'B' })),
       Ex(HX.chyba('h-chyba2', 'Najdi chybu ve spojení', 2)),
       Ex(HX.rozbor('h-rozbor2', 'Harmonický rozbor – obraty', 2))));
   }

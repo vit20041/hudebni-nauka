@@ -47,7 +47,8 @@ const Staff = (() => {
       lo[si] = Math.min(lo[si], pos - 4); hi[si] = Math.max(hi[si], pos + 4);
     }
     if (o.interactive) { lo = lo.map(v => Math.min(v, -6)); hi = hi.map(v => Math.max(v, 14)); }
-    if (o.names || items.some(it => it.lab)) lo[staves.length - 1] -= 3;
+    const labLines = Math.max(1, ...items.map(it => String(it.lab ?? '').split('\n').length));
+    if (o.names || items.some(it => it.lab)) lo[staves.length - 1] -= 3 + (labLines - 1) * 3.4;
     const tops = []; let y = 0;
     staves.forEach((st, i) => {
       y += (Math.max(hi[i], 8) - 8) / 2 * S + (i === 0 ? S : 0);
@@ -216,7 +217,7 @@ const Staff = (() => {
         // hlavičky
         for (const q of items2) {
           const hx = nx + (q.shift || 0) * (nw - 0.1 * S);
-          const ch = d === 'w' ? G.w : d === 'h' ? G.h : G.q;
+          const ch = q.p.black ? G.q : d === 'w' ? G.w : d === 'h' ? G.h : G.q;
           const hd = glyph(ch, hx, yPos(si, q.pos), { fill: q.p.color || null, class: 'head' });
           g.append(hd);
           heads.push({ idx, si, pos: q.pos, x: hx, w: nw, p: q.p, up });
@@ -295,7 +296,12 @@ const Staff = (() => {
     });
 
     function labelBelow(g, cx, t) {
-      const yb = yPos(staves.length - 1, Math.min(lo[staves.length - 1] + 2, -3));
+      const yb = yPos(staves.length - 1, Math.min(lo[staves.length - 1] + 2 + (labLines - 1) * 3.4, -3));
+      if (String(t).includes('\n')) { // číslice generálbasu pod sebou
+        String(t).split('\n').forEach((ln, i) => g.append(el('text', { x: cx, y: yb + i * 15, class: 'lab', 'text-anchor': 'middle' }, ln)));
+        return;
+      }
+
       const tx = el('text', { x: cx, y: yb, class: 'lab', 'text-anchor': 'middle' });
       // „D̸“ (přeškrtnuté D): kombinující lomítko nahradíme vlastním přeškrtnutím
       String(t).split(/(D̸)/).forEach(part => {

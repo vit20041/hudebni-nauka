@@ -38,6 +38,12 @@ const H = (() => {
     sm: { alt: 'sm', inv: 0 }, sm6: { alt: 'sm', inv: 1 },
     N6: { alt: 'N', inv: 1 },
     VII7: { alt: 'VII7', inv: 0, sev: true },
+    // průchodný a prodlevový kvartsextakord
+    pD64: { fn: 'D', deg: 4, inv: 2, six: 'pass' }, pT64: { fn: 'T', deg: 0, inv: 2, six: 'pass' }, nS64: { fn: 'S', deg: 3, inv: 2, six: 'ped' },
+    // zvětšené sextakordy, nónový akord (čtyřhlas: bez kvinty), alterovaná kvinta dominanty
+    It6: { aug: 'It', inv: 0 }, Fr6: { aug: 'Fr', inv: 0 }, Ger6: { aug: 'Ger', inv: 0 },
+    D9: { fn: 'D', deg: 4, inv: 0, sev: true, nine: true },
+    Dz: { fn: 'D', deg: 4, inv: 0, ch5: 1 }, D7sn: { fn: 'D', deg: 4, inv: 0, sev: true, ch5: -1 },
   };
   const MINOR_FN = { T: 't', S: 's', Tp: 'tP' };
   const fromRoot = (root, ivs, roles) => ivs.map((iv, i) => ({ ...cls(T.up(P4(root), iv)), role: roles[i] }));
@@ -49,6 +55,12 @@ const H = (() => {
       const root = cls(T.up(P4(tg), 'č5'));
       s.tn = fromRoot(root, d.sev ? ['č1', 'v3', 'č5', 'm7'] : ['č1', 'v3', 'č5'], ['1', '3', '5', '7']);
       s.dom = tg; s.deg = null; s.fn = '(D)';
+    } else if (d.aug) {
+      const t = P4(K.sc[0]); const tone = (iv, role) => ({ ...cls(T.up(t, iv)), role });
+      s.tn = [tone('m6', 'b'), tone('zv4', 'x'), tone('č1', 't')];
+      if (d.aug === 'Fr') s.tn.push(tone('v2', 'd'));
+      if (d.aug === 'Ger') s.tn.push(tone('m3', 'e'));
+      s.fn = d.aug + '⁺⁶'; s.deg = null; s.dom = K.sc[4]; // rozvádí se do tónu dominanty
     } else if (d.alt === 'sm') {
       s.tn = fromRoot(K.sc[3], ['č1', 'm3', 'č5'], ['1', '3', '5']); s.deg = 3; s.fn = 's';
     } else if (d.alt === 'N') {
@@ -62,15 +74,20 @@ const H = (() => {
       if (s.sev) s.tn.push({ ...K.sc[(r + 6) % 7], role: '7' });
       if (K.mode === 'moll' && MINOR_FN[s.fn]) s.fn = MINOR_FN[s.fn];
       if (s.deg === 4 && !s.cad64) s.dom = K.sc[0];
+      if (s.nine) s.tn = [...s.tn.filter(t => t.role !== '5'), { ...K.sc[5], role: '9' }];
+      if (s.ch5) { const t5 = s.tn.find(t => t.role === '5'); t5.alt += s.ch5; s.altT = { step: t5.step, alt: t5.alt }; }
+
     }
     // citlivý tón: tón akordu o malou sekundu pod cílovým tónem dominanty
     if (s.dom) s.lt = s.tn.find(t => (t.step + 1) % 7 === s.dom.step && ((T.midi(P4(s.dom)) - T.midi(P4(t))) % 12 + 12) % 12 === 1) || null;
     return s;
   }
   const tones = s => s.tn;
-  const bassRole = s => s.cad64 ? '5' : ['1', '3', '5', '7'][s.inv];
+  const bassRole = s => s.aug ? 'b' : s.cad64 ? '5' : ['1', '3', '5', '7'][s.inv];
   function figure(s) {
-    if (s.alt === 'VII7') return '';
+    if (s.alt === 'VII7' || s.aug) return '';
+    if (s.nine) return '⁹';
+    if (s.ch5) return s.sev ? '⁷(5♭)' : '(5♯)';
     if (s.cad64) return '⁶₄';
     if (s.sev) return SUPF[[7, 65, 43, 2][s.inv]];
     return SUPF[['', 6, 64][s.inv]];
@@ -85,6 +102,7 @@ const H = (() => {
     if (s.sec) return `V${figure(s)}/${ROMAN[s.tgt]}`;
     if (s.alt === 'N') return '♭II⁶';
     if (s.alt === 'VII7') return 'VII⁷';
+    if (s.aug) return s.fn;
     return (s.cad64 ? 'I' : ROMAN[s.deg]) + figure(s);
   }
   function label(s, mode) {
@@ -126,14 +144,28 @@ const H = (() => {
     if (T.midi(v[1]) - T.midi(v[2]) > 12) add('chyba', 'rozestup', 'rozestup altu a tenoru je větší než oktáva', [1, 2]);
     if (T.midi(v[2]) - T.midi(v[3]) > 19) add('varování', 'rozestup', 'rozestup tenoru a basu je větší než duodecima', [2, 3]);
     if (roles.some(r => !r)) return out;
-    if (roles[3] !== bassRole(s)) add('chyba', 'bas', `v basu má být ${{ 1: 'základní tón', 3: 'tercie', 5: 'kvinta', 7: 'septima' }[bassRole(s)]} akordu`, [3]);
+    if (roles[3] !== bassRole(s)) add('chyba', 'bas', `v basu má být ${{ b: 'snížený VI. stupeň,', 1: 'základní tón', 3: 'tercie', 5: 'kvinta', 7: 'septima' }[bassRole(s)]} akordu`, [3]);
     const cnt = r => roles.filter(x => x === r).length;
     const idx = r => roles.map((x, i) => x === r ? i : -1).filter(i => i >= 0);
+    if (s.aug) {
+      ts.forEach(t => { if (!cnt(t.role)) add('chyba', 'chybi', `ve zvětšeném sextakordu chybí tón ${T.base(t.step, t.alt)}`, []); });
+      for (const r of ['b', 'x']) if (cnt(r) > 1) add('chyba', 'zdvojA', 'tóny zvětšené sexty se nezdvojují', idx(r));
+      return out;
+    }
+    if (s.altT) { const ai = v.map((p, i) => same(p, s.altT) ? i : -1).filter(i => i >= 0); if (ai.length > 1) add('chyba', 'zdvojA', 'alterovaný tón se nezdvojuje', ai); if (!ai.length) add('chyba', 'chybi', 'v akordu chybí alterovaná kvinta', []); }
+    if (s.nine) {
+      if (!cnt('9')) add('chyba', 'chybi', 'v nónovém akordu chybí nona', []);
+      else {
+        const i9 = roles.indexOf('9');
+        if (T.midi(v[i9]) - T.midi(v[3]) < 13) add('chyba', 'nona', 'nona musí ležet aspoň o nonu nad základním tónem', [i9]);
+        const i3 = roles.indexOf('3'); if (i3 >= 0 && T.midi(v[i3]) > T.midi(v[i9])) add('varování', 'nona', 'nona má ležet nad tercií akordu', [i9, i3]);
+      }
+    }
     if (!cnt('1')) add('chyba', 'chybi', 'v akordu chybí základní tón', []);
     if (!cnt('3')) add('chyba', 'chybi', 'v akordu chybí tercie', []);
     if (s.sev && !cnt('7')) add('chyba', 'chybi', 'v septakordu chybí septima', []);
     if (s.alt === 'VII7' && !cnt('5')) add('chyba', 'chybi', 'zmenšený septakord musí být úplný', []);
-    else if (!cnt('5')) {
+    else if (!cnt('5') && !s.nine && !s.altT) {
       const okAfterD7 = prev && prev.sev && prev.dom && prev.inv === 0 && same(ts[0], prev.dom) && s.inv === 0 && cnt('1') === 3;
       if (s.sev && cnt('1') === 2 && s.inv === 0) { /* neúplný D7 se zdvojeným základem je správně */ }
       else if (!okAfterD7) add('varování', 'chybi5', 'v akordu chybí kvinta' + (s.sev ? '' : ' (vynechat ji lze jen výjimečně, se ztrojeným základním tónem)'), []);
@@ -198,6 +230,24 @@ const H = (() => {
     // všechny hlasy stejným směrem
     const dirs = X.map((p, i) => Math.sign(T.midi(Y[i]) - T.midi(p)));
     if (dirs.every(d => d === 1) || dirs.every(d => d === -1)) add('varování', 'smer', 'všechny hlasy jdou stejným směrem', [0, 1, 2, 3]);
+    // průchodný kvartsextakord: bas krokem; prodlevový: bas leží
+    for (const s of [sx, sy]) {
+      if (s.six === 'pass' && Math.abs(T.dia(X[3]) - T.dia(Y[3])) !== 1) add('chyba', 'six', 'do průchodného kvartsextakordu a z něj jde bas krokem', [3]);
+      if (s.six === 'ped' && !T.eq(X[3], Y[3])) add('chyba', 'six', 'u prodlevového kvartsextakordu zůstává bas ležet', [3]);
+    }
+    // zvětšená sexta: bas o půltón dolů (horní tón řeší pravidlo citlivého tónu)
+    if (sx.aug && sy.tn.some(t => same(t, sx.dom)) && !(same(Y[3], sx.dom) && T.midi(X[3]) - T.midi(Y[3]) === 1)) add('chyba', 'aug', 'bas zvětšeného sextakordu klesá o půltón na V. stupeň', [3]);
+    // alterovaná kvinta pokračuje ve směru alterace o půltón
+    if (sx.altT) for (let i = 0; i < 4; i++) {
+      if (!same(X[i], sx.altT)) continue;
+      const iv = T.interval(X[i], Y[i]); const d = T.midi(Y[i]) - T.midi(X[i]);
+      if (d !== sx.ch5 || iv.num !== 2) add('chyba', 'altk', `${VNAME[i]}: ${sx.ch5 > 0 ? 'zvýšená' : 'snížená'} kvinta se rozvádí o půltón ${sx.ch5 > 0 ? 'nahoru' : 'dolů'}`, [i]);
+    }
+    if (sx.nine) for (let i = 0; i < 4; i++) {
+      if (roleOf(X[i], tx) !== '9') continue;
+      const d = T.midi(Y[i]) - T.midi(X[i]);
+      if (d !== -1 && d !== -2) add('chyba', 'nonaR', `${VNAME[i]}: nona se rozvádí o stupeň dolů`, [i]);
+    }
     // citlivý tón dominanty (hlavní i vedlejší) → cílový tón, pokud ho následující akord obsahuje
     if (sx.dom && sx.lt && !sx.cad64 && sy.tn.some(t => same(t, sx.dom))) {
       const klamny = (sy.fn === 'Tp' || sy.fn === 'tP') && same(sx.dom, sx.K.sc[0]);
@@ -208,6 +258,7 @@ const H = (() => {
         if (i === 0) add('chyba', 'ct', 'citlivý tón v sopránu se musí rozvést o půltón nahoru', [0]);
         else if (i === 3) add('chyba', 'ct', 'citlivý tón v basu se musí rozvést o půltón nahoru', [3]);
         else if (klamny) add('chyba', 'ct', `${VNAME[i]}: v klamném spoji jde citlivý tón vždy nahoru`, [i]);
+        else if (sx.aug) add('chyba', 'ct', `${VNAME[i]}: zvýšený IV. stupeň se rozvádí o půltón nahoru`, [i]);
         else if (sx.sev || sx.sec) add('chyba', 'ct', `${VNAME[i]}: citlivý tón ${sx.sec ? 'vedlejší dominanty' : 'dominantního septakordu'} se rozvádí o půltón nahoru`, [i]);
         else add('varování', 'ctvolny', `${VNAME[i]}: citlivý tón nevede do tóniky (ve středním hlase jen výjimečně, kvůli úplné tónice)`, [i]);
       }
@@ -248,6 +299,7 @@ const H = (() => {
     return out.sort((a, b) => T.midi(a) - T.midi(b));
   }
   function voicings(s, _K, fix = {}, prev = null) {
+    if (fix.all) return [{ v: fix.all, cost: 0 }];
     const ts = s.tn;
     const br = bassRole(s);
     const Bs = fix[3] ? [fix[3]] : cands(ts.filter(t => t.role === br), ...RANGE[3]);
@@ -312,27 +364,33 @@ const H = (() => {
     DSp: ['Sp', 'Sp6'], D7Sp: ['Sp', 'Sp6'], DTp: ['Tp'], D7Tp: ['Tp'],
     sm: ['D', 'D7', 'K64'], sm6: ['D', 'D7', 'K64'], N6: ['D', 'K64', 'D7'], VII7: ['T'],
   };
+  SUCC.T.push('pD64', 'nS64', 'It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'); SUCC.T6.push('pD64', 'It6', 'Ger6');
+  SUCC.S.push('pT64', 'It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'); SUCC.S6.push('pT64', 'D9', 'D7sn'); SUCC.Sp.push('D9', 'D7sn', 'Dz'); SUCC.Tp.push('Fr6', 'Ger6');
+  Object.assign(SUCC, { pD64: ['T', 'T6'], pT64: ['S', 'S6'], nS64: ['T'], It6: ['D'], Fr6: ['D'], Ger6: ['K64'], D9: ['T'], Dz: ['T'], D7sn: ['T'] });
   const L1 = ['T', 'S', 'D'], L2 = [...L1, 'T6', 'S6', 'D6', 'K64'], L3 = [...L2, 'D7', 'D65', 'D43', 'D2'], L4 = [...L3, 'Tp', 'Sp', 'Sp6'];
   const L5 = [...L4, 'D7S', 'D65S', 'DD', 'D7D', 'D65D', 'DSp', 'D7Sp', 'DTp', 'D7Tp'];
   const L6 = [...L5, 'sm', 'N6', 'VII7'];
-  const LEVEL = { 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: L6 };
-  const MINOR_BAN = new Set(['Sp', 'Sp6', 'Dp', 'DSp', 'D7Sp', 'sm', 'sm6']);
+  const N7 = ['pD64', 'pT64', 'nS64'], N8 = ['It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'];
+  const LEVEL = { 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: L6, 7: [...L3, ...N7], 8: [...L4, ...N8] };
+  const NEW = { 7: N7, 8: N8 }; // akordy, z nichž má zadání obsahovat aspoň jeden
+
+  const MINOR_BAN = new Set(['Sp', 'Sp6', 'Dp', 'DSp', 'D7Sp', 'sm', 'sm6', 'Dz']);
   // T → VII7 jen jako náhrada dominanty: přidat do následníků
   ['T', 'T6', 'S', 'S6', 'Sp', 'Tp'].forEach(k => SUCC[k].push('VII7'));
   function progression(level, n, mode = 'dur', only) {
     const avail = new Set((only || LEVEL[level]).filter(t => mode === 'dur' || !MINOR_BAN.has(t)));
-    const newer = level >= 5 ? new Set((only || LEVEL[level]).filter(t => !LEVEL[level - 1].includes(t))) : null;
+    const newer = NEW[level] ? new Set(NEW[level].filter(t => avail.has(t))) : level >= 5 ? new Set((only || LEVEL[level]).filter(t => !LEVEL[level - 1].includes(t))) : null;
     for (let tries = 0; tries < 4000; tries++) {
       const seq = ['T'];
       while (seq.length < n) {
         const last = seq[seq.length - 1];
-        const opts = (SUCC[last] || []).filter(t => avail.has(t) && t !== last);
+        const opts = (SUCC[last] || []).filter(t => avail.has(t) && t !== last && !((TOK[last].six === 'pass') && t === seq[seq.length - 2]));
         if (!opts.length) break;
         seq.push(pick(opts));
       }
       if (seq.length !== n) continue;
       const L = seq[n - 1], P2 = seq[n - 2];
-      if (L !== 'T' || !['D', 'D7', 'VII7'].includes(P2)) continue;
+      if (L !== 'T' || !['D', 'D7', 'VII7', 'D9', 'Dz', 'D7sn'].includes(P2)) continue;
       if (new Set(seq).size < Math.min(3, avail.size)) continue;
       // na vyšší úrovni chceme aspoň jeden nový akord dané kapitoly
       if (newer && newer.size && !seq.some(t => newer.has(t))) continue;
