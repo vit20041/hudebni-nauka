@@ -7,6 +7,7 @@ const PARTS = [
   { n: 'III', title: 'Hudební formy', sub: 'stavba, písňové formy, sonáta, fuga, cykly' },
   { n: 'IV', title: 'Jazz a populární hudba', sub: 'podle osnov KJJ: žánrová harmonie, improvizace, dějiny' },
   { n: 'V', title: 'Intonace, rytmus a sluch', sub: 'diktáty, paměť, zpěv z listu podle osnov KJJ' },
+  { n: 'VI', title: 'Kontrapunkt', sub: 'vokální a instrumentální' },
 ];
 
 /* stavební kameny textu kapitol */

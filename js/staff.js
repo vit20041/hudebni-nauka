@@ -188,6 +188,7 @@ const Staff = (() => {
       for (const p of it.ps) { const si = staffOf(p, it); (bySt[si] = bySt[si] || []).push(p); }
       for (const [siS, ps] of Object.entries(bySt)) {
         const si = +siS; const clef = staves[si].clef;
+        const d = ps[0].hd || it.d || 'q'; // hlas může mít vlastní hodnotu (kontrapunkt)
         const items2 = ps.map(p => ({ p, pos: clef === 'perc' ? 4 : posOf(p, clef) })).sort((a, b) => a.pos - b.pos);
         const avg = (items2[0].pos + items2[items2.length - 1].pos) / 2;
         const up = it.stem ? it.stem === 'up' : (clef === 'perc' ? true : avg < 4);
