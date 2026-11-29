@@ -61,7 +61,7 @@ Chapters.push({
   render(b) {
     b.append(Sec('temata', 'Dvacet témat', P_(`Podle zveřejněného seznamu <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Maturitní témata – Dějiny hudby 2027</a> (Konzervatoř Jaroslava Ježka). <b>Seznam si vždy ověř pro svůj rok.</b> Lichá témata jsou artificiální hudba, sudá jazz a populární hudba.`),
       Tbl(['Č.', 'Téma', 'Obsah'], DH.map(d => [d.n, `<a href="#/dh-${d.n}">${d.t}</a>`, d.s]))));
-    b.append(Box('pozor', '<p>Texty jsou vlastní shrnutí, ne školní materiál. Letopočty života u autorů středověku a renesance jsou přibližné („asi“). Najdeš-li chybu nebo se liší výklad tvého učitele, platí učitel.</p>'));
+    b.append(Box('pozor', '<p>Texty jsou vlastní shrnutí, ne školní materiál. V listopadu 2026 jsem data života osobností porovnal s Wikidaty a díla, premiéry, vydání a události s Wikipedií, českou scénu zčásti i s dalšími zdroji. Výklad slohů a hodnocení významu ověřené po větách nejsou. Data starých mistrů jsou přibližná. Najdeš-li chybu nebo se liší výklad tvého učitele, platí učitel.</p>'));
     b.append(Sec('losovani', 'Vylosuj si téma', D7.draw20()));
     b.append(Sec('osa', 'Časová osa', D7.timeline()));
     const all0 = DH.flatMap(d => D7.works(d.who).map(([w, a]) => [w, a, d])), all = all0.filter(x => all0.filter(y => y[0] === x[0]).length === 1);
