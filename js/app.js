@@ -8,6 +8,7 @@ const PARTS = [
   { n: 'IV', title: 'Jazz a populární hudba', sub: 'podle osnov KJJ: žánrová harmonie, improvizace, dějiny' },
   { n: 'V', title: 'Intonace, rytmus a sluch', sub: 'diktáty, paměť, zpěv z listu podle osnov KJJ' },
   { n: 'VI', title: 'Kontrapunkt', sub: 'vokální a instrumentální' },
+  { n: 'VII', title: 'Dějiny hudby', sub: 'maturitní témata KJJ: artificiální hudba, jazz a populární hudba' },
 ];
 
 /* stavební kameny textu kapitol */

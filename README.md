@@ -9,6 +9,9 @@ nebo zpěvem do mikrofonu.
 - **Díl II – Harmonie**: čtyřhlasá sazba s automatickou kontrolou vedení hlasů a vzorovým řešením, T–S–D a kadence, obraty a K⁶₄, D⁷, vedlejší funkce a klamný spoj, mollová harmonie, vedlejší dominanty a modulace, alterace (N⁶, mollová subdominanta, zmenšený septakord, zvětšené sextakordy, D⁹, alterovaná dominanta), melodické tóny, generálbas, harmonizace melodie, sekvence a chromatická i enharmonická modulace.
 - **Díl III – Hudební formy**: stavba hudební myšlenky, písňové formy, menuet, variace, rondo, sonátová forma, polyfonie, cykly, vokální formy, 19. a 20. století; poslech vygenerovaných skladeb ve formách (`js/formgen.js`).
 - **Díl IV – Jazz a populární hudba**: žánrová harmonie podle osnov KJJ (značky, akordické stupnice, diatonika, dominanta, mimotonální funkce, výpůjčky, blues a formy, modální harmonie, voicingy), groove, improvizace s kapelou, dějiny, cvičný test k přijímačkám (`js/jazz.js`, `js/d4-*.js`).
+- **Díl V – Intonace, rytmus a sluch**: rytmické, melodické a harmonické diktáty se zápisem do not, zpěv z listu (`js/dikt.js`, `js/d5-sluch.js`).
+- **Díl VI – Kontrapunkt**: cantus firmus, druhy kontrapunktu s kontrolou sazby, imitace, fuga (`js/d6-kontrapunkt.js`).
+- **Díl VII – Dějiny hudby**: všech 20 maturitních témat KJJ (seznam 2027), časová osa, losování, cvičení, mapa maturity z hudební teorie (`js/d7-*.js`).
 
 ## Spuštění
 

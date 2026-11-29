@@ -455,3 +455,8 @@ svg.staff .ghostlab.big { font-size: 18px; }
 svg.staff .caret { stroke: var(--accent2); stroke-width: 2; opacity: .7; }
 .dpad .btn { min-width: 46px; }
 .tap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; direction: rtl; } .tap2 .tapzone { direction: ltr; text-align: center; padding: 6px; }
+/* dějiny */
+.dhtext ul, .dhtext ol { padding-left: 22px; } .dhtext li { margin: 4px 0; }
+.tline { list-style: none; padding: 0; margin: 10px 0; max-height: 420px; overflow: auto; border-left: 2px solid var(--rule); }
+.tline li { padding: 5px 10px; overflow-wrap: anywhere; } .tline b { display: inline-block; min-width: 112px; font-variant-numeric: tabular-nums; }
+.draw20 .row2 { align-items: center; flex-wrap: wrap; } .clock { font-variant-numeric: tabular-nums; min-width: 48px; }

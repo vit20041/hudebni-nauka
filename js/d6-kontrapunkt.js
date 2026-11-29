@@ -84,7 +84,7 @@ const CP = (() => {
         else { for (let d = above ? base : base - 11; d <= (above ? base + 11 : base); d++) c.push(P(d)); const pv = cp[s - 1]; c = shuffle(c); if (pv) c.sort((x, y) => (Math.abs(dia(x) - dia(pv)) + Math.random() * 1.6 + (dia(x) === dia(pv) ? 3 : 0)) - (Math.abs(dia(y) - dia(pv)) + Math.random() * 1.6 + (dia(y) === dia(pv) ? 3 : 0))); }
         if (s === S - 2 && above && mode !== 'fryg') { const l = fin - 1; c = c.map(p => p.step === (l + 7) % 7 ? T.P(p.step, [1, 4, 5].includes(fin) ? 1 : 0, p.oct) : p); }
         for (const p of c) {
-          if (mi(p) < 40 || mi(p) > 81) continue; const v = above ? vert(p, cf[Math.min(N - 1, Math.floor(s / k))]) : vert(cf[Math.min(N - 1, Math.floor(s / k))], p);
+          if (mi(p) < (above ? 53 : 40) || mi(p) > (above ? 81 : 67)) continue; const v = above ? vert(p, cf[Math.min(N - 1, Math.floor(s / k))]) : vert(cf[Math.min(N - 1, Math.floor(s / k))], p);
           if (above ? mi(p) < mi(cf[Math.min(N - 1, Math.floor(s / k))]) : mi(p) > mi(cf[Math.min(N - 1, Math.floor(s / k))])) continue;
           const strong = s % k === 0; if (!v.cons) { if (k === 1 || (!syn && strong) || (syn && !strong)) continue; if (!syn && cp[s - 1] && Math.abs(dia(p) - dia(cp[s - 1])) !== 1) continue; }
           if (v.num === 1 && s !== first && s !== S - 1) continue; if (cp[s - 1] && !T.eq(cp[s - 1], p) && !melOK(cp[s - 1], p)) continue; if (cp[s - 1] && T.eq(cp[s - 1], p) && !(syn && strong)) continue;
