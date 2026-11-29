@@ -21,7 +21,7 @@ const Snd = (() => {
       master = ctx.createGain(); master.gain.value = volume;
       master.connect(comp); comp.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume().catch(() => { }); // iOS: 'suspended' i 'interrupted'
     if (!loading) loading = loadSamples();
     return ctx;
   }
@@ -29,15 +29,28 @@ const Snd = (() => {
     // nejprve střední rejstřík, potom zbytek
     const order = SAMPLE_NOTES.slice().sort((a, b) => Math.abs(a.m - 64) - Math.abs(b.m - 64));
     let ok = 0;
-    await Promise.all(order.map(async ({ m, file }, i) => {
+    // telefon: polovina vzorků (po tritónu), mono; všude jen prvních 6 s – celé nahrávky zabírají v paměti přes 100 MB
+    const small = matchMedia('(pointer: coarse)').matches;
+    const queue = small ? order.filter(x => /^(C|Fs)\d/.test(x.file) || x.m === 21) : order.slice();
+    const trim = buf => {
+      const len = Math.min(buf.length, Math.round(6 * buf.sampleRate)), chs = small ? 1 : buf.numberOfChannels;
+      const out = ctx.createBuffer(chs, len, buf.sampleRate), fade = Math.round(0.4 * buf.sampleRate);
+      for (let c = 0; c < chs; c++) {
+        const d = out.getChannelData(c); d.set(buf.getChannelData(c).subarray(0, len));
+        if (chs < buf.numberOfChannels) { const e = buf.getChannelData(1); for (let i = 0; i < len; i++) d[i] = (d[i] + e[i]) / 2; }
+        if (len < buf.length) for (let i = 0; i < fade; i++) d[len - 1 - i] *= i / fade;
+      }
+      return out;
+    };
+    const worker = async () => { while (queue.length) { const { m, file } = queue.shift();
       try {
-        await new Promise(r => setTimeout(r, i * 25));
         const res = await fetch(BASE + file + '.mp3');
         if (!res.ok) throw 0;
         const buf = await ctx.decodeAudioData(await res.arrayBuffer());
-        buffers.set(m, buf); ok++;
+        buffers.set(m, trim(buf)); ok++;
       } catch { }
-    }));
+    } };
+    await Promise.all([worker(), worker(), worker()]);
     loaded = ok > 0;
     document.dispatchEvent(new CustomEvent('audio-status', { detail: { loaded, ok } }));
   }

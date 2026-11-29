@@ -60,26 +60,51 @@ const Piano = (() => {
       if (m + 1 <= to && BLACK.has((m + 1) % 12)) gb.append(mk(m + 1, (i + 1) * WW - BW / 2 + 0.5, BW, BH, true));
     });
     svg.append(gw, gl, gb);
-    host.append(svg);
-    let down = null;
+    // na úzkém displeji mají klávesy pevnou šířku a klaviatura se posouvá tlačítky nebo posuvníkem
+    svg.style.setProperty('--keys', whites.length);
+    const scr = h('div', { class: 'pscroll' }, svg);
+    const pos = h('input', { type: 'range', min: 0, max: 1000, value: 500, 'aria-label': 'Posun klaviatury', oninput: e => { scr.scrollLeft = e.target.value / 1000 * (scr.scrollWidth - scr.clientWidth); } });
+    const shift = d => scr.scrollBy({ left: d * 7 * svg.getBoundingClientRect().width / whites.length, behavior: 'smooth' });
+    const bar = h('div', { class: 'pbarctl' },
+      h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O oktávu níž', onclick: () => shift(-1) }, '◀ 8va'), pos,
+      h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O oktávu výš', onclick: () => shift(1) }, '8va ▶'));
+    const wrap = h('div', { class: 'pwrap' }, bar, scr);
+    host.append(wrap);
+    const canScroll = () => scr.scrollWidth > scr.clientWidth + 2;
+    scr.addEventListener('scroll', () => { const r = scr.scrollWidth - scr.clientWidth; if (r > 0) pos.value = Math.round(1000 * scr.scrollLeft / r); });
+    let centered = false;
+    const fit = () => {
+      wrap.classList.toggle('scrolls', canScroll());
+      if (!centered && scr.clientWidth && canScroll()) { centered = true; scr.scrollLeft = (scr.scrollWidth - scr.clientWidth) / 2; }
+    };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(scr); else requestAnimationFrame(fit);
+    const reveal = r => {
+      if (!canScroll()) return;
+      const a = scr.getBoundingClientRect(), b = r.getBoundingClientRect();
+      if (b.left < a.left + 20 || b.right > a.right - 20) scr.scrollLeft += b.left - a.left - a.width / 3;
+      centered = true;
+    };
+    const downs = new Map(); // prst → klávesa (hra více prsty)
+
     const at = ev => { const t = document.elementFromPoint(ev.clientX, ev.clientY); return t && t.dataset && t.dataset.m ? +t.dataset.m : null; };
     svg.addEventListener('pointerdown', ev => {
       const m = at(ev); if (m == null) return;
-      ev.preventDefault(); svg.setPointerCapture(ev.pointerId);
-      down = m; noteOn(m, 'click');
+      ev.preventDefault(); try { svg.setPointerCapture(ev.pointerId); } catch { }
+      downs.set(ev.pointerId, m); noteOn(m, 'click');
     });
     svg.addEventListener('pointermove', ev => {
-      if (down == null) return; const m = at(ev);
-      if (m != null && m !== down) { noteOff(down, 'click'); down = m; noteOn(m, 'click'); }
+      if (!downs.has(ev.pointerId)) return; const m = at(ev), old = downs.get(ev.pointerId);
+      if (m != null && m !== old) { downs.set(ev.pointerId, m); noteOff(old, 'click'); noteOn(m, 'click'); }
     });
-    const up = () => { if (down != null) { noteOff(down, 'click'); down = null; } };
+    const up = ev => { if (downs.has(ev.pointerId)) { const m = downs.get(ev.pointerId); downs.delete(ev.pointerId); noteOff(m, 'click'); } };
     svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
     const offH = Bus.on('held', hs => { keys.forEach((r, m) => r.classList.toggle('on', hs.includes(m))); });
     const api = {
       svg,
-      mark(m, cls) { const r = keys.get(m); if (r) r.classList.add(cls); },
+      mark(m, cls) { const r = keys.get(m); if (r) { const first = !svg.querySelector('.' + cls); r.classList.add(cls); if (first) reveal(r); } },
       unmark(cls) { keys.forEach(r => r.classList.remove(cls)); },
-      destroy() { offH(); svg.remove(); },
+      destroy() { offH(); if (ro) ro.disconnect(); downs.forEach(m => noteOff(m, 'click')); downs.clear(); wrap.remove(); },
       range: [from, to],
     };
     return api;

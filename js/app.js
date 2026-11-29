@@ -54,7 +54,7 @@ const App = (() => {
   function route() {
     const [id, anchor] = location.hash.replace(/^#\/?/, '').split('/');
     main.innerHTML = '';
-    Snd.stopAll();
+    if (typeof FG !== 'undefined') FG.stop(); else Snd.stopAll();
     document.body.classList.remove('navopen');
     const c = Chapters.find(x => x.id === id);
     if (c) renderChapter(c);
@@ -115,14 +115,14 @@ const App = (() => {
 
   /* --- laboratoř: volná hra s rozpoznáním intervalu / akordu --- */
   function renderLab() {
-    const art = h('article', { class: 'chap' });
+    const art = h('article', { class: 'chap labpage' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Laboratoř – co hraju?'),
       h('p', { class: 'lead', html: 'Hraj na klaviaturu, MIDI klávesy nebo klávesnici počítače. Držené tóny se zapíší do osnovy a stránka pojmenuje interval nebo akord včetně obratu. Pravopis tónů je u akordů zjednodušený (enharmonicky může vyjít jinak, než by se psalo v tónině).' })));
     const out = h('div', { class: 'labout' }, h('div', { class: 'lname' }, 'Zahraj tón nebo souzvuk'), h('div', { class: 'lsub' }, ' '));
     const sw = h('div', { class: 'qstaff lab' });
     const pw = h('div', { class: 'qpiano big' });
     let latch = store.get('latch', false), latched = [];
-    const latchBox = h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: latch, onchange: e => { latch = e.target.checked; store.set('latch', latch); latched = []; show([...Held]); } }), 'Podržet tóny po puštění (klikání myší)');
+    const latchBox = h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: latch, onchange: e => { latch = e.target.checked; store.set('latch', latch); latched = []; show([...Held]); } }), 'Podržet tóny po puštění');
     const clearB = h('button', { class: 'btn ghost sm', onclick: () => { latched = []; show([]); } }, 'Vymazat');
     art.append(h('div', { class: 'labgrid' }, h('div', {}, out, sw), h('div', { class: 'labctl' }, latchBox, clearB)), pw);
     main.append(art);
@@ -191,7 +191,7 @@ const App = (() => {
       } else micB.textContent = 'Mikrofon nepovolen';
     } }, Mic.running ? 'Vypnout mikrofon' : '🎤 Zapnout mikrofon');
     art.append(
-      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza.'),
+      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza. Na telefonu se stahuje úspornější sada. Když na iPhonu není nic slyšet, vypni tichý režim (přepínač na boku).'),
         h('div', { class: 'srow' }, h('label', {}, 'Hlasitost'), vol, snd), h('div', { class: 'srow' }, PlayBtn('Zkušební akord', () => Snd.chord([60, 64, 67, 72])))),
       Sec('midi', 'MIDI klávesy', P_('Připoj MIDI klávesy USB kabelem a povol přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
         h('div', { class: 'srow' }, h('button', { class: 'btn', onclick: () => Midi.start() }, 'Povolit MIDI'), midiSt)),
@@ -228,14 +228,18 @@ const App = (() => {
     const st = $('#status');
     const upd = () => {
       st.innerHTML = '';
-      st.append(h('a', { href: '#/nastaveni', class: 'stp ' + (Midi.status === 'on' ? 'on' : ''), title: 'MIDI' }, 'MIDI'));
+      if (Midi.supported) st.append(h('a', { href: '#/nastaveni', class: 'stp ' + (Midi.status === 'on' ? 'on' : ''), title: 'MIDI' }, 'MIDI'));
       st.append(h('a', { href: '#/nastaveni', class: 'stp ' + (Mic.running ? 'on' : ''), title: 'Mikrofon' }, 'MIC'));
     };
     Bus.on('midi', upd); Bus.on('mic', upd); upd();
     if (store.get('midiOn', false)) Midi.start();
     // první dotyk odemkne zvuk
-    addEventListener('pointerdown', () => Snd.ensure(), { once: true });
-    addEventListener('keydown', () => Snd.ensure(), { once: true });
+    // (iOS zvuk povolí až při zvednutí prstu a po přerušení, třeba hovorem, ho uspí)
+    const unlock = () => { if (!Snd.ctx || Snd.ctx.state !== 'running') Snd.ensure(); };
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(e => addEventListener(e, unlock, { passive: true }));
+    // telefon: obsah se zavře klepnutím mimo nebo klávesou Esc
+    main.addEventListener('click', () => document.body.classList.remove('navopen'));
+    addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('navopen'); });
     // tlačítko tématu
     const tb = $('#theme');
     const setT = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; store.set('theme', t || null); };

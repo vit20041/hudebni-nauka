@@ -35,13 +35,13 @@ const Satb = (() => {
     const given = [0, 1, 2, 3].map(i => fx.every(r => r[i])); // hlas zadaný v celém průběhu
     let cur = { c: 0, v: 0 };
     let accSel = null; // null = podle předznamenání
-    let colors = null, done = false;
+    let colors = null, done = false, last = null; // last = naposledy zapsaný tón {c, v}
     const sw = h('div', { class: 'qstaff satb' });
     const errs = h('div', { class: 'satberr', 'aria-live': 'polite' });
     const vRow = h('div', { class: 'altrow' });
     const aRow = h('div', { class: 'altrow' });
     const VLAB = ['S – soprán', 'A – alt', 'T – tenor', 'B – bas'];
-    const vBtns = VLAB.map((l, i) => h('button', { class: 'chip vchip v' + i, disabled: given[i], onclick: () => { cur.v = i; render(); } }, l));
+    const vBtns = VLAB.map((l, i) => h('button', { class: 'chip vchip v' + i, disabled: given[i], onclick: () => { cur.v = i; render(); } }, l.slice(0, 1), h('span', { class: 'long' }, l.slice(1))));
     vRow.append(h('span', { class: 'hint' }, 'Hlas: '), ...vBtns);
     const ACC = [[null, 'dle předznamenání'], [-1, '♭'], [0, '♮'], [1, '♯']];
     const aBtns = ACC.map(([a, l]) => h('button', { class: 'chip', onclick: () => { accSel = a; render(); } }, l));
@@ -56,11 +56,13 @@ const Satb = (() => {
     }
     function place(p, c = cur.c) {
       if (done) return;
-      cols[c][cur.v] = p; colors = null; errs.innerHTML = '';
+      if (fx[c][cur.v]) return; // zadaný tón se nepřepisuje
+      cols[c][cur.v] = p; last = { c, v: cur.v }; colors = null; errs.innerHTML = '';
       Snd.note(T.midi(p), 0, 0.8);
       advance(); render();
     }
     function render() {
+      const sl = sw.scrollLeft;
       sw.innerHTML = '';
       sw.append(draw(cols, {
         K: t.K, specs: t.specs, colors, cur, fx,
@@ -84,7 +86,12 @@ const Satb = (() => {
           },
         },
       }));
+      // široká osnova na telefonu: zachovat posun a držet aktuální akord v záběru
+      sw.scrollLeft = sl;
+      const sv = sw.querySelector('svg'), kx = sv.getBoundingClientRect().width / sv._W, x = (sv._xs[cur.c] || 0) * kx;
+      if (sw.clientWidth && (x < sw.scrollLeft + 30 || x > sw.scrollLeft + sw.clientWidth - 40)) sw.scrollLeft = Math.max(0, x - sw.clientWidth / 2);
       vBtns.forEach((b, i) => b.classList.toggle('on', i === cur.v));
+
       aBtns.forEach((b, i) => b.classList.toggle('on', ACC[i][0] === accSel));
     }
     const offB = Bus.on('on', ({ m, src }) => {
@@ -93,8 +100,17 @@ const Satb = (() => {
       const p = H.spellIn(m, t.specs[cur.c], t.K);
       place(p);
     });
-    const del = h('button', { class: 'btn ghost sm', onclick: () => { if (!fx[cur.c][cur.v]) { cols[cur.c][cur.v] = null; colors = null; render(); } } }, 'Smazat tón');
-    const clr = h('button', { class: 'btn ghost sm', onclick: () => { cols.forEach((v, c) => v.forEach((_, i) => { if (!fx[c][i]) v[i] = null; })); cur = { c: 0, v: 0 }; advanceFrom(); colors = null; errs.innerHTML = ''; render(); } }, 'Vymazat vše');
+    const del = h('button', { class: 'btn ghost sm', onclick: () => { if (done) return; const z = cols[cur.c][cur.v] && !fx[cur.c][cur.v] ? { ...cur } : last; if (z && !fx[z.c][z.v] && cols[z.c][z.v]) { cols[z.c][z.v] = null; cur = { ...z }; last = null; colors = null; errs.innerHTML = ''; render(); } } }, 'Smazat tón');
+    // jemná oprava naposledy zapsaného tónu (hlavně pro prst)
+    const nudge = d => {
+      if (done || !last || !cols[last.c][last.v]) return;
+      const q2 = T.fromDia(T.dia(cols[last.c][last.v]) + d); q2.alt = T.keyAlt(t.K.acc, q2.step);
+      cols[last.c][last.v] = q2; colors = null; errs.innerHTML = ''; Snd.note(T.midi(q2), 0, 0.8); render();
+    };
+    const pad = h('div', { class: 'nudge show' }, h('span', { class: 'hint' }, 'Poslední tón:'),
+      h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň výš', onclick: () => nudge(1) }, '▲'),
+      h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň níž', onclick: () => nudge(-1) }, '▼'));
+    const clr = h('button', { class: 'btn ghost sm', onclick: () => { if (done) return; last = null; cols.forEach((v, c) => v.forEach((_, i) => { if (!fx[c][i]) v[i] = null; })); cur = { c: 0, v: 0 }; advanceFrom(); colors = null; errs.innerHTML = ''; render(); } }, 'Vymazat vše');
     const playB = h('button', { class: 'btn ghost sm', onclick: () => play(cols) }, '▶ Přehrát');
     const chk = h('button', { class: 'btn primary', onclick: () => evaluate() }, 'Zkontrolovat');
     const solB = h('button', { class: 'btn ghost sm', onclick: () => showSolution() }, 'Vzorové řešení');
@@ -126,7 +142,7 @@ const Satb = (() => {
       if (!done && t.onSolved) { done = true; render(); t.onSolved(false, true); }
     }
     focus = host; host.addEventListener('pointerdown', () => { focus = host; });
-    host.append(h('p', { class: 'hint', html: 'Klikni do osnovy nebo hraj na MIDI / klávesnici počítače (<kbd>A</kbd>–<kbd>K</kbd>, oktáva <kbd>Q</kbd>/<kbd>X</kbd>). Tón se zapíše do zvýrazněného akordu a hlasu, potom se kurzor posune. Soprán a alt patří do horní osnovy, tenor a bas do dolní.' }), vRow, aRow, sw, h('div', { class: 'row2' }, chk, playB, del, clr, solB), errs);
+    host.append(h('p', { class: 'hint', html: matchMedia('(pointer: coarse)').matches ? 'Polož prst do osnovy, dojeď na tón a zvedni ho. Sloupec určí akord, hlas vybereš tlačítkem. Tón opravíš šipkami ▲▼. Širokou osnovu posuneš tažením do strany.' : 'Klikni do osnovy nebo hraj na MIDI / klávesnici počítače (<kbd>A</kbd>–<kbd>K</kbd>, oktáva <kbd>Q</kbd>/<kbd>X</kbd>). Tón se zapíše do zvýrazněného akordu a hlasu, potom se kurzor posune. Soprán a alt patří do horní osnovy, tenor a bas do dolní.' }), vRow, aRow, sw, pad, h('div', { class: 'row2' }, chk, playB, del, clr, solB), errs);
     function advanceFrom() { if (fx[cur.c][cur.v] || cols[cur.c][cur.v]) advance(); }
     advanceFrom(); render();
     return { destroy: offB, cols };

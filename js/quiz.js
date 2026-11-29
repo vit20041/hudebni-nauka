@@ -55,15 +55,15 @@ const Quiz = (() => {
     function next() {
       if (!box.classList.contains('live')) return;
       clean(); done = false;
+      if (typeof FG !== 'undefined') FG.stop(); else Snd.stopAll(); // nový příklad: nic nehraje, dokud uživatel neklikne
       q = def.gen(opts);
       prompt.innerHTML = ''; input.innerHTML = ''; fb.innerHTML = ''; fb.className = 'qfb'; ctrl.innerHTML = '';
       if (q.html) prompt.append(h('div', { class: 'qtext', html: q.html }));
       if (q.staff) { const w = h('div', { class: 'qstaff' }); w.append(Staff.draw({ scale: 1.5, ...q.staff })); prompt.append(w); }
       if (q.node) prompt.append(q.node);
       if (q.play) {
-        const pb = h('button', { class: 'btn', onclick: () => q.play() }, '▶ Přehrát znovu');
+        const pb = h('button', { class: 'btn', onclick: () => { Snd.stopAll(); q.play(); } }, '▶ Přehrát');
         prompt.append(pb);
-        setTimeout(() => q.play(), 250);
       }
       const modes = [];
       if (q.choices) modes.push('choice');
@@ -80,6 +80,7 @@ const Quiz = (() => {
       renderInput();
       ctrl.append(h('button', { class: 'btn ghost', onclick: () => { if (!done) finish(false, true); } }, 'Ukázat řešení'));
       active = api;
+      if (innerWidth <= 640) { const r = prompt.getBoundingClientRect(); if (r.top < 64 || r.top > innerHeight * 0.6) prompt.scrollIntoView({ block: 'start' }); }
     }
 
     function renderInput() {
@@ -131,28 +132,40 @@ const Quiz = (() => {
     function writeInput() {
       const W = q.write;
       const placed = [];
-      let alt = 0;
+      let alt = 0, pend = null; // pend = dotykem umístěný, ještě nepotvrzený tón
       const host2 = h('div', { class: 'qstaff write' });
       const altRow = h('div', { class: 'altrow' });
       const ALTS = [[-2, '𝄫 dvojbéčko'], [-1, '♭ béčko'], [0, 'bez posuvky'], [1, '♯ křížek'], [2, '𝄪 dvojkřížek']];
       const useKey = W.key != null && W.key !== 0;
-      ALTS.forEach(([a, l]) => altRow.append(h('button', { class: 'chip' + (a === 0 ? ' on' : ''), onclick: e => { alt = a; $$('.chip', altRow).forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, l)));
+      const altOf = step => alt === 0 && useKey ? T.keyAlt(W.key, step) : alt;
+      const commit = p => { pend = null; placed.push(p); Snd.note(T.midi(p)); redraw(); if (placed.length >= need) check(); };
+      const nudge = d => { if (!pend) return; const q2 = T.fromDia(T.dia(pend) + d); pend = { ...q2, alt: altOf(q2.step) }; redraw(); };
+      const pad = h('div', { class: 'nudge' },
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň výš', onclick: () => nudge(1) }, '▲'),
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň níž', onclick: () => nudge(-1) }, '▼'),
+        h('button', { class: 'btn primary', type: 'button', onclick: () => { if (pend && !done) commit(pend); } }, 'Zapsat'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { pend = null; redraw(); } }, 'Zrušit'));
+      ALTS.forEach(([a, l]) => altRow.append(h('button', { class: 'chip' + (a === 0 ? ' on' : ''), onclick: e => { alt = a; if (pend) { pend = { ...pend, alt: altOf(pend.step) }; redraw(); } $$('.chip', altRow).forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, l)));
       const need = W.target.length;
       const redraw = () => {
+        const sl = host2.scrollLeft;
+        pad.classList.toggle('show', !!pend && !done);
+        const shown = [...placed.map(p => ({ ...p, color: 'var(--accent)' })), ...(pend ? [{ ...pend, color: 'var(--accent2)' }] : [])];
         host2.innerHTML = '';
         const items = (W.items || []).map(x => ({ ...x }));
-        const slotItems = placed.map(p => ({ t: 'n', d: 'w', ps: [{ ...p, color: 'var(--accent)' }] }));
+        const slotItems = shown.map(p => ({ t: 'n', d: 'w', ps: [p] }));
         const svg = Staff.draw({
           staves: W.staves || [{ clef: W.clef || 'g' }], key: W.key || 0,
-          items: W.chord ? [...items, ...(placed.length ? [{ t: 'n', d: 'w', ps: placed.map(p => ({ ...p, color: 'var(--accent)' })) }] : [])] : [...items, ...slotItems],
+          items: W.chord ? [...items, ...(shown.length ? [{ t: 'n', d: 'w', ps: shown }] : [])] : [...items, ...slotItems],
           minWidth: 360, fit: true, scale: 1.6,
           interactive: {
-            hint: true,
-            alt: step => alt === 0 && useKey ? T.keyAlt(W.key, step) : alt,
-            onClick: p => { if (done) return; placed.push(p); Snd.note(T.midi(p)); redraw(); if (placed.length >= need) check(); },
+            hint: false, // název tónu pod kurzorem by prozradil odpověď
+            alt: altOf,
+            onClick: (p, si, L) => { if (done) return; if (L.touch) { pend = p; redraw(); } else commit(p); },
           },
         });
         host2.append(svg);
+        host2.scrollLeft = host2.scrollWidth > host2.clientWidth ? (shown.length > 3 ? host2.scrollWidth : sl) : 0;
       };
       const check = () => {
         let ok;
@@ -161,8 +174,8 @@ const Quiz = (() => {
         else ok = placed.every((p, i) => T.eq(p, W.target[i]));
         finish(ok, false, placed);
       };
-      input.append(h('p', { class: 'hint', html: W.hint || 'Klikni do osnovy. Posuvku vyber předem tlačítkem.' }), altRow, host2,
-        h('button', { class: 'btn ghost sm', onclick: () => { placed.pop(); redraw(); } }, 'Zpět'));
+      input.append(h('p', { class: 'hint', html: W.hint || 'Klikni do osnovy. Posuvku vyber předem tlačítkem.' }), altRow, host2, pad,
+        h('button', { class: 'btn ghost sm', onclick: () => { if (done) return; if (pend) pend = null; else placed.pop(); redraw(); } }, 'Zpět'));
       redraw();
     }
 
@@ -209,8 +222,8 @@ const Quiz = (() => {
       ctrl.innerHTML = '';
       const nb = h('button', { class: 'btn primary', onclick: next }, 'Další příklad  ⏎');
       ctrl.append(nb);
-      if (q.play) ctrl.append(h('button', { class: 'btn ghost', onclick: () => q.play() }, '▶ Přehrát'));
-      if (q.solutionPlay) ctrl.append(h('button', { class: 'btn ghost', onclick: () => q.solutionPlay() }, '▶ Přehrát řešení'));
+      if (q.play) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.play(); } }, '▶ Přehrát'));
+      if (q.solutionPlay) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.solutionPlay(); } }, '▶ Přehrát řešení'));
       nb.focus({ preventScroll: true });
       Bus.emit('quizDone', { id: def.id, ok });
     }

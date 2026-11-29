@@ -61,7 +61,7 @@ Chapters.push({
 
     /* --- postup určování a stavitel --- */
     const builder = (() => {
-      let base = T.P(0, 0, 4), iv = 'v3', dir = 1;
+      let base = T.P(0, 0, 4), iv = 'v3', dir = 1, play = () => {};
       const out = h('div', { class: 'wout' });
       const sw = h('div', { class: 'qstaff' });
       const ivSel = h('select', { onchange: e => { iv = e.target.value; upd(); } }, ...['m2', 'v2', 'zv2', 'm3', 'v3', 'č4', 'zv4', 'zm5', 'č5', 'zv5', 'm6', 'v6', 'zm7', 'm7', 'v7', 'č8', 'm9', 'v9', 'm10', 'v10'].map(s => h('option', { value: s, selected: s === iv }, `${s} – ${T.ivName(s)}`)));
@@ -80,10 +80,10 @@ Chapters.push({
         if (!t) { out.textContent = 'Tento interval by vyžadoval trojitou posuvku.'; return; }
         const semis = Math.abs(T.midi(t) - T.midi(base));
         out.innerHTML = `${T.ivName(iv)} ${dir > 0 ? 'nahoru' : 'dolů'} od ${nameH(base)} = <b>${nameH(t)}</b> · ${semis} půltónů · ${T.consonance(iv)}`;
-        Snd.melody([T.midi(base), T.midi(t)], 0.55);
+        play = () => { Snd.stopAll(); Snd.melody([T.midi(base), T.midi(t)], 0.55); Snd.chord([T.midi(base), T.midi(t)], 1.3, 1.2); };
       }
       upd();
-      return Wid('Stavitel intervalů – klikni do levé části osnovy a změň výchozí tón', h('div', { class: 'wctl' }, h('label', {}, 'Interval', ivSel), h('label', {}, 'Směr', dirSel), h('label', {}, 'Posuvka nového tónu', accBtns)), sw, out);
+      return Wid('Stavitel intervalů – klikni do levé části osnovy a změň výchozí tón', h('div', { class: 'wctl' }, h('label', {}, 'Interval', ivSel), h('label', {}, 'Směr', dirSel), h('label', {}, 'Posuvka nového tónu', accBtns), PlayBtn('Přehrát', () => play())), sw, out);
     })();
     b.append(Sec('urcovani', 'Jak interval určit a postavit',
       h('ol', {},

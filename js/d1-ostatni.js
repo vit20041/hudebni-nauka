@@ -164,7 +164,7 @@ Chapters.push({
     b.append(Sec('stavba', 'Stavba hudební myšlenky',
       P_('Nejmenší výraznou hudební myšlenkou je <b>motiv</b> (obvykle 1–2 takty). Z motivů vzniká <b>fráze</b> a z frází <b>věta</b> (obvykle 4 takty). Dvě věty, které na sebe odpovídají, tvoří <b>periodu</b> (8 taktů):'),
       h('ul', {}, h('li', { html: '<b>předvětí</b> končí otevřeně, nejčastěji na dominantě (<i>polovičním závěrem</i>),' }), h('li', { html: '<b>závětí</b> začíná podobně, ale uzavře se na tónice (<i>celým závěrem</i>).' })),
-      Wid('Ukázka periody v C dur (vlastní příklad)', h('h3', {}, 'Předvětí – končí na d¹ (V. stupeň)'), pf, h('h3', {}, 'Závětí – končí na c¹ (tónika)'), qf, h('div', { class: 'row2' }, PlayBtn('předvětí', () => playLine(pre)), PlayBtn('závětí', () => playLine(post)), PlayBtn('celá perioda', () => { const t = playLine(pre); playLine(post, t + 0.2); })))));
+      Wid('Ukázka periody v C dur (vlastní příklad)', h('h3', {}, 'Předvětí – končí na d¹ (kvinta dominanty)'), pf, h('h3', {}, 'Závětí – končí na c¹ (tónika)'), qf, h('div', { class: 'row2' }, PlayBtn('předvětí', () => playLine(pre)), PlayBtn('závětí', () => playLine(post)), PlayBtn('celá perioda', () => { const t = playLine(pre); playLine(post, t + 0.2); })))));
 
     b.append(Sec('formy', 'Základní hudební formy',
       Tbl(['Forma', 'Schéma', 'Popis'], [
@@ -181,7 +181,7 @@ Chapters.push({
     /* nástroje */
     const tw = (() => {
       let ins = 0; const sw = h('div', { class: 'qstaff' }); const out = h('div', { class: 'wout' });
-      let written = T.P(0, 0, 5);
+      let written = T.P(0, 0, 5), play = () => {};
       const sel = h('select', { onchange: e => { ins = +e.target.value; upd(); } }, ...TRANSP.map(([n], i) => h('option', { value: i }, n)));
       const upd = () => {
         const [nm, iv, dir] = TRANSP[ins];
@@ -189,10 +189,10 @@ Chapters.push({
         sw.innerHTML = '';
         sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], fit: true, minWidth: 420, scale: 1.4, items: [{ t: 'sp', w: 3 }, { t: 'n', d: 'w', ps: [{ ...written, st: 0 }], lab: 'zápis' }, { t: 'sp', w: 3 }, { t: 'n', d: 'w', ps: [{ ...snd, st: T.midi(snd) >= 60 ? 0 : 1 }], color: 'var(--accent)', lab: 'zní' }], interactive: { staff: 0, x: 75, hint: true, onClick: p => { written = p; upd(); } } }));
         out.innerHTML = `${nm}: zapsané <b>${nameH(written)}</b> zní jako <b>${nameH(snd)}</b> (${T.ivName(iv)} ${dir < 0 ? 'níž' : 'výš'})`;
-        Snd.note(T.midi(snd));
+        play = () => Snd.note(T.midi(snd));
       };
       upd();
-      return Wid('Transpozice – klikni do houslové osnovy na zapsaný tón', h('div', { class: 'wctl' }, h('label', {}, 'Nástroj', sel)), sw, out);
+      return Wid('Transpozice – klikni do houslové osnovy na zapsaný tón', h('div', { class: 'wctl' }, h('label', {}, 'Nástroj', sel), PlayBtn('Přehrát znějící tón', () => play())), sw, out);
     })();
     b.append(Sec('nastroje', 'Nástroje symfonického orchestru',
       P_('Orchestr se dělí na skupiny <b>smyčcových</b>, <b>dřevěných dechových</b>, <b>žesťových</b> a <b>bicích</b> nástrojů, k nimž přistupuje harfa, klavír či celesta. V partituře se píší shora: dřeva, žestě, bicí, (harfa), smyčce.'),

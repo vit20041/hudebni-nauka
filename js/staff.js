@@ -127,7 +127,8 @@ const Staff = (() => {
     const natural = placed.reduce((a, P) => a + P.w, 0);
     let W = xStart + natural + S;
     let k = 1;
-    if (o.minWidth && W < o.minWidth) { k = (o.minWidth - xStart - S) / Math.max(natural, 1); W = o.minWidth; }
+    const minW = Math.min(o.minWidth || 0, innerWidth <= 640 ? 320 : 1e9); // na telefonu zbytečně neroztahovat
+    if (minW && W < minW) { k = (minW - xStart - S) / Math.max(natural, 1); W = minW; }
     // linky osnovy (kreslí se až po zjištění šířky)
     const xEnd = W - 0.5 * S;
     staves.forEach((st, si) => {
@@ -305,6 +306,8 @@ const Staff = (() => {
     }
 
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.setProperty('--w', W); // nejmenší čitelná velikost na telefonu (viz css)
+    if (o.interactive) svg.classList.add('inter');
     svg.setAttribute('width', W * (o.scale || 1));
     svg.setAttribute('height', H * (o.scale || 1));
     if (o.fit) { svg.removeAttribute('width'); svg.removeAttribute('height'); svg.style.width = '100%'; svg.style.maxWidth = W * (o.scale || 1.25) + 'px'; }
@@ -323,7 +326,7 @@ const Staff = (() => {
         staves.forEach((st, si) => {
           if (st.clef === 'perc' || (I.staff != null && I.staff !== si)) return;
           const pos = Math.round((tops[si] + 4 * S - sy) / (S / 2));
-          const d = Math.abs(yPos(si, pos) - sy);
+          const d = Math.max(0, yPos(si, 8) - sy, sy - yPos(si, 0)); // vzdálenost od osnovy (uvnitř 0)
           const cl = Math.max(-6, Math.min(14, pos));
           if (!best || d < best.d) best = { si, pos: cl, d };
         });
@@ -333,7 +336,7 @@ const Staff = (() => {
         const alt = I.alt ? I.alt(((dd % 7) + 7) % 7) : T.keyAlt(key, ((dd % 7) + 7) % 7);
         return { ...best, x: I.x != null ? I.x : sx, pitch: T.fromDia(dd, alt) };
       };
-      const showGhost = L => {
+      const showGhost = (L, touch) => {
         ghost.innerHTML = '';
         if (!L) { ghost.setAttribute('visibility', 'hidden'); return; }
         ghost.setAttribute('visibility', 'visible');
@@ -342,11 +345,32 @@ const Staff = (() => {
         for (let l = 10; l <= L.pos; l += 2) ghost.append(el('line', { x1: gx - 4, x2: gx + NW.w * S + 4, y1: yPos(L.si, l), y2: yPos(L.si, l), class: 'ledger' }));
         if (L.pitch.alt !== T.keyAlt(key, L.pitch.step)) ghost.append(glyph(G.acc[L.pitch.alt], gx - (ACCW[L.pitch.alt] + 0.3) * S, yPos(L.si, L.pos)));
         ghost.append(glyph(G.w, gx, yPos(L.si, L.pos)));
-        if (I.hint) ghost.append(el('text', { x: gx + NW.w * S + 6, y: yPos(L.si, L.pos) - 8, class: 'ghostlab' }, T.name(L.pitch)));
+        if (touch) ghost.append(el('line', { x1: gx + NW.w * S / 2, x2: gx + NW.w * S / 2, y1: 0, y2: H, class: 'guide' }));
+        if (I.hint && touch) ghost.append(el('text', { x: Math.max(30, Math.min(W - 30, L.x)), y: 15, class: 'ghostlab big', 'text-anchor': 'middle' }, T.name(L.pitch)));
+        else if (I.hint) ghost.append(el('text', { x: gx + NW.w * S + 6, y: yPos(L.si, L.pos) - 8, class: 'ghostlab' }, T.name(L.pitch)));
       };
-      hit.addEventListener('pointermove', ev => showGhost(locate(ev)));
-      hit.addEventListener('pointerleave', () => showGhost(null));
-      hit.addEventListener('pointerdown', ev => { ev.preventDefault(); const L = locate(ev); if (L && I.onClick) I.onClick(L.pitch, L.si, L); });
+      // myš zapisuje hned; prst: přiložit, dojet na tón, zvednout (mimo osnovu = zrušit)
+      let finger = null;
+      const inside = ev => { const r = svg.getBoundingClientRect(); return ev.clientY > r.top - 12 && ev.clientY < r.bottom + 12 && ev.clientX > r.left - 12 && ev.clientX < r.right + 12; };
+      hit.addEventListener('pointerdown', ev => {
+        const L = locate(ev); if (!L) return;
+        if (ev.pointerType === 'mouse') { if (ev.button) return; ev.preventDefault(); if (I.onClick) I.onClick(L.pitch, L.si, L); return; }
+        if (finger != null) return;
+        finger = ev.pointerId; try { hit.setPointerCapture(finger); } catch { }
+        showGhost(L, true);
+      });
+      hit.addEventListener('pointermove', ev => {
+        if (ev.pointerType === 'mouse') showGhost(locate(ev));
+        else if (ev.pointerId === finger) showGhost(inside(ev) ? locate(ev) : null, true);
+      });
+      hit.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') showGhost(null); });
+      hit.addEventListener('pointercancel', ev => { if (ev.pointerId === finger) { finger = null; showGhost(null); } });
+      hit.addEventListener('pointerup', ev => {
+        if (ev.pointerId !== finger) return;
+        finger = null; showGhost(null);
+        const L = inside(ev) ? locate(ev) : null;
+        if (L && I.onClick) I.onClick(L.pitch, L.si, { ...L, touch: true });
+      });
     }
     svg._xs = xs; svg._yPos = yPos; svg._W = W;
     return svg;

@@ -341,7 +341,7 @@ svg.staff tspan.dsl { font-weight: 400; }
 .sblk i { font: 600 15px Fraunces, serif; font-style: normal; color: var(--accent); }
 .sblk.on, .sblk:hover { border-color: var(--accent); }
 .fschema { display: grid; gap: 4px; overflow-x: auto; }
-.frow { display: grid; grid-template-columns: 70px repeat(8, minmax(90px, 1fr)); gap: 4px; align-items: stretch; }
+.frow { display: grid; grid-template-columns: 70px repeat(7, minmax(90px, 1fr)); gap: 4px; align-items: stretch; }
 .frow b { font-size: 13px; color: var(--mut); align-self: center; }
 .frow span { font-size: 12px; padding: 6px; border-radius: 6px; background: var(--soft); text-align: center; }
 .frow span.th { background: color-mix(in srgb, var(--accent) 25%, var(--paper)); font-weight: 600; }
@@ -349,3 +349,82 @@ svg.staff tspan.dsl { font-weight: 400; }
 @media (max-width: 640px) { .srow2 { flex-wrap: wrap; } }
 .pbar { height: 10px; border-radius: 5px; background: var(--soft); border: 1px solid var(--rule); overflow: hidden; margin: 8px 0; }
 .pbar i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* ---------- telefon a dotyk ---------- */
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+button, a, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+svg.staff .hit { touch-action: pan-x; }
+svg.staff .ghost .guide { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; }
+svg.staff .ghostlab.big { font-size: 18px; }
+.pscroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.pbarctl { display: none; align-items: center; gap: 8px; margin-bottom: 6px; }
+.pwrap.scrolls .pbarctl { display: flex; }
+.pbarctl input { flex: 1; accent-color: var(--accent); min-height: 44px; }
+.nudge { display: none; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.nudge .btn { min-width: 52px; }
+@media (pointer: coarse) {
+  .nudge.show { display: flex; }
+  .btn, .btn.sm, .btn.icon, .chip, .choice, .wid select, .qopt select, .srow select { min-height: 44px; }
+  .btn.icon { min-width: 44px; }
+  .chip { min-width: 44px; padding: 6px 14px; }
+  .navbtn, .themebtn { width: 44px; height: 44px; }
+  .stp { padding: 12px 10px; }
+  .nlist a { padding-block: 11px; }
+  .ctoc a { padding: 10px 14px; }
+  .chk { min-height: 44px; }
+  .chk input { width: 24px; height: 24px; }
+  input[type=range] { min-height: 44px; }
+}
+/* aspoň 36px bílá klávesa, když se celá klaviatura nevejde */
+@media (pointer: coarse), (max-width: 640px) { svg.piano { min-width: calc(var(--keys) * 36px); } }
+@media (max-width: 900px) {
+  .nav { padding-bottom: calc(40px + env(safe-area-inset-bottom)); overscroll-behavior: contain; visibility: hidden; transition: transform .2s, visibility .2s; }
+  body.navopen .nav { visibility: visible; }
+  body.navopen { overflow: hidden; }
+  body.navopen .main { opacity: .35; }
+}
+@media (max-width: 640px) {
+  .top { padding: 6px 12px; gap: 8px; min-height: 57px; }
+  .brand { font-size: 17px; white-space: nowrap; }
+  .tright { gap: 6px; }
+  /* pod 16 px iPhone při výběru přiblíží stránku */
+  .wid select, .qopt select, .srow select { font-size: 16px; max-width: 100%; }
+  .wctl label, .qopt { max-width: 100%; }
+  .wid, .fig { padding: 12px 10px; }
+  .chead h1 { font-size: 30px; overflow-wrap: break-word; }
+  .lead { font-size: 17px; }
+  /* noty: mezera mezi linkami aspoň 8 px (v editoru 10 px), širší osnova se posouvá do strany */
+  svg.staff { width: 100% !important; height: auto; min-width: calc(var(--w) * .8px); }
+  svg.staff.inter { min-width: calc(var(--w) * 1px); }
+  .choice svg.staff { min-width: 0; }
+  .choices { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .choice { padding: 10px 8px; overflow-wrap: anywhere; }
+  .qstaff, .tblw, .fschema { overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .rgrid { grid-template-columns: minmax(0, 1fr); }
+  .tapzone { height: 150px; }
+  .vchip .long { display: none; }
+  .vchip { min-width: 52px; }
+  .tbl { font-size: 14px; }
+  .tbl th, .tbl td { padding: 7px 8px; }
+  .qhead { gap: 6px; }
+  .qscore { text-align: left; align-items: flex-start; }
+  .circle text { font-size: 19px; }
+  .circle text.mi { font-size: 16px; }
+  .circle text.ac { font-size: 13px; }
+  .sgrp { flex-basis: 100%; }
+  .srow2 .sblk { flex-basis: 45%; min-height: 48px; }
+  .frow { grid-template-columns: 56px repeat(7, 100px); }
+}
+/* telefon na šířku: hlavička odjede, ať zbude místo na noty */
+@media (max-height: 480px) and (max-width: 950px) { .top { position: static; } html { scroll-padding-top: 8px; } .nav { top: 0; z-index: 40; } }
+@media (max-width: 640px) { .qstaff.lab svg.staff { max-width: 230px !important; min-width: 0; } .labgrid { padding: 12px; gap: 6px; } .labctl { flex-direction: row; flex-wrap: wrap; align-items: center; } .labout .lname { font-size: 22px; } }
+/* laboratoř: pevná výška, aby klaviatura při hraní neposkakovala */
+.labout { min-height: 84px; }
+.qstaff.lab { height: 260px; overflow: hidden; padding: 0; }
+.qstaff.lab svg.staff { width: 100% !important; height: 100%; min-width: 0; max-width: none !important; }
+@media (max-width: 640px) { .labout { height: 96px; overflow: hidden; } .qstaff.lab { height: 190px; } .labout .lsub { font-size: 14px; line-height: 1.3; } }
+@media (max-height: 480px) and (max-width: 950px) { .labout { height: 64px; min-height: 0; } .qstaff.lab { height: 120px; } }
+@media (max-width: 640px), (max-height: 480px) { .labpage .lead { display: none; } .labpage .chead h1 { font-size: 24px; } .labpage .chead { margin-bottom: 8px; } }
+.bmark, .tright { flex: none; }
+@media (max-width: 640px) { .bmark { margin-right: 2px; } .stp { padding-inline: 8px; } }
+@media (max-width: 360px) { .status { display: none; } }

@@ -95,7 +95,7 @@ Chapters.push({
       const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
       const arc = (r1, r2, a1, a2) => { const p = (r, a) => `${r * Math.sin(a)} ${-r * Math.cos(a)}`; return `M${p(r1, a1)}L${p(r2, a1)}A${r2} ${r2} 0 0 1 ${p(r2, a2)}L${p(r1, a2)}A${r1} ${r1} 0 0 0 ${p(r1, a1)}Z`; };
       const sw = h('div', { class: 'qstaff' }); const out = h('div', { class: 'wout' });
-      let cur = 0, gesToggle = false;
+      let cur = 0, gesToggle = false, play = () => {};
       const segs = [];
       for (let i = 0; i < 12; i++) {
         const a1 = (i - 0.5) * Math.PI / 6, a2 = (i + 0.5) * Math.PI / 6, am = i * Math.PI / 6;
@@ -117,11 +117,11 @@ Chapters.push({
         const td = T.P(kd.tonic.step, kd.tonic.alt, kd.tonic.step >= 5 ? 3 : 4);
         sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], key: acc, items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [{ ...td, st: 0 }], lab: kd.name }, { t: 'n', d: 'w', ps: [{ ...T.P(km.tonic.step, km.tonic.alt, km.tonic.step >= 5 ? 3 : 4), st: 0 }], lab: km.name }], fit: true, minWidth: 340, scale: 1.3 }));
         out.innerHTML = `<b>${kd.name}</b> a paralelní <b>${km.name}</b>: ${T.accText(acc)}${acc ? ' (' + T.accList(acc).join(', ') + ')' : ''}${cur === 6 ? ' · klikni znovu pro enharmonickou tóninu' : ''}`;
-        Snd.chord(T.chord(td, 'dur').map(T.midi), 0, 1.2);
+        play = () => { Snd.stopAll(); Snd.chord(T.chord(td, 'dur').map(T.midi), 0, 1.2); Snd.chord(T.chord(T.P(km.tonic.step, km.tonic.alt, km.tonic.step >= 5 ? 3 : 4), 'moll').map(T.midi), 1.4, 1.2); };
       }
       const box = h('div', { class: 'circle' }, svg);
       setTimeout(() => { segs[0].classList.add('on'); sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], items: [], fit: true, minWidth: 340, scale: 1.3 })); out.innerHTML = 'Klikni na tóninu v kruhu.'; });
-      return Wid('Kvintový kruh – klikni na tóninu', h('div', { class: 'cgrid' }, box, h('div', {}, sw, out)));
+      return Wid('Kvintový kruh – klikni na tóninu', h('div', { class: 'cgrid' }, box, h('div', {}, sw, out, PlayBtn('Durová a paralelní mollová tónika', () => play()))));
     })();
     const sharpFig = h('div', { class: 'qstaff' });
     sharpFig.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], key: 7, items: [{ t: 'sp', w: 1 }], fit: true, minWidth: 260, scale: 1.2 }));

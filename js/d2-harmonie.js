@@ -162,10 +162,9 @@ Chapters.push({
         const tesna = T.midi(v[0]) - T.midi(v[2]) <= 12;
         const role = H.tones(s, K).find(t => H.same(t, v[0])).role;
         out.innerHTML = `${i + 1}/${all.length}: <b>${tesna ? 'těsná' : 'široká'}</b> poloha, <b>${{ 1: 'oktávová', 3: 'tercová', 5: 'kvintová' }[role]}</b> melodická poloha · ${v.map(p => T.name(p)).join(' – ')}`;
-        Satb.play([v]);
       };
       upd();
-      return Wid('Rozestavení tónického kvintakordu C dur (zdvojený základní tón)', h('div', { class: 'wctl' }, h('button', { class: 'btn sm', onclick: () => { i = (i + all.length - 1) % all.length; upd(); } }, '◀ Předchozí'), h('button', { class: 'btn sm', onclick: () => { i = (i + 1) % all.length; upd(); } }, 'Další ▶')), sw, out);
+      return Wid('Rozestavení tónického kvintakordu C dur (zdvojený základní tón)', h('div', { class: 'wctl' }, h('button', { class: 'btn sm', onclick: () => { i = (i + all.length - 1) % all.length; upd(); } }, '◀ Předchozí'), h('button', { class: 'btn sm', onclick: () => { i = (i + 1) % all.length; upd(); } }, 'Další ▶'), PlayBtn('Přehrát', () => Satb.play([all[i].v]))), sw, out);
     })();
     b.append(Sec('hlasy', 'Hlasy a jejich rozsahy',
       P_('Čtyřhlasá sazba napodobuje smíšený sbor. <b>Soprán</b> a <b>alt</b> píšeme do houslové osnovy, <b>tenor</b> a <b>bas</b> do basové. Každý hlas má svůj rozsah a ve cvičeních ho nepřekračujeme:'),

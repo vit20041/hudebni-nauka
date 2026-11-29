@@ -21,7 +21,7 @@ const F3 = (() => {
     };
     const play = () => { if (!cur) gen(); FG.play(cur.parts, cur.cd || 0.8, i => tl._line && tl._line.hl(i)); };
     setTimeout(gen);
-    return Wid(title, h('div', { class: 'wctl' }, ...ctl.map(c => c(gen)), h('button', { class: 'btn sm', onclick: () => { gen(); play(); } }, 'Nová ukázka'), PlayBtn('Přehrát', play), h('button', { class: 'btn sm ghost', onclick: () => FG.stop() }, '■ Stop')), tl, out);
+    return Wid(title, h('div', { class: 'wctl' }, ...ctl.map(c => c(gen)), h('button', { class: 'btn sm', onclick: () => { FG.stop(); gen(); } }, 'Nová ukázka'), PlayBtn('Přehrát', play), h('button', { class: 'btn sm ghost', onclick: () => FG.stop() }, '■ Stop')), tl, out);
   }
   /* cvičení: pojmy (otázka → odpověď) */
   function terms(id, title, list, desc) {
@@ -81,9 +81,9 @@ Chapters.push({
         sw.append(Staff.draw({ staves: [{ clef: 'g' }], fit: true, minWidth: 520, scale: 1.4, items: [...FG.motifItems(m), { t: 'b', s: '||' }, ...FG.motifItems(res, 'var(--accent)')] }));
         out.innerHTML = `motiv → <b>${FG.TRANS[tr].n}</b>`;
       };
-      const btns = Object.entries(FG.TRANS).map(([k, t]) => h('button', { class: 'chip', onclick: () => { tr = k; res = t.f(m); draw(); const e = FG.playMotif(m); FG.playMotif(res, 100, e + 0.4); } }, t.n.split(' (')[0]));
+      const btns = Object.entries(FG.TRANS).map(([k, t]) => h('button', { class: 'chip', onclick: () => { tr = k; res = t.f(m); draw(); } }, t.n.split(' (')[0]));
       draw();
-      return Wid('Práce s motivem – vyber obměnu', h('div', { class: 'wctl' }, ...btns, h('button', { class: 'btn sm', onclick: () => { m = FG.motif(); res = FG.TRANS[tr].f(m); draw(); } }, 'Nový motiv')), sw, out);
+      return Wid('Práce s motivem – vyber obměnu', h('div', { class: 'wctl' }, ...btns, PlayBtn('Přehrát', () => { FG.stop(); const e = FG.playMotif(m); FG.playMotif(res, 100, e + 0.4); }), h('button', { class: 'btn sm', onclick: () => { m = FG.motif(); res = FG.TRANS[tr].f(m); draw(); } }, 'Nový motiv')), sw, out);
     })();
     b.append(Sec('motiv', 'Motiv a jeho zpracování',
       P_('<b>Motiv</b> je nejmenší výrazná hudební myšlenka, obvykle o rozsahu jedné až dvou dob nebo taktu. Má charakteristický rytmus a melodický obrys. Skladatelé motiv málokdy jen opakují. Častěji ho <b>zpracovávají</b>:'),
@@ -367,9 +367,9 @@ Chapters.push({
       return Wid('Kánon: Bratře Kubo (lidová)', sw, h('div', { class: 'wctl' }, ...vb, PlayBtn('Přehrát kánon', play), h('button', { class: 'btn sm ghost', onclick: () => FG.stop() }, '■ Stop')), out);
     })();
     const fugue = h('div', { class: 'fschema' },
-      ...[['soprán', ['', '', 'odpověď (comes, D)', 'kontrapunkt', 'mezivěta', 'téma v příbuzné tónině', '…', 'téma (T)']],
-        ['alt', ['téma (dux, T)', 'kontrapunkt', 'volný hlas', 'kontrapunkt', 'mezivěta', 'volný hlas', '…', 'volný hlas']],
-        ['bas', ['', '', '', 'téma (dux, T)', 'mezivěta', 'volný hlas', '…', 'téma / prodleva']]].map(([v, cells]) => h('div', { class: 'frow' }, h('b', {}, v), ...cells.map(c => h('span', { class: c.startsWith('téma') || c.startsWith('odpověď') ? 'th' : c ? '' : 'emp' }, c)))));
+      ...[['soprán', ['', 'odpověď (comes, D)', 'kontrapunkt', 'mezivěta', 'téma v příbuzné tónině', '…', 'téma (T)']],
+        ['alt', ['téma (dux, T)', 'kontrapunkt', 'volný hlas', 'mezivěta', 'volný hlas', '…', 'volný hlas']],
+        ['bas', ['', '', 'téma (dux, T)', 'mezivěta', 'volný hlas', '…', 'téma / prodleva']]].map(([v, cells]) => h('div', { class: 'frow' }, h('b', {}, v), ...cells.map(c => h('span', { class: c.startsWith('téma') || c.startsWith('odpověď') ? 'th' : c ? '' : 'emp' }, c)))));
     b.append(Sec('imitace', 'Imitace a kánon',
       P_('<b>Imitace</b> je napodobení motivu nebo tématu v jiném hlase, přesně nebo volněji, od stejného nebo jiného tónu. <b>Kánon</b> je nejpřísnější imitace: druhý hlas opakuje celý první hlas s časovým posunem. Lidové kánony se zpívají v kruhu.'),
       canon));
@@ -450,7 +450,7 @@ Chapters.push({
     const dw = (() => {
       let cur = 'menuet'; const sw = h('div', { class: 'qstaff' }); const out = h('div', { class: 'wout' });
       const draw = () => { const D = DANCES[cur]; sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'perc' }], time: D.ts, items: danceItems(D.r), fit: true, minWidth: 460, scale: 1.3 })); out.innerHTML = `<b>${D.n}</b>: ${D.txt}`; };
-      const sel = h('select', { onchange: e => { cur = e.target.value; draw(); playDance(cur); } }, ...Object.entries(DANCES).map(([k, D]) => h('option', { value: k }, D.n)));
+      const sel = h('select', { onchange: e => { cur = e.target.value; FG.stop(); draw(); } }, ...Object.entries(DANCES).map(([k, D]) => h('option', { value: k }, D.n)));
       draw();
       return Wid('Charakteristické rytmy tanců', h('div', { class: 'wctl' }, h('label', {}, 'Tanec', sel), PlayBtn('Přehrát rytmus', () => playDance(cur))), sw, out);
     })();
@@ -547,9 +547,9 @@ Chapters.push({
       let r = ROW.make(), f = 'P';
       const sw = h('div', { class: 'qstaff' }); const out = h('div', { class: 'wout' });
       const draw = () => { sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'g' }], fit: true, minWidth: 700, scale: 1.1, items: ROW.items(ROW.forms[f].f(r), f === 'P' ? null : 'var(--accent)') })); out.innerHTML = `<b>${ROW.forms[f].n}</b>`; };
-      const btns = Object.entries(ROW.forms).map(([k, x]) => h('button', { class: 'chip', onclick: () => { f = k; draw(); ROW.play(ROW.forms[f].f(r)); } }, x.n));
+      const btns = Object.entries(ROW.forms).map(([k, x]) => h('button', { class: 'chip', onclick: () => { f = k; draw(); } }, x.n));
       draw();
-      return Wid('Dvanáctitónová řada a její tvary', h('div', { class: 'wctl' }, ...btns, h('button', { class: 'btn sm', onclick: () => { r = ROW.make(); f = 'P'; draw(); } }, 'Nová řada')), sw, out);
+      return Wid('Dvanáctitónová řada a její tvary', h('div', { class: 'wctl' }, ...btns, PlayBtn('Přehrát', () => { FG.stop(); ROW.play(ROW.forms[f].f(r)); }), h('button', { class: 'btn sm', onclick: () => { r = ROW.make(); f = 'P'; draw(); } }, 'Nová řada')), sw, out);
     })();
     b.append(Sec('20', '20. století',
       Tbl(['Směr / princip', 'Popis'], [

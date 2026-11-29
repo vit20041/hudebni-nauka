@@ -21,7 +21,6 @@ const HX2 = (() => {
       host.append(w);
       out.innerHTML = `<b>${m.K.name}</b> → <b>${m.K2.name}</b> (${m.rel}). Společný akord je zvýrazněný: ${H.label(m.specs[m.pivotAt])}.`;
       host._sol = m.sol;
-      Satb.play(m.sol, 1.0);
     };
     sel.onchange = gen;
     setTimeout(gen);

@@ -46,7 +46,6 @@ Chapters.push({
         const n = ps.length;
         out.innerHTML = `<b>${T.base(root.step, root.alt)} – ${T.CHORDS[kind].n}</b>${T.CHORDS[kind].alt ? ` (${T.CHORDS[kind].alt})` : ''}, ${(n === 3 ? T.INV3 : n === 4 ? T.INV4 : ['základní tvar'])[inv]}<br><span class="mut">tóny: ${ps.map(p => T.name(p, { oct: false })).join(' – ')} · stavba zdola: ${ivs.join(' + ')} · intervaly od basu: ${fromBass.join(', ')}</span>`;
         pi.unmark('mark'); ps.forEach(p => pi.mark(T.midi(p), 'mark'));
-        Snd.chord(ps.map(T.midi));
       }
       upd();
       return Wid('Stavitel akordů', h('div', { class: 'wctl' }, h('label', {}, 'Základní tón', rSel), h('label', {}, 'Druh', kSel), h('label', {}, 'Tvar', iSel), PlayBtn('Současně', () => Snd.chord(T.chord(root, kind, inv).map(T.midi))), PlayBtn('Rozloženě', () => Snd.melody(T.chord(root, kind, inv).map(T.midi), 0.35, 0.8))), sw, out, pw);
@@ -115,7 +114,7 @@ Chapters.push({
       Fig(sFig), sTbl,
       P_('Nejdůležitější je <b>dominantní septakord (D7)</b> na V. stupni dur i moll (harmonické): durový kvintakord + malá septima. V C dur je to g – h – d – f.'),
       Tbl(['Tvar', 'V basu', 'Intervaly od basu', 'Značka'], [['septakord (základní)', 'základní tón', '3, 5, 7', '7'], ['kvintsextakord – 1. obrat', 'tercie', '3, 5, 6', '6/5'], ['terckvartakord – 2. obrat', 'kvinta', '3, 4, 6', '4/3'], ['sekundakord – 3. obrat', 'septima', '2, 4, 6', '2']]),
-      Fig(d7inv, 'Dominantní septakord v G dur (g – h – d – f) a jeho obraty.'),
+      Fig(d7inv, 'Dominantní septakord od g (v C dur: g – h – d – f) a jeho obraty.'),
       P_('<b>Nónový akord</b> má navíc nonu (pět tónů). V harmonii se používá hlavně dominantní nónový akord, velký (s velkou nonou, v dur) a malý (s malou nonou, typicky v moll).'),
       h('div', { class: 'row2' }, PlayBtn('D9 velký (g)', () => Snd.chord(T.chord(g, 'd9v').map(T.midi))), PlayBtn('D9 malý (g)', () => Snd.chord(T.chord(g, 'd9m').map(T.midi))))));
 
