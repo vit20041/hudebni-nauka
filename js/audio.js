@@ -115,8 +115,26 @@ const Snd = (() => {
     g.gain.exponentialRampToValueAtTime(0.001, when + 0.12);
     o.connect(bp); bp.connect(g); g.connect(master); o.start(when); o.stop(when + 0.15);
   }
+  /* bicí (syntéza): kick, snare, ghost, hat, open, ride, rim, clave */
+  let noiseBuf = null;
+  function drum(kind, t = 0, vel = 0.6) {
+    ensure();
+    const when = Math.max(ctx.currentTime, ctx.currentTime + t), g = ctx.createGain(); g.connect(master);
+    const env = (a, d) => { g.gain.setValueAtTime(a, when); g.gain.exponentialRampToValueAtTime(0.001, when + d); };
+    const osc = (f0, f1, d, type = 'sine') => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, when); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, when + d * 0.6); o.connect(g); o.start(when); o.stop(when + d); };
+    const noise = (type, f, d, q = 0.7) => {
+      if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const x = noiseBuf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; }
+      const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(); s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q; s.connect(fl); fl.connect(g); s.start(when, Math.random() * 0.5, d);
+    };
+    if (kind === 'kick') { env(vel, 0.28); osc(130, 45, 0.28); }
+    else if (kind === 'snare' || kind === 'ghost') { env(vel * 0.8, 0.18); noise('highpass', 1200, 0.18); osc(190, 160, 0.1, 'triangle'); }
+    else if (kind === 'hat') { env(vel * 0.5, 0.05); noise('highpass', 7000, 0.05); }
+    else if (kind === 'open') { env(vel * 0.5, 0.3); noise('highpass', 6000, 0.3); }
+    else if (kind === 'ride') { env(vel * 0.5, 0.35); noise('bandpass', 8000, 0.35, 1.2); }
+    else { env(vel * 0.6, 0.06); osc(kind === 'clave' ? 2400 : 1700, kind === 'clave' ? 2400 : 1700, 0.06, 'triangle'); }
+  }
   function setVolume(v) { volume = v; store.set('vol', v); if (master) master.gain.value = v; }
   const now = () => (ensure(), ctx.currentTime);
-  function stopAll() { if (!ctx) return; master.disconnect(); master = ctx.createGain(); master.gain.value = volume; master.connect(comp); }
-  return { ensure, note, chord, melody, click, wood, setVolume, get volume() { return volume; }, now, stopAll, get loaded() { return loaded; }, get ctx() { return ctx; } };
+  function stopAll() { document.dispatchEvent(new Event('snd-stop')); if (!ctx) return; master.disconnect(); master = ctx.createGain(); master.gain.value = volume; master.connect(comp); }
+  return { drum, ensure, note, chord, melody, click, wood, setVolume, get volume() { return volume; }, now, stopAll, get loaded() { return loaded; }, get ctx() { return ctx; } };
 })();

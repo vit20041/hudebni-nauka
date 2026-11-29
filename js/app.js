@@ -5,6 +5,7 @@ const PARTS = [
   { n: 'I', title: 'Hudební nauka', sub: 'základy' },
   { n: 'II', title: 'Harmonie', sub: 'funkční harmonie, čtyřhlas' },
   { n: 'III', title: 'Hudební formy', sub: 'stavba, písňové formy, sonáta, fuga, cykly' },
+  { n: 'IV', title: 'Jazz a populární hudba', sub: 'podle osnov KJJ: žánrová harmonie, sluch, improvizace, dějiny' },
 ];
 
 /* stavební kameny textu kapitol */
@@ -196,7 +197,9 @@ const App = (() => {
       Sec('midi', 'MIDI klávesy', P_('Připoj MIDI klávesy USB kabelem a povol přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
         h('div', { class: 'srow' }, h('button', { class: 'btn', onclick: () => Midi.start() }, 'Povolit MIDI'), midiSt)),
       Sec('znaceni', 'Značení harmonie', P_('Jak popisovat akordy pod osnovou v Dílu II.'),
-        h('div', { class: 'srow' }, h('select', { onchange: e => store.set('hlab', e.target.value) }, ...[['fn', 'funkční značky (T, S⁶, D⁷, Tp…)'], ['deg', 'stupně (I, IV⁶, V⁷, VI…)'], ['both', 'obojí']].map(([v, l]) => h('option', { value: v, selected: store.get('hlab', 'fn') === v }, l))))),
+        h('div', { class: 'srow' }, h('select', { onchange: e => store.set('hlab', e.target.value) }, ...[['fn', 'funkční značky (T, S⁶, D⁷, Tp…)'], ['deg', 'stupně (I, IV⁶, V⁷, VI…)'], ['both', 'obojí']].map(([v, l]) => h('option', { value: v, selected: store.get('hlab', 'fn') === v }, l)))),
+        P_('Mollová část akordových značek v Dílu IV.'),
+        h('div', { class: 'srow' }, h('select', { onchange: e => store.set('jsym', e.target.value) }, ...[['mi', 'Cmi7 (školní skripta KJJ)'], ['m', 'Cm7'], ['-', 'C-7']].map(([v, l]) => h('option', { value: v, selected: store.get('jsym', 'mi') === v }, l))))),
       Sec('pc', 'Klávesnice počítače', P_('Bílé klávesy: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> (c až c o oktávu výš), černé: <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd>/<kbd>Y</kbd> <kbd>U</kbd>. <kbd>Q</kbd> a <kbd>X</kbd> posouvají o oktávu dolů a nahoru.'),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: KeyMap.enabled, onchange: e => KeyMap.enabled = e.target.checked }), 'Hrát z klávesnice počítače')),
       Sec('mic', 'Mikrofon a ladička', P_('Detekce rozpozná jeden tón (zpěv, flétna, smyčec). Akord z mikrofonu rozpoznat nejde. Nejlépe funguje ve sluchátkách, aby mikrofon neslyšel zvuk z reproduktorů. Odchylka je v centech (100 centů = půltón).'),

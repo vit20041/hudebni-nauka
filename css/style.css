@@ -432,3 +432,19 @@ svg.staff .ghostlab.big { font-size: 18px; }
 .fngrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 10px 0; }
 .fngrid label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--mut); }
 .fngrid select { font: 16px Inter, sans-serif; min-height: 44px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 4px 6px; }
+/* jazz: akordová tabulka, mřížka bicích, test */
+.jchart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin: 10px 0; }
+.jbar { display: flex; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-height: 54px; }
+.jbar span { flex: 1; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
+.jbar b { font: 600 17px Fraunces, serif; }
+.jbar small { font-size: 11px; color: var(--mut); }
+.jbar span.now { background: color-mix(in srgb, var(--accent) 28%, var(--paper)); }
+.dgrid { display: grid; grid-template-columns: 110px repeat(var(--st), minmax(18px, 1fr)); gap: 3px; min-width: max-content; }
+.dgrid b { font: 500 12px Inter, sans-serif; align-self: center; }
+.dgrid i { height: 24px; border-radius: 4px; background: var(--soft); }
+.dgrid i.bt { box-shadow: inset 2px 0 0 var(--mut); }
+.dgrid i.on { background: var(--accent); }
+.kjq { border-top: 1px solid var(--rule); padding: 12px 0; }
+.kjq .wt { font: 600 12px Inter, sans-serif; color: var(--accent2); text-transform: uppercase; letter-spacing: .05em; }
+.choice.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (max-width: 640px) { .jchart { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jbar b { font-size: 16px; } }

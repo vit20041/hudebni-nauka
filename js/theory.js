@@ -128,6 +128,7 @@ const T = (() => {
     lokr: { n: 'lokrická', iv: ['č1', 'm2', 'm3', 'č4', 'zm5', 'm6', 'm7'] },
     pent: { n: 'pentatonika durová', iv: ['č1', 'v2', 'v3', 'č5', 'v6'] },
     pentm: { n: 'pentatonika mollová', iv: ['č1', 'm3', 'č4', 'č5', 'm7'] },
+    blues: { n: 'bluesová', iv: ['č1', 'm3', 'č4', 'zm5', 'č5', 'm7'] },
     celo: { n: 'celotónová', iv: ['č1', 'v2', 'v3', 'zv4', 'zv5', 'zv6'] },
   };
   /* vzestupná stupnice včetně oktávy */

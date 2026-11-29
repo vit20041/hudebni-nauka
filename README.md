@@ -8,6 +8,7 @@ nebo zpěvem do mikrofonu.
   akordy, tempo / dynamika / přednes, formy, nástroje a hlasy.
 - **Díl II – Harmonie**: čtyřhlasá sazba s automatickou kontrolou vedení hlasů a vzorovým řešením, T–S–D a kadence, obraty a K⁶₄, D⁷, vedlejší funkce a klamný spoj, mollová harmonie, vedlejší dominanty a modulace, alterace (N⁶, mollová subdominanta, zmenšený septakord, zvětšené sextakordy, D⁹, alterovaná dominanta), melodické tóny, generálbas, harmonizace melodie, sekvence a chromatická i enharmonická modulace.
 - **Díl III – Hudební formy**: stavba hudební myšlenky, písňové formy, menuet, variace, rondo, sonátová forma, polyfonie, cykly, vokální formy, 19. a 20. století; poslech vygenerovaných skladeb ve formách (`js/formgen.js`).
+- **Díl IV – Jazz a populární hudba**: žánrová harmonie podle osnov KJJ (značky, akordické stupnice, diatonika, dominanta, mimotonální funkce, výpůjčky, blues a formy, modální harmonie, voicingy), groove, improvizace s kapelou, dějiny, cvičný test k přijímačkám (`js/jazz.js`, `js/d4-*.js`).
 
 ## Spuštění
 

@@ -20,9 +20,9 @@ const scaleStaff = (tonic, kind, o = {}) => {
 const ST_Q = {
   sluch: {
     id: 'st-sluch', title: 'Poznej stupnici sluchem',
-    options: [{ key: 'set', label: 'Stupnice', values: [['dm', 'dur a tři druhy mollu'], ['mod', 'církevní módy'], ['all', 'vše']] }],
+    options: [{ key: 'set', label: 'Stupnice', values: [['dm', 'dur a tři druhy mollu'], ['mod', 'církevní módy'], ['irsa', 'pentatoniky, bluesová, celotónová'], ['all', 'vše']] }],
     gen: o => {
-      const SET = { dm: ['dur', 'aiol', 'harm', 'mel'], mod: ['dur', 'dor', 'fryg', 'lyd', 'mix', 'aiol', 'lokr'], all: ['dur', 'aiol', 'harm', 'mel', 'dor', 'fryg', 'lyd', 'mix', 'lokr', 'pent', 'celo'] }[o.set];
+      const SET = { dm: ['dur', 'aiol', 'harm', 'mel'], mod: ['dur', 'dor', 'fryg', 'lyd', 'mix', 'aiol', 'lokr'], irsa: ['dur', 'pent', 'pentm', 'blues', 'celo'], all: ['dur', 'aiol', 'harm', 'mel', 'dor', 'fryg', 'lyd', 'mix', 'lokr', 'pent', 'celo'] }[o.set];
       const kind = pick(SET);
       const tonic = T.P(rnd(7), 0, 4); if (tonic.step >= 4) tonic.oct = 3;
       const up = T.scale(tonic, kind).map(T.midi);
