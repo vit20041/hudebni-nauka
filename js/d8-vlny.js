@@ -81,13 +81,13 @@ const SIMW = (() => {
   /* zapojení do scény: po každém překreslení vyhledá značky; pohyb běží, jen když je obrázek vidět */
   function attach(st, body) {
     let items = [], cache = new Map(), io = null, on = false, raf = 0, T = 0, last = 0, ui = false, pan = null, pk = '', pit = null;
-    const still = () => st.el.classList.contains('paused');
+    const still = () => !!st.el.closest('.paused');
     const all = () => pit ? [...items, pit] : items;
     const tick = n => { raf = 0; if (!st.el.isConnected) { io.disconnect(); return; } if (!on || still()) return; T += Math.min(50, n - last) / 1000; last = n; all().forEach(x => draw(x, T)); raf = requestAnimationFrame(tick); };
     const go = () => { if (on && !raf && items.length && !still()) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     st.go = go;
     function panel() {
-      const m = items.find(x => x.seg && !x.o.np && x.o.w !== 't'), k = m ? JSON.stringify(m.o) : '';
+      const m = !st.quiet && items.find(x => x.seg && !x.o.np && x.o.w !== 't'), k = m ? JSON.stringify(m.o) : '';
       if (k === pk) return; pk = k;
       if (!m) { if (pan) pan.hidden = true; pit = null; return; }
       if (!pan) { pan = h('div', { class: 'simtube' }); st.el.querySelector('svg.sim').after(pan); }
@@ -95,10 +95,10 @@ const SIMW = (() => {
       const p = pan.querySelector('.snd'); pit = build(p); p.classList.add('done'); p.after(pit.g); draw(pit, T);
     }
     function setup() {
-      ui = true; io = new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; go(); }); io.observe(st.el);
+      ui = true; io = new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; go(); }); io.observe(st.el); if (st.quiet) return;
       const tube = items.some(x => x.seg), trav = items.some(x => x.o.w === 't'), flow = items.some(x => x.line && x.o.flow), curve = pit || items.some(x => x.line), arcs = items.some(x => x.arcs.length);
       st.el.append(h('p', { class: 'simw mut' }, (!tube ? '' : 'Barva v trubici je tlak: červená zhuštění, modrá zředění. ' + (trav ? 'Vlna postupuje trubicí. ' : '') + (curve ? (flow ? 'Vlnovka v trubici ukazuje, jak vzduch proudí sem a tam, ' : 'Vlnovka v trubici je graf tlaku, ') + 'tenké čárky jsou vrstvy vzduchu. Vlnovka vpravo je tlak zvuku v čase: čím vyšší tón, tím je hustší. ' : '')) + (arcs ? 'Oblouky ukazují zvuk, který vychází ven.' : '')));
-      if (!st.looped) { const b = h('button', { class: 'btn sm ghost', type: 'button', onclick: () => { st.el.classList.toggle('paused'); b.textContent = still() ? 'spustit vlny' : 'zastavit vlny'; go(); } }); st.el.classList.toggle('paused', calm()); b.textContent = still() ? 'spustit vlny' : 'zastavit vlny'; st.el.append(b); }
+      if (!st.looped) { const b = h('button', { class: 'btn sm ghost', type: 'button', onclick: () => { st.el.classList.toggle('paused'); b.textContent = still() ? 'spustit vlny' : 'zastavit vlny'; st.go(); } }); st.el.classList.toggle('paused', calm()); b.textContent = still() ? 'spustit vlny' : 'zastavit vlny'; st.el.append(b); }
     }
     return () => {
       const used = new Map();

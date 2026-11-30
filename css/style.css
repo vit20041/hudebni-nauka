@@ -396,7 +396,7 @@ svg.staff .ghostlab.big { font-size: 18px; }
   .nav { visibility: hidden; transition: transform .2s, visibility .2s; }
   body.navopen .nav { visibility: visible; }
   body.navopen { overflow: hidden; }
-  body.navopen .main { opacity: .35; }
+  body.navopen .main { opacity: .25; }
 }
 @media (max-width: 640px) {
   .top { padding: 6px 12px; gap: 8px; min-height: 57px; }
@@ -590,3 +590,11 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .trid li > b, .trid li > span { display: block; }
 .trid li li { border-top: 1px dashed var(--rule); }
 .trid li ul { margin-top: 5px; grid-template-columns: 1fr; }
+/* simulace v měřítku: celek a detail */
+.sim .vr { fill: color-mix(in srgb, var(--soft) 80%, var(--ink) 6%); stroke: none; } .sim .metal2 { fill: color-mix(in srgb, #cfd6db 70%, var(--paper)); stroke: var(--ink); stroke-linejoin: round; } .sim .ln { fill: none; stroke: var(--ink); } .sim .n { vector-effect: non-scaling-stroke; stroke-width: 1; } .sim .line.n { stroke-width: 1.6; }
+.sim .chan2 { fill: none; stroke: var(--paper); stroke-linejoin: round; } .sim .chan2.off { opacity: .25; }
+.sim .zf { fill: transparent; stroke: var(--accent2); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .5; cursor: zoom-in; vector-effect: non-scaling-stroke; } .sim .zf.on { opacity: 1; stroke-dasharray: none; stroke-width: 2; } .sim .zf:hover { opacity: 1; }
+.simz { border: 2px solid var(--accent2); border-radius: 10px; background: var(--paper); max-height: 70vh; }
+.sim.simz text { font-size: calc(15px * var(--k)); } .sim.simz text.sm { font-size: calc(12px * var(--k)); } .sim.simz .mk text { font-size: 14px; }
+.simz .wl, .simz .rad, .simz .lay { vector-effect: non-scaling-stroke; } .sim .ruler .line { stroke: var(--mut); } .sim .ruler text { fill: var(--mut); }
+.simzoom { margin-top: 6px; }
