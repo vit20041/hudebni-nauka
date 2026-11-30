@@ -110,7 +110,7 @@ Sousední kmenové tóny dělí celý tón, jen e–f a h–c půltón. *Posuvky
 
 Posuvky v předznamenání platí pro celou osnovu ve všech oktávách, náhodné jen do konce taktu a ve své oktávě.`],
   enharmonie: [`
-Jedna klávesa může mít víc jmen. Černá mezi c a d je *cis* i *des*: záleží na tom, jestli jsi k ní došel zdola, nebo shora. Znějí stejně, jen se jinak jmenují.
+Jedna klávesa může mít víc jmen. Černá mezi c a d je *cis* i *des*: záleží na tom, jestli k ní jdeš zdola, nebo shora. Znějí stejně, jen se jinak jmenují.
 
 Které jméno je správné? Ve stupnici se má každé písmeno objevit právě jednou. V D dur už g máš, a proto píšeš *fis*, ne ges.`, `
 V *rovnoměrně temperovaném ladění* je oktáva rozdělena na 12 stejných půltónů a tóny různého jména mohou splynout: cis = des, e = fes = disis, h = ces = aisis. Jsou *enharmonicky shodné* a záměna jejich zápisu se nazývá *enharmonická záměna*.
