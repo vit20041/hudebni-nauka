@@ -66,7 +66,7 @@ const SH = (() => {
         h('li', { html: '<b>Na hranici rozsahu</b> změň podobu, nebo přesuň všechny hlasy. Nejlépe na konci fráze, obvykle po čtyřech taktech.' }),
         h('li', { html: '<b>Akord bez septimy</b> (X6): místo septimy napiš sextu.' })),
       Wid('Realizace značek', h('div', { class: 'wctl' }, S('Postup', PR.map(([n], i) => [i, n]), v => { pi = +v; }), S('Tónina', J.ROOTS.map(([s, a]) => [`${s},${a}`, J.n(T.P(s, a, 4))]), v => { const [s, a] = v.split(',').map(Number); t = T.P(s, a, 4); }), S('Začít', [['auto', 'podle rozsahu'], ['1–3–7', '1–3–7'], ['1–7–3', '1–7–3']], v => { start = v; }), PlayBtn('Přehrát', () => res && play(res))), sw, out),
-      Box('tip', '<p>V jazzovém zápisu je B české h. Hranice „h¹“ je tedy tón B nad jednočárkovaným C.</p>'));
+      Box('tip', '<p>V jazzovém zápisu je B české h. Hranice „h¹“ je tedy tón B v jednočárkované oktávě.</p>'));
   }
   /* cvičení: pokračuj v řadě */
   const pair = () => {

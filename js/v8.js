@@ -2,10 +2,10 @@
 'use strict';
 VY.add('ni-atlas', {
   mapa: [`
-Tady na jednom místě vidíš, *jak hluboko a jak vysoko* který nástroj umí. Najeď na nástroj, porovnej ho s klaviaturou a uvidíš, proč pikola a tuba nikdy nehrají totéž.`, `
+Tady na jednom místě vidíš, *jak hluboko a jak vysoko* který nástroj hraje. Porovnej ho s klaviaturou a s ostatními nástroji.`, `
 Mapa srovnává znějící rozsahy. Horní hranice je u většiny nástrojů orientační: závisí na hráči, nástroji a dynamice. Pro instrumentaci je důležitější *poloha*: kde je tón nosný, kde slabý a kde únavný. Údaje v jednotlivých kartách proto čti spolu s poznámkami o barvě.`],
   transp: [`
-Když hráč na klarinet *in B* zahraje c, ozve se b. Proč tak složitě? Protože klarinetů je víc velikostí a díky tomuto triku na nich hráč hraje *stejnými hmaty*.
+Když hráč na klarinet *in B* zahraje c, ozve se b. Proč tak složitě? Protože klarinetů je víc velikostí a díky transpozici na nich hráč hraje *stejnými hmaty*.
 
 Pomůcka: *zapsané c zní jako tón v názvu*. Kytara a kontrabas zase znějí o oktávu níž, než je napsáno, aby se ušetřily pomocné linky.`, `
 U *transponujících nástrojů* se zapsané c rozezní jako tón uvedený v názvu ladění (in B: b, in F: f, in Es: es, v příslušné oktávě). Důvodem je jednotný prstoklad v rodině nástrojů. Part se píše opačně, než nástroj transponuje: pro nástroj in B o velkou sekundu výš, včetně předznamenání (+2 křížky). *Oktávové nástroje* (kontrabas, kytara, pikola, zvonkohra a další) se zapisují v jiné oktávě kvůli pomocným linkám. Přehled je v tabulce.`],
@@ -22,7 +22,7 @@ Struna nekmitá jen celá. Zároveň kmitá i po polovinách, třetinách, čtvr
 Žestě díky ní hrají i bez ventilů a housle dělají flažolety.`, `
 Struna i vzduchový sloupec kmitají zároveň v celku, polovinách, třetinách a dál. *Harmonické tóny* jsou částkové tóny s kmitočty v celočíselných násobcích základního. *Alikvoty* se obvykle nazývají tóny nad základním, takže 1. alikvot je 2. harmonický. Na řadě stojí flažolety smyčců, přirozené tóny žesťů, přefukování dřev i rejstříky varhan. 7., 11. a 13. harmonický se od temperovaného ladění výrazně liší, 5. je asi o 14 centů nízký.`],
   barva: [`
-Proč zní a¹ na flétnu jinak než na hoboj? Oba hrají stejný tón, ale každý do něj přimíchá *jiné množství vyšších tónů*. Je to jako recept: stejné suroviny, jiný poměr. Zkus si v ukázce barvu namíchat.
+Proč zní a¹ na flétnu jinak než na hoboj? Oba hrají stejný tón, ale každý do něj přimíchá *jiné množství vyšších tónů*. Složky jsou stejné, liší se jejich poměr. Zkus si v ukázce barvu namíchat.
 
 A zajímavost: když základní tón úplně vynecháš, ucho si ho domyslí.`, `
 *Barvu* určuje zastoupení harmonických ve spektru, *formanty* (pevné oblasti zesílení), průběh nasazení a doznění a šumové složky. Sám ustálený úsek bez nasazení se často nepozná. Sluch doplňuje i chybějící základní tón (*reziduální výška*): vnímá společný rozestup vyšších harmonických, proto slyšíme basovou linku i z malého reproduktoru.`],
@@ -35,8 +35,8 @@ Skládáním dvou tónů blízkých kmitočtů vznikají *rázy* s kmitočtem ro
 Trubka na jednom konci zavřená zní o oktávu hlouběji než stejně dlouhá otevřená.`, `
 *Struna*: kmitočet roste s odmocninou napětí, klesá s délkou a odmocninou hmotnosti na jednotku délky; poloviční délka = oktáva. *Otevřená trubice* kmitá celou harmonickou řadou (f = c/2L), *uzavřená válcová* jen lichými harmonickými a o oktávu níž (f = c/4L), proto klarinet přefukuje do duodecimy. *Kuželová* trubice uzavřená plátkem se chová jako otevřená a přefukuje do oktávy (hoboj, saxofon, fagot). Skutečnou délku mění korekce u otevřeného konce.`],
   ladeni: [`
-Ukazuje se, že všechny intervaly najednou přesně naladit *nejde*: když složíš dvanáct čistých kvint, nevyjde to přesně na stejný tón, od kterého se začalo. Někde se musí kousek ošidit. Dnes se ta chybička rozdělí rovnoměrně mezi všechny tóny, a tak můžeme hrát ve všech tóninách.`, `
-Dvanáct čistých kvint převyšuje sedm oktáv o *pythagorejské komma* (asi 23,5 centu), čtyři kvinty převyšují čistou tercii o *syntonické komma* (asi 21,5 centu). Historická ladění (pythagorejské, čisté, středotónové, nerovnoměrné temperatury) tyto rozdíly rozdělují různě, viz tabulka. *Rovnoměrná temperatura* dělí oktávu na 12 půltónů po 100 centech (poměr ¹²√2): kvinty jsou o 2 centy úzké, velké tercie asi o 14 centů široké.`],
+Ukazuje se, že všechny intervaly najednou přesně naladit *nejde*: když složíš dvanáct čistých kvint, nevyjde to přesně na stejný tón, od kterého se začalo. Některé intervaly se proto musí upravit. Dnes se odchylka rozdělí rovnoměrně mezi všechny tóny, a tak můžeme hrát ve všech tóninách.`, `
+Dvanáct čistých kvint převyšuje sedm oktáv o *pythagorejské koma* (asi 23,5 centu), čtyři kvinty převyšují čistou tercii o *syntonické koma* (asi 21,5 centu). Historická ladění (pythagorejské, čisté, středotónové, nerovnoměrné temperatury) tyto rozdíly rozdělují různě, viz tabulka. *Rovnoměrná temperatura* dělí oktávu na 12 půltónů po 100 centech (poměr ¹²√2): kvinty jsou o 2 centy úzké, velké tercie asi o 14 centů široké.`],
 });
 VY.add('ni-trideni', {
   kjj: [`
@@ -45,10 +45,10 @@ Nástroje se dají třídit podle toho, *co v nich kmitá*: struna, vzduch, blá
 Pozor na jména: saxofon je z plechu, a přesto patří mezi *dřevěné* nástroje. Rozhoduje plátek, ne materiál.`, `
 Osnova KJJ dělí nástroje podle způsobu tvoření tónu: dechové hranové, jednoplátkové, dvouplátkové, nátrubkové a vícehlasé; strunné smyčcové, drnkací a úderné; bicí blanozvučné a samozvučné; elektrofony. Tabulka uvádí, co kmitá. Zařazení mezi dřevěné a žesťové dechové nezávisí na materiálu, ale na způsobu tvoření tónu: kovová flétna a saxofon jsou dřevěné, dřevěný cink nátrubkový.`],
   hs: [`
-Vědci používají systém pánů *Hornbostela a Sachse*. Ptá se jednoduše: kmitá *těleso samo* (zvonek), *blána* (buben), *struna* (housle), *vzduch* (flétna), nebo *elektřina* (syntezátor)? Hodí se na nástroje z celého světa.`, `
+Odborníci používají systém *Hornbostela a Sachse*. Rozhoduje v něm, zda kmitá *těleso samo* (zvonek), *blána* (buben), *struna* (housle), *vzduch* (flétna), nebo zvuk vzniká *elektricky* (syntezátor). Hodí se na nástroje z celého světa.`, `
 Systém Ericha von Hornbostela a Curta Sachse (1914) třídí podle primárního zdroje kmitání: *idiofony* (1), *membranofony* (2), *chordofony* (3), *aerofony* (4); později přibyly *elektrofony* (5). Dále se dělí desetinným číslováním podle konstrukce a způsobu rozeznění. Příklady jsou v tabulce. Výhodou je nezávislost na evropském orchestru.`],
   orch: [`
-V orchestru sedí čtyři rodiny: *dřeva*, *žestě*, *bicí* a *smyčce*. Smyčců je nejvíc, protože jednotlivě hrají nejtišeji. K nim se podle skladby přidá harfa, celesta, klavír nebo varhany.`, `
+V orchestru jsou čtyři skupiny: *dřeva*, *žestě*, *bicí* a *smyčce*. Smyčců je nejvíc, protože jednotlivě hrají nejtišeji. K nim se podle skladby přidá harfa, celesta, klavír nebo varhany.`, `
 - *Dřevěné dechové*: flétny, hoboje, klarinety, fagoty a příbuzné.
 - *Žestě*: lesní rohy, trubky, trombony, tuba.
 - *Bicí*: tympány, bubny, činely, melodické bicí.
@@ -62,7 +62,7 @@ VY.add('ni-hranove', {
 U těchto nástrojů nic pevného nekmitá. Proud vzduchu naráží na *hranu* a střídavě proklouzává dovnitř a ven. Stejně zahvízdáš na láhev. Patří sem příčné flétny, zobcové flétny i pikola; podrobnosti jsou v kartách.`, `
 Zdrojem kmitání je proud vzduchu lámaný o hranu: u příčných fléten ho usměrňují rty, u zobcových kanálek v hubičce. Flétny jsou akusticky otevřené a přefukují do oktávy. Cylindrické vrtání s parabolickou hlavicí má Böhmova flétna, zobcové flétny se k dolnímu konci zužují. Rozsahy, ladění a barvy jsou v kartách.`],
   aranz: [`
-Flétna v hloubce je tichá; dej jí tam klid, nebo ji s něčím zdvoj. Nahoře je naopak slyšet vždycky. Fouká se do ní hodně vzduchu, takže *nezapomeň na nádechy*. Dvě flétny v terciích znějí hezky skoro pořád.`, `
+Flétna v hloubce je tichá; piš k ní slabý doprovod, nebo ji zdvoj. Nahoře je naopak slyšet zřetelně. Spotřebuje hodně vzduchu, takže *nezapomeň na nádechy*. Dvě flétny v terciích znějí dobře téměř ve všech polohách.`, `
 - Hluboká poloha zaniká už vedle jedné trubky: sólo, nebo zdvojení.
 - Dlouhé fráze potřebují místo na nádech, spotřeba vzduchu je velká.
 - Spolehlivé jsou dvě flétny v terciích a flétna zdvojená pikolou v oktávě.
@@ -77,7 +77,7 @@ Klarinet má převážně válcové vrtání a chová se jako uzavřená trubice
 *Saxofon* vymyslel Adolphe Sax v první polovině 19. století: plátek jako klarinet, ale kovový kužel. Všechny saxofony mají *stejné hmaty*, od sopránu po baryton, jen znějí v jiné výšce. Kdo umí alt, zahraje i na tenor.`, `
 Saxofon spojuje jednoduchý plátek s *kuželovou* trubicí, proto přefukuje do oktávy. Všechny mají stejný zápis (houslový klíč, zapsané b až fis³) a hmaty; ladění B a Es se střídají po kvartách a kvintách: soprán in B, alt in Es, tenor in B, baryton in Es. Patentován byl v roce 1846. Podrobnosti jsou v kartách.`],
   aranz: [`
-V big bandu sedí pět saxofonů a vede je první alt. Klarinetu nedávej rychlé běhy přes hranici mezi b¹ a h¹, je to prstolam. A nejhlubší tóny saxofonu *nejdou zahrát potichu*, tak je tam nechtěj.`, `
+V big bandu sedí pět saxofonů a vede je první alt. Klarinetu nedávej rychlé běhy přes hranici mezi b¹ a h¹, jsou prstově náročné. Nejhlubší tóny saxofonu se *těžko hrají potichu*.`, `
 - Saxofonová sekce big bandu: alt 1 (vedoucí), tenor 1, alt 2, tenor 2, baryton; rozložení viz voicingy v Dílu IV.
 - Přechod klarinetu mezi rejstříky (zapsané b¹–h¹) je hmatově nejtěžší; rychlé trylky přes něj nepsat.
 - Nejhlubší zapsané b–cis¹ saxofonu nejde dobře v pianu.
@@ -88,7 +88,7 @@ VY.add('ni-dvouplatkove', {
 Tady kmitají *dva plátky proti sobě*, jako když pískáš na stéblo trávy. Zvuk je výrazný, trochu nosový. Vysoko je *hoboj*, o kousek níž *anglický roh* a hluboko *fagot*, jehož trubka je tak dlouhá, že se musí přeložit napůl.`, `
 Dvojitý plátek budí kuželovou trubici, nástroje přefukují do oktávy. Hoboj (in C) udává orchestru ladicí a¹, anglický roh je in F, fagot se píše v basovém a tenorovém klíči. Kontrafagot zní o oktávu níž, než je zapsán. Strojky si hráči často vyrábějí sami; jejich kvalita ovlivňuje tón i intonaci. Podrobnosti jsou v kartách.`],
   aranz: [`
-Hobojista má zvláštní potíž: *vzduchu má moc*, ne málo, a potřebuje pauzy, aby ho vydechl. Hluboké tóny hoboje a fagotu neznějí potichu. Fagot s violoncellem dohromady udělá krásný pevný bas.`, `
+Hobojista má zvláštní potíž: *vzduchu má moc*, ne málo, a potřebuje pauzy, aby ho vydechl. Hluboké tóny hoboje a fagotu neznějí potichu. Fagot s violoncellem tvoří plný a pevný bas.`, `
 - Nejhlubší tóny hoboje a fagotu nejdou dobře v pianissimu.
 - Hobojista potřebuje pauzy na vydechnutí a odpočinek rtů.
 - Fagot s violoncellem v oktávě nebo unisonu tvoří klasický bas, s klarinetem měkkou střední polohu.
@@ -104,10 +104,10 @@ Bez ventilů znějí jen tóny harmonické řady. Každý ventil zapojí další
 *Trubka* je jasná a průrazná, *křídlovka* má širší a kuželovitou trubku, proto zní měkce. *Kornet* je něco mezi. Nejběžnější je trubka in B. Dusítko zvuk promění: zkus si poslechnout Milese Davise.`, `
 Trubka má převážně válcové vrtání, kornet a křídlovka převahu kuželového; proto je jejich barva měkčí. Orchestrálně se užívá in B a in C, dále in D, Es a pikola in B/A. Dusítka (straight, cup, harmon, plunger, bucket) mění spektrum. Podrobnosti jsou v kartách.`],
   ostatni: [`
-*Lesní roh* je stočený do kruhu a zní jemně; hráč má ruku v ozvučníku. *Trombon* má snižec, takže umí opravdu klouzat mezi tóny. *Tuba* je největší a drží spodek.`, `
+*Lesní roh* je stočený do kruhu a zní jemně; hráč má ruku v ozvučníku. *Trombon* má snižec, takže umí skutečné glissando. *Tuba* je největší a drží spodek.`, `
 *Lesní roh* (nejčastěji dvojitý F/B) hraje vysoko v harmonické řadě, kde jsou tóny blízko sebe, proto je nasazení riskantní. *Trombon* (tenorový in B, tenorbasový s kvartventilem) je netransponující, klíč basový a tenorový. *Tuba* (in F, Es, C, B) je základem žesťů, má čtyři i více ventilů. Podrobnosti jsou v kartách a simulacích.`],
   aranz: [`
-Žestě jsou silné: jedna trubka přehraje dva rohy. A hráči se unaví, takže po vysoké pasáži *napiš pauzu*. Skutečné glissando umí trombon, ale ne mezi libovolnými tóny. Na nasazení dusítka dej hráči pár vteřin.`, `
+Žestě jsou silné: trubka snadno překryje i dva rohy. A hráči se unaví, takže po vysoké pasáži *napiš pauzu*. Skutečné glissando umí trombon, ale ne mezi libovolnými tóny. Na nasazení dusítka dej hráči pár vteřin.`, `
 - Vyvážení: ve forte se jedna trubka nebo trombon vyrovná zhruba dvěma rohům.
 - Vysoká poloha unavuje, po dlouhé frázi psát pauzu.
 - Glissando trombonu funguje jen mezi polohami téhož harmonického.
@@ -129,10 +129,10 @@ VY.add('ni-smyccove', {
 Žíně smyčce jsou natřené *kalafunou*, takže struna se jich chytá a zase pouští, stokrát za vteřinu. Rodina má čtyři členy: *housle*, *viola*, *violoncello*, *kontrabas*. Čím větší, tím hlubší a tím dál jsou tóny od sebe.`, `
 Smyčec strunu střídavě unáší a pouští (*Helmholtzův pohyb*), vzniká plné spektrum pilovitého tvaru. Housle (g d¹ a¹ e²), viola (c g d¹ a¹) a violoncello (C G d a) se ladí v kvintách, kontrabas v kvartách (E₁ A₁ D G, zapisuje se o oktávu výš). Technika: détaché, legato, spiccato, sul ponticello, sul tasto, pizzicato, con sordino a další, viz karty.`],
   flaz: [`
-*Flažolet* je tón jako flétnička. Stačí se struny *jen lehce dotknout* ve správném místě, třeba v polovině, a zazní vyšší tón z harmonické řady. V notách ho poznáš podle kosočtverce.`, `
+*Flažolet* je jemný tón podobný flétně. Stačí se struny *jen lehce dotknout* ve správném místě, třeba v polovině, a zazní vyšší tón z harmonické řady. V notách ho poznáš podle kosočtverce.`, `
 *Přirozené* flažolety: lehký dotek prázdné struny v 1/2, 1/3, 1/4 nebo 1/5 délky dá 2., 3., 4. nebo 5. harmonický. *Umělé*: ukazovák drží tón, malíček se lehce dotkne struny o kvartu výš; zní dvě oktávy nad drženým tónem. Zapisují se kosočtvercem v místě dotyku (případně kroužkem nad znějícím přirozeným flažoletem).`],
   aranz: [`
-Smyčce zvládnou skoro všechno, ale pár věcí hlídej: dva tóny najednou jdou jen na *sousedních strunách*, čtyři se rozloží. Na přechod z drnkání zpátky ke smyčci dej čas. A patnáct houslí unisono zní krásně, dvoje housle ne.`, `
+Smyčce jsou velmi univerzální, ale hlídej tyto věci: dva tóny najednou jdou jen na *sousedních strunách*, čtyři se rozloží. Na přechod z drnkání zpátky ke smyčci dej čas. Unisono zní dobře ve velké skupině; u dvou houslí je slyšet každá odchylka ladění.`, `
 - Dvojhmaty na sousedních strunách; bezpečné jsou sexty a kvinty s prázdnou strunou, velké rozpětí v nízkých polohách hrát nelze.
 - Troj- a čtyřhmaty se lámou (tóny nezní současně).
 - Na změnu pizzicato/arco nechat čas.
@@ -143,7 +143,7 @@ Smyčce zvládnou skoro všechno, ale pár věcí hlídej: dva tóny najednou jd
 });
 VY.add('ni-drnkaci', {
   harfa: [`
-*Harfa* má struny jen pro bílé klávesy. Jak zahrát cis? Nohou. Sedm *pedálů* (pro každé písmeno jeden) dokáže struny přitáhnout o půltón nebo o dva. Proto harfistka nebo harfista nezahraje rychlou chromatiku, zato glissando mají jako nikdo jiný.`, `
+*Harfa* má struny jen pro bílé klávesy. Jak zahrát cis? Nohou. Sedm *pedálů* (pro každé písmeno jeden) dokáže struny přitáhnout o půltón nebo o dva. Proto harfistka nebo harfista nezahraje rychlou chromatiku, zato glissando je pro harfu typické.`, `
 Pedálová (dvojzáběrová) harfa se ladí v Ces dur; sedm pedálů má tři polohy (♭, ♮, ♯) a mění vždy všechny struny téhož jména. Chromatika vyžaduje přestavení, enharmonické shody (dis = es) dovolují glissando v pentatonice, celotónové stupnici nebo zmenšeném septakordu. Hraje se čtyřmi prsty každé ruky, malíčky ne. Nastavení pedálů vyzkoušej ve widgetu.`],
   kytary: [`
 *Kytara* má šest strun laděných E A d g h e¹ a píše se o oktávu výš, než zní. *Mandolína* má struny po dvojicích a hraje se trsátkem, *banjo* má místo desky blánu, *ukulele* jen čtyři struny. Pražce zaručí, že tón vždycky ladí.`, `
@@ -152,7 +152,7 @@ Kytara (E A d g h e¹) se zapisuje v houslovém klíči o oktávu výš, než zn
 *Cembalo* vypadá jako klavír, ale struny se v něm *drnkají* brkem. Ať zmáčkneš klávesu jakkoli, zní stejně silně. Proto má víc sad strun a páčky, kterými se přidávají nebo ubírají.`, `
 Cembalo rozeznívá struny trnem s brkem na skokanu. Dynamiku úhoz téměř neovlivní, mění se *rejstříky* (8′, 8′, 4′, loutnový) a spojkou manuálů; výraz vytváří artikulace, agogika a zdobení. Patřilo k continuu baroka. Příbuzné nástroje jsou spinet a virginal.`],
   dalsi: [`
-Drnkacích nástrojů je na světě spousta: loutna, balalajka, citera a mnoho dalších. Tabulka ti je krátce představí.`, `
+Drnkacích nástrojů je na světě mnoho: loutna, balalajka, citera a mnoho dalších. Tabulka ti je krátce představí.`, `
 Tabulka uvádí další drnkací nástroje (loutny, citery, harfy a jejich lidové i historické podoby) se stručným popisem. Při zařazení rozhoduje, zda má nástroj krk (loutnové), nebo struny napjaté přes těleso (citerové).`],
 });
 VY.add('ni-uderne', {
@@ -160,24 +160,24 @@ VY.add('ni-uderne', {
 Tady se struna *udeří*. V *klavíru* kladívkem, které hned odskočí, u *klavichordu* kovovým plíškem, který na struně zůstane, u *cimbálu* paličkou v ruce. Klavír má přes dvě stě strun a tah o síle mnoha tun, proto potřebuje litinový rám.`, `
 Úderné strunné nástroje: klavír (kladívková mechanika s vybavením a opakováním), klavichord (tangenta), cimbál (paličky). Klavír má 88 kláves (A₂–c⁵), v basu jednu až dvě, jinak tři struny na tón; pedály: pravý zvedá dusítka, levý posouvá mechaniku (una corda), prostřední sostenuto. Hlasitost určuje rychlost kladívka. Podrobnosti ukazují simulace.`],
   srov: [`
-Tři klávesové nástroje, tři světy. *Klavír* umí potichu i nahlas. *Cembalo* drnká a zní vždy stejně silně. *Klavichord* je tak tichý, že hraje skoro jen pro tebe, ale tón na něm můžeš i po úderu rozechvět.`, `
+Tři klávesové nástroje se liší způsobem hry. *Klavír* umí potichu i nahlas. *Cembalo* drnká a zní vždy stejně silně. *Klavichord* je tak tichý, že se hodí jen do malé místnosti, ale tón na něm můžeš i po úderu rozechvět.`, `
 Tabulka srovnává způsob rozeznění, dynamiku, dobu trvání tónu, možnosti ovlivnění tónu a historické užití. Klíčový rozdíl: u klavíru se kladívko před úderem odpojí, u klavichordu zůstává tangenta ve styku se strunou (*bebung*), u cembala se struna drnká a síla úhozu hlasitost téměř nemění.`],
 });
 VY.add('ni-bici', {
   blana: [`
-*Blanozvučné* nástroje mají napjatou blánu: bubny všech velikostí. Většina jen duní, ale *tympány* hrají skutečné tóny a dají se pedálem přeladit. *Malý buben* drnčí díky strunám na spodní bláně.`, `
+*Blanozvučné* nástroje mají napjatou blánu: bubny všech velikostí. Většina nemá určitou výšku, ale *tympány* hrají skutečné tóny a dají se pedálem přeladit. *Malý buben* drnčí díky strunám na spodní bláně.`, `
 *Membranofony* se dělí na nástroje s určitou výškou (tympány, rototomy) a bez ní (malý a velký buben, tomy, konga, bonga). Kruhová blána kmitá v neharmonických módech; u tympánů kotel a místo úderu (asi čtvrtina od okraje) zvýrazní řadu blízkou harmonické. Pedálové tympány umožňují přeladění a glissando.`],
   samo: [`
 Tyhle bicí *hrají melodii*: xylofon a marimba mají kameny ze dřeva, vibrafon a zvonkohra z kovu. Pod kameny visí trubky, které tón zesílí. Vibrafon má navíc motorek, díky kterému se zvuk vlní.`, `
 Idiofony s určitou výškou: xylofon (zní o oktávu výš), marimba, vibrafon (pedál, otáčivé klapky), zvonkohra (o dvě oktávy výš), celesta, trubicové zvony, crotales. Kameny leží v uzlech přibližně 22 % délky od krajů; vybráním se ladí první alikvot (marimba dvě oktávy, xylofon duodecima). Hraje se dvěma až čtyřmi paličkami.`],
   samo2: [`
-Činely, triangl, tam-tam, claves, maracas… *cinkají, šustí a klapou*, ale konkrétní tón nehrají. O to víc dělají barvu a rytmus. Přehled je v tabulce.`, `
+Činely, triangl, tam-tam, claves, maracas… nemají určitou výšku tónu, přidávají *barvu a rytmus*. Přehled je v tabulce.`, `
 Idiofony bez určité výšky mají husté neharmonické spektrum: činely, tam-tam, triangl, tamburína (kombinovaná), woodblock, claves, maracas, cabasa a další, viz tabulka. Rozhoduje druh paličky, místo úderu a doznění. Gong na rozdíl od tam-tamu určitou výšku mít může.`],
   souprava: [`
-*Bicí souprava* je celá parta bubnů pro jednoho hráče: nohy mají kopák a hi-hat, ruce zbytek. V notách má každý buben svoje místo na osnově a činely se píšou *křížkem*.`, `
+*Bicí souprava* je sada bubnů a činelů pro jednoho hráče: nohy mají kopák a hi-hat, ruce zbytek. V notách má každý buben svoje místo na osnově a činely se píšou *křížkem*.`, `
 Part se píše do pětilinkové osnovy s neutrálním klíčem: dole kopák, ve třetí mezeře malý buben, tomy podle výšky, křížkové hlavičky pro činely. Uspořádání se v edicích mírně liší, proto se přikládá legenda. Obvykle se píše dvojhlasně (ruce nožičkou nahoru, nohy dolů), v jazzu stačí slash notace s údery kapely. Ukázky v kapele jsou v Dílu IV.`],
   aranz: [`
-Bicista má jen *dvě ruce*. Než něco napíšeš, projdi si, jestli se to dá stihnout a přejít od nástroje k nástroji. Napiš, jakou paličkou hrát a jestli má činel *doznít, nebo se ztlumit*.`, `
+Bicista má jen *dvě ruce*. Než něco napíšeš, projdi si, jestli se to dá stihnout i s přechodem od nástroje k nástroji. Napiš, jakou paličkou hrát a jestli má činel *doznít, nebo se ztlumit*.`, `
 - Tympanista potřebuje čas na přeladění; uvést výchozí ladění.
 - U činelů a tam-tamu předepsat doznění (laissez vibrer, l. v.), nebo ztlumení.
 - Uvést druh paličky (měkká, tvrdá, metličky).
@@ -185,24 +185,24 @@ Bicista má jen *dvě ruce*. Než něco napíšeš, projdi si, jestli se to dá 
 });
 VY.add('ni-elektro', {
   elektricke: [`
-*Elektrická kytara* má normální struny, ale jejich chvění snímá magnet a zesiluje aparát. *Hammondovy varhany* mají místo píšťal točící se kolečka, *Rhodes* malé kovové tyčky. Kmitá tam tedy opravdu něco, jen to elektřina zesílí.`, `
+*Elektrická kytara* má normální struny, ale jejich chvění snímá magnet a zesiluje aparát. *Hammondovy varhany* mají místo píšťal točící se kolečka, *Rhodes* malé kovové tyčky. Zvuk vzniká mechanickým pohybem, elektřina ho snímá a zesiluje.`, `
 *Elektrické a elektromechanické* nástroje mají mechanický zdroj kmitů snímaný elektromagneticky nebo piezoelektricky: elektrická kytara a baskytara, Hammondovy varhany (tónová kola), Rhodes (tyčinka a rezonanční ladička), Wurlitzer (jazýčky), clavinet. Na zvuku se podílí poloha snímače, zesilovač a reproduktor (Leslie). Podrobnosti ukazují karty a simulace.`],
   elektronicke: [`
 U *elektronických* nástrojů nic nekmitá, tón vyrobí obvod nebo počítač. Prvním slavným byl *theremin*, na který se hraje bez dotyku. Potom přišly *syntezátory*, *samplery* a digitální nástroje v počítači.`, `
 Elektronické nástroje generují signál elektronicky: theremin, Martenotovy vlny, modulární a kompaktní syntezátory, digitální FM nástroje, samplery, virtuální nástroje; roky a autoři jsou v tabulce. Vývoj vede od analogových oscilátorů přes napěťové řízení k digitální syntéze a MIDI (1983), které oddělilo ovládání od zdroje zvuku.`],
   synth: [`
-Představ si sochaře. *Oscilátor* dodá hrubý kus zvuku plný vyšších tónů, *filtr* z něj něco odsekne a *obálka* určí, jak rychle zvuk nastoupí a odezní. *LFO* celé to pomalu rozhoupe. Tomu se říká *subtraktivní* syntéza: ubíráním vzniká tvar.`, `
+*Oscilátor* vytvoří zvuk plný vyšších tónů, *filtr* z něj část ubere a *obálka* určí, jak rychle zvuk nastoupí a odezní. *LFO* některou složku pomalu a pravidelně mění. Tomu se říká *subtraktivní* syntéza, protože zvuk vzniká ubíráním.`, `
 Signálová cesta: *oscilátor* (sinus, pila, obdélník, šum) → *filtr* (odebírá část spektra, rezonance zvýrazní mezní kmitočet) → *zesilovač* řízený obálkou *ADSR* (attack, decay, sustain, release). *LFO* moduluje výšku (vibrato), hlasitost (tremolo) nebo filtr. Další způsoby: *aditivní* (skládání sinusů), *FM* (modulace kmitočtu), *samplování*, *granulární*, wavetable, fyzikální modelování. Vyzkoušej v simulaci.`],
   efekty: [`
-Efekty zvuk *přetvoří*: dozvuk (reverb) ho dá do kostela, ozvěna (delay) ho zopakuje, zkreslení (distortion) zdrsní, wah-wah ho rozmluví. Tabulka říká, co který dělá.`, `
+Efekty zvuk *přetvoří*: dozvuk (reverb) napodobí velký prostor, ozvěna (delay) ho zopakuje, zkreslení (distortion) zdrsní, wah-wah mění barvu podobně jako samohlásky. Tabulka říká, co který dělá.`, `
 Efekty se dělí na časové (reverb, delay), modulační (chorus, flanger, phaser, tremolo), dynamické (kompresor, limiter, gate), filtrační (ekvalizér, wah-wah) a nelineární (overdrive, distortion, fuzz, bitcrusher), viz tabulka. Záleží na pořadí v řetězci: zkreslení za dozvukem zní jinak než před ním.`],
 });
 VY.add('ni-svet', {
   prehled: [`
-Každá část světa má své nástroje: v Indii *sitár* a *tabla*, v Japonsku *koto* a *šakuhači*, na Jávě celé orchestry z gongů (*gamelan*), v Africe *djembe* a *kalimba*. Často se ladí úplně jinak než náš klavír, a právě proto znějí tak zvláštně.`, `
+Každá část světa má své nástroje: v Indii *sitár* a *tabla*, v Japonsku *koto* a *šakuhači*, na Jávě celé orchestry z gongů (*gamelan*), v Africe *djembe* a *kalimba*. Často se ladí úplně jinak než náš klavír, a proto mají odlišný zvuk.`, `
 Tabulka řadí nástroje podle oblastí a druhu. Při poznávání je podstatné ladění a způsob hry: indická hudba užívá mikrointervaly (šruti) a bordun, gamelan ladění slendro a pelog s párovými rázy, japonská hudba proměnlivou intonaci (meri–kari), africká polyrytmiku a bzučivé přídavné prvky. Přepis do evropské osnovy je proto vždy přibližný.`],
   poslech: [`
-Pusť si ukázky a zkus nejdřív hádat: *struna, dech, nebo úder*? Pak teprve odkud je. Ber je jen jako ochutnávku; opravdové hraní si pusť z nahrávek pod nimi.`, `
+Pusť si ukázky a zkus nejdřív hádat: *struna, dech, nebo úder*? Pak teprve odkud je. Ukázky jsou jen krátké; skutečnou hru si pusť z nahrávek pod nimi.`, `
 Kalimba (mbira z Keni), dudy a ocelové bubny jsou živé nahrávky, ostatní nástroje mají syntetický zvuk. Všechno je převedeno do evropského temperovaného ladění, takže skutečné ladění, ornamentika a způsob hry chybí. K porovnání slouží odkazované nahrávky hráčů.`],
 });
 VY.add('ni-telesa', {
@@ -210,15 +210,15 @@ VY.add('ni-telesa', {
 Když hraje pár lidí a každý má svůj part, je to *komorní hudba*. Nejslavnější je *smyčcový kvartet*: dvoje housle, viola a violoncello. V jazzu podobně hraje *trio* nebo *kvintet*. Jména podle počtu hráčů si najdeš v tabulce.`, `
 Komorní obsazení je dáno jedním hráčem na hlas: smyčcové trio, kvartet, kvintet, klavírní trio, dechové kvinteto a další; jazzová combo a big band, viz tabulka. Klavírní kvintet bývá klavír se smyčcovým kvartetem. Rozhodující je samostatnost hlasů a hra bez dirigenta.`],
   orchestr: [`
-Orchestr *rostl*. V baroku stačily smyčce a cembalo, u Mozarta přibyla dřeva po dvou, u Wagnera a Mahlera už na pódiu seděla stovka lidí. Ve 20. století skladatelé často zase ubírali a míchali neobvyklé skupiny.`, `
+Orchestr *rostl*. V baroku stačily smyčce a cembalo, u Mozarta přibyla dřeva po dvou, u Wagnera a Mahlera už hrála asi stovka hráčů. Ve 20. století skladatelé často zase ubírali a míchali neobvyklé skupiny.`, `
 Vývoj obsazení po obdobích je v tabulce: barokní orchestr s continuem, klasicistní s párovými dřevy, rohy, trubkami a tympány, romantický s trombony, tubou, harfami a rozšířenými dřevy, 20. století s velkými bicími i komorními orchestry. Růst souvisí s velikostí sálů, vývojem nástrojů (ventily, Böhmova mechanika) a s nároky na barvu.`],
   ostatni: [`
-Kromě symfonického orchestru existují *dechovky*, *big bandy*, *sbory*, *cimbálové muziky* a mnoho dalších part. Tabulka vysvětlí, kdo v nich hraje.`, `
+Kromě symfonického orchestru existují *dechovky*, *big bandy*, *sbory*, *cimbálové muziky* a mnoho dalších souborů. Tabulka vysvětlí, kdo v nich hraje.`, `
 Tabulka uvádí další tělesa (dechový orchestr, brass band, big band, cimbálová muzika, pěvecké sbory, komorní orchestr a další) s typickým obsazením. Brass band se od dechového orchestru liší tím, že nemá dřeva.`],
 });
 VY.add('ni-partitura', {
   poradi: [`
-Partitura vypadá jako hustý les, ale má řád. Odshora: *dřeva, žestě, bicí, smyčce*. A v každé skupině jdou nástroje od vysokých k hlubokým. Takže když hledáš kontrabas, podívej se úplně dolů.`, `
+Partitura má pevné pořadí. Odshora: *dřeva, žestě, bicí, smyčce*. A v každé skupině jdou nástroje od vysokých k hlubokým. Takže když hledáš kontrabas, podívej se úplně dolů.`, `
 Shora dolů: pikola, flétny, hoboje, anglický roh, klarinety, basklarinet, fagoty, kontrafagot, lesní rohy, trubky, trombony, tuba, tympány, bicí, harfa, celesta a klavír, sólový nástroj a zpěv, I. a II. housle, violy, violoncella, kontrabasy. Uvnitř skupin od vyšších k hlubším; výjimkou jsou lesní rohy nad trubkami. Big band: saxofony, trubky, trombony, kytara, klavír, basa, bicí.`],
   cteni: [`
 Neber to všechno naráz. Najdi *melodii*, pak *bas* a teprve potom výplň. Zjisti, jestli jsou party napsané tak, jak znějí, nebo tak, jak je čte hráč. A u viol si zvykni na altový klíč: prostřední linka je c¹.`, `
@@ -238,14 +238,14 @@ Než napíšeš part, rozhodni, *jak má znít*. Pak ho přepiš do ladění ná
 - Neobvyklé značky vysvětlit v legendě.
 - Zkontrolovat obraty stránek a orientační noty po dlouhé pauze.`],
   zdvoj: [`
-Když dva nástroje hrají totéž, vznikne *třetí barva*. Flétna s houslemi je jiná než flétna nebo housle. Pozor na žestě, ty všechno přehluší, a na husté akordy v hloubce, kde zní všechno jako bláto: *dole piš široko, nahoře hustě*.`, `
+Když dva nástroje hrají totéž, vznikne *třetí barva*. Flétna s houslemi je jiná než flétna nebo housle. Pozor na žestě, ty ostatní snadno přehluší, a na husté akordy v hloubce, kde splývají: *dole piš široko, nahoře hustě*.`, `
 Účinky vybraných zdvojení jsou v tabulce. Žestě snadno překryjí dřeva a smyčce; melodii umístit výš, nebo ji svěřit výraznější barvě. Husté akordy v hluboké poloze znějí nezřetelně, pod malým c psát raději kvinty a oktávy (rozložení podle harmonické řady). Unisono barvu mísí, oktávové zdvojení ji rozjasňuje.`],
   soucasne: [`
 Moderní skladatelé chtějí i zvuky, na které noty nestačí: klepání do nástroje, hru za kobylkou, šepot, shluky tónů. Vymysleli pro to nové značky. V tabulce jsou ty nejčastější; jinak platí, že je skladatel vysvětlí na začátku.`, `
 Tabulka vysvětluje značky a techniky soudobé notace (klastr, mikrotóny, multifoniky, rozšířené techniky, časová notace, aleatorní úseky a další). Notace není jednotná, závazná je legenda skladby. Odlišuj zápis *výsledku* (co má znít) od zápisu *činnosti* (co má hráč udělat).`],
 });
 VY.add('ni-poslech', { navod: [`
-Neptej se hned „co to je?“. Ptej se postupně: *jak tón začal* (drnk, ťuk, nebo měkce)? *Dozněl, nebo trval*? Jaká je *barva*: nosová, dutá, kovová? *Vysoko, nebo hluboko*? A slyšíš nějaký *vedlejší zvuk*, dech nebo šum smyčce? Většinou tak zbudou jen dva kandidáti.`, `
+Neptej se hned „co to je?“. Ptej se postupně: *jak tón začal* (drnknutím, úderem, nebo měkce)? *Dozněl, nebo trval*? Jaká je *barva*: nosová, dutá, kovová? *Vysoko, nebo hluboko*? A slyšíš nějaký *vedlejší zvuk*, dech nebo šum smyčce? Většinou tak zbudou jen dva kandidáti.`, `
 - *Nasazení*: ostré (drnknutí, úder), nebo pozvolné (smyčec, dech).
 - *Průběh*: doznívá, nebo trvá; vibrato.
 - *Barva*: nosová (hoboj), dutá (klarinet v hloubce), kovová (trubka), zastřená (viola, anglický roh).

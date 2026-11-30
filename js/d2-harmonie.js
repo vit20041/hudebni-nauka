@@ -73,6 +73,7 @@ const HX = (() => {
         const lab = toks => toks.map(t => H.label(H.spec(t, tk.K))).join(' – ');
         const right = lab(tk.toks); const pool = new Set();
         for (let i = 0; i < 60 && pool.size < 8; i++) { const p = lab(H.progression(level, n, mode)); if (p !== right) pool.add(p); }
+        for (let i = 0; i < 60 && pool.size < 3; i++) { const t = tk.toks.slice(); t[1 + rnd(Math.max(1, t.length - 2))] = pick(['T', 'S', 'D']); const p = lab(t); if (p !== right) pool.add(p); }
         return { html: `Jaký průběh zazněl? <span class="mut">(${tk.K.mode === 'dur' ? 'dur' : 'moll'})</span>`, play: () => Satb.play(tk.sol, 1.05), choices: makeChoices(right, [...pool], 4), answer: right, explain: right };
       }
     };
@@ -214,10 +215,10 @@ Chapters.push({
       P_('<b>Melodické spojení</b>: akordy bez společného tónu (S → D). Horní tři hlasy jdou <b>protipohybem k basu</b> do nejbližších tónů. Tak se vyhneme paralelám.'),
       HX.demo(['S', 'D'], 0, 'dur', 'S → D: bas stoupá, horní hlasy klesají.')));
     b.append(Sec('kadence', 'Kadence (harmonické závěry)',
-      Tbl(['Závěr', 'Funkce', 'Charakter'], [['autentický (dokonalý)', 'D – T', 'nejsilnější závěr; dokonalý, má-li v sopránu tóniku'], ['plagální', 'S – T', 'měkký, „amen“'], ['úplná kadence', 'T – S – D – T', 'obsahuje všechny hlavní funkce'], ['polovičný (otevřený) závěr', '… – D', 'končí na dominantě, otevírá pokračování (předvětí periody)']]),
+      Tbl(['Závěr', 'Funkce', 'Charakter'], [['autentický (dokonalý)', 'D – T', 'nejsilnější závěr; dokonalý, má-li v sopránu tóniku'], ['plagální', 'S – T', 'měkký, „amen“'], ['úplná kadence', 'T – S – D – T', 'obsahuje všechny hlavní funkce'], ['poloviční (otevřený) závěr', '… – D', 'končí na dominantě, otevírá pokračování (předvětí periody)']]),
       h('div', { class: 'rgrid' },
         HX.demo(['D', 'T'], 0, 'dur', 'autentický závěr'), HX.demo(['S', 'T'], 0, 'dur', 'plagální závěr'),
-        HX.demo(['T', 'S', 'D', 'T'], 0, 'dur', 'úplná kadence'), HX.demo(['T', 'S', 'D'], 0, 'dur', 'polovičný závěr'))));
+        HX.demo(['T', 'S', 'D', 'T'], 0, 'dur', 'úplná kadence'), HX.demo(['T', 'S', 'D'], 0, 'dur', 'poloviční závěr'))));
     b.append(Sec('cviceni', 'Cvičení',
       P_('V harmonizačních cvičeních je zadaný bas nebo soprán a funkce. Doplň ostatní hlasy a dej <b>Zkontrolovat</b>. Cvičení je splněné, když v sazbě není žádná chyba.'),
       Ex(Satb.quiz({ id: 'h-bas1', title: 'Harmonizace basu – T, S, D', level: 1, given: 'B', dur: true, options: [{ key: 'n', label: 'Počet akordů', values: [[4, '4'], [6, '6'], [8, '8']], def: 4 }] })),
@@ -306,7 +307,7 @@ Chapters.push({
       h('div', { class: 'rgrid' }, HX.demo(['T', 'Sp', 'D', 'T'], 0, 'dur', 'T – Sp – D – T'), HX.demo(['T', 'Sp6', 'K64', 'D', 'T'], 0, 'dur', 'T – Sp⁶ – K⁶₄ – D – T'))));
     b.append(Sec('klamny', 'Klamný spoj',
       P_('Když dominanta místo do tóniky postoupí na <b>VI. stupeň</b> (D → Tp, V → vi), vzniká <b>klamný spoj</b> (klamný závěr). Ucho čeká tóniku, a proto spoj překvapí.'),
-      h('ul', {}, h('li', { html: '<b>citlivý tón jde vždy nahoru</b> do tóniky (ve všech hlasech),' }), h('li', { html: 'ostatní hlasy jdou <b>proti basu</b> (bas stoupá o sekundu, horní hlasy klesají),' }), h('li', { html: 'v Tp je proto <b>zdvojená tercie</b>. Tady je to správně a kontrola to neoznačí.' })),
+      h('ul', {}, h('li', { html: '<b>citlivý tón jde vždy nahoru</b> do tóniky (v kterémkoli hlase),' }), h('li', { html: 'ostatní hlasy jdou <b>proti basu</b> (bas stoupá o sekundu, horní hlasy klesají),' }), h('li', { html: 'v Tp je proto <b>zdvojená tercie</b>. Tady je to správně a kontrola to neoznačí.' })),
       HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], 0, 'dur', 'T – S – D – Tp (klamný spoj) – S – D – T')));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas4', title: 'Harmonizace basu – vedlejší funkce', level: 4, given: 'B', dur: true })),
@@ -328,7 +329,7 @@ Chapters.push({
       h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'c moll: °T – °S – D – °T'), HX.demo(['T', 'S6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S⁶ – K⁶₄ – D⁷ – °T')),
       P_('Na II. stupni moll je <b>zmenšený</b> kvintakord (ii°), neúplná subdominanta °S̸. Používá se nejčastěji jako sextakord před dominantou:'),
       HX.demo(['T', 'IIm6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S̸⁶ – K⁶₄ – D⁷ – °T'),
-      Box('pozor', '<p>Mezi VI. a VII. stupněm harmonické moll je <b>zvětšená sekunda</b> (v a moll f – gis). Ve spojení s → D proto nesmí žádný hlas jít přímo z VI. na VII. stupeň. Kontrola takový krok označí jako chybu.</p>'),
+      Box('pozor', '<p>Mezi VI. a VII. stupněm harmonické moll je <b>zvětšená sekunda</b> (v a moll f – gis). Ve spojení °S → D proto nesmí žádný hlas jít přímo z VI. na VII. stupeň. Kontrola takový krok označí jako chybu.</p>'),
       P_('Klamný spoj v moll vede D → tP (VI. stupeň, durový kvintakord). I tady jde citlivý tón nahoru a tercie tP se zdvojuje.'),
       HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], -1, 'moll', 'd moll: °T – °S – D – tP – °S – D – °T'),
       Box('tip', '<p>Opačně se v dur používá <b>mollová subdominanta</b> (v C dur f – as – c), přejatá ze stejnojmenné moll. Probereme ji spolu s dalšími přejatými akordy v kapitole o alteraci.</p>')));

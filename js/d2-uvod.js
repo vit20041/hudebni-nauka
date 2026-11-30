@@ -96,7 +96,7 @@ Chapters.push({
         ['vážná hudba 20. a 21. století', 'kvartová a sekundová stavba, polytonalita (Stravinskij), atonalita a dodekafonie (Schönberg), spektralismus (Haas)'],
       ])));
     b.append(Sec('systemy', 'Akordické systémy',
-      Tbl(['Systém', 'Stavba', 'Kde'], [['terciový', 'tercie nad sebou', 'klasika, jazz'], ['kvartový', 'kvarty nad sebou', 'hudba 20. století, modální jazz'], ['sekund-septimový (klastry)', 'sousední tóny', 'disonantní plochy, barva']]),
+      Tbl(['Systém', 'Stavba', 'Kde'], [['terciový', 'tercie nad sebou', 'klasika, jazz'], ['kvartový', 'kvarty nad sebou', 'hudba 20. století, modální jazz'], ['kvintový', 'kvinty nad sebou', 'hudba 20. století, barevné plochy'], ['sekund-septimový (klastry)', 'sousední tóny', 'disonantní plochy, barva']]),
       JX.inst([{ ps: [T.P(0, 0, 4), T.P(2, 0, 4), T.P(4, 0, 4), T.P(6, 0, 4)], lab: 'tercie' }, { ps: [T.P(1, 0, 4), T.P(4, 0, 4), T.P(0, 0, 5), T.P(3, 0, 5)], lab: 'kvarty' }, { ps: [T.P(0, 0, 4), T.P(1, 0, 4), T.P(2, 0, 4), T.P(3, 0, 4)], lab: 'klastr' }], { spacing: 10 }),
       h('div', { class: 'row2' }, PlayBtn('tercie', () => Snd.chord([60, 64, 67, 71])), PlayBtn('kvarty', () => Snd.chord([62, 67, 72, 77])), PlayBtn('klastr', () => Snd.chord([60, 62, 64, 65])))));
     b.append(Sec('znaceni', 'Tři způsoby značení',

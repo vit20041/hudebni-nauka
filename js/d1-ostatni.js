@@ -3,13 +3,13 @@
 const TERMS = {
   tempo: [
     ['Largo', 'široce, velmi pomalu'], ['Lento', 'pomalu'], ['Adagio', 'volně, pomalu'], ['Larghetto', 'o něco rychleji než largo'], ['Andante', 'krokem, mírně'], ['Andantino', 'o něco rychleji než andante'], ['Moderato', 'mírně'], ['Allegretto', 'dosti rychle, méně než allegro'], ['Allegro', 'rychle, vesele'], ['Vivace', 'živě'], ['Presto', 'velmi rychle'], ['Prestissimo', 'co nejrychleji'],
-    ['accelerando (accel.)', 'zrychlovat'], ['ritardando (rit.)', 'zpomalovat'], ['rallentando (rall.)', 'zvolňovat'], ['ritenuto (riten.)', 'náhle zdržet'], ['a tempo', 'v původním tempu'], ['tempo primo (Tempo I)', 'v tempu ze začátku'], ['rubato', 'volně, s pružným tempem'], ['l\'istesso tempo', 've stejném tempu'],
+    ['accelerando (accel.)', 'zrychlovat'], ['ritardando (rit.)', 'zpomalovat'], ['rallentando (rall.)', 'zpomalovat, zvolňovat'], ['ritenuto (riten.)', 'náhle zdržet'], ['a tempo', 'v původním tempu'], ['tempo primo (Tempo I)', 'v tempu ze začátku'], ['rubato', 'volně, s pružným tempem'], ['l\'istesso tempo', 've stejném tempu'],
   ],
   dyn: [
     ['pianissimo (pp)', 'velmi slabě'], ['piano (p)', 'slabě'], ['mezzopiano (mp)', 'polohlasně, středně slabě'], ['mezzoforte (mf)', 'středně silně'], ['forte (f)', 'silně'], ['fortissimo (ff)', 'velmi silně'], ['crescendo (cresc.)', 'zesilovat'], ['decrescendo / diminuendo (dim.)', 'zeslabovat'], ['sforzato (sf, sfz)', 'důrazně, náhlý přízvuk'], ['fortepiano (fp)', 'silně a hned slabě'], ['subito', 'náhle'], ['morendo', 'umírajíc, vytrácet se'],
   ],
   pred: [
-    ['dolce', 'sladce, něžně'], ['cantabile', 'zpěvně'], ['espressivo', 'výrazně'], ['legato', 'vázaně'], ['staccato', 'krátce, odraženě'], ['tenuto', 'podržet plnou délku'], ['marcato', 'důrazně, zřetelně'], ['con brio', 's ohněm, svěže'], ['maestoso', 'majestátně'], ['grazioso', 'půvabně'], ['leggiero', 'lehce'], ['sostenuto', 'zdrženlivě, nesouce tón'], ['agitato', 'vzrušeně'], ['animato', 'oživeně'], ['pesante', 'těžce'], ['scherzando', 'žertovně'], ['tranquillo', 'klidně'], ['sempre', 'stále'], ['poco', 'trochu'], ['poco a poco', 'pozvolna'], ['molto', 'velmi'], ['meno', 'méně'], ['più', 'více'], ['simile', 'podobně (stejně dál)'], ['con moto', 's pohybem'], ['ma non troppo', 'ale ne příliš'], ['attacca', 'navázat bez přestávky'], ['tutti', 'všichni'],
+    ['dolce', 'sladce, něžně'], ['cantabile', 'zpěvně'], ['espressivo', 'výrazně'], ['legato', 'vázaně'], ['staccato', 'krátce, odraženě'], ['tenuto', 'podržet plnou délku'], ['marcato', 'důrazně, zřetelně'], ['con brio', 's jiskrou, živě'], ['con fuoco', 's ohněm'], ['maestoso', 'majestátně'], ['grazioso', 'půvabně'], ['leggiero', 'lehce'], ['sostenuto', 'zdrženlivě, nesouce tón'], ['agitato', 'vzrušeně'], ['animato', 'oživeně'], ['pesante', 'těžce'], ['scherzando', 'žertovně'], ['tranquillo', 'klidně'], ['sempre', 'stále'], ['poco', 'trochu'], ['poco a poco', 'pozvolna'], ['molto', 'velmi'], ['meno', 'méně'], ['più', 'více'], ['simile', 'podobně (stejně dál)'], ['con moto', 's pohybem'], ['ma non troppo', 'ale ne příliš'], ['attacca', 'navázat bez přestávky'], ['tutti', 'všichni'],
   ],
 };
 const DYN = [['', 'pp', 0.18], ['', 'p', 0.3], ['', 'mp', 0.45], ['', 'mf', 0.6], ['', 'f', 0.8], ['', 'ff', 1]];
@@ -96,12 +96,13 @@ Chapters.push({
       Box('pozor', '<p>Při D.C. a D.S. se repetice při druhém průchodu obvykle <b>neopakují</b>, pokud není výslovně napsáno <i>con repetizione</i>.</p>')));
 
     /* cvičení */
+    const SYN = [['Largo', 'Lento', 'Adagio'], ['Andante', 'Moderato'], ['ritardando (rit.)', 'rallentando (rall.)']], apart = (list, a) => { const g = SYN.find(x => x.includes(a)), used = g ? [g] : []; return shuffle(list).filter(([x]) => { const k = SYN.find(s => s.includes(x)); if (x === a || !k) return true; if (used.includes(k)) return false; used.push(k); return true; }); };   // překrývající se významy nesmějí stát v jedné otázce
     const termQ = (id, title, list) => ({
       id, title, options: [{ key: 'dir', label: 'Směr', values: [['it', 'italsky → česky'], ['cz', 'česky → italsky']] }],
       gen: o => {
         const [a, c] = pick(list);
-        if (o.dir === 'cz') return { html: `Které označení znamená <b>${c}</b>?`, choices: makeChoices(a, list.map(x => x[0]), 4), answer: a, explain: `${a} = ${c}` };
-        return { html: `Co znamená <b><i>${a}</i></b>?`, choices: makeChoices(c, list.map(x => x[1]), 4), answer: c, explain: `${a} = ${c}` };
+        if (o.dir === 'cz') return { html: `Které označení znamená <b>${c}</b>?`, choices: makeChoices(a, apart(list, a).map(x => x[0]), 4), answer: a, explain: `${a} = ${c}` };
+        return { html: `Co znamená <b><i>${a}</i></b>?`, choices: makeChoices(c, apart(list, a).map(x => x[1]), 4), answer: c, explain: `${a} = ${c}` };
       }
     });
     b.append(Sec('cviceni', 'Cvičení',
@@ -126,24 +127,24 @@ Chapters.push({
 
 /* ============ 8. Formy, nástroje, hlasy ============ */
 const INSTR = [
-  ['housle', 'smyčcové', 'g – d¹ – a¹ – e²', 'houslový', 'nezní transponovaně'],
-  ['viola', 'smyčcové', 'c – g – d¹ – a¹', 'altový (výšky houslový)', 'nezní transponovaně'],
-  ['violoncello', 'smyčcové', 'C – G – d – a', 'basový (výšky tenorový, houslový)', 'nezní transponovaně'],
+  ['housle', 'smyčcové', 'g – d¹ – a¹ – e²', 'houslový', 'netransponuje'],
+  ['viola', 'smyčcové', 'c – g – d¹ – a¹', 'altový (výšky houslový)', 'netransponuje'],
+  ['violoncello', 'smyčcové', 'C – G – d – a', 'basový (výšky tenorový, houslový)', 'netransponuje'],
   ['kontrabas', 'smyčcové', 'E₁ – A₁ – D – G (znějí)', 'basový', 'zní o oktávu níž'],
-  ['flétna', 'dřevěné dechové', '–', 'houslový', 'nezní transponovaně'],
+  ['flétna', 'dřevěné dechové', '–', 'houslový', 'netransponuje'],
   ['pikola', 'dřevěné dechové', '–', 'houslový', 'zní o oktávu výš'],
-  ['hoboj', 'dřevěné dechové', '–', 'houslový', 'nezní transponovaně'],
+  ['hoboj', 'dřevěné dechové', '–', 'houslový', 'netransponuje'],
   ['anglický roh', 'dřevěné dechové', '–', 'houslový', 'in F, zní o čistou kvintu níž'],
   ['klarinet in B', 'dřevěné dechové', '–', 'houslový', 'zní o velkou sekundu níž'],
   ['klarinet in A', 'dřevěné dechové', '–', 'houslový', 'zní o malou tercii níž'],
-  ['fagot', 'dřevěné dechové', '–', 'basový (výšky tenorový)', 'nezní transponovaně'],
+  ['fagot', 'dřevěné dechové', '–', 'basový (výšky tenorový)', 'netransponuje'],
   ['altový saxofon', 'dřevěné dechové', '–', 'houslový', 'in Es, zní o velkou sextu níž'],
   ['lesní roh in F', 'žesťové', '–', 'houslový (hluboké tóny basový)', 'zní o čistou kvintu níž'],
   ['trubka in B', 'žesťové', '–', 'houslový', 'zní o velkou sekundu níž'],
-  ['trombon', 'žesťové', '–', 'basový a tenorový', 'nezní transponovaně'],
-  ['tuba', 'žesťové', '–', 'basový', 'nezní transponovaně'],
-  ['tympány', 'bicí (s určitou výškou)', 'ladí se na konkrétní tóny', 'basový', 'nezní transponovaně'],
-  ['harfa', 'drnkací', '47 strun, pedály pro posuvky', 'velká osnova', 'nezní transponovaně'],
+  ['trombon', 'žesťové', '–', 'basový a tenorový', 'netransponuje'],
+  ['tuba', 'žesťové', '–', 'basový', 'netransponuje'],
+  ['tympány', 'bicí (s určitou výškou)', 'ladí se na konkrétní tóny', 'basový', 'netransponuje'],
+  ['harfa', 'drnkací', '47 strun, pedály pro posuvky', 'velká osnova', 'netransponuje'],
   ['kytara', 'drnkací', 'E – A – d – g – h – e¹ (znějí)', 'houslový', 'zní o oktávu níž'],
 ];
 const TRANSP = [['klarinet in B', 'v2', -1], ['trubka in B', 'v2', -1], ['klarinet in A', 'm3', -1], ['lesní roh in F', 'č5', -1], ['anglický roh in F', 'č5', -1], ['altový saxofon in Es', 'v6', -1], ['tenorový saxofon in B', 'v9', -1], ['kontrabas', 'č8', -1], ['kytara', 'č8', -1], ['pikola', 'č8', 1]];
@@ -169,7 +170,7 @@ Chapters.push({
     b.append(Sec('formy', 'Základní hudební formy',
       Tbl(['Forma', 'Schéma', 'Popis'], [
         ['malá písňová dvoudílná', 'a – b', 'dvě periody, druhá kontrastuje nebo pokračuje'],
-        ['malá písňová třídílná', 'a – b – a', 'návrat prvního dílu (reprízu) po kontrastu'],
+        ['malá písňová třídílná', 'a – b – a', 'návrat prvního dílu (repríza) po kontrastu'],
         ['velká písňová forma', 'A – B – A', 'díly samy mají písňovou formu (menuet s triem)'],
         ['rondo', 'A – B – A – C – A …', 'opakující se refrén (ritornel) se střídá s epizodami'],
         ['variace', 'A – A₁ – A₂ – A₃ …', 'téma a jeho obměny (melodické, rytmické, harmonické)'],
@@ -197,7 +198,7 @@ Chapters.push({
     b.append(Sec('nastroje', 'Nástroje symfonického orchestru',
       P_('Orchestr se dělí na skupiny <b>smyčcových</b>, <b>dřevěných dechových</b>, <b>žesťových</b> a <b>bicích</b> nástrojů, k nimž přistupuje harfa, klavír či celesta. V partituře se píší shora: dřeva, žestě, bicí, (harfa), smyčce.'),
       Tbl(['Nástroj', 'Skupina', 'Ladění strun', 'Klíč', 'Zápis'], INSTR),
-      P_('<b>Transponující nástroje</b> zní jinak, než jsou zapsány. Označení „in B“ znamená, že zapsané c zní jako b. Hráč tak může používat stejné hmaty na nástrojích různé velikosti. Podrobně: <a href="#/ni-atlas">Díl VIII</a>.'),
+      P_('<b>Transponující nástroje</b> znějí jinak, než jsou zapsány. Označení „in B“ znamená, že zapsané c zní jako b. Hráč tak může používat stejné hmaty na nástrojích různé velikosti. Podrobně: <a href="#/ni-atlas">Díl VIII</a>.'),
       tw));
 
     /* hlasy */

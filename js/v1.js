@@ -40,7 +40,7 @@ Osnova výšku neurčuje, určuje ji teprve *klíč*, který pojmenuje jednu lin
 
 Volba klíče omezuje počet pomocných linek v rozsahu daného hlasu nebo nástroje. Obrázky ukazují týž tón c¹ ve čtyřech klíčích.`],
   oktavy: [`
-Tónů je jen sedm: c, d, e, f, g, a, h. Pak se jména opakují, jen o kus výš. Každému takovému opakování říkáme *oktáva* a každá má jméno.
+Základních tónů je jen sedm: c, d, e, f, g, a, h. Pak se jména opakují, jen v jiné výšce. Každému takovému opakování říkáme *oktáva* a každá má jméno.
 
 Zápis ti rovnou napoví, kde jsi: *velká písmena* jsou hluboko (C), *malá* výš (c) a čísla nahoře znamenají čárky (c¹, c², c³). Uprostřed klavíru je c¹.
 
@@ -55,7 +55,7 @@ Tvar noty říká, jak dlouho se drží. Funguje to jako půlení dortu: z celé
 
 Krátké noty mají *praporek*. Když jich je víc vedle sebe, spojí se *trámcem*, aby bylo hned vidět, co patří k jedné době.
 
-Ticho se píše taky: ke každé notě existuje stejně dlouhá *pomlka*. Půlová pomlka leží na lince jako klobouk, celá pod linkou visí.`, `
+Ticho se píše taky: ke každé notě existuje stejně dlouhá *pomlka*. Půlová pomlka leží na lince, celá pod linkou visí.`, `
 *Rytmická hodnota* udává poměrnou délku; každá je polovinou předchozí: 1 celá = 2 půlové = 4 čtvrťové = 8 osminových = 16 šestnáctinových. Pokračují hodnoty dvaatřicetinové a čtyřiašedesátinové, na druhé straně *brevis* (dvojcelá). Skutečné trvání určí teprve tempo.
 
 Hodnoty od osminové mají *praporce*; ve skupinách je nahrazují *trámce*, které respektují rozdělení na doby.
@@ -83,9 +83,9 @@ Písnička může začít i kouskem taktu, třeba jedinou notou před první tě
 
 *Předtaktí* je neúplný takt na začátku; bývá o něj zkrácený poslední takt. Rozdíl mezi 3/4 a 6/8 není v součtu hodnot, ale v členění: 3 × 2 osminy proti 2 × 3 osminám.`],
   skupiny: [`
-*Triola* vměstná tři stejné noty tam, kde by normálně byly dvě. Zkus říkat „ja-ho-da“ na jeden krok.
+*Triola* umístí tři stejné noty tam, kde by normálně byly dvě. Zkus říkat „ja-ho-da“ na jeden krok.
 
-*Synkopa* je přízvuk tam, kde ho nečekáš: nota začne na lehkou dobu a přetáhne se přes těžkou. Díky tomu hudba houpe; jazz a rock na tom stojí.
+*Synkopa* je přízvuk tam, kde ho nečekáš: nota začne na lehkou dobu a přetáhne se přes těžkou. Vzniká tím rytmické napětí, typické pro jazz a rock.
 
 *Tempo* je rychlost. Značka ♩ = 80 znamená osmdesát čtvrťových dob za minutu.`, `
 *Triola* jsou tři noty v čase dvou stejných hodnot; osminová triola vyplní čtvrťovou dobu. *Duola* jsou naopak dvě noty v čase tří (v taktech s trojdobým dělením), *kvintola* pět v čase čtyř.
@@ -183,7 +183,7 @@ Když začneš jinde, musíš si půltóny na správná místa posunout křížk
   moll: [`
 *Mollová* stupnice zní temněji, protože třetí tón je o půltón níž než v dur. Existují tři podoby:
 - *aiolská*: základní, jen tóny z předznamenání (a moll = bílé klávesy od a),
-- *harmonická*: sedmý stupeň se zvýší, aby táhl do tóniky. Mezi šestým a sedmým vznikne široký, trochu orientální krok.
+- *harmonická*: sedmý stupeň se zvýší, aby táhl do tóniky. Mezi šestým a sedmým vznikne široký krok, zvětšená sekunda.
 - *melodická*: aby se ten krok lépe zpíval, zvýší se cestou nahoru i šestý stupeň. Dolů se hraje aiolská.`, `
 Mollová stupnice má nad tónikou malou tercii.
 - *Aiolská (přirozená)*: půltóny mezi II.–III. a V.–VI. stupněm, kroky 1 – ½ – 1 – 1 – ½ – 1 – 1. Chybí jí citlivý tón.
@@ -211,18 +211,18 @@ Zahraj bílé klávesy od d místo od c. Tóny jsou stejné, ale domov je jinde 
 
 Kromě nich existují stupnice úplně jiné:
 - *pentatonika*: jen pět tónů a žádný půltón (hraj samé černé klávesy),
-- *celotónová*: samé celé tóny, zní jako ze snu,
+- *celotónová*: samé celé tóny, bez půltónu a bez čisté kvinty,
 - *chromatická*: všech dvanáct kláves po řadě.`, `
 *Církevní (modální) stupnice* vznikají z téže řady diatonických tónů posunem základního tónu. Charakterizuje je odchylka od dur nebo moll: dórská (velká sexta v moll), frygická (malá sekunda), lydická (zvětšená kvarta v dur), mixolydická (malá septima v dur); iónská odpovídá dur, aiolská přirozené moll, lokrická má zmenšenou kvintu.
 - *Pentatonika* (anhemitonická) má pět tónů bez půltónů: c d e g a, na černých klávesách fis gis ais cis dis.
-- *Celotónová* má šest tónů po celých tónech; transpozicí vznikají jen dvě různé. Nemá kvintu ani citlivý tón.
+- *Celotónová* má šest tónů po celých tónech; transpozicí vznikají jen dvě různé. Nemá čistou kvintu ani citlivý tón.
 - *Chromatická* má všech dvanáct půltónů; zapisuje se obvykle vzestupně s křížky a sestupně s béčky, v tónině podle harmonie.`],
 });
 VY.add('akordy', {
   kvintakordy: [`
 *Akord* jsou aspoň tři různé tóny najednou. Nejjednodušší je *kvintakord*: vezmi tón, jeden vynech, vezmi další, jeden vynech, vezmi další. Třeba c–e–g.
 
-Kouzlo je v tom, jak velké jsou ty dvě tercie na sobě:
+Rozhoduje, jak velké jsou ty dvě tercie na sobě:
 - velká + malá = *durový* (veselý, pevný),
 - malá + velká = *mollový* (temnější),
 - malá + malá = *zmenšený* (napjatý),
@@ -255,7 +255,7 @@ V moll se pro harmonii vychází z harmonické stupnice: zvýšený VII. stupeň
   septakordy: [`
 Přidej na kvintakord ještě jednu tercii a máš čtyři tóny, *septakord*. Zní bohatěji a obvykle chce někam pokračovat.
 
-Nejdůležitější je *dominantní septakord* na V. stupni (v C dur g–h–d–f). Skoro slyšíš, jak se tlačí do tóniky.
+Nejdůležitější je *dominantní septakord* na V. stupni (v C dur g–h–d–f). Zřetelně směřuje do tóniky.
 
 Ještě jedna tercie navíc a je z toho *nónový akord* s pěti tóny.`, `
 *Septakord* má čtyři tóny v terciích; určuje ho druh spodního kvintakordu a druh septimy (přehled v tabulce). *Dominantní septakord* D⁷ = durový kvintakord + malá septima, na V. stupni dur i harmonické moll (v C dur g–h–d–f). Obsahuje tritón mezi tercií a septimou (h–f), jehož rozvod (h → c, f → e) zakládá spoj D⁷–T.
@@ -264,7 +264,7 @@ Septakord má tři obraty: *kvintsextakord* ⁶₅, *terckvartakord* ⁴₃ a *s
 });
 VY.add('prednes', {
   tempo: [`
-Tempo je rychlost skladby. Skladatelé ho píšou hlavně italsky: *largo* je hodně pomalu, *andante* krokem, *allegro* rychle a vesele, *presto* velmi rychle.
+Tempo je rychlost skladby. Skladatelé ho píšou hlavně italsky: *largo* je velmi pomalu, *andante* krokem, *allegro* rychle a vesele, *presto* velmi rychle.
 
 Slovo ale neříká jen rychlost, i náladu. Kdo chce přesnost, přidá číslo: ♩ = 96 znamená 96 dob za minutu.`, `
 *Tempo* se udává italským názvoslovím, přesněji *metronomickým údajem* (♩ = 96 je 96 čtvrťových dob za minutu). Slovní označení nese i charakter: allegro znamená původně „vesele“. Metronomické rozsahy jednotlivých temp se v literatuře rozcházejí, uvedené hodnoty jsou jen orientační. Kromě základních temp se rozlišují postupné změny (accelerando, ritardando), návraty (a tempo, tempo primo) a uvolnění (rubato); přehled je ve slovníčku.`],
@@ -314,12 +314,12 @@ Základní formy (písňové, rondo, variace, sonátová, polyfonní) shrnuje ta
 
 Z vět vznikají *cykly*: *suita* (sled tanců – allemande, courante, sarabande, gigue a další) a *sonátový cyklus* (sonáta, smyčcový kvartet, symfonie, koncert pro sólový nástroj a orchestr), zpravidla třívětý až čtyřvětý s první větou v sonátové formě. Podrobně je rozebírá díl III.`],
   nastroje: [`
-V orchestru jsou čtyři party: *smyčce*, *dřeva*, *žestě* a *bicí*. K nim občas harfa, klavír nebo celesta. V partituře jsou dřeva nahoře a smyčce dole.
+V orchestru jsou čtyři skupiny: *smyčce*, *dřeva*, *žestě* a *bicí*. K nim občas harfa, klavír nebo celesta. V partituře jsou dřeva nahoře a smyčce dole.
 
 Některé nástroje hrají něco jiného, než mají napsáno. Trubka *in B* přečte c a zazní b. Dělá se to proto, aby hráč mohl na různě velkých nástrojích používat stejné hmaty.`, `
 Symfonický orchestr se dělí na smyčcové, dřevěné dechové, žesťové a bicí nástroje, přistupují harfa, klavír, celesta. V partituře shora: dřeva, žestě, bicí, (harfa), smyčce.
 
-*Transponující nástroje* znějí jinak, než jsou notovány; údaj *in B* znamená, že zapsané c zní jako b. Důvodem je jednotný prstoklad u rodiny nástrojů různé velikosti, u žesťů historicky i ladění přirozené řady. Nástroje in B znějí o velkou sekundu níž, in F (lesní roh, anglický roh) o kvintu níž, in Es se liší podle nástroje. Podrobně díl VIII.`],
+*Transponující nástroje* znějí jinak, než jsou notovány; údaj *in B* znamená, že zapsané c zní jako b. Důvodem je jednotný prstoklad u rodiny nástrojů různé velikosti, u žesťů historicky i ladění přirozené řady. Nástroje in B znějí o velkou sekundu níž (basklarinet a tenorsaxofon zapsané v houslovém klíči o velkou nonu), in F (lesní roh, anglický roh) o kvintu níž, in Es se liší podle nástroje. Podrobně díl VIII.`],
   hlasy: [`
 Ženské hlasy jsou od nejvyššího *soprán*, *mezzosoprán* a *alt*, mužské *tenor*, *baryton* a *bas*. Děti zpívají zhruba tam, kde soprán a alt.
 

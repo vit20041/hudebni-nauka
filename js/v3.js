@@ -5,7 +5,7 @@ VY.add('f-stavba', {
 *Motiv* je nejkratší kousek hudby, který si zapamatuješ. Vzpomeň na začátek Beethovenovy Páté: čtyři tóny a hned víš, co to je.
 
 Skladatel ho málokdy jen opakuje. Posune ho výš, otočí, roztáhne, zkrátí nebo z něj vezme jen rytmus. Z jednoho nápadu tak vyroste celá skladba. Zkus si to v ukázce.`, `
-*Motiv* je nejmenší výrazná hudební myšlenka v rozsahu přibližně jedné doby až dvou taktů s charakteristickým rytmem a melodickým obrysem. Základem stavby není jeho opakování, ale *motivická práce*: opakování, sekvence, inverze, račí postup, augmentace, diminuce, odštěpení a obměna rytmu nebo intervalů. Přehled je v tabulce. Motivická práce spojuje věty i kontrastní témata a od klasicismu je hlavním prostředkem provedení.`],
+*Motiv* je nejmenší výrazná hudební myšlenka obvykle v rozsahu jednoho až dvou taktů, někdy jen několika dob, s charakteristickým rytmem a melodickým obrysem. Základem stavby není jeho opakování, ale *motivická práce*: opakování, sekvence, inverze, račí postup, augmentace, diminuce, odštěpení a obměna rytmu nebo intervalů. Přehled je v tabulce. Motivická práce spojuje věty i kontrastní témata a od klasicismu je hlavním prostředkem provedení.`],
   perioda: [`
 Motivy se skládají do *frází* a fráze do *vět*, zpravidla po dvou a čtyřech taktech. Dvě věty vedle sebe jsou jako rozhovor: první se *zeptá* a zastaví se napůl cesty, druhá *odpoví* a skončí doma. Dohromady je to *perioda*, obvykle osm taktů.
 
@@ -27,37 +27,37 @@ Kontrast středního dílu zajišťuje tónina (dominantová, paralelní), rytmu
 });
 VY.add('f-velka', {
   velka: [`
-*Velká písňová forma* je stavebnice ze stavebnic: A – B – A, ale každé písmeno je samo o sobě malou písničkou.
+*Velká písňová forma* má tři velké díly: A – B – A, ale každé písmeno je samo o sobě malou písňovou formou.
 
-Nejznámější je *menuet*: třídobý tanec, pak klidnější *trio* a zase menuet. Trio se jmenuje podle toho, že ho původně hráli jen tři hráči. Beethoven pak menuet vyměnil za *scherzo*, stejně stavěné, ale rychlé a divočejší.`, `
+Nejznámější je *menuet*: třídobý tanec, pak klidnější *trio* a zase menuet. Trio se jmenuje podle toho, že ho původně hráli jen tři hráči. Beethoven pak menuet vyměnil za *scherzo*, stejně stavěné, ale rychlé a s prudkými akcenty.`, `
 *Velká písňová forma* má schéma A – B – A, přičemž každý díl je sám malou písňovou formou (A = a – b – a, B = c – d – c). Díl B kontrastuje tóninou, charakterem i obsazením.
 
 *Menuet* je klasický třídobý tanec mírného tempa v podobě Menuet – Trio – Menuet da capo; při da capo se hraje bez repetic. *Trio* má jméno od původního obsazení třemi nástroji. *Scherzo* (žert) nahradilo menuet v symfoniích a sonátách od Beethovena: stejné schéma, rychlé tempo, prudké akcenty, humorný nebo dramatický výraz. V 19. století se vyskytuje i jako samostatná skladba.`],
 });
 VY.add('f-variace', {
   druhy: [`
-*Variace* jsou převleky. Nejdřív zazní téma a pak přichází znovu a znovu, pokaždé jinak oblečené: ozdobené, rychlejší, v moll, s jiným doprovodem. Zábava je v tom, že ho pod převlekem pořád poznáváš.
+*Variace* jsou proměny jednoho tématu. Nejdřív zazní téma a pak se opakuje, pokaždé jinak zpracované: ozdobené, rychlejší, v moll, s jiným doprovodem. Téma přitom zůstává rozpoznatelné.
 
-Jiný druh stojí na *basu*, který se stále opakuje, zatímco nahoře se děje něco nového.`, `
+Jiný druh stojí na *basu*, který se stále opakuje, zatímco horní hlasy se mění.`, `
 *Variační forma* obměňuje téma při zachování některých jeho složek. Podle toho, co zůstává, se rozlišují variace ornamentální (figurační), charakterové a ostinátní (passacaglia, chaconne) a další, viz tabulka.
 
 Typické proměny: tónorod (dur → moll, *minore*), rytmus (tečkovaný, triolový), figurace doprovodu, melodické zdobení průchodnými a střídavými tóny, přesun melodie do jiného hlasu, nová harmonie pod touž melodií. Cyklus graduje diminucí hodnot, pomalou variací před koncem a rozšířeným závěrem.`],
 });
 VY.add('f-rondo', {
   druhy: [`
-*Rondo* je jako písnička s refrénem: hlavní myšlenka A se pořád vrací a mezi ní jsou odbočky. *A B A C A*. Díky návratům se v něm nikdo neztratí, a proto se hodí na veselý konec skladby.`, `
+*Rondo* je jako písnička s refrénem: hlavní myšlenka A se pořád vrací a mezi jejími návraty jsou epizody. *A B A C A*. Díky návratům je přehledné, a proto se hodí na živý závěr cyklu.`, `
 *Rondo* střídá hlavní téma (ritornel) s epizodami. Druhy podle počtu epizod a jejich vztahu k sonátové formě uvádí tabulka: malé rondo, velké rondo, *sonátové rondo* s provedením na místě střední epizody a návratem první epizody v hlavní tónině. Předchůdcem je francouzské *rondeau* s kuplety. Je častou formou posledních vět sonát, koncertů a symfonií pro živé tempo a návraty známého tématu.`],
 });
 VY.add('f-sonata', {
   stavba: [`
-*Sonátová forma* je skoro divadlo:
-- *expozice*: představí se dvě postavy, první a druhé téma, každé v jiné tónině,
-- *provedení*: zaplete se to, témata se trhají, mění a bloudí po tóninách,
-- *repríza*: obě se vrátí, tentokrát *ve stejné tónině*, spor je vyřešený.
-
-Někdy je před tím pomalý úvod a po tom dohra, *kóda*. Zmenšené verzi se říká *sonatina*; hraje ji každý, kdo začíná na klavír.`, `
 *Sonátová forma* má tři části:
-- *expozice*: hlavní téma v hlavní tónině, mezivěta (spojka) s modulací, vedlejší téma v jiné tónině (v dur obvykle dominantová, v moll paralelní dur) a závěrečné téma,
+- *expozice*: představí se první a druhé téma, každé v jiné tónině,
+- *provedení*: témata se dělí, mění a procházejí různými tóninami,
+- *repríza*: obě se vrátí, tentokrát *ve stejné tónině*, napětí mezi tóninami se vyrovná.
+
+Někdy je před tím pomalý úvod a po tom dohra, *kóda*. Zmenšené verzi se říká *sonatina*; často se hraje při výuce klavíru.`, `
+*Sonátová forma* má tři části:
+- *expozice*: hlavní téma v hlavní tónině, spojka (převedení, mezivěta) s modulací, vedlejší téma v jiné tónině (v dur obvykle dominantová, v moll paralelní dur) a závěrečné téma,
 - *provedení*: motivické zpracování, modulace, směřuje k dominantě,
 - *repríza*: návrat témat, vedlejší nyní v hlavní tónině.
 
@@ -68,9 +68,9 @@ VY.add('f-polyfonie', {
 *Imitace* znamená, že jeden hlas zopakuje, co před chvílí zahrál druhý. Když to opakuje celou dobu a přesně, je to *kánon*, jako když se u táboráku zpívá dokola „Bratře Kubo“ a každá skupina začne o kousek později.`, `
 *Imitace* je napodobení motivu nebo tématu v jiném hlase, přesné nebo volné, od téhož nebo jiného tónu. *Kánon* je nejpřísnější imitace: druhý hlas (risposta) opakuje celý první hlas (propostu) v časovém odstupu. Podle intervalu se rozlišuje kánon v unisonu, oktávě, kvintě a tak dál, podle zpracování v inverzi, račí, augmentaci a diminuci. Kruhový kánon se může opakovat bez konce.`],
   fuga: [`
-*Fuga* má jediné téma, ale hlasů několik. Začne jeden úplně sám. Pak se přidá druhý se stejným tématem o kus výš nebo níž, potom třetí a první zatím povídá něco jiného. Pak si témata hlasy předávají a na konci se často předbíhají, jeden ještě nedomluvil a druhý už začíná.
+*Fuga* má jediné téma, ale hlasů několik. Začne jediný hlas. Pak se přidá druhý se stejným tématem o kus výš nebo níž, potom třetí a první zatím pokračuje protivětou. Pak si témata hlasy předávají a na konci se nástupy často překrývají: jeden ještě neskončil a druhý už začíná.
 
-*Invence* je menší sestra: krátký nápad ve dvou hlasech.`, `
+*Invence* je menší skladba: krátký motiv ve dvou hlasech.`, `
 *Invence* (J. S. Bach, 15 dvouhlasých) je imitační skladba zpracovávající krátký motiv v obou hlasech.
 
 *Fuga* je vrcholná polyfonní forma s jedním hlavním tématem:
@@ -85,7 +85,7 @@ VY.add('f-cykly', {
 *Suita* je sada tanců v jedné tónině. Základ tvoří čtyři a liší se hlavně tempem: *allemande* klidná, *courante* běžící, *sarabanda* pomalá a vznešená, *gigue* rychlá a skočná. Mezi poslední dva se vkládají další, třeba menuet nebo gavota.`, `
 *Barokní suita* je sled stylizovaných tanců v téže tónině, většinou v reprízové dvoudílné formě. Jádro: *allemande* (mírná, 4/4), *courante* (rychlejší, třídobá), *sarabanda* (pomalá, třídobá), *gigue* (rychlá). Mezi sarabandu a gigue se vkládají tzv. galanterie: menuet, gavota, bourrée. Suitu může uvádět preludium. Podobné cykly nesou názvy partita nebo ouvertura; v 19. a 20. století je suita také výběr z baletu nebo scénické hudby.`],
   sonata: [`
-Symfonie, sonáta, koncert i kvartet mají podobný plán, asi jako film:
+Symfonie, sonáta, koncert i kvartet mají podobný plán:
 - 1. věta *rychlá* a závažná,
 - 2. *pomalá*, zpěvná,
 - 3. *tanec* (menuet nebo scherzo),
@@ -99,9 +99,9 @@ VY.add('f-vokalni', {
 Hlavní otázka u písně zní: má každá sloka *stejnou* hudbu, nebo *jinou*? Lidové písničky mají stejnou (*strofická* píseň). Když se hudba mění podle děje, je píseň *prokomponovaná*. A mezi tím je cesta, kdy se melodie vrací, ale trochu obměněná.`, `
 *Píseň* se třídí podle vztahu hudby a textových strof: *strofická* (táž hudba pro všechny sloky), *variovaná strofická* (obměny melodie, doprovodu, tónorodu) a *prokomponovaná* (hudba sleduje děj); viz tabulka. V umělé písni (Lied) je klavír rovnocenným nositelem výrazu. Písně se sdružují do *cyklů* s jednotným námětem nebo básníkem.`],
   velke: [`
-Když se sejde sólový zpěv, sbor a orchestr, vznikají velká díla. *Opera* se hraje na jevišti v kostýmech, *oratorium* jen stojí a zpívá a bývá o biblických příbězích, *kantáta* je kratší. *Mše* a *rekviem* patří k bohoslužbě.
+Když se sejde sólový zpěv, sbor a orchestr, vznikají velká díla. *Opera* se hraje na jevišti v kostýmech, *oratorium* se provádí bez jeviště a kostýmů a bývá na biblický námět, *kantáta* je kratší. *Mše* a *rekviem* patří k bohoslužbě.
 
-V nich se střídá *recitativ* (zpívané mluvení, posouvá děj) a *árie* (zastaví se a zazpívá, co cítí).`, `
+V nich se střídá *recitativ* (zpívané mluvení, posouvá děj) a *árie* (děj se zastaví a postava vyjádří, co cítí).`, `
 Větší vokální a vokálně-instrumentální formy (opera, oratorium, kantáta, mše, rekviem, pašije, melodram a další) charakterizuje tabulka. Stavebními prvky jsou *recitativ* (secco s continuem, accompagnato s orchestrem), *árie* (často da capo: A – B – A), ansámbly, sbory a orchestrální čísla. Rozhodujícími hledisky jsou scéničnost, duchovní nebo světský námět a rozsah. Opera 19. století směřuje od uzavřených čísel k průběžné stavbě.`],
 });
 VY.add('f-moderni', {
@@ -109,6 +109,6 @@ VY.add('f-moderni', {
 Romantici chtěli hudbou vyprávět. Vymysleli *symfonickou báseň*, která bez jediného slova líčí třeba řeku od pramene k moři, a spoustu krátkých *klavírních kousků*, kde každý zachytí jednu náladu. Staré formy se přitom uvolnily: místo pravidel rozhoduje příběh nebo pocit.`, `
 Romantismus uvolňuje klasické formy a zavádí *programní* hudbu (symfonická báseň, programní symfonie, koncertní předehra) a *lyrické miniatury* (nokturno, impromptu, preludium, píseň beze slov), viz tabulka. Cyklus sjednocují *příznačné motivy* a fixní idea, formu určuje proměna tématu (Liszt) a průběžná stavba. Hranice mezi díly se stírají, tóninové plány se rozšiřují o terciovou příbuznost.`],
   '20': [`
-Ve 20. století skladatelé hledali nové způsoby, jak hudbu držet pohromadě. Někdo zařídil, aby zaznělo všech *dvanáct tónů* dřív, než se některý zopakuje, jiný *opakoval* krátké vzorky pořád dokola, další nechal něco na *náhodě*, skládal z *hluků* nebo z nahrávek. A jiní se vrátili ke starým formám v novém hávu.`, `
+Ve 20. století skladatelé hledali nové způsoby, jak hudbu držet pohromadě. Někdo zařídil, aby zaznělo všech *dvanáct tónů* dřív, než se některý zopakuje, jiný *opakoval* krátké vzorky pořád dokola, další nechal něco na *náhodě*, skládal z *hluků* nebo z nahrávek. A jiní se vrátili ke starým formám s novým jazykem.`, `
 Hudba 20. století nahrazuje tonální plán jinými organizačními principy: dodekafonie a serialismus, neoklasicismus, aleatorika, témbrová a elektronická hudba, minimalismus a další, viz tabulka. Formu může nést řada, barva, hustota, proces nebo otevřená volba interpreta. *Dodekafonie* (Schönberg) pracuje s řadou dvanácti tónů ve čtyřech podobách: základní, račí, inverze a račí inverze, každá ve dvanácti transpozicích.`],
 });

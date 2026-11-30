@@ -90,7 +90,7 @@ Chapters.push({
         h('li', { html: '<b>Velikost:</b> spočítej kmenové tóny (posuvky zatím nevnímej). <i>e–c²</i>: e f g a h c = 6 → sexta.' }),
         h('li', { html: '<b>Druh:</b> představ si durovou stupnici od spodního tónu. Všechny její tóny tvoří se základním tónem <b>velké nebo čisté</b> intervaly. Je-li horní tón ve stupnici, je interval velký nebo čistý.' }),
         h('li', { html: '<b>Posuvky:</b> horní tón o půltón níž než ve stupnici → velký se změní na malý, čistý na zmenšený. O půltón výš → zvětšený. E dur má cis², takže e¹–c² je <b>malá sexta</b>.' })),
-      Box('pozor', '<p>Při stavbě intervalu nejdřív urči <b>kmenový tón</b> podle velikosti a teprve potom posuvku podle druhu. Malá tercie od d je <b>f</b>, ne eis, i když zní stejně. Eis–d by byla zmenšená sexta.</p>'),
+      Box('pozor', '<p>Při stavbě intervalu nejdřív urči <b>kmenový tón</b> podle velikosti a teprve potom posuvku podle druhu. Malá tercie od d je <b>f</b>, ne eis, i když zní stejně. D–eis by byla zvětšená sekunda.</p>'),
       builder));
 
     /* --- obraty, složené, konsonance --- */

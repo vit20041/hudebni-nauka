@@ -400,7 +400,7 @@ Chapters.push({
           const g = RH.gen(o.ts, o.lv);
           const keys = new Set([RH.key(g)]); const alts = [];
           let guard = 0;
-          while (alts.length < 3 && guard++ < 60) { const m = RH.mutate(g, o.lv); const k = RH.key(m); if (!keys.has(k)) { keys.add(k); alts.push(m); } }
+          while (alts.length < 3 && guard++ < 300) { const m = guard < 40 ? RH.mutate(g, o.lv) : RH.gen(o.ts, o.lv); const k = RH.key(m); if (!keys.has(k)) { keys.add(k); alts.push(m); } }
           const opts = shuffle([g, ...alts]);
           return {
             html: 'Který rytmus zazněl?',

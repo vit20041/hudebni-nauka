@@ -7,17 +7,17 @@ Cool jazz má klidnější výraz, lehký tón bez vibrata a střední tempa. Pr
 
 Představitelé: *Lennie Tristano* a Lee *Konitz*, na západním pobřeží (West Coast) *Gerry Mulligan* (kvartet bez klavíru) a *Chet Baker*, Stan *Getz*, Dave *Brubeck* (liché takty) s Paulem *Desmondem* a *Modern Jazz Quartet* (John *Lewis*). *Třetí proud* (Gunther Schuller) spojuje jazz a vážnou hudbu.`],
   o1: [`
-Na východním pobřeží chtěli naopak víc ohně: *blues, gospel, silný rytmus* a melodie, které se dají zapamatovat. Tomu se říká *hard bop*. Uslyšíš ho u *Arta Blakeyho* (Moanin') nebo *Horace Silvera*; když v kapele zazní Hammondovy varhany *Jimmyho Smithe*, je to už *soul jazz*.`, `
+Na východním pobřeží se naopak vrací výraz afroamerické hudby: *blues, gospel, silný rytmus* a melodie, které se dají zapamatovat. Tomu se říká *hard bop*. Uslyšíš ho u *Arta Blakeyho* (Moanin') nebo *Horace Silvera*; když v kapele zazní Hammondovy varhany *Jimmyho Smithe*, je to už *soul jazz*.`, `
 Hard bop vzniká na východním pobřeží. Vrací se k blues a gospelu, má silný rytmus a výrazná témata. Z něho vychází i soul jazz.
 
 Představitelé: *Art Blakey & The Jazz Messengers* (Moanin', 1958), *Horace Silver* (Song for My Father), *Clifford Brown* a Max Roach, Sonny *Rollins* (St. Thomas, Saxophone Colossus), Cannonball *Adderley*, Lee *Morgan*, Wes *Montgomery* a Jimmy *Smith* (Hammondovy varhany). S tímto proudem je spojena firma *Blue Note*.`],
   o2: [`
-Rok *1959* je v jazzu zázračný. Vyšlo nebo se natočilo pět desek, které všechno změnily:
+Rok *1959* je v jazzu mimořádný. Vyšlo nebo se natočilo pět významných desek:
 - *Davis* – klid a málo akordů (Kind of Blue),
-- *Coltrane* – akordů tolik, až se točí hlava (Giant Steps),
+- *Coltrane* – velmi rychlé střídání akordů (Giant Steps),
 - *Brubeck* – takt na pět (Take Five),
 - *Mingus* – gospel, blues a politika,
-- *Coleman* – skoro žádná pravidla, předzvěst *free jazzu*.
+- *Coleman* – bez pevných akordů, předzvěst *free jazzu*.
 
 A v Brazílii se mezitím zrodila *bossa nova*.`, `
 Rok 1959 přinesl pět zásadních nahrávek:
@@ -34,16 +34,16 @@ Za okupace byl swing víc než zábava: *tichý vzdor*. Americké písně se hr�
 Po válce přišla chvíle svobody: soubor *Rytmus* hrál bebop, Vlach hrál v divadle V + W a začátkem března 1948 se u nás ještě uvedl muzikál *Divotvorný hrnec*. Dlouho ale ta volnost nevydržela.`, `
 Za protektorátu byl swing oblíbený jako únik i tichý vzdor. Americké skladby se hrály pod změněnými názvy a taneční zábavy byly omezovány a zakazovány. Působili *Karel Vlach*, *Emil Ludvík*, Ladislav *Habart*, Jaroslav *Malina*, Jan *Rychlík*, Alfons *Jindra* a Arnošt *Kavka*, *Jiří Traxler*, *Kamil Běhounek*, R. A. Dvorský, *Inka Zemánková* a *sestry Allanovy*. V terezínském ghettu hráli *Ghetto Swingers* (Fritz *Weiss*, Martin *Roman* a kytarista *Coco Schumann*).
 
-Po roce 1945 nastal krátký rozkvět: soubor *Rytmus* (podle roku Rytmus 42, 48) a s ním *bebop u nás*, orchestr *Gustava Broma* (založen 1940 v Brně), Vlachův orchestr v divadle V + W a *Divotvorný hrnec* (české uvedení muzikálu Finian's Rainbow, 6. března 1948).`],
+Po roce 1945 nastal krátký rozkvět: soubor *Rytmus* (podle roku Rytmus 42, 48) a s ním *bebop u nás*, orchestr *Gustava Broma* (založen 1940 v Brně), Vlachův orchestr v divadle V + W a ještě v březnu 1948, těsně po únoru, *Divotvorný hrnec* (české uvedení muzikálu Finian's Rainbow, 6. března 1948).`],
   o4: [`
-Po únoru 1948 byl jazz označen za americkou propagandu. Z rádia zněly *budovatelské písně* a vzorem byly armádní soubory, hlavně Alexandrovci. *R. A. Dvorský* dokonce skončil ve vězení. Jazzmani se schovali za slovo *taneční hudba* a hráli dál.
+Po únoru 1948 byl jazz označen za americkou propagandu. Z rádia zněly *budovatelské písně* a vzorem byly armádní soubory, hlavně Alexandrovci. *R. A. Dvorský* dokonce skončil ve vězení. Jazz se dál hrál pod označením *taneční hudba*.
 
 V polovině 50. let se to uvolnilo: zpívali *Cortés*, *Chladil* a *Simonová* a jazz hrálo *Studio 5* a *Karel Krautgartner*.`, `
 Po únoru 1948 se prosazuje oficiální *masová píseň* (budovatelská): Radim *Drejsl* (Rozkvetlý den), Václav *Dobiáš* a Jan *Seidel* (Kupředu levá). Vznikají soubory písní a tanců podle vzoru Alexandrovců. Jazz byl označován za americkou propagandu a přežíval pod hlavičkou estrádní a taneční hudby. *R. A. Dvorský* byl v 50. letech vězněn. Preferovala se dechovka a lidová píseň.
 
 V polovině 50. let dochází k uvolnění. *Karel Vlach* pracuje s Rudolfem *Cortésem*, dále zpívají Richard *Adam*, Jiří *Vašíček*, Vlasta *Průchová*, Milan *Chladil* a Yvetta *Simonová*; skladateli jsou Jiří *Baur*, Vlastimil *Hála* a Dalibor C. *Vačkář*. Moderní jazz představují *Karel Krautgartner*, *Studio 5*, od 1960 *Taneční orchestr Čs. rozhlasu*, Karel *Velebný* a *SHQ* (od 60. let).`],
   o5: [`
-Jak se kabaret vrátil? V *malých divadlech*. Začala *Reduta*, kde *Vyskočil* a *Suchý* předváděli text-appealy, pak přišlo *Divadlo Na zábradlí* a roku 1959 *Semafor*. Jeho jméno znamená „sedm malých forem“.`, `
+Kabaret se vrátil v *malých divadlech*. Začala *Reduta*, kde *Vyskočil* a *Suchý* předváděli text-appealy, pak přišlo *Divadlo Na zábradlí* a roku 1959 *Semafor*. Jeho jméno znamená „sedm malých forem“.`, `
 Kabaretní tradice se vrací v malých divadlech: pražská *Reduta* (1957, text-appealy Ivana *Vyskočila* a Jiřího *Suchého*), *Akord klub* s rokenrolem, *Divadlo Na zábradlí* (1958), *Semafor* (1959, Suchý a *Šlitr*) a brněnské *Večerní Brno*. Název Semafor je zkratkou „sedm malých forem“.`],
 });
 VY.add('dh-14', {
@@ -53,12 +53,12 @@ V 50. letech se vedle rokenrolu pořád hrála uhlazená hudba pro celou rodinu:
 
 *Muzikál* dosahuje na Broadwayi vrcholu: South Pacific (1949), The King and I (1951), *My Fair Lady* (1956, Lerner a Loewe), *West Side Story* (1957, *Leonard Bernstein*, texty Stephen *Sondheim*; moderní Romeo a Julie s jazzem a mambem) a The Sound of Music (1959). Z filmů vyniká muzikálový Zpívání v dešti (1952).`],
   o1: [`
-*Rhythm and blues* dalo americké hudbě pořádný rytmus: *Ray Charles*, *Fats Domino*. Na ulicích zase zpívaly partičky kluků bez nástrojů, *doo-wop*. *Country* se hrálo hlavně na jihu. Tohle všechno se vzápětí spojilo v něco nového.`, `
-*Rhythm and blues* (pojem se v žebříčcích používá od 1949): Ray *Charles*, Fats *Domino* a Ruth *Brown*. *Doo-wop* jsou vokální skupiny (The Platters, The Drifters). *Country* zastupují Hank *Williams* a Johnny *Cash*. Vliv měl i folkloristický revival.`],
+*Rhythm and blues* dalo americké hudbě výrazný rytmus: *Ray Charles*, *Fats Domino*. Na ulicích zase zpívaly vokální skupiny, často bez nástrojů, *doo-wop*. *Country* se hrálo hlavně na jihu. Z těchto proudů vzápětí vznikl rock'n'roll.`, `
+*Rhythm and blues* (pojem se v žebříčcích používá od 1949): Ray *Charles*, Fats *Domino* a Ruth *Brown*. *Doo-wop* jsou vokální skupiny (The Platters, The Drifters). *Country* zastupují Hank *Williams* a Johnny *Cash*. Začíná také folkové oživení (folk revival): The Weavers, The Kingston Trio.`],
   o2: [`
 *Rock'n'roll* je rhythm and blues + country. Dvanáctitaktové blues, elektrická kytara, saxofon a *silný důraz na druhou a čtvrtou dobu*. Svět se o něm dozvěděl z písně *Rock Around the Clock* a z filmu, v němž zazněla. Největší hvězdou byl *Elvis Presley*, na kytaru vynikl *Chuck Berry*, u klavíru *Little Richard* a *Jerry Lee Lewis*.
 
-Na konci desetiletí to pohaslo: Elvis odešel na vojnu a Buddy Holly zahynul.`, `
+Na konci desetiletí první vlna skončila: Elvis odešel na vojnu a Buddy Holly zahynul.`, `
 Rock'n'roll spojuje *rhythm and blues* a *country* (rockabilly). Vychází z 12taktového blues, má výrazný backbeat, elektrickou kytaru a saxofon. Termín šířil diskžokej *Alan Freed*. Mezníkem je *Rock Around the Clock* *Billa Haleyho* (1954), který proslavil film Džungle před tabulí (1955).
 
 - *Chuck Berry* (Johnny B. Goode, Roll Over Beethoven), *Little Richard* (Tutti Frutti), *Bo Diddley* a *Fats Domino*.
@@ -67,88 +67,88 @@ Rock'n'roll spojuje *rhythm and blues* a *country* (rockabilly). Vychází z 12t
 
 Na konci dekády rock'n'roll slábne: Presley byl na vojně (1958–1960), Buddy Holly zahynul (3. února 1959, „den, kdy zemřela hudba“) a propukl skandál payola.`],
   o3: [`
-K nám se rokenrol dostal hlavně přes *rádio Luxembourg* a desky. Říkalo se mu *bigbít*. *Miki Volek* byl „český Elvis“, *Olympic* nejdůležitější kapela a *Plastic People of the Universe* začátek undergroundu, tedy hudby, která nechtěla s oficiálním světem nic mít.`, `
+K nám se rokenrol dostal hlavně přes *rádio Luxembourg* a desky. Říkalo se mu *bigbít*. *Miki Volek* byl „český Elvis“, *Olympic* nejdůležitější kapela a *Plastic People of the Universe* začátek undergroundu, tedy hudby mimo oficiální kulturu.`, `
 Západní hudba k nám proniká přes rádio Luxembourg a desky. Mezi prvními jsou *Pavel Sedláček*, *Miki Volek* (český Elvis) a Komety.
 
 Skupiny: *Olympic* (založen 1962; Želva 1967, album Želva 1968; Petr *Janda*), *Sputnici*, *Mefisto*, *Matadors*, *Flamengo*, *The Rebels*, *Blue Effect* (1968, Radim *Hladík*; později M. Efekt) a *George and Beatovens* (Petr *Novák*). *Primitives Group* a *Plastic People of the Universe* (1968) jsou počátek undergroundu. Na Slovensku hráli *The Beatmen* a *Prúdy* (Pavol *Hammel*, Marián *Varga*; album Zvoňte, zvonky).`],
   o4: [`
-Muzika potřebuje místo, kde se hraje. Od poloviny 60. let vznikaly u nás *festivaly*: bigbítový v Lucerně, jazzový v Praze, popový v *Bratislavě* a *Porta* pro trampy, folk a country.`, `
+Od poloviny 60. let vznikaly u nás *festivaly*: bigbítový v Lucerně, jazzový v Praze, popový v *Bratislavě* a *Porta* pro trampy, folk a country.`, `
 - *Československý beatový festival* se konal v Lucerně v prosinci 1967 a 1968, třetí roku 1971.
 - *Bratislavská lyra* (od 1966) byla soutěž populárních písní; konala se i *Děčínská kotva*. *Porta* (od 1967) patřila trampu, folku a country.
 - *Mezinárodní jazzový festival* se v Praze pořádá od roku 1964.`],
   o5: [`
-*Semafor* bylo divadlo, kde písničky *Suchého a Šlitra* zpívaly pozdější hvězdy: *Matuška*, *Gott*, *Pilarová*, *Hegerová*. Konkurovalo mu *Rokoko*, odkud jsou *Golden Kids*: Kubišová, Vondráčková a Neckář.`, `
+*Semafor* bylo divadlo, kde písničky *Suchého a Šlitra* zpívaly pozdější hvězdy: *Matuška*, *Gott*, *Pilarová*, *Hegerová*. Další scénou bylo *Rokoko*, kde zpívali Kubišová, Vondráčková a Neckář, později trio *Golden Kids*.`, `
 *Semafor* tvořili *Jiří Suchý a Jiří Šlitr* (Člověk z půdy 1959, Taková ztráta krve, Jonáš a tingl-tangl 1962; Kytice podle Erbena 1972 s hudbou Ferdinanda Havlíka). Zpívali v něm Waldemar *Matuška*, Karel *Gott*, Eva *Pilarová*, Hana *Hegerová* (šanson), Ljuba *Hermanová*, Miluše *Voborníková* a Naďa *Urbánková*.
 
-Dalšími scénami jsou *Rokoko* (Darek *Vostřel*; Golden Kids, tedy Marta *Kubišová*, Helena *Vondráčková* a Václav *Neckář*), *Apollo* (Štaidl, Gott), *Večerní Brno* a *Ypsilonka* (Liberec).`],
+Dalšími scénami jsou *Rokoko* (Darek *Vostřel*; Marta *Kubišová*, Helena *Vondráčková* a Václav *Neckář*, později trio Golden Kids), *Apollo* (Štaidl, Gott), *Večerní Brno* a *Ypsilonka* (Liberec).`],
   o6: [`
 Roku 1964 se zpívalo i ve filmu: *Starci na chmelu* o lásce na brigádě bývají označováni za náš první filmový muzikál a *Limonádový Joe* je parodie na western. Na divadle se hrály i světové muzikály, třeba *Hello, Dolly!*`, `
 *Starci na chmelu* (1964; hudba Jiří *Malásek*, Jiří *Bažant* a Vlastimil *Hála*, režie Ladislav Rychman) bývají označováni za první český filmový muzikál. Následují *Kdyby tisíc klarinetů* (1964, v kinech 1965; Ján Roháč a Vladimír Svitáček), *Limonádový Joe* (1964; hudba Jan *Rychlík* a Vlastimil *Hála*) a *Dáma na kolejích* (1966). Na divadle vznikaly hudební hry Semaforu a uváděly se světové muzikály (*Hello, Dolly!*).`],
 });
 VY.add('dh-16', {
   o0: [`
-Americká 60. léta začala tancem (*twist*) a sluníčkem (*The Beach Boys*). Pak se prosadil *soul*: gospelový hlas, světské texty a silný rytmus. Detroitský *Motown* měl uhlazený zvuk, Stax z Memphisu drsnější. *Aretha Franklin* zpívala naplno a z gospelu.
+Americká 60. léta začala tancem (*twist*) a surfovou hudbou (*The Beach Boys*). Pak se prosadil *soul*: gospelový hlas, světské texty a silný rytmus. Detroitský *Motown* měl uhlazený zvuk, Stax z Memphisu drsnější. *Aretha Franklin* zpívala naplno a z gospelu.
 
-A s kytarou přes rameno zpívali *Bob Dylan* a *Joan Baez* proti válce a nespravedlnosti. Když Dylan v Newportu zapojil kytaru do zásuvky, byl to poprask.`, `
+S kytarou zpívali *Bob Dylan* a *Joan Baez* proti válce a nespravedlnosti. Když Dylan roku 1965 v Newportu zahrál na elektrickou kytaru, část publika protestovala.`, `
 - *Taneční vlny*: twist (Chubby *Checker*) a surf (*The Beach Boys*, album Pet Sounds 1966).
 - *Soul*: James *Brown*, Otis *Redding*, *Aretha Franklin* a Sam *Cooke*. *Motown* (Detroit, Berry *Gordy*) vydával The Supremes, Marvina *Gaye*, Stevieho *Wondera* a The Temptations, *Stax* sídlil v Memphisu.
-- *Folk a protestsong*: Pete *Seeger*, Joan *Baez* a *Bob Dylan* (Blowin' in the Wind, The Times They Are a-Changin'; 1965 elektrický nástroj v Newportu, Like a Rolling Stone), Simon & Garfunkel. *Folkrock* přinesli The Byrds.`],
+- *Folk a protestsong*: Pete *Seeger*, Joan *Baez* a *Bob Dylan* (Blowin' in the Wind, The Times They Are a-Changin'; 1965 vystoupení s elektrickou kytarou v Newportu, Like a Rolling Stone), Simon & Garfunkel. *Folkrock* přinesli The Byrds.`],
   o1: [`
-V San Franciscu byli *hippies*, drogy a světelné show, v New Yorku temná *The Velvet Underground*. Kytarista *Jimi Hendrix* ukázal, co všechno se dá z elektrické kytary dostat. Vyvrcholilo to na festivalu *Woodstock* v létě 1969. V prosinci ale přišla tragédie v *Altamontu* a mnozí to vnímali jako konec snu.`, `
+V San Franciscu byli *hippies*, drogy a světelné show, v New Yorku temná *The Velvet Underground*. Kytarista *Jimi Hendrix* rozšířil zvukové možnosti elektrické kytary. Vyvrcholilo to na festivalu *Woodstock* v létě 1969. V prosinci ale přišla tragédie v *Altamontu* a mnozí to vnímali jako konec snu.`, `
 *San Francisco* je střediskem hippies, LSD a světelných show: *Jefferson Airplane*, *Grateful Dead* a *Janis Joplin*. K scéně patří *The Doors* (Los Angeles), *The Velvet Underground* (New York, Andy Warhol, 1967), Frank *Zappa* a The Mothers of Invention a *Jimi Hendrix* (Are You Experienced, 1967). Festivaly: *Monterey* (1967), *Woodstock* (srpen 1969); v prosinci 1969 se odehrála tragédie v *Altamontu*.
 
 Muzikál: *Hair* (1967, Galt *MacDermot*), Cabaret (1966) a rocková opera Tommy (The Who, 1969). V jazzu se uplatnil free jazz a Coltraneův spirituální A Love Supreme (1965).`],
   o2: [`
-Anglie vzala americké blues a rokenrol a poslala ho zpátky v novém podání: *britská invaze*. *The Beatles* začali písničkami o lásce a za pár let skládali celé album jako jeden obraz (*Sgt. Pepper's*). Proti nim stáli drsnější *Rolling Stones*. Dále si pamatuj *The Who*, *The Kinks* a *The Animals*.`, `
+Anglie vzala americké blues a rokenrol a poslala ho zpátky v novém podání: *britská invaze*. *The Beatles* začali písničkami o lásce a za pár let skládali celé album jako jeden celek (*Sgt. Pepper's*). Proti nim stáli drsnější *Rolling Stones*. Dále si pamatuj *The Who*, *The Kinks* a *The Animals*.`, `
 Základem je skiffle (Lonnie *Donegan*), rock'n'roll a rhythm and blues. *The Beatles* (Liverpool) tvořili John *Lennon*, Paul *McCartney*, George *Harrison* a Ringo *Starr*, producentem byl George *Martin*. Prošli od beatu k experimentu: Rubber Soul (1965), Revolver (1966), *Sgt. Pepper's Lonely Hearts Club Band* (1967, koncepční album), The Beatles („Bílé album“, 1968) a Abbey Road (1969); rozpadli se roku 1970.
 
 *The Rolling Stones* (Londýn; Mick *Jagger*, Keith *Richards*, Brian *Jones*) natočili Satisfaction (1965). Dále působili *The Who* (My Generation), *The Kinks* a *The Animals*.`],
   o3: [`
-V Londýně se mladí učili blues od starých desek. Klíčový byl *John Mayall*: z jeho *Bluesbreakers* vyšel *Clapton*. A pak někdo rock zkřížil s jazzem: *jazzrock*: Soft Machine a *Colosseum*.`, `
+V Londýně se mladí učili blues od starých desek. Klíčový byl *John Mayall*: z jeho *Bluesbreakers* vyšel *Clapton*. Spojením rocku s jazzem vznikl *jazzrock*: Soft Machine a *Colosseum*.`, `
 *British blues* pěstoval Alexis *Korner* a *John Mayall* s Bluesbreakers, odtud vyšel Eric *Clapton*. Jeho skupinou byl *Cream* (Clapton, Bruce, Baker, 1966–1968). Ke scéně patří *Fleetwood Mac* a *Yardbirds* (Clapton, Beck, Page).
 
 *Jazzrock* hráli Soft Machine, *Colosseum* a v USA Chicago a Blood, Sweat & Tears. Z jazzové strany k němu přišel Miles Davis (In a Silent Way, 1969).`],
   o4: [`
-Na konci 60. let se rock rozpínal dvěma směry. Jedni ho *zesložiťovali* (*Pink Floyd*, *King Crimson*, *Moody Blues*). Druzí ho *zesilovali*: *Led Zeppelin*, *Deep Purple* a *Black Sabbath* položili základ hard rocku. Novou hudbu šířilo pirátské *Radio Caroline*.`, `
+Na konci 60. let se rock vyvíjel dvěma směry. Jedni ho *zesložiťovali* (*Pink Floyd*, *King Crimson*, *Moody Blues*). Druzí ho *zesilovali*: *Led Zeppelin*, *Deep Purple* a *Black Sabbath* položili základ hard rocku. Novou hudbu šířilo pirátské *Radio Caroline*.`, `
 K undergroundu a progresivnímu rocku patří *Pink Floyd* (Syd *Barrett*; The Piper at the Gates of Dawn, 1967), *The Moody Blues* (Days of Future Passed, 1967), *King Crimson* (In the Court of the Crimson King, 1969) a *Procol Harum* (A Whiter Shade of Pale, 1967). Koncem dekády se rodí *hard rock*: Led Zeppelin (1969), Deep Purple a *Black Sabbath* (1970).
 
 Scénu podporoval klub UFO a pirátské rádio Radio Caroline. Z muzikálů je to Oliver! (Lionel *Bart*, 1960) a pozdější Jesus Christ Superstar.`],
 });
 VY.add('dh-18', {
   o0: [`
-V 70. letech se rock rozrostl do všech stran. *Hard rock a heavy metal* jsou tvrdé, *art rock* složitý: dlouhé skladby, syntezátory a příběh přes celou desku. *Glam rock* je divadlo s make-upem (*Bowie*, *Queen*). A v Německu si *Kraftwerk* pohrávali se stroji.`, `
+V 70. letech se rock rozrostl do všech stran. *Hard rock a heavy metal* jsou tvrdé, *art rock* složitý: dlouhé skladby, syntezátory a příběh přes celou desku. *Glam rock* zdůrazňuje kostýmy a líčení (*Bowie*, *Queen*). V Německu skupina *Kraftwerk* tvořila elektronickou hudbu.`, `
 - *Hard rock a heavy metal*: Led Zeppelin (Stairway to Heaven), *Deep Purple* (Smoke on the Water), *Black Sabbath*, AC/DC a Aerosmith.
 - *Art rock* (progresivní rock): dlouhé skladby, klasické formy, syntezátory a koncepce. *Yes*, *Genesis* (The Lamb Lies Down on Broadway), *Emerson, Lake & Palmer* (Obrázky z výstavy), *Jethro Tull* a *Pink Floyd* (The Dark Side of the Moon 1973, Wish You Were Here, The Wall 1979).
 - *Glam rock*: *David Bowie* (Ziggy Stardust, 1972), T. Rex a *Queen* (Bohemian Rhapsody, 1975).
 - *Krautrock a elektronika*: Kraftwerk, Tangerine Dream, Jean-Michel *Jarre* (Oxygène, 1976) a Mike *Oldfield* (Tubular Bells, 1973).`],
   o1: [`
-Jemnější strana sedmdesátých let: *ABBA* vyhrála Eurovizi s *Waterloo*, vedle ní vynikl *Elton John* a *písničkáři* jako Joni Mitchell nebo Neil Young zpívali o sobě. *Eagles* spojili country s rockem a *Hotel California* zná snad každá kapela.`, `
+Jemnější strana sedmdesátých let: *ABBA* vyhrála Eurovizi s *Waterloo*, vedle ní vynikl *Elton John* a *písničkáři* jako Joni Mitchell nebo Neil Young zpívali o sobě. *Eagles* spojili country s rockem a *Hotel California* patří k nejznámějším skladbám.`, `
 Pop zastupují Elton *John*, *ABBA* (Waterloo, Eurovize 1974) a *The Carpenters*. Písničkáři jsou Carole *King*, James *Taylor*, Joni *Mitchell* a Neil *Young*. Country rock a rock představují Eagles (Hotel California, 1976), Fleetwood Mac (Rumours, 1977) a Bruce *Springsteen* (Born to Run, 1975).`],
   o2: [`
-Dvě hudby k tanci. *Reggae* z Jamajky je pomalé, důležitý je *bas* a doprovod hraje *mezi dobami*; králem je *Bob Marley*. *Disco* má kopák na *každou* čtvrťovou dobu a smyčce nahoře; *Bee Gees* a film *Horečka sobotní noci* ho rozšířili po celém světě.`, `
+Dvě hudby k tanci. *Reggae* z Jamajky je pomalé, důležitý je *bas* a doprovod hraje *mezi dobami*; králem je *Bob Marley*. *Disco* má kopák na *každou* čtvrťovou dobu a smyčcové melodie; *Bee Gees* a film *Horečka sobotní noci* ho rozšířili po celém světě.`, `
 *Reggae* pochází z Jamajky, vychází ze ska a rocksteady. Má offbeat a důraz na basovou linku a souvisí s rastafariánstvím. Představitelem je *Bob Marley and the Wailers* (Catch a Fire 1973, No Woman No Cry).
 
 *Philadelphia soul* a *Barry White* vedou k *discu*: rovné čtvrťové kopáky (four-on-the-floor), smyčce, taneční kluby. Patří k němu Donna *Summer* (I Feel Love, 1977, produkce Giorgio *Moroder*), *Bee Gees* a film *Horečka sobotní noci* (1977), Chic a Gloria *Gaynor*.`],
   o3: [`
-Punk byl vzpoura proti všemu dlouhému a složitému: *tři akordy, dvě minuty, co nejhlasitěji* a hlavně si to udělej sám. V New Yorku začali *Ramones*, v Londýně *Sex Pistols* a *The Clash*. Z punku pak vyšla *nová vlna*: Talking Heads nebo The Police.`, `
-Punk je reakcí na přebujelost rocku: prosazuje jednoduchost a heslo DIY, udělej si sám. V *New Yorku* hráli Ramones (1976) a Patti *Smith* v klubu CBGB, v *Londýně* *Sex Pistols* (Anarchy in the U.K., 1976) a *The Clash*. Z punku vychází *nová vlna* a post-punk: Talking Heads, The Police a Joy Division.`],
+Punk byl vzpoura proti všemu dlouhému a složitému: *tři akordy, dvě minuty, co nejhlasitěji* a hlavně heslo *DIY* (do it yourself). V New Yorku začali *Ramones*, v Londýně *Sex Pistols* a *The Clash*. Z punku pak vyšla *nová vlna*: Talking Heads nebo The Police.`, `
+Punk je reakcí na přebujelost rocku: prosazuje jednoduchost a heslo DIY (do it yourself). V *New Yorku* hráli Ramones (1976) a Patti *Smith* v klubu CBGB, v *Londýně* *Sex Pistols* (Anarchy in the U.K., 1976) a *The Clash*. Z punku vychází *nová vlna* a post-punk: Talking Heads, The Police a Joy Division.`],
   o4: [`
-*Fusion* je jazz zapojený do zásuvky: jazzová hra, rocková energie. Kapely *Weather Report*, *Mahavishnu Orchestra* a *Return to Forever* měly virtuosy, že se tají dech. U zrodu stáli i Češi: basista *Vitouš* a klávesista *Hammer*.
+*Fusion* spojuje jazzovou improvizaci s elektrickými nástroji a rockovým rytmem. Kapely *Weather Report*, *Mahavishnu Orchestra* a *Return to Forever* tvořili virtuosové. U zrodu stáli i Češi: basista *Vitouš* a klávesista *Hammer*.
 
 Úplně jiná je německá firma *ECM*: jemný komorní zvuk. Keith *Jarrett* tam vydal slavný koncert z Kolína.`, `
 *Fusion* (jazzrock) rozvíjí Miles Davis (Bitches Brew) a dále *Weather Report* (Joe *Zawinul*, Wayne *Shorter*, Jaco *Pastorius*; u zrodu Miroslav *Vitouš*; Heavy Weather 1977), *Mahavishnu Orchestra* (John *McLaughlin*, Jan *Hammer*), *Return to Forever* (Chick *Corea*), Herbie *Hancock* (Head Hunters, 1973) a Billy *Cobham*.
 
 *ECM* (Mnichov, Manfred *Eicher*, 1969) pěstuje komorní zvuk: Keith *Jarrett* (The Köln Concert, 1975), Jan *Garbarek* a Pat *Metheny*.`],
   o5: [`
-Muzikál v 70. letech zrockověl. *Andrew Lloyd Webber* napsal rockovou operu *Jesus Christ Superstar* a pak *Evitu*. *Sondheim* naopak psal složité a chytré věci. *Chicago*, *A Chorus Line* a *Grease* se hrají dodnes.`, `
+Muzikál v 70. letech zrockověl. *Andrew Lloyd Webber* napsal rockovou operu *Jesus Christ Superstar* a pak *Evitu*. *Sondheim* naopak psal náročnější díla. *Chicago*, *A Chorus Line* a *Grease* se hrají dodnes.`, `
 Andrew *Lloyd Webber* napsal rockovou operu *Jesus Christ Superstar* (1971) a Evitu (1978), Stephen *Schwartz* Godspell (1971) a Stephen *Sondheim* Company, A Little Night Music a Sweeney Todd. Dále vznikají *Chicago* (1975, Kander a Ebb), A Chorus Line (1975) a Grease (1972). Ve filmu Kabaret (1972).`],
   o6: [`
 Po roce 1969 přišla *normalizace*: úřady rozhodovaly, kdo smí hrát, a zakazovaly. *Martu Kubišovou* vyřadily z veřejného života. Navrch měl pak hlavně *střední proud*: *Gott*, *Vondráčková*, *Zagorová*, *Neckář*. Skládal pro ně například *Karel Svoboda*.`, `
-Po roce 1969 přišla cenzura, přehrávky a kádrové prověrky. Zpěváci skupin ztratili možnost vystupovat a *Marta Kubišová* byla vyřazena z veřejného života.
+Po roce 1969 přišla cenzura, přehrávky a kádrové prověrky. Řada zpěváků a skupin ztratila možnost vystupovat a *Marta Kubišová* byla vyřazena z veřejného života.
 
-Scéně vládl střední proud: *Karel Gott*, *Helena Vondráčková*, *Hana Zagorová*, *Václav Neckář*, *Jiří Korn*, *Petra Janů*, Michal *David*, Lenka *Filipová* (od konce 70. let) a Jitka *Molavcová*. Skládali pro ně Karel *Svoboda* a Ladislav *Štaidl*, který vedl svůj orchestr. Hudbu šířila televize a festivaly (Děčínská kotva, Intertalent). Dál hráli Vlach, Brom a JO ČRo (Kamil *Hála*).`],
+Scéně vládl střední proud: *Karel Gott*, *Helena Vondráčková*, *Hana Zagorová*, *Václav Neckář*, *Jiří Korn*, *Petra Janů*, Lenka *Filipová* (od konce 70. let) a Jitka *Molavcová*. Skládali pro ně Karel *Svoboda* a Ladislav *Štaidl*, který vedl svůj orchestr. Hudbu šířila televize a festivaly (Děčínská kotva, Intertalent). Dál hráli Vlach, Brom a JO ČsRo (Jazzový orchestr Čs. rozhlasu, Kamil *Hála*).`],
   o7: [`
-Vedle oficiální hudby existovala spousta jiné. *Jazz a jazzrock* hrál Stivín a Jazz Q; pražské jazzové dny pořádala *Jazzová sekce*. *Rock* hrál Olympic, Flamengo, Katapult. *Folk* zpívali *Merta*, *Hutka* a sdružení Šafrán; *Kryl* odešel do exilu.
+Vedle oficiální hudby existovaly další proudy. *Jazz a jazzrock* hrál Stivín a Jazz Q; pražské jazzové dny pořádala *Jazzová sekce*. *Rock* hrál Olympic, Flamengo, Katapult. *Folk* zpívali *Merta*, *Hutka* a sdružení Šafrán; *Kryl* odešel do exilu.
 
 A pak byl *underground*: *Plastic People of the Universe*. Roku 1976 je postavili před soud, a proces byl jedním z podnětů *Charty 77*.`, `
 - *Jazz a jazzrock*: Jazz Q (Martin *Kratochvíl*), *Energit* (Luboš *Andršt*), *Blue Effect*, *Jiří Stivín* a *Impuls*; v emigraci působili *Jan Hammer*, *Miroslav Vitouš* a *George Mraz*. Pražské jazzové dny pořádala *Jazzová sekce* (od 1971).
@@ -158,12 +158,12 @@ A pak byl *underground*: *Plastic People of the Universe*. Roku 1976 je postavil
 });
 VY.add('dh-20', {
   o0: [`
-Funk je zábava pro celé tělo. Všichni myslí na *první dobu* („the One“), basa skáče přes doby, kytara seká a dechy hází krátké výkřiky. Akordů je málo, zato rytmus nikdy nepustí. Otcem je *James Brown*; *Larry Graham* a *Bootsy Collins* dali base nový zvuk, *slap*.`, `
+Funk je založený na rytmu. Opírá se o *první dobu* („the One“), basa hraje synkopy, kytara krátké akordy a dechy krátké vstupy. Akordů je málo, rytmus se stále opakuje. Otcem je *James Brown*; *Larry Graham* a *Bootsy Collins* dali base nový zvuk, *slap*.`, `
 Funk vzniká v 60. letech ze soulu. Klade důraz na *první dobu* („the One“), má synkopovanou basu, sekanou kytaru, dechové riffy a málo akordů.
 
 Představitelé: *James Brown* (Cold Sweat 1967, Sex Machine 1970), *Sly and the Family Stone*, *Parliament-Funkadelic* (George *Clinton*), Earth, Wind & Fire a Kool & the Gang. Slap basu hráli Larry *Graham* a Bootsy *Collins*. Funk ovlivnil disco, fusion a hip-hop.`],
   o1: [`
-V newyorském *Bronxu* v 70. letech DJ *Kool Herc* zjistil, že lidé nejvíc tancují na krátkou pasáž s bicími, *break*, a tak ji protahoval. K tomu někdo rapoval a někdo tancoval breakdance. Přidaly se *graffiti* a hip-hop byl hotový. První hit byl *Rapper's Delight*. Později přišli *Run-D.M.C.*, *Public Enemy*, *N.W.A* a v 90. letech *2Pac* nebo *Nas*.`, `
+V newyorském *Bronxu* v 70. letech DJ *Kool Herc* zjistil, že lidé nejvíc tancují na krátkou pasáž s bicími, *break*, a tak ji protahoval. K tomu někdo rapoval a někdo tancoval breakdance. K hip-hopu patří i *graffiti*. První hit byl *Rapper's Delight*. Později přišli *Run-D.M.C.*, *Public Enemy*, *N.W.A* a v 90. letech *2Pac* nebo *Nas*.`, `
 Hip-hop je kultura 70. let z *newyorského Bronxu* a má čtyři prvky: DJing, MCing (rap), breakdance a graffiti. DJ *Kool Herc* smyčkoval breaky; za zrod se často bere 11. srpen 1973. Dále působili Afrika *Bambaataa* (Planet Rock, 1982) a *Grandmaster Flash* (The Message, 1982).
 
 První hit byl *Rapper's Delight* (Sugarhill Gang, 1979). Následují *Run-D.M.C.* (Walk This Way s Aerosmith, 1986), Beastie Boys, *Public Enemy* a *N.W.A* (gangsta rap), v 90. letech 2Pac, The Notorious B.I.G., Wu-Tang Clan a Nas. Používá se sampling, scratching a bicí automat (Roland TR-808).`],
@@ -180,7 +180,7 @@ Metal se v 80. letech rozdělil na mnoho stylů. *Iron Maiden* a *Judas Priest* 
 - *Hard rock*: Def Leppard, *Van Halen* a AC/DC (Back in Black, 1980).
 - Vznikají také doom, death a black metal.`],
   o4: [`
-V 90. letech se nálada změnila: místo lesku osmdesátých let přišel ze Seattlu *grunge* a *Nirvana*. V Británii hráli *Oasis* a *Blur* (*britpop*), *Radiohead* natočili *OK Computer*. V klubech duněla elektronika: *house*, *techno*, *trip hop*. V popu vládly skupiny jako Spice Girls.
+V 90. letech se nálada změnila: místo lesku osmdesátých let přišel ze Seattlu *grunge* a *Nirvana*. V Británii hráli *Oasis* a *Blur* (*britpop*), *Radiohead* natočili *OK Computer*. V klubech se hrála elektronická hudba: *house*, *techno*, *trip hop*. V popu byly úspěšné skupiny jako Spice Girls.
 
 V jazzu se *Wynton Marsalis* vrátil k tradici.`, `
 - *Grunge a alternativa* (Seattle): *Nirvana* (Nevermind, 1991), Pearl Jam a Soundgarden. *Britpop*: Oasis, Blur a Pulp; *Radiohead* (OK Computer, 1997).
@@ -194,7 +194,7 @@ V jazzu se *Wynton Marsalis* vrátil k tradici.`, `
 
 *New age* je klidná meditativní hudba se syntezátory a ambientem: Brian *Eno* (ambient, Music for Airports, 1978), *Enya* (Orinoco Flow, 1988), Kitaro, Vangelis a Enigma.`],
   o6: [`
-Osmdesátá léta u nás byla přetahovaná. Přišla nová vlna a *Pražský výběr*, a roku 1983 proti ní vyšel v Tribuně článek *Nová vlna se starým obsahem*. Pak se zakazovalo. *Jazzová sekce* skončila před soudem. Zároveň ale Svaz mládeže pořádal *Rockfest* a v televizi zpívali Zagorová, David a Kotvald s Hložkem. A folk zpívali *Nohavica* a *Plíhal*.`, `
+Osmdesátá léta u nás byla sporem s úřady. Přišla nová vlna a *Pražský výběr*, a roku 1983 proti ní vyšel v Tribuně článek *Nová vlna se starým obsahem*. Následovaly zákazy. *Jazzová sekce* skončila před soudem. Zároveň ale Svaz mládeže pořádal *Rockfest* a v televizi zpívali Zagorová, David a Kotvald s Hložkem. A folk zpívali *Nohavica* a *Plíhal*.`, `
 *Nová vlna a alternativa*: *Pražský výběr* (Michael *Kocáb*, Straka v hrsti; zákaz vystupování, 1983), *Abraxas*, Jasná páka, Žlutý pes, Garáž, Psí vojáci (Filip *Topol*), *Už jsme doma*, Visací zámek a Oceán. V Tribuně vyšel 23. března 1983 článek *Nová vlna se starým obsahem* (podepsán „Jan Krýzl“) a následovaly zákazy. *Jazzová sekce* byla pronásledována a v březnu *1987* byli její představitelé odsouzeni. Oficiálně se konal *Rockfest* (od 1986, pořadatel SSM).
 
 - *Střední proud*: Michal *David*, Hana *Zagorová*, Petr *Kotvald* a Stanislav *Hložek*, Dalibor *Janda*, Iveta *Bartošová*.
@@ -202,7 +202,7 @@ Osmdesátá léta u nás byla přetahovaná. Přišla nová vlna a *Pražský v�
 - *Folk*: *Jaromír Nohavica*, Karel *Plíhal*, Pavel *Dobeš*, bratři *Nedvědové*, Slávek *Janoušek*.
 - *Jazz*: Jana *Koubková*, Emil *Viklický*, Jiří *Stivín*.`],
   o7: [`
-Po revoluci se otevřely hranice. Vznikla soukromá rádia a vydavatelství a v srpnu 1990 hráli na Strahově *Rolling Stones*. Na scéně se objevili *Lucie*, *Lucie Bílá*, *Chinaski* a *Čechomor*, který předělává lidové písně. A začala móda muzikálů: *Bídníci* a český *Dracula* od Karla Svobody.`, `
+Po revoluci se otevřely hranice. Vznikla soukromá rádia a vydavatelství a v srpnu 1990 hráli na Strahově *Rolling Stones*. Na scéně se objevili *Lucie*, *Lucie Bílá*, *Chinaski* a *Čechomor*, který předělává lidové písně. Začala obliba muzikálů: *Bídníci* a český *Dracula* od Karla Svobody.`, `
 Otevřely se hranice, vznikla soukromá rádia a vydavatelství a konaly se velké koncerty (Rolling Stones na Strahově, 18. srpna 1990).
 
 Popové a rockové hvězdy: *Lucie*, *Lucie Bílá*, Wanastowi Vjecy, Chinaski, Buty, Tři sestry, Monkey Business (od konce 90. let), *Support Lesbiens*, Čechomor (zpracování lidových písní), *Iva Bittová* (housle, hlas; alternativa a world music) a Pražský výběr (reunion). Hip-hop zastupují Peneři strýčka Homeboye a PSH, rozvíjí se taneční hudba.

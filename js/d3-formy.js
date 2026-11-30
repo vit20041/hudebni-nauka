@@ -86,7 +86,7 @@ Chapters.push({
       return Wid('Práce s motivem – vyber obměnu', h('div', { class: 'wctl' }, ...btns, PlayBtn('Přehrát', () => { FG.stop(); const e = FG.playMotif(m); FG.playMotif(res, 100, e + 0.4); }), h('button', { class: 'btn sm', onclick: () => { m = FG.motif(); res = FG.TRANS[tr].f(m); draw(); } }, 'Nový motiv')), sw, out);
     })();
     b.append(Sec('motiv', 'Motiv a jeho zpracování',
-      P_('<b>Motiv</b> je nejmenší výrazná hudební myšlenka, obvykle o rozsahu jedné až dvou dob nebo taktu. Má charakteristický rytmus a melodický obrys. Skladatelé motiv málokdy jen opakují. Častěji ho <b>zpracovávají</b>:'),
+      P_('<b>Motiv</b> je nejmenší výrazná hudební myšlenka, obvykle o rozsahu jednoho až dvou taktů, někdy jen několika dob. Má charakteristický rytmus a melodický obrys. Skladatelé motiv málokdy jen opakují. Častěji ho <b>zpracovávají</b>:'),
       Tbl(['Postup', 'Co se děje'], [
         ['opakování', 'motiv zazní znovu beze změny'], ['sekvence', 'motiv se opakuje od jiného stupně (výš nebo níž)'],
         ['inverze (zrcadlo)', 'intervaly jdou opačným směrem'], ['račí postup', 'motiv zazní pozpátku'],
@@ -101,7 +101,7 @@ Chapters.push({
       const A = { K, specs: sp, sol: H.solve(sp) }, B = { K, specs: sq, sol: H.solve(sq) };
       const w1 = h('div', { class: 'qstaff' }); w1.append(Satb.draw(A.sol, { K, specs: sp, scale: 1.1 }));
       const w2 = h('div', { class: 'qstaff' }); w2.append(Satb.draw(B.sol, { K, specs: sq, scale: 1.1 }));
-      return Wid('Harmonický plán periody (vlastní příklad, C dur)', h('h3', {}, 'Předvětí – polovičný závěr na D'), w1, h('h3', {}, 'Závětí – celý závěr na T'), w2,
+      return Wid('Harmonický plán periody (vlastní příklad, C dur)', h('h3', {}, 'Předvětí – poloviční závěr na D'), w1, h('h3', {}, 'Závětí – celý závěr na T'), w2,
         h('div', { class: 'row2' }, PlayBtn('předvětí', () => FG.play([{ sec: A, style: 'melody' }], 0.7)), PlayBtn('závětí', () => FG.play([{ sec: B, style: 'melody' }], 0.7)), PlayBtn('celá perioda', () => FG.play([{ sec: A, style: 'melody' }, { sec: B, style: 'melody' }], 0.7))));
     })();
     b.append(Sec('perioda', 'Fráze, věta, perioda',
@@ -148,8 +148,8 @@ Chapters.push({
             if (half) toks = [...toks.slice(0, -1).map(t => t === 'D7' ? 'D' : t)];
             const sec = FG.section(K, { toks });
             if (!sec) continue;
-            const ans = half ? 'polovičný závěr (na dominantě)' : 'celý závěr (na tónice)';
-            return { html: `Jak věta končí? <span class="mut">(${K.name})</span>`, play: () => FG.play([{ sec, style: 'melody' }], 0.75), choices: ['celý závěr (na tónice)', 'polovičný závěr (na dominantě)'], answer: ans, explain: `${ans}: ${sec.specs.map(s => H.label(s)).join(' – ')}` };
+            const ans = half ? 'poloviční závěr (na dominantě)' : 'celý závěr (na tónice)';
+            return { html: `Jak věta končí? <span class="mut">(${K.name})</span>`, play: () => FG.play([{ sec, style: 'melody' }], 0.75), choices: ['celý závěr (na tónice)', 'poloviční závěr (na dominantě)'], answer: ans, explain: `${ans}: ${sec.specs.map(s => H.label(s)).join(' – ')}` };
           }
         }
       }),
@@ -173,7 +173,7 @@ Chapters.push({
       ]),
       P_('Kontrast středního dílu se dosahuje jinou tóninou (dominantovou, paralelní), jiným rytmem, doprovodem nebo charakterem. Tóninový plán třídílné formy bývá T – D (nebo paralela) – T.'),
       F3.player('Vygenerované skladby v malých písňových formách', () => { const f = pick(['ab', 'aba', 'aab']); const p = FG.piece(f); return p && { ...p, text: `${FG.FORMS[f].n}, ${p.K.name}` }; }),
-      F3.listen([['Dvořák', 'Humoreska Ges dur op. 101 č. 7', 'třídílná forma s kontrastním středním dílem v moll'], ['Schumann', 'Album pro mládež op. 68 – Veselý venkovan', 'drobná písňová forma']])));
+      F3.listen([['Dvořák', 'Humoreska Ges dur op. 101 č. 7', 'třídílná forma s kontrastním středním dílem v moll'], ['Schumann', 'Album pro mládež op. 68 – Veselý rolník', 'drobná písňová forma']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(F3.formQuiz('f-forma1', 'Poznej malou písňovou formu', ['ab', 'aba', 'aab'])),
       Ex(F3.qa('f-schema1', 'Schéma a název formy', [
@@ -228,7 +228,7 @@ Chapters.push({
       ]),
       P_('Typické proměny: <b>tónorod</b> (dur → moll, tzv. minore), <b>rytmus</b> (tečkovaný, triolový), <b>figurace doprovodu</b>, <b>melodické zdobení</b> (průchodné a střídavé tóny), přesun melodie do jiného hlasu, <b>harmonie</b> (nové akordy pod stejnou melodií).'),
       F3.player('Vygenerované téma s variacemi', () => { const p = FG.piece('vari'); return p && { ...p, text: `Téma (${p.K.name}), variace: figurace doprovodu, změna tónorodu, melodické zdobení.` }; }),
-      F3.listen([['Mozart', 'Sonáta A dur KV 331, 1. věta', 'téma s šesti variacemi'], ['Haydn', 'Symfonie č. 94 G dur „S úderem kotle“, 2. věta', 'figurační variace'], ['Pachelbel', 'Kánon D dur', 'variace nad ostinátním basem'], ['Bach', 'Partita d moll BWV 1004 – Chaconne', 'ostinátní variace'], ['Brahms', 'Variace na Haydnovo téma op. 56', 'charakterové variace']])));
+      F3.listen([['Mozart', 'Sonáta A dur KV 331, 1. věta', 'téma s šesti variacemi'], ['Haydn', 'Symfonie č. 94 G dur „S úderem kotlů“, 2. věta', 'figurační variace'], ['Pachelbel', 'Kánon D dur', 'variace nad ostinátním basem'], ['Bach', 'Partita d moll BWV 1004 – Chaconne', 'ostinátní variace'], ['Brahms', 'Variace na Haydnovo téma op. 56', 'charakterové variace']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
         id: 'f-var', title: 'Jak je téma proměněno?', desc: 'Zazní téma a po něm jedna variace. Urči hlavní proměnu.',
@@ -287,7 +287,7 @@ Chapters.push({
     const map = (() => {
       let mode = 'dur';
       const PARTS = (m) => [
-        ['Expozice', 'exp', [['hlavní téma', m === 'dur' ? 'T' : 't', 'hlavní téma v hlavní tónině, výrazné, často energické'], ['převedení', '→', 'modulační úsek, mění tóninu směrem k vedlejšímu tématu'], ['vedlejší téma', m === 'dur' ? 'D' : 'tP', m === 'dur' ? 'kontrastní, zpěvnější téma v dominantové tónině' : 'kontrastní téma v paralelní durové tónině'], ['závěrečná skupina', m === 'dur' ? 'D' : 'tP', 'potvrzuje novou tóninu; expozice se obvykle opakuje']]],
+        ['Expozice', 'exp', [['hlavní téma', m === 'dur' ? 'T' : 't', 'hlavní téma v hlavní tónině, výrazné, často energické'], ['převedení (spojka, mezivěta)', '→', 'modulační úsek, mění tóninu směrem k vedlejšímu tématu'], ['vedlejší téma', m === 'dur' ? 'D' : 'tP', m === 'dur' ? 'kontrastní, zpěvnější téma v dominantové tónině' : 'kontrastní téma v paralelní durové tónině'], ['závěrečná skupina', m === 'dur' ? 'D' : 'tP', 'potvrzuje novou tóninu; expozice se obvykle opakuje']]],
         ['Provedení', 'prov', [['provedení', 'mod.', 'zpracování motivů obou témat, sekvence, modulace do vzdálenějších tónin; vrcholí na dominantě před reprízou (dominantní prodleva)']]],
         ['Repríza', 'rep', [['hlavní téma', m === 'dur' ? 'T' : 't', 'návrat hlavního tématu v hlavní tónině'], ['převedení', '', 'upravené tak, aby nemodulovalo'], ['vedlejší téma', m === 'dur' ? 'T' : 't (T)', 'vedlejší téma nyní v hlavní tónině, v moll v tónice nebo stejnojmenné dur'], ['závěrečná skupina', m === 'dur' ? 'T' : 't', 'v hlavní tónině']]],
         ['Kóda', 'koda', [['kóda', m === 'dur' ? 'T' : 't', 'nepovinný závěr, potvrzuje tóninu, někdy obsahuje další provedení']]],
@@ -318,7 +318,7 @@ Chapters.push({
         ['V jaké tónině bývá vedlejší téma v expozici skladby v <b>moll</b>?', 'v paralelní durové tónině', ['v dominantové moll', 've stejnojmenné dur', 'v subdominantové moll']],
         ['V jaké tónině jsou obě témata v <b>repríze</b>?', 'v hlavní tónině', ['v dominantové tónině', 'každé v jiné', 'v paralelní tónině']],
         ['Která část zpracovává motivy témat a moduluje do vzdálenějších tónin?', 'provedení', ['expozice', 'repríza', 'kóda']],
-        ['Jak se nazývá modulační úsek mezi hlavním a vedlejším tématem?', 'převedení', ['provedení', 'kóda', 'závěrečná skupina']],
+        ['Jak se nazývá modulační úsek mezi hlavním a vedlejším tématem?', 'převedení (spojka, mezivěta)', ['provedení', 'kóda', 'závěrečná skupina']],
         ['Která část se v klasické sonátové formě obvykle opakuje (repeticí)?', 'expozice', ['provedení', 'kóda', 'repríza bez provedení']],
         ['Jak se nazývá zjednodušená sonátová forma bez provedení nebo s velmi krátkým provedením?', 'sonatina', ['sonátové rondo', 'suita', 'invence']],
         ['Čím obvykle vrcholí provedení před reprízou?', 'dominantní prodlevou', ['kadencí v subdominantě', 'fugou', 'novým tématem v tónice']],

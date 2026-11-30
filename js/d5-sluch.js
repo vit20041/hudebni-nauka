@@ -148,7 +148,7 @@ Chapters.push({
       ['2.', 'pentatonika, církevní, celotónová, bluesová, chromatická stupnice; složitější rytmy', [a('s-akordy', 'stupnice sluchem'), a('s-diktat', 'diktát: zvol materiál'), a('s-intonace', 'zpěv z listu')].join(', ')],
       ['3.', 'zápis melodie s doprovodem ve značkách, paměť, soudobá hudba, dvojhlasý rytmus', [a('s-harmonie', 'harmonické diktáty'), a('s-intonace', 'paměť, atonální řady'), a('s-rytmus', 'rytmický dvojhlas')].join(', ')],
       ['4.', 'jazzové melodie, septakordy a tenze, mody a alterovaná stupnice, doškální a mimotonální postupy', [a('s-diktat', 'jazzový diktát'), a('s-akordy', 'tenze a jazzové mody'), a('s-harmonie', 'jazzový harmonický diktát'), a('j-groove-kap', 'groove')].join(', ')],
-    ]), Box('def', '<p>Zdroj: ŠVP Hudba 2022 Konzervatoře Jaroslava Ježka, osnova předmětu IRSA. Rozdělení cvičení je moje, konkrétní náplň určuje pedagog.</p>')));
+    ]), Box('def', '<p>Zdroj: ŠVP Hudba 2022 Konzervatoře Jaroslava Ježka, osnova předmětu IRSA. Rozdělení cvičení je vlastní návrh učebnice, konkrétní náplň určuje pedagog.</p>')));
   }
 });
 App.EarSets.push(['Diktáty a paměť', [S_RD, S_MD, S_HD, S_JH, S_PAM]], ['Akordy a stupnice', [S_OBR, S_SOB, S_TEN, S_STUP]]);

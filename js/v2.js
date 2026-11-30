@@ -7,7 +7,7 @@ VY.add('h-uvod', {
 Představ si ji jako příběh: někde začneme v klidu, vznikne napětí a nakonec se zase uvolní.`, `
 *Harmonie* je nauka o akordech, tedy souzvucích tří a více tónů, a o zákonitostech jejich spojování. Má rozměr *vertikální* (stavba akordu) a *horizontální* (vedení hlasů, vznik a uvolňování napětí). Historicky vyrůstá z vícehlasu a generálbasu, jako samostatná teorie se prosazuje od 18. století (Rameau); funkční výklad T – S – D pochází od Riemanna. Vývoj shrnuje tabulka.`],
   zanry: [`
-Klasika, jazz, rock i folk používají tytéž akordy, ale zacházejí s nimi jinak. Co je v jednom stylu chyba, může být v jiném hlavní kouzlo: rocková kytara staví na kvintách vedle sebe, které se ve školní čtyřhlasé sazbě zakazují.
+Klasika, jazz, rock i folk používají tytéž akordy, ale zacházejí s nimi jinak. Co je v jednom stylu chyba, může být v jiném základ: rocková kytara staví na kvintách vedle sebe, které se ve školní čtyřhlasé sazbě zakazují.
 
 Proto je dobré vědět, *podle jakých pravidel* se zrovna hraje. Tabulka ukazuje typické znaky.`, `
 Harmonické normy jsou stylově podmíněné. Klasicko-romantická harmonie vychází z funkčního směřování a samostatného vedení hlasů, jazz z rozšířených akordů, jejich substitucí a vztahu akord–stupnice, modální hudba z barvy modu bez dominantního tahu, rock a pop z modelů a paralelních struktur. Pravidla čtyřhlasé sazby v tomto dílu proto platí pro klasicko-romantický sloh. Typické znaky jednotlivých oblastí jsou v tabulce.`],
@@ -20,7 +20,7 @@ Stejný akord můžeš zapsat trojím způsobem:
 - *římskou číslicí* (I, vi, V⁷): řekne, na kterém stupni stojí,
 - *funkcí* (T, S, D): řekne, jakou má úlohu.
 
-Muzikant u piana potřebuje první, teoretik druhé dvě. Kolečko u písmena znamená moll (°T, °S).`, `
+Značka slouží ke hraní, číslice a funkce k rozboru. Kolečko u písmena znamená moll (°T, °S).`, `
 - *Akordová značka*: základní tón a druh akordu, nezávisle na tónině.
 - *Římská číslice*: stupeň v tónině; velká = dur, malá = moll, ° = zmenšený, + = zvětšený.
 - *Funkční značka*: úloha v tónině.
@@ -31,20 +31,20 @@ VY.add('h-sazba', {
   hlasy: [`
 *Čtyřhlasá sazba* je jako malý sbor: soprán, alt, tenor a bas. Každý má svůj rozsah, do kterého se musíš vejít.
 
-Dvě praktická pravidla: horní tři hlasy drž blízko u sebe (sousedé nejvýš *oktávu*), jen mezi tenorem a basem smí být větší mezera. A hlasy se *nekříží*: alt nesmí vylézt nad soprán.`, `
+Dvě praktická pravidla: horní tři hlasy drž blízko u sebe (sousedé nejvýš *oktávu*), jen mezi tenorem a basem smí být větší mezera. A hlasy se *nekříží*: alt nesmí být nad sopránem.`, `
 Sazba napodobuje smíšený sbor: soprán a alt v houslové osnově, tenor a bas v basové. Rozsahy v tabulce jsou pro cvičení závazné.
 
 Vzdálenost sousedních horních hlasů (soprán–alt, alt–tenor) nepřesahuje oktávu; mezi tenorem a basem smí být větší, obvykle nejvýše duodecima. *Křížení hlasů* (například alt nad sopránem) se nepřipouští a omezuje se i překročení polohy sousedního hlasu z předchozího akordu.`],
   poloha: [`
 Akord má tři tóny, hlasy jsou čtyři, takže jeden tón zazní *dvakrát*. Nejlépe ten základní, když to nejde, kvinta. Tercii raději nezdvojuj a *citlivý tón nikdy*: oba hlasy by chtěly jít stejně a vznikla by chyba.
 
-Když jsou horní hlasy namačkané k sobě, je to *těsná* poloha; když by se mezi ně vešel další tón akordu, *široká*.`, `
+Když jsou horní hlasy co nejblíž u sebe, je to *těsná* poloha; když by se mezi ně vešel další tón akordu, *široká*.`, `
 V základním tvaru se zdvojuje přednostně základní tón, méně často kvinta, tercie jen výjimečně. *Citlivý tón* (tercie dominanty) se nezdvojuje, protože by vznikly paralelní oktávy nebo by se jeden z hlasů nerozvedl.
 - *Těsná poloha*: soprán až tenor co nejblíž, mezi sopránem a tenorem nejvýše oktáva.
 - *Široká poloha*: mezi sousední horní hlasy by se dal vložit další akordický tón.
 - *Melodická poloha* podle tónu v sopránu: oktávová (základní tón), tercová, kvintová.`],
   pravidla: [`
-Základní myšlenka je prostá: každý hlas je *samostatná melodie*, kterou musí jít pohodlně zazpívat. Takže co nejmenší kroky a žádné divoké skoky.
+Základní myšlenka je prostá: každý hlas je *samostatná melodie*, kterou musí jít pohodlně zazpívat. Takže co nejmenší kroky a žádné velké skoky.
 
 Aby si hlasy zůstaly samostatné, nesmějí dva z nich jít spolu v *paralelních kvintách* ani *oktávách*; splynuly by v jeden. Dobrá pojistka je *protipohyb*: když bas stoupá, ostatní klesají.`, `
 Hlasy se vedou co nejplynuleji, nejlépe krokem. Pohyb je *přímý* (stejný směr), *protipohyb* (opačný směr), nebo *boční* (jeden hlas leží). *Paralelní* pohyb je přímý pohyb ve stejném intervalu.
@@ -90,7 +90,7 @@ V *sextakordu* je v basu tercie. V durovém sextakordu se basový tón (tercie) 
 Sextakordy umožňují krokové vedení basu (T – S⁶ – D: c – a – g), střídání poloh téže funkce a oslabují závěrový účinek, takže se hodí uvnitř věty.`],
   kvartsextakordy: [`
 *Kvartsextakord* má dole kvintu a zní vratce, proto se používá jen někdy:
-- *kadenční*: těsně před dominantou na konci, jako by říkal „a teď závěr“,
+- *kadenční*: těsně před dominantou na konci, oznamuje blízký závěr,
 - *průchodný*: cestou, když bas jde po krocích,
 - *střídavý*: bas stojí, dva hlasy se nadzvednou a vrátí,
 - *následný*: bas poskočí, jako v doprovodu valčíku.
@@ -104,9 +104,9 @@ Kvartsextakord je nestabilní kvůli kvartě nad basem. Zdvojuje se basový tón
 });
 VY.add('h-d7', {
   stavba: [`
-*D⁷* je dominanta s přidanou septimou, v C dur g–h–d–f. Dva jeho tóny vyloženě někam táhnou: *h nahoru* do c a *f dolů* do e. Když je pustíš, kam chtějí, jsi doma.
+*D⁷* je dominanta s přidanou septimou, v C dur g–h–d–f. Dva jeho tóny mají jasný směr: *h nahoru* do c a *f dolů* do e. Když tam postoupí, jsi v tónice.
 
-Jeden háček: když má D⁷ všechny čtyři tóny, tónika po něm vyjde bez kvinty. Když v D⁷ kvintu vynecháš, bude tónika úplná. Obojí je v pořádku.`, `
+Pozor na úplnost: když má D⁷ všechny čtyři tóny, tónika po něm vyjde bez kvinty. Když v D⁷ kvintu vynecháš, bude tónika úplná. Obojí je v pořádku.`, `
 *Dominantní septakord* (D⁷) je durový kvintakord V. stupně s malou septimou, v C dur g–h–d–f. Tritón mezi tercií (citlivý tón h) a septimou f má jednoznačný rozvod:
 - citlivý tón stoupá do tóniky,
 - septima klesá o stupeň do tercie tóniky,
@@ -128,11 +128,11 @@ Kvintakordy II., III. a VI. stupně dur jsou mollové; s hlavní funkcí o terci
 
 Kvintakord *VII. stupně* se užívá hlavně jako sextakord: v basu je tercie a tu je dobré zdvojit, citlivý tón se nezdvojuje a stoupá. Kvintakord *II. stupně* se často objevuje jako sextakord s basem na IV. stupni a patří k nejběžnějším akordům před dominantou.`],
   klamny: [`
-Dominanta slibuje tóniku. Když místo ní přijde *VI. stupeň*, ucho se nechá napálit: je to *klamný spoj*. Skladatel jím oddálí konec.
+Dominanta slibuje tóniku. Když místo ní přijde *VI. stupeň*, očekávání se nesplní: je to *klamný spoj*. Skladatel jím oddálí konec.
 
 Při psaní: citlivý tón pořád nahoru, bas o krok výš a ostatní hlasy proti němu dolů. V cílovém akordu tak vyjde dvakrát tercie a *tady to nevadí*.`, `
 *Klamný spoj* (závěr) je postup dominanty na VI. stupeň (V → vi). Oddaluje závěr tím, že splní rozvod citlivého tónu, ale ne basu.
-- Citlivý tón jde do tóniky ve všech hlasech.
+- Citlivý tón jde do tóniky, ať je v kterémkoli hlase.
 - Bas stoupá o sekundu, ostatní hlasy protipohybem klesají.
 - V cílovém akordu je proto zdvojená *tercie* (tónika tóniny); tady je to správné řešení a kontrola ho neoznačí.
 
@@ -140,7 +140,7 @@ V moll vede klamný spoj na durový VI. stupeň. Po klamném spoji zpravidla ná
 });
 VY.add('h-moll', {
   funkce: [`
-V moll jsou tónika a subdominanta *mollové*, ale dominanta se většinou dělá *durová*. Proto se zvýší sedmý stupeň: v a moll se z g stane *gis* a dominanta E dur pak pořádně táhne domů.
+V moll jsou tónika a subdominanta *mollové*, ale dominanta se většinou dělá *durová*. Proto se zvýší sedmý stupeň: v a moll se z g stane *gis* a dominanta E dur pak zřetelně směřuje do tóniky.
 
 Dej pozor na krok z VI. na zvýšený VII. stupeň (f–gis). Je nezpěvný a v žádném hlase nemá být. Klamný spoj tu vede do *durového* akordu na VI. stupni.`, `
 Mollová tónika (°T) a subdominanta (°S) jsou mollové kvintakordy. Dominanta pochází z harmonické moll, takže je durová (D bez kolečka) a obsahuje citlivý tón, psaný náhodnou posuvkou. Mollová dominanta aiolské stupnice se značí °D.
@@ -160,9 +160,9 @@ Prozradí ji tón, který do tóniny nepatří (tady fis). Ten pak vede o půlt�
 
 Nejčastější je *dvojitá dominanta* (dominanta dominanty, v C dur d–fis–a), po níž často následuje kadenční kvartsextakord. Přehled je v tabulce.`],
   modulace: [`
-*Modulace* je přestěhování do nové tóniny. Nestačí jen nakouknout; nová tónina se musí *potvrdit kadencí*.
+*Modulace* je přechod do nové tóniny. Krátké vybočení nestačí; nová tónina se musí *potvrdit kadencí*.
 
-Nejhladší cesta vede přes akord, který patří *do obou tónin*. Akord a moll je v C dur šestý stupeň a v G dur druhý. Stačí ho začít vnímat po novu, zahrát novou dominantu a jsi tam.`, `
+Nejhladší cesta vede přes akord, který patří *do obou tónin*. Akord a moll je v C dur šestý stupeň a v G dur druhý. Stačí ho začít vnímat po novu, zahrát novou dominantu a potvrdit ji závěrem.`, `
 *Modulace* je trvalý přechod do nové tóniny potvrzený kadencí; krátké *vybočení*, které se hned vrací, modulací není. *Diatonická modulace* využívá společný akord s dvojí funkcí (a moll: v C dur VI., v G dur II. stupeň). Postup:
 - potvrzení výchozí tóniny (T – S – D),
 - společný akord s funkcí staré i nové tóniny,
@@ -173,12 +173,12 @@ Nejsnáz se moduluje do tónin příbuzných v 1. stupni. Při krátké modulaci
 });
 VY.add('h-alterace', {
   princip: [`
-*Alterovat* akord znamená posunout některý jeho tón o půltón, aby víc táhl. Zvýšený tón chce dál *nahoru*, snížený dál *dolů*. Akord se tím obarví a napětí vzroste.
+*Alterovat* akord znamená posunout některý jeho tón o půltón, aby víc směřoval dál. Zvýšený tón chce dál *nahoru*, snížený dál *dolů*. Akord se tím obarví a napětí vzroste.
 
 Jiný zdroj barvy je půjčovat si akordy ze *stejnojmenné* tóniny: v C dur si vypůjčit něco z c moll.`, `
 *Alterace* je chromatická změna akordického tónu o půltón. Zvýšený tón získává povahu citlivého tónu vzestupného, snížený sestupného; pokračují ve směru alterace a zpravidla se nezdvojují. Alterované akordy si zachovávají funkci (subdominantní nebo dominantní). Druhým zdrojem chromatiky je přejímání ze stejnojmenné tóniny, *mixtura dur–moll*.`],
   sm: [`
-V dur máš subdominantu F dur (f–a–c). Zkus místo ní *f moll* (f–as–c). Najednou to zní, jako by zašlo slunce. Ten snížený tón (as) pak sklouzne o půltón dolů do g.`, `
+V dur máš subdominantu F dur (f–a–c). Zkus místo ní *f moll* (f–as–c). Zvuk najednou potemní. Snížený tón (as) pak klesne o půltón dolů do g.`, `
 *Mollová subdominanta v dur* je přejatá ze stejnojmenné moll: v C dur f – as – c, značka °S. Snížená tercie as klesá o půltón do g (kvinty tóniky nebo základního tónu dominanty). Často navazuje na durovou subdominantu chromatickým postupem a – as – g v jednom hlase.`],
   neapol: [`
 *Neapolský sextakord* je durový akord na sníženém druhém stupni, v c moll *des dur*, s tónem f v basu. Zní vážně a trochu překvapivě a přichází před závěrem místo subdominanty.
@@ -191,7 +191,7 @@ Zdvojuje se bas (f). Snížený tón des chce dolů, k h, někdy přes c.`, `
   zmensene: [`
 *Zmenšený septakord* se skládá ze samých malých tercií (h–d–f–as). Je napjatý, dramatický a táhne do tóniky jako dominanta.
 
-Protože je úplně pravidelný, může ukázat kamkoli: každý ze čtyř tónů se dá vzít jako citlivý. Skladatelé ho proto používají jako tajné dveře do vzdálených tónin.`, `
+Protože je úplně pravidelný, může ukázat kamkoli: každý ze čtyř tónů se dá vzít jako citlivý. Skladatelé ho proto používají k přechodu do vzdálených tónin.`, `
 Na zvýšeném VII. stupni harmonické moll stojí *zmenšený septakord* (v a moll gis – h – d – f), složený ze tří malých tercií. Funkčně je to dominantní nónový akord bez základního tónu, značí se přeškrtnutým D⁹. Citlivý tón stoupá, septima klesá a akord se rozvádí do tóniky.
 
 V dur se používá se sníženou septimou (v C dur h – d – f – as). Protože dělí oktávu na stejné díly, je enharmonicky shodný s třemi dalšími (existují jen tři zvukově různé), a proto slouží k enharmonické modulaci.`],
@@ -203,7 +203,7 @@ Základem je zvětšená sexta mezi sníženým VI. stupněm v basu (as) a zvý�
 
 Německý by při přímém rozvodu do D vytvořil paralelní kvinty, proto se vede přes kadenční kvartsextakord. Je enharmonicky shodný s dominantním septakordem, což využívá enharmonická modulace.`],
   dominanta: [`
-Dominanta se dá ještě přikořenit. Přidej *nonu* (v C dur a) a máš pětitónový akord D⁹; ve čtyřech hlasech se kvinta vynechá. Nona pak klesne o krok.
+Dominanta se dá ještě rozšířit. Přidej *nonu* (v C dur a) a máš pětitónový akord D⁹; ve čtyřech hlasech se kvinta vynechá. Nona pak klesne o krok.
 
 Nebo pohni kvintou: *zvýšená* (dis) vede nahoru do e, *snížená* (des) dolů do c.`, `
 *Dominantní nónový akord* (D⁹) má pět tónů; ve čtyřhlasu se vynechává kvinta. Nona leží nejméně o nonu nad základním tónem, nejlépe nad tercií, a rozvádí se o stupeň dolů stejně jako septima. V dur je velká (v C dur a), v moll malá (v c moll as).
@@ -212,27 +212,27 @@ Nebo pohni kvintou: *zvýšená* (dis) vede nahoru do e, *snížená* (des) dol�
 });
 VY.add('h-melodicke', {
   prehled: [`
-Melodie by byla nudná, kdyby používala jen tóny akordů. Mezi ně se proto vkládají tóny *cizí*: projdou kolem, opožďují se nebo předbíhají. Poznáš je podle dvou otázek: *odkud přišly* a *kam odešly*. A pak podle toho, jestli stojí na těžké, nebo lehké době.`, `
+Melodie obvykle nepoužívá jen tóny akordů. Mezi ně se proto vkládají tóny *cizí*: projdou kolem, opožďují se nebo předbíhají. Poznáš je podle dvou otázek: *odkud přišly* a *kam odešly*. A pak podle toho, jestli stojí na těžké, nebo lehké době.`, `
 *Melodické (neakordické) tóny* nepatří do znějícího akordu. Třídí se podle příchodu (krokem, ležením, skokem), odchodu a metrické polohy: průchod, střídavý tón, průtah, anticipace, volné a únikové tvary. Přehled je v tabulce; v ukázkách jsou akordické tóny prázdné hlavičky a melodický tón červený.`],
   pruchod: [`
-*Průchod* je krůček mezi dvěma tóny akordu: c – *d* – e. *Střídavý tón* jen nakoukne k sousedovi a vrátí se: c – *d* – c. Oba bývají na lehké době a skoro si jich nevšimneš.`, `
+*Průchod* je krůček mezi dvěma tóny akordu: c – *d* – e. *Střídavý tón* jen odbočí k sousednímu tónu a vrátí se: c – *d* – c. Oba bývají na lehké době, takže nejsou nápadné.`, `
 *Průchod* vyplňuje krokem vzdálenost (zpravidla tercii) mezi dvěma akordickými tóny ve stejném směru. *Střídavý tón*, svrchní nebo spodní, se od akordického tónu odchýlí o krok a vrátí se; spodní se často chromaticky přibližuje na půltón. Pravidelné tvary stojí na lehké době, nepravidelné na těžké.`],
   prutah: [`
-*Průtah* je zpoždění: akord se změní, ale jeden hlas zůstane viset na starém tónu a doklouzne až potom. Ten okamžik napětí je na hudbě často to nejkrásnější.
+*Průtah* je zpoždění: akord se změní, ale jeden hlas zůstane na starém tónu a postoupí až potom. Tak vzniká výrazné napětí, které se hned uvolní.
 
 *Anticipace* je opak: hlas předběhne a zahraje tón dalšího akordu o kousek dřív.`, `
 *Průtah* má tři fáze: *přípravu* (tón patří předchozímu akordu), *vlastní průtah* (zůstane na těžké době v novém akordu, kam nepatří) a *rozvod* krokem. Označuje se intervaly nad basem: 4–3, 7–6, 9–8. *Volný průtah* nastupuje bez přípravy. Rozvodný tón nemá současně znít v jiném horním hlase.
 
 *Anticipace* předjímá na lehké době tón následujícího akordu, typicky v sopránu před závěrečnou tónikou.`],
   druhy: [`
-Tady jsou všechny druhy pohromadě s příklady. Když určuješ, projdi tyto otázky: Jde hlas přes tón dál (*průchod*), nebo se vrací (*střídavý*)? Zůstal viset z minula (*průtah*), nebo předběhl (*anticipace*)? A nepatří ten tón náhodou přece jen do akordu? Pak je to *následný* tón.
+Tady jsou všechny druhy pohromadě s příklady. Když určuješ, projdi tyto otázky: Jde hlas přes tón dál (*průchod*), nebo se vrací (*střídavý*)? Zůstal z předchozího akordu (*průtah*), nebo předběhl (*anticipace*)? A nepatří ten tón náhodou přece jen do akordu? Pak je to *následný* tón.
 
 U anticipace se předjatý tón v dalším akordu obvykle zopakuje.`, `
 Každý druh se dál určuje podle směru, počtu hlasů (jednoduchý, dvojitý, trojitý), tónového materiálu (diatonický, chromatický), metrické polohy a nástupu.
 
 U *anticipace* se předjatý tón v následujícím akordu obvykle opakuje ve stejném hlase; u *opuštěné* anticipace z něj hlas odskočí na jiný tón nového akordu. *Následný tón* je další tón téhož akordu, na který hlas skočí, zatímco akord zní dál; není disonantní, takže do melodických tónů v užším smyslu nepatří. Dělení na pravidelné a nepravidelné je odvozené ze školních příkladů.`],
   prodleva: [`
-*Prodleva* je tón, který se drží dlouho, zatímco se nad ním mění akordy. Nejčastěji leží v basu. Na *tónice* zní jako pevná půda na konci skladby, na *dominantě* naopak stupňuje napětí: kdy už to přijde?`, `
+*Prodleva* je tón, který se drží dlouho, zatímco se nad ním mění akordy. Nejčastěji leží v basu. Na *tónice* potvrzuje konec skladby, na *dominantě* naopak stupňuje napětí před závěrem.`, `
 *Prodleva* je dlouze držený tón, nejčastěji tónika nebo dominanta v basu. Začíná a končí jako akordický tón, mezitím může být vůči akordům cizí. *Tónická* potvrzuje závěr (kódy), *dominantní* stupňuje napětí, typicky před reprízou sonátové formy. Může ležet i ve středním nebo horním hlase.`],
 });
 VY.add('h-generalbas', {
@@ -270,17 +270,17 @@ Jen jedno se nedělá: po dominantě nejde subdominanta.`, `
 });
 VY.add('h-sekvence', {
   sekvence: [`
-*Sekvence* je, když se kousek hudby zopakuje, ale od jiného tónu. Jako když vyprávíš totéž o schod níž. Nejslavnější je *kvintový sled*: akordy padají po kvintách, až dojdou domů.
+*Sekvence* je, když se kousek hudby zopakuje, ale od jiného tónu. Totéž zazní například o stupeň níž. Nejslavnější je *kvintový sled*: akordy klesají po kvintách až k tónice.
 
-Když zůstaneš v tónině, akordy se trochu mění (dur, moll). Když všechno posouváš přesně, odjedeš do jiných tónin.`, `
+Když zůstaneš v tónině, akordy se trochu mění (dur, moll). Když všechno posouváš přesně, dostaneš se do jiných tónin.`, `
 *Harmonická sekvence* opakuje krátký model od jiného stupně. *Diatonická (tonální)* zůstává v tónině, druh akordů se přizpůsobuje; *modulující (reálná)* zachovává intervaly přesně a tóniny mění.
 
 Nejčastější je sestupný kvintový sled (základní tóny po kvintách dolů nebo kvartách nahoru): C – F – h zm. – e – a – d – G – C. Setrvačnost modelu dovoluje výjimky, jinde chybné: kvintakord VII. stupně v základním tvaru, zdvojený citlivý tón, skok basu o zmenšenou kvintu.`],
   chrom: [`
-Při *chromatické modulaci* není společný akord. Prostě jeden tón sklouzne o půltón a s ním jsi v nové tónině. Nejčastěji se tím vytvoří nová dominanta se septimou, která hned ukáže, kam se jde. Ten půltónový krok nech *v jednom hlase*.`, `
+Při *chromatické modulaci* není společný akord. Jeden tón se posune o půltón a s ním nastoupí nová tónina. Nejčastěji se tím vytvoří nová dominanta se septimou, která hned ukáže, kam se jde. Ten půltónový krok nech *v jednom hlase*.`, `
 *Chromatická modulace* nemá společný diatonický akord; nová tónina nastupuje chromatickým krokem, nejčastěji do jejího dominantního septakordu. Chromatický postup má zůstat v jednom hlase, jinak vznikne nepravý vztah. Je rychlejší a výraznější než diatonická a umožňuje dosáhnout i tónin nepříbuzných.`],
   enh: [`
-Některé akordy znějí stejně, ale dají se *číst dvojím způsobem*. Zahraješ akord, posluchač čeká jednu cestu, a ty ho rozvedeš jinam. To je *enharmonická modulace*, hudební kouzelnický trik.
+Některé akordy znějí stejně, ale dají se *číst dvojím způsobem*. Zahraješ akord, posluchač čeká jednu cestu, a ty ho rozvedeš jinam. To je *enharmonická modulace*.
 
 Nejčastěji se k tomu hodí zmenšený septakord a D⁷, který zní stejně jako německý zvětšený sextakord.`, `
 *Enharmonická modulace* využívá akord zvukově shodný v obou tóninách, ale jinak zapsaný a rozvedený:

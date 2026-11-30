@@ -9,7 +9,7 @@ Nesnaž se zapsat všechno napoprvé. Nejdřív jen *ťukej doby* a zjisti, koli
 
 Zapisuj po dobách a s trámci podle dob, hned uvidíš synkopy. Pomlky počítej stejně pečlivě jako noty. Nepravidelné takty děl na dvojky a trojky (5/8 = 2 + 3, 7/8 = 2 + 2 + 3).`] });
 VY.add('s-diktat', { postup: [`
-Nejdřív se *zabydli v tónině*: pusť si kadenci a zazpívej tóniku. Pak si zapiš rytmus a najdi jisté body: první tón, poslední tón a to, co zní na těžkých dobách. Mezery mezi nimi doplníš snáz, než kdyby se šlo tón po tónu.`, `
+Nejdřív si *upevni tóninu*: pusť si kadenci a zazpívej tóniku. Pak si zapiš rytmus a najdi jisté body: první tón, poslední tón a to, co zní na těžkých dobách. Mezery mezi nimi doplníš snáz, než kdyby se šlo tón po tónu.`, `
 - Přehrát kadenci a zazpívat tóniku.
 - Zapsat rytmus (hlavičky bez jisté výšky), poté začátek a konec.
 - Určit opěrné tóny na těžkých dobách; často patří do tónického kvintakordu.
@@ -17,7 +17,7 @@ Nejdřív se *zabydli v tónině*: pusť si kadenci a zazpívej tóniku. Pak si 
 
 Melodii vnímej ve vztahu ke stupňům, ne jen jako řadu intervalů: chyba se pak nepřenáší na zbytek. Chromatické tóny hodnoť jako střídavé, průchodné nebo citlivé.`] });
 VY.add('s-harmonie', { postup: [`
-Akordy nejlíp poznáš *odspodu*. Poslouchej bas, zpívej si ho. Pak si řekni, jak to skončilo: doma, napůl, nebo překvapením? A nakonec u každého akordu zjisti, jestli zní vesele, smutně, nebo napjatě.`, `
+Akordy nejlépe poznáš *odspodu*. Poslouchej bas, zpívej si ho. Pak si řekni, jak to skončilo: doma, napůl, nebo překvapením? A nakonec u každého akordu zjisti, jestli zní vesele, smutně, nebo napjatě.`, `
 - Určit tóninu a tónorod, zazpívat tóniku.
 - Sledovat bas: kroky, kvinty, opakování (pomáhá zvýrazněný bas).
 - Určit závěr (D–T, S–T, klamný) a postupovat od konce.
@@ -25,7 +25,7 @@ Akordy nejlíp poznáš *odspodu*. Poslouchej bas, zpívej si ho. Pak si řekni,
 
 Bas sám nestačí: stejný tón může být základem kvintakordu, tercií sextakordu i kvintou kvartsextakordu. Rozhoduje funkce a pohyb sopránu.`] });
 VY.add('s-akordy', { rady: [`
-Ke každému akordu a stupnici si najdi *vlastní nápovědu*: náladu, písničku, barvu. Durový je jasný, mollový temnější, zmenšený napjatý, zvětšený jako ze snu. Tabulka ti pár pomůcek nabídne, ale nejlíp fungují ty, které si vymyslíš.`, `
+Ke každému akordu a stupnici si najdi *vlastní nápovědu*: náladu, písničku, barvu. Durový je jasný, mollový temnější, zmenšený napjatý, zvětšený neurčitý. Tabulka ti pár pomůcek nabídne, ale nejlépe fungují ty, které si vymyslíš.`, `
 Určuj postupně: konsonance, nebo disonance; velikost krajního intervalu; druh spodní tercie; přítomnost septimy a její druh; obrat podle basu. U stupnic rozhoduje tercie (tónorod), potom sexta a septima, případně sekunda a kvarta. Pomůcky k jednotlivým druhům jsou v tabulce; ověřuj je zpěvem akordu odspodu.`] });
 VY.add('s-intonace', { postup: [`
 Zpívat z not znamená *slyšet dřív, než zazpíváš*. Zastav se, představ si tón a teprve pak se ozvi. Dokud jsi v jedné tónině, mysli na stupně (doma, o krok výš…). Delší kousky zkoušej, až ti kratší jdou napoprvé.`, `
@@ -40,7 +40,7 @@ Tabulka přiřazuje učivo předmětu IRSA podle ŠVP Hudba 2022 (zkráceně) k 
 
 VY.add('k-cf', {
   pojmy: [`
-*Kontrapunkt* je umění spojit dvě melodie tak, aby byla každá hezká sama o sobě a *zároveň* zněly dobře dohromady. Jako když se dva lidé baví a neskáčou si do řeči.
+*Kontrapunkt* je umění spojit dvě melodie tak, aby byla každá hezká sama o sobě a *zároveň* zněly dobře dohromady. Hlasy jsou samostatné a navzájem se doplňují.
 
 Cvičí se to tak, že jedna melodie je daná (*cantus firmus*) a ty k ní vymýšlíš druhou. Starší způsob (Palestrina) je zpěvný a klidný, novější (Bach) pohyblivý a nástrojový.`, `
 - *Kontrapunkt* (punctus contra punctum): samostatné vedení hlasů.
@@ -62,7 +62,7 @@ Ke každé notě jedna nota. Musí spolu ladit (*konsonance*) a hlasy mají jít
 Začni a skonči na dokonalém souzvuku a před koncem použij citlivý tón.`, `
 V poměru 1 : 1 jsou přípustné jen konsonance. Nejlepší je protipohyb; dokonalé konsonance (1, 5, 8) se střídají s nedokonalými (3, 6) a nenastupují přímým pohybem. Paralelní kvinty, oktávy a primy jsou zakázané, řada paralelních tercií nebo sext se omezuje na tři. Začíná se dokonalou konsonancí, končí oktávou nebo primou, do níž hlasy vstupují krokem protipohybem (6–8, 3–1). Zvýšený VII. stupeň (kromě frygického) se v závěru píše jako posuvka. Úplný přehled je v tabulce.`] });
 VY.add('k-21', { pravidla: [`
-Teď máš na každou notu dvě, tři nebo čtyři. *První* z nich musí ladit vždycky. Ty další můžou i neladit, ale jen když *projdou* po krocích dál, nebo odskočí na krok a vrátí se. Jako když jdeš po schodech: na prvním stojíš pevně, po dalších jen přeběhneš.`, `
+Teď máš na každou notu dvě, tři nebo čtyři. *První* z nich musí ladit vždycky. Ty další můžou i neladit, ale jen když *projdou* po krocích dál, nebo odskočí o krok a vrátí se.`, `
 - Těžká doba (první nota taktu) je vždy konsonance.
 - *2 : 1*: disonance na lehké době jen jako průchod (krokem přijde a týmž směrem odejde).
 - *3 : 1 a 4 : 1*: disonance jako průchod nebo střídavý tón.
@@ -71,7 +71,7 @@ Teď máš na každou notu dvě, tři nebo čtyři. *První* z nich musí ladit 
 
 Poměr 6 : 1 funguje stejně (dvě trojice), v editoru zatím není.`] });
 VY.add('k-syn', { pravidla: [`
-Tady jde o krásné zpoždění. Nota začne na lehké době a ladí, pak *zůstane viset* přes těžkou dobu, kde už neladí, a hned *sestoupí o krok* a zase ladí. Příprava, napětí, úleva. Tohle je základ spousty nejkrásnějších míst ve staré hudbě.
+Tady jde o zpoždění jednoho tónu. Nota začne na lehké době a ladí, pak *zůstane ležet* přes těžkou dobu, kde už neladí, a hned *sestoupí o krok* a zase ladí. Příprava, napětí, úleva. Ve staré hudbě patří k hlavním výrazovým prostředkům.
 
 Když všechny druhy smícháš, vznikne *květnatý* kontrapunkt.`, `
 - *Příprava*: konsonance na lehké době.
@@ -81,7 +81,7 @@ Když všechny druhy smícháš, vznikne *květnatý* kontrapunkt.`, `
 Nad cantem firmem jsou typické 4–3 a 7–6, pod ním 2–3. Je-li těžká doba konsonantní, pokračuje hlas volně. *Smíšený (květnatý, floridus)* kontrapunkt střídá všechny druhy a synkopický pohyb; *volný* spojuje dvě samostatné rytmizované melodie bez cantu firmu.`] });
 VY.add('k-imitace', {
   prevrat: [`
-Napiš dvě melodie tak, aby se daly *prohodit*: spodní nahoru, horní dolů, a pořád to fungovalo. To je *převratný* kontrapunkt. Háček je v tom, že se intervaly otočí: z kvinty je kvarta, která neladí. Na kvinty si proto dej pozor hned, ne až po prohození.`, `
+Napiš dvě melodie tak, aby se daly *prohodit*: spodní nahoru, horní dolů, a pořád to fungovalo. To je *převratný* kontrapunkt. Je ale potřeba počítat s tím, že se intervaly otočí: z kvinty je kvarta, která neladí. Na kvinty si proto dej pozor hned, ne až po prohození.`, `
 Dvojhlas je *převratný (dvojitý)*, lze-li spodní hlas přenést nad horní. Při převratu *v oktávě* je součet intervalů 9 (tabulka): kvinta přechází v kvartu, a proto se s ní zachází jako s disonancí. *V decimě* se nesmějí objevit paralelní tercie a sexty (vznikly by oktávy a kvinty). *V duodecimě* se sexta mění v septimu. U tří a více hlasů se mluví o trojitém, čtverném kontrapunktu.`],
   imitace: [`
 *Imitace* je ozvěna: druhý hlas zopakuje, co zazpíval první. Může začít od jiného tónu, obrátit melodii vzhůru nohama, zpomalit ji nebo zahrát pozpátku. Ten první se jmenuje *proposta*, ten druhý *risposta*.`, `
@@ -97,9 +97,9 @@ V Bachově době už melodie nejsou jen zpěvné linky: je v nich schovaná *har
 
 Oproti vokálnímu slohu se volněji užívá disonance (septimy, zvětšené intervaly, skok z disonance), rozsah i tempo určuje nástroj.`],
   formy: [`
-V tomto slohu najdeš kousky dvouhlasé (*invence*), tříhlasé (*sinfonie*), slavnostní *předehry*, skladby nad opakovaným basem i velké *fugy*. Tabulka ti je krátce představí.`, `
+V tomto slohu najdeš skladby dvouhlasé (*invence*), tříhlasé (*sinfonie*), slavnostní *předehry*, skladby nad opakovaným basem i velké *fugy*. Tabulka ti je krátce představí.`, `
 Přehled forem instrumentálního kontrapunktu (invence, sinfonie, preludium, toccata, ricercar, chorální předehra, passacaglia, fuga a další) s charakteristikou je v tabulce. Společná je imitační nebo ostinátní výstavba; liší se počtem hlasů, přísností a poměrem mezi imitací a volnou figurací.`],
   fuga: [`
-Ve *fuze* má každý hlas čas na představení tématu. První ho zahraje, druhý odpoví o kvintu výš nebo kvartu níž, první k tomu zatím hraje *protivětu*. Když se představí všichni, začne hra: témata, mezihry, předbíhání. V tabulce máš slovníček, co se jak jmenuje.`, `
+Ve *fuze* má každý hlas čas na představení tématu. První ho zahraje, druhý odpoví o kvintu výš nebo kvartu níž, první k tomu zatím hraje *protivětu*. Když téma zazní ve všech hlasech, následují mezivěty, další nástupy a stretty. Pojmy vysvětluje tabulka.`, `
 Pojmy (téma, odpověď reálná a tonální, protivěta, mezivěta, stretta, prodleva, přebytečný nástup, kontraexpozice a další) a druhy fug (jednoduchá, dvojitá, trojitá, protifuga, fughetta, fugato) uvádějí tabulky. *Tonální odpověď* mění některé intervaly tématu, aby se zachovala tónina: dominantě v hlavě tématu odpovídá tónika. Schéma expozice je v Dílu III, kapitole 7.`],
 });

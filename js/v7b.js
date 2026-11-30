@@ -2,10 +2,10 @@
 'use strict';
 VY.add('dh-15', {
   o0: [`
-Musí hudba něco vyprávět? Část skladatelů si v 19. století myslela, že ne. *Absolutní hudba* nemá příběh ani program, je krásná sama o sobě, podobně jako krásný vzor nebo stavba. Proto jí stačí staré dobré formy: symfonie, koncert, kvartet. Tenhle názor nejvýrazněji hájil kritik *Hanslick*.`, `
+Musí hudba něco vyprávět? Část skladatelů si v 19. století myslela, že ne. *Absolutní hudba* nemá příběh ani program, je krásná sama o sobě, podobně jako krásný vzor nebo stavba. Proto jí stačí tradiční formy: symfonie, koncert, kvartet. Tenhle názor nejvýrazněji hájil kritik *Hanslick*.`, `
 Absolutní hudba nemá mimohudební program a opírá se o klasické formy: symfonii, koncert a komorní hudbu. Stojí tak proti hudbě programní. Jejím teoretikem byl kritik *Eduard Hanslick*, který své názory shrnul ve spise O hudebním krásnu.`],
   o1: [`
-*Brahms* pocházel z Hamburku a usadil se ve Vídni. Psal romantickou hudbu v klasických formách, třeba *čtyři symfonie* nebo *Německé requiem*. Uměl ale i pobavit, jeho *Uherské tance* zná skoro každý. A pomohl Dvořákovi do světa.`, `
+*Brahms* pocházel z Hamburku a usadil se ve Vídni. Psal romantickou hudbu v klasických formách, třeba *čtyři symfonie* nebo *Německé requiem*. Oblíbené jsou i jeho *Uherské tance*. A pomohl Dvořákovi k mezinárodnímu úspěchu.`, `
 Johannes Brahms se narodil v Hamburku a působil ve Vídni. Je hlavním představitelem absolutní hudby druhé poloviny 19. století.
 
 Napsal 4 symfonie, 2 klavírní koncerty, Houslový koncert D dur, *Německé requiem*, Uherské tance, Variace na Haydnovo téma, komorní hudbu a písně. Podporoval Antonína Dvořáka.`],
@@ -19,16 +19,16 @@ V letech 1892–1895 byl ředitelem konzervatoře v *New Yorku*. S tímto obdob�
 - *Duchovní díla*: Stabat mater, Requiem, Te Deum, Biblické písně.
 - *Symfonické básně podle Erbena*: Vodník, Polednice, Zlatý kolovrat, Holoubek.`],
   o3: [`
-Na konci 19. století všechno narostlo: orchestr je obrovský, symfonie dlouhé, city vypjaté a tónina se občas skoro ztrácí. *Mahler*, rodák od Humpolce, psal symfonie, do nichž se snažil vměstnat celý svět. *Richard Strauss* uměl orchestrem vyprávět šibalství i hrůzu. A *Rachmaninov* zůstal u krásných dlouhých melodií.`, `
+Na konci 19. století všechno narostlo: orchestr je obrovský, symfonie dlouhé, city vypjaté a tónina se občas skoro ztrácí. *Mahler*, rodák od Humpolce, psal symfonie, které mají obsáhnout celý svět. *Richard Strauss* uměl orchestrem vyjádřit humor i hrůzu. *Rachmaninov* zůstal u dlouhých zpěvných melodií.`, `
 Pozdní romantismus pracuje s obrovským orchestrem a dovádí tonalitu na hranici jejích možností.
 
 - *Anton Bruckner* je především symfonik.
-- *Gustav Mahler* (1860–1911), rodák z Kaliště u Humpolce, dokončil 9 symfonií. Napsal také Píseň o zemi a Písně potulného tovaryše.
+- *Gustav Mahler* (1860–1911), narozen v obci Kaliště u Humpolce, dokončil 9 symfonií. Napsal také Píseň o zemi a Písně potulného tovaryše.
 - *Richard Strauss* složil symfonické básně Tak pravil Zarathustra, Enšpíglova šibalství a Don Juan a opery Salome, Elektra a Růžový kavalír.
 - Hugo *Wolf* se soustředil na písně.
 - V Rusku tvoří Sergej *Rachmaninov* a Alexandr *Skrjabin*.`],
   o4: [`
-Malíř Monet nemaloval přesné obrysy, ale světlo a dojem. *Debussy* a *Ravel* dělali totéž se zvukem. Hudba nikam nespěchá, barvy se přelévají a nevíš přesně, v jaké tónině jsi. Používají k tomu třeba *celotónovou stupnici* a akordy, které se posouvají celé naráz.
+Malíř Monet nemaloval přesné obrysy, ale světlo a dojem. *Debussy* a *Ravel* dělali totéž se zvukem. Hudba plyne volně, barvy se přelévají a tónina není jednoznačná. Používají k tomu třeba *celotónovou stupnici* a akordy, které se posouvají celé naráz.
 
 Poslechni si *Předehru k Faunovu odpoledni*, a potom Ravelovo *Bolero*, kde se stále vracejí tytéž melodie a jen se mění nástroje a sílí zvuk.`, `
 Impresionismus vznikl ve Francii a název převzal z malířství (Monet). Místo tematického vývoje pěstuje barvu a náladu. Používá celotónovou stupnici, mody, pentatoniku a paralelní akordy, a tím oslabuje tonalitu.
@@ -39,7 +39,7 @@ Impresionismus vznikl ve Francii a název převzal z malířství (Monet). Míst
 
 Ke směru patří i Ottorino *Respighi* (Římské fontány) a Paul *Dukas* (Čarodějův učeň).`],
   o5: [`
-Dost bylo králů a bohů. *Verismus* (z italského slova pro „pravdivý“) ukazuje na operním jevišti obyčejné lidi: lásku, žárlivost i vraždu, a to bez příkras. Nejslavnější je *Puccini* s *Bohémou*, *Toscou* a *Madamou Butterfly*.`, `
+*Verismus* (z italského slova pro „pravdivý“) ukazuje na operním jevišti místo králů a bohů obyčejné lidi, jejich lásku, žárlivost i násilí. Nejslavnější je *Puccini* s *Bohémou*, *Toscou* a *Madamou Butterfly*.`, `
 Verismus je italská operní obdoba naturalismu. Přináší příběhy ze života prostých lidí, vášeň a drastičnost.
 
 - Pietro *Mascagni*: Sedlák kavalír (1890),
@@ -48,7 +48,7 @@ Verismus je italská operní obdoba naturalismu. Přináší příběhy ze živo
 });
 VY.add('dh-17', {
   o1: [`
-Expresionisté nechtěli líbivou krásu, chtěli vykřičet *úzkost a napětí*. *Schönberg* proto opustil tóniny úplně. A aby v tom nebyl zmatek, vymyslel pravidlo: seřaď všech *12 tónů* do řady a pracuj jen s ní. Říká se tomu *dodekafonie*.
+Expresionisté nehledali líbivost, chtěli vyjádřit *úzkost a napětí*. *Schönberg* proto opustil tóniny úplně. Později vytvořil pravidlo, které dává hudbě bez tóniny řád: seřaď všech *12 tónů* do řady a pracuj jen s ní. Říká se tomu *dodekafonie*.
 
 Jeho žáci ji použili každý po svém: *Berg* nejzpěvněji, *Webern* tak úsporně, že některé skladby trvají pár okamžiků.`, `
 Expresionismus vyjadřuje úzkost a vypjaté city. Jeho jádrem je *druhá vídeňská škola*.
@@ -59,7 +59,7 @@ Expresionismus vyjadřuje úzkost a vypjaté city. Jeho jádrem je *druhá víde
 
 *Anton Webern* dospěl ke krajní stručnosti a k *punktualismu*. Na něho navázal serialismus.`],
   o2: [`
-*Stravinskij* měnil styl tak často, že se o něm mluví po obdobích. Nejdřív *ruské*: balety podle pohádek a divoké *Svěcení jara*. Na jeho premiéře v roce 1913 vypukl skandál, tak drsný byl rytmus. Potom se obrátil zpět k *baroku a klasicismu* (tomu se říká neoklasicismus) a nakonec i k *řadám tónů*.`, `
+*Stravinskij* měnil styl tak často, že se o něm mluví po obdobích. Nejdřív *ruské*: balety podle pohádek a rytmicky strhující *Svěcení jara*. Na jeho premiéře v roce 1913 vypukl skandál, tak drsný byl rytmus. Potom se obrátil zpět k *baroku a klasicismu* (tomu se říká neoklasicismus) a nakonec i k *řadám tónů*.`, `
 Stravinského dílo se dělí na tři období:
 - *Ruské období* zahrnuje balety pro Ďagileva: Pták Ohnivák, Petruška a *Svěcení jara* (1913). To vyvolalo skandál; charakterizuje ho polyrytmie, ostinato a barbarismus.
 - *Neoklasické období* (Pulcinella, Oidipus Rex, Žalmová symfonie) je návratem k formám a jasnosti baroka a klasicismu. Právě to znamená *neoklasicismus*.
@@ -67,7 +67,7 @@ Stravinského dílo se dělí na tři období:
 
 Příběh vojáka a Ragtime dokládají jeho zájem o jazz.`],
   o3: [`
-V Paříži už měli lidé mlhavých nálad dost. Šest mladých skladatelů, *Pařížská šestka*, chtělo hudbu jednoduchou, vtipnou, trochu jako z kabaretu. *Honegger* zhudebnil lokomotivu (Pacific 231), *Milhaud* použil jazz. Předchůdcem jim byl podivín *Satie* s klidnými Gymnopédies.`, `
+V Paříži přišla reakce na impresionismus. Šest mladých skladatelů, *Pařížská šestka*, chtělo hudbu jednoduchou, vtipnou a blízkou kabaretu. *Honegger* zhudebnil lokomotivu (Pacific 231), *Milhaud* použil jazz. Předchůdcem jim byl *Satie* s klidnými Gymnopédies.`, `
 Předchůdcem byl Erik *Satie*, autor Gymnopédies.
 
 *Pařížská šestka* se utvořila roku 1920. Jejími členy byli Arthur *Honegger* (Pacific 231, Král David), Darius *Milhaud* (Stvoření světa; polytonalita a jazz), Francis *Poulenc*, Georges Auric, Louis Durey a Germaine *Tailleferre*. Mluvčím byl básník Jean *Cocteau*. Skupina odmítala impresionismus a chtěla prostotu, vtip a inspiraci music-hallem.
@@ -89,7 +89,7 @@ Někteří skladatelé hledali novou hudbu tam, kde žila nejstarší: na vesnic
   o6: [`
 *Janáček* poslouchal, jak lidé mluví, a melodii řeči si zapisoval do notesu. Z těch *nápěvků* stavěl opery: *Její pastorkyni*, *Lišku Bystroušku* a další. Proslavil se až po šedesátce, když *Její pastorkyni* uvedli v Praze.
 
-*Suk*, Dvořákův zeť, napsal symfonii *Asrael* o smrti blízkých. *Martinů* z Poličky žil v Paříži, v USA i ve Švýcarsku a pořád myslel na Vysočinu (*Otvírání studánek*).
+*Suk*, Dvořákův zeť, napsal symfonii *Asrael* o smrti blízkých. *Martinů* z Poličky žil v Paříži, v USA i ve Švýcarsku a k Vysočině se v hudbě vracel (*Otvírání studánek*).
 
 Válka pak českou hudbu těžce zasáhla: v Terezíně skládali *Haas, Krása, Ullmann* a *Klein*. Nikdo z nich válku nepřežil.`, `
 *Leoš Janáček* (1854–1928) se narodil na Hukvaldech a působil v Brně. Vycházel z *nápěvků mluvy*, z folkloru a ze stručných motivů, jimž říkal sčasovky. Napsal opery *Její pastorkyňa* (Brno 1904, Praha 1916), Káťa Kabanová, Příhody lišky Bystroušky, Věc Makropulos a Z mrtvého domu. K dalším dílům patří *Sinfonietta*, Taras Bulba, *Glagolská mše*, kvartety, Po zarostlém chodníčku a Zápisník zmizelého.
@@ -104,34 +104,34 @@ Válka pak českou hudbu těžce zasáhla: v Terezíně skládali *Haas, Krása,
 });
 VY.add('dh-19', {
   o1: [`
-Schönberg seřadil tóny. Po válce si mladí skladatelé řekli: proč neseřadit *všechno*? Do řad tedy dali i délky, hlasitost a barvu. Tomu se říká *serialita*. Scházeli se na kurzech v *Darmstadtu*. Hlavní jména: *Boulez* a *Stockhausen*; podnět dal *Messiaen*, který jinak nade všechno miloval zpěv ptáků.`, `
+Schönberg seřadil tóny. Po válce si mladí skladatelé řekli: proč neseřadit *všechno*? Do řad tedy dali i délky, hlasitost a barvu. Tomu se říká *serialita*. Scházeli se na kurzech v *Darmstadtu*. Hlavní jména: *Boulez* a *Stockhausen*; podnět dal *Messiaen*, v jehož hudbě má důležité místo i zpěv ptáků.`, `
 Serialita rozšiřuje řadu na všechny parametry hudby: výšku, délku, dynamiku i barvu. Jejím střediskem byly kurzy v *Darmstadtu*.
 
 Podnět dal Olivier *Messiaen* skladbou Mode de valeurs; napsal také Kvartet na konec času a ve svém díle využíval ptačí zpěv. K seriálním autorům patří *Pierre Boulez* (Kladivo bez pána), *Karlheinz Stockhausen* (Gesang der Jünglinge, Gruppen), Luigi *Nono* a Luciano *Berio*.`],
   o2: [`
 Opačný nápad: co když necháš něco *na náhodě* nebo na hráči? To je *aleatorika*. Noty mohou vypadat spíš jako obrázek a skladba dopadne pokaždé jinak.
 
-Nejdál šel *John Cage*. Do klavíru strkal šroubky a gumy (*preparovaný klavír*) a ve skladbě *4′33″* hráč nezahraje nic; posloucháš zvuky kolem sebe.`, `
+Nejdál šel *John Cage*. Mezi struny klavíru vkládal šrouby a gumy (*preparovaný klavír*) a ve skladbě *4′33″* hráč nezahraje žádný tón; posluchač vnímá zvuky kolem sebe.`, `
 Aleatorika vnáší do hudby náhodu a volbu interpreta. Používá grafické partitury a otevřenou formu.
 
 *John Cage* (1912–1992) zavedl preparovaný klavír; jeho díly jsou *4′33″* a Music of Changes. Řízenou aleatoriku vytvořil *Witold Lutosławski*. K experimentu patří i happening a hnutí Fluxus.`],
   o3: [`
-Dvě cesty k jedné věci: v *Paříži* nahrávali skutečné zvuky a lepili z nich skladby (*konkrétní hudba*). V *Kolíně* je od začátku vyráběli přístroji (*elektronická hudba*). Z toho vyrostly syntezátory a hudba z počítače.`, `
+Dvě cesty k jedné věci: v *Paříži* nahrávali skutečné zvuky a skládali je do celku (*konkrétní hudba*). V *Kolíně* je od začátku vyráběli přístroji (*elektronická hudba*). Z toho vyrostly syntezátory a hudba z počítače.`, `
 *Musique concrète* založil v Paříži *Pierre Schaeffer* roku 1948. Pracuje s nahranými zvuky. *Elektronická hudba* z Kolína nad Rýnem vychází ze zvuků syntetických; později k ní přistoupily syntezátory, počítač a live electronics. Iannis *Xenakis* vytvořil hudbu stochastickou.`],
   o4: [`
-Místo melodie *barva*. Orchestr hraje mnoho sousedních tónů naráz, takže slyšíš jednu velkou zvukovou plochu (*klastr*). *Penderecki* tím vyjádřil hrůzu Hirošimy, *Ligeti* z toho upletl mlhu ve skladbě *Atmosphères*. *Górecki* naopak našel jednoduchost a smutek v *Symfonii žalostných písní*.`, `
+Místo melodie *barva*. Orchestr hraje mnoho sousedních tónů naráz, takže slyšíš jednu velkou zvukovou plochu (*klastr*). *Penderecki* tím vyjádřil hrůzu Hirošimy, *Ligeti* tak pracuje ve skladbě *Atmosphères*. *Górecki* naopak našel jednoduchost a smutek v *Symfonii žalostných písní*.`, `
 Témbrová hudba staví na barvě a na zvukových plochách, klastrech. Představuje ji *Krzysztof Penderecki* (Tren obětem Hirošimy) a *György Ligeti* (Atmosphères), který vytvořil mikropolyfonii. K polské škole patří i Henryk *Górecki* (Symfonie žalostných písní). *Spektralismus* zastupuje Gérard Grisey.`],
   o5: [`
-Minimalisté v Americe řekli: stačí *málo*. Vezmi krátký vzorek, opakuj ho a pomaloučku měň. Zní to jednoduše, ale po chvíli tě to vtáhne. *Reich* nechává dva stejné vzorky po trošce se rozcházet, *Glass* z toho postavil i opery.
+Minimalisté v Americe řekli: stačí *málo*. Vezmi krátký vzorek, opakuj ho a velmi pomalu měň. *Reich* nechává dva stejné vzorky postupně se rozcházet, *Glass* z toho postavil i opery.
 
-V Evropě napsal *Arvo Pärt* tichou, skoro zvonkovou hudbu. A *Schnittke* míchal v jedné skladbě několik stylů najednou.`, `
+V Evropě napsal *Arvo Pärt* tichou hudbu inspirovanou zvukem zvonů. A *Schnittke* míchal v jedné skladbě několik stylů najednou.`, `
 Minimalismus vzniká v USA v 60. letech. Opakuje krátké vzorce a pozvolna je proměňuje. K autorům patří La Monte *Young*, Terry *Riley* (In C), *Steve Reich* (fázový posun, Music for 18 Musicians, Different Trains), *Philip Glass* (Einstein na pláži) a John *Adams*.
 
 Duchovní jednoduchost přináší *Arvo Pärt* technikou *tintinnabuli* (Fratres, Spiegel im Spiegel). *Postmodernu a polystylovost* zastupuje Alfred *Schnittke*.`],
   o6: [`
-U nás do hudby mluvila politika. Po roce 1948 se měly psát *srozumitelné skladby pro lid*, v 60. letech se dalo volněji dýchat a vznikla *Nová hudba*, po roce 1968 přišla normalizace.
+U nás hudbu ovlivňovala politika. Po roce 1948 se měly psát *srozumitelné skladby pro lid*, v 60. letech se poměry uvolnily a vznikla *Nová hudba*, po roce 1968 přišla normalizace.
 
-Z té doby je dobré znát *Kabeláče*, *Ebena* s varhanami a *Lukáše* se sbory. A filmovou hudbu: *Svobodovy* Tři oříšky pro Popelku zná každý, *Liškova* Markéta Lazarová je mistrovské dílo.`, `
+Z té doby je dobré znát *Kabeláče*, *Ebena* s varhanami a *Lukáše* se sbory. A filmovou hudbu: nejznámější jsou *Svobodovy* Tři oříšky pro Popelku, vysoko se cení *Liškova* Markéta Lazarová.`, `
 Po roce 1948 platil *socialistický realismus*, v 60. letech nastalo uvolnění a rozvíjela se Nová hudba, po roce 1968 přišla normalizace.
 
 - *Starší a střední generace*: Miloslav *Kabeláč* (Mystérium času, Eufemias Mysterion), Ilja *Hurník*, *Petr Eben* (varhanní Nedělní hudba, Pražské Te Deum), Zdeněk *Lukáš* (sbory), Viktor *Kalabis*, Jan *Novák* a Klement *Slavický*.

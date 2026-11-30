@@ -341,7 +341,7 @@ function FIGTXT(f) { return f === '5/3' ? 'bez číslic (5, 3)' : f.split('/').j
 /* ============ II.12 Harmonizace melodie ============ */
 Chapters.push({
   id: 'h-melodie', part: 2, n: 12, title: 'Harmonizace melodie', short: 'vlastní volba funkcí k danému sopránu',
-  lead: 'Dosud byly funkce předepsané. Teď je volíš sám: ke každému tónu melodie najdeš akord, který ho obsahuje a logicky navazuje.',
+  lead: 'Dosud byly funkce předepsané. Teď je volíš podle sebe: ke každému tónu melodie najdeš akord, který ho obsahuje a logicky navazuje.',
   quizzes: ['h-mel-f', 'h-mel-fs'],
   render(b) {
     const K = H.key(0, 'dur'); const ROWS = K.sc.map((c, i) => [T.base(c.step, c.alt), ...['T', 'S', 'D', 'Sp', 'Tp', 'D7'].map(t => { const r = H.spec(t, K).tn.find(x => H.same(x, c)); return r ? ({ 1: 'základ', 3: 'tercie', 5: 'kvinta', 7: 'septima' }[r.role]) : '–'; })]);
