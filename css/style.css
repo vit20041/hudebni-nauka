@@ -540,3 +540,29 @@ button.arow:hover { background: var(--soft); }
 .tpct { font: 600 56px/1 Fraunces, Georgia, serif; color: var(--accent); }
 .tlist > li { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .tlist p { margin: 2px 0; }
+
+/* simulace nástrojů */
+.simbox { margin: 8px 0; } .simn { max-width: 320px; } .simq { max-width: 520px; }
+svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; overflow: hidden; --metal: color-mix(in srgb, #c9a24a 45%, var(--paper)); --wood: color-mix(in srgb, #b87333 42%, var(--paper)); --black: color-mix(in srgb, #23262b 78%, var(--paper)); }
+.sim text { font: 600 15px Inter, system-ui, sans-serif; fill: var(--ink); } .sim text.sm { font-size: 12px; font-weight: 500; } .sim text.b { fill: var(--accent); }
+.sim .t0 { fill: none; stroke: var(--ink); stroke-linecap: butt; } .sim .t0.wd { stroke: color-mix(in srgb, #7a3b16 75%, var(--ink)); } .sim .t0.sl { stroke: var(--accent2); }
+.sim .t1 { fill: none; stroke: var(--metal); } .sim .t1f { fill: var(--soft); }
+.sim .metal, .sim .wood, .sim .black, .sim .felt, .sim .reed, .sim .skin, .sim .keybone, .sim .case, .sim .pist, .sim .mag, .sim .body { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.sim .metal { fill: var(--metal); } .sim .wood { fill: var(--wood); } .sim .wood.dark { fill: color-mix(in srgb, #6b3d16 60%, var(--paper)); } .sim .black { fill: var(--black); } .sim .felt { fill: color-mix(in srgb, var(--accent) 45%, var(--paper)); } .sim .reed { fill: color-mix(in srgb, #d9b45b 70%, var(--paper)); } .sim .skin { fill: color-mix(in srgb, #d98c7a 55%, var(--paper)); } .sim .keybone { fill: #f5efe0; } .sim .mag { fill: color-mix(in srgb, var(--accent2) 55%, var(--paper)); }
+.sim .case { fill: var(--soft); } .sim .pist { fill: var(--metal); } .sim .chan { fill: none; stroke: var(--paper); stroke-width: 12; } .sim .chan.big { stroke-width: 19; } .sim .chan.off { opacity: .28; }
+.sim .valve { cursor: pointer; } .sim .vn { fill: var(--mut); font-size: 14px; }
+.sim .rotor { transform-origin: 240px 150px; transition: transform .35s; }
+.sim .air { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 12; animation: simair .7s linear infinite; pointer-events: none; }
+.paused .air, .simq .air { animation: none; }
+@keyframes simair { to { stroke-dashoffset: -14; } }
+.sim .line, .sim .fret, .sim .spring, .sim .coil { fill: none; stroke: var(--ink); stroke-width: 2; } .sim .line.thin { stroke-width: 1.2; } .sim .line.thick { stroke-width: 4; } .sim .line.dash { stroke: var(--mut); stroke-dasharray: 4 5; stroke-width: 1.2; } .sim .spring { stroke: var(--mut); stroke-width: 1.5; } .sim .coil { stroke: #d08b3e; stroke-width: 4; } .sim .fret { stroke: var(--metal); stroke-width: 2; }
+.sim .str { fill: none; stroke: color-mix(in srgb, var(--ink) 65%, var(--metal)); stroke-width: 1.6; } .sim .str.big { stroke-width: 3; } .sim .str.lt { stroke: #b5aa94; } .sim .str.on { stroke: var(--accent); stroke-width: 3; }
+.sim .strd { fill: var(--ink); } .sim .strd.on { fill: var(--accent); } .sim .dot { fill: var(--ink); } .sim .hole { fill: #17130f; stroke: var(--ink); } .sim .fing { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; } .sim .bar { fill: var(--accent2); } .sim .reed2 { fill: none; stroke: var(--accent2); stroke-width: 4; stroke-linecap: round; } .sim .arrow { fill: none; stroke: var(--accent); stroke-width: 3; }
+.sim .pulse { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .55; } .sim .pulse.big { opacity: 1; }
+.sim .key { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; } .sim .key.on { fill: var(--accent); } .sim .keyh { fill: var(--accent); } .sim .body { fill: var(--soft); } .sim .colbox { fill: none; stroke: var(--rule); } .sim .col { fill: var(--soft); stroke: var(--ink); } .sim .wave { fill: color-mix(in srgb, var(--accent) 45%, transparent); stroke: var(--accent); }
+.sim .mk { cursor: pointer; } .sim .mk circle { fill: var(--paper); stroke: var(--accent2); stroke-width: 2; } .sim .mk text { fill: var(--accent2); font-size: 14px; } .sim .mk.on circle { fill: var(--accent2); } .sim .mk.on text { fill: var(--paper); }
+.simp { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .simi { margin: 6px 0; min-height: 3em; }
+.simr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0; } .simr input { flex: 1 1 180px; min-height: 36px; accent-color: var(--accent); }
+.simh { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 8px; } @media (max-width: 640px) { .simh { grid-template-columns: 1fr; } .simh .qstaff { max-width: 150px; margin: 0 auto; } }
+.simd { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 4px 12px; } .simd label { display: flex; align-items: center; gap: 8px; font-size: 14px; } .simd span { width: 34px; } .simd input { flex: 1; min-width: 0; min-height: 36px; accent-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .sim .air { animation: none; } .sim .rotor { transition: none; } }

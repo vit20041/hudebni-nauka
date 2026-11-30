@@ -12,7 +12,8 @@ nebo zpěvem do mikrofonu.
 - **Díl V – Intonace, rytmus a sluch**: rytmické, melodické a harmonické diktáty se zápisem do not, zpěv z listu (`js/dikt.js`, `js/d5-sluch.js`).
 - **Díl VI – Kontrapunkt**: cantus firmus, druhy kontrapunktu s kontrolou sazby, imitace, fuga (`js/d6-kontrapunkt.js`).
 - **Díl VII – Dějiny hudby**: všech 20 maturitních témat KJJ (seznam 2027), časová osa, losování, cvičení, mapa maturity z hudební teorie (`js/d7-*.js`).
-- **Díl VIII – Nauka o nástrojích**: atlas rozsahů, transpozice, akustika, skupiny nástrojů podle osnov KJJ, tělesa, partitura, poznávání zvuku (`js/zvuky.js`, `js/d8-*.js`).
+- **Díl VIII – Nauka o nástrojích**: atlas rozsahů, transpozice, akustika, skupiny nástrojů podle osnov KJJ, tělesa, partitura, poznávání zvuku (`js/zvuky.js`, `js/d8-*.js`). Simulace nástrojů (řezy, mechanismy, cesta vzduchu, hmaty) jsou v `js/d8-sim1.js` a `js/d8-sim2.js`.
+- **Testy**: test sestavený z libovolných cvičení a vlastních otázek, procvičování nebo zkouška, sdílení odkazem (`js/testy.js`).
 
 ## Spuštění
 
