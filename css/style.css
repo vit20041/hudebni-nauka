@@ -553,6 +553,9 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .sim .valve { cursor: pointer; } .sim .vn { fill: var(--mut); font-size: 14px; }
 .sim .rotor { transform-origin: 240px 150px; transition: transform .35s; }
 .sim .air { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 12; animation: simair .7s linear infinite; pointer-events: none; }
+.sim .snd.done { stroke: none; animation: none; }
+.sim .wv { pointer-events: none; } .sim .wv path { fill: none; } .sim .prs { stroke: var(--accent); stroke-linecap: butt; } .sim .prs.neg { stroke: var(--accent2); } .sim .mol { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; opacity: .55; } .sim .env { stroke: var(--accent); stroke-width: 1; opacity: .35; } .sim .wl { stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; } .sim .rad { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+.simw { font-size: 14px; margin: 4px 0 6px; } .sim .pulse.thin { stroke-width: 1.6; opacity: .8; }
 .paused .air, .simq .air { animation: none; }
 @keyframes simair { to { stroke-dashoffset: -14; } }
 .sim .line, .sim .fret, .sim .spring, .sim .coil { fill: none; stroke: var(--ink); stroke-width: 2; } .sim .line.thin { stroke-width: 1.2; } .sim .line.thick { stroke-width: 4; } .sim .line.dash { stroke: var(--mut); stroke-dasharray: 4 5; stroke-width: 1.2; } .sim .spring { stroke: var(--mut); stroke-width: 1.5; } .sim .coil { stroke: #d08b3e; stroke-width: 4; } .sim .fret { stroke: var(--metal); stroke-width: 2; }
