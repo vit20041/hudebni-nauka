@@ -187,7 +187,7 @@ const Testy = (() => {
 
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Testy'), h('p', { class: 'lead' }, 'Sestav si test z čehokoliv v učebnici, přidej vlastní otázky a pošli ho odkazem spolužákům.')));
     if (broken) art.append(Box('pozor', '<p>Odkaz na test je poškozený nebo neúplný. Můžeš si sestavit vlastní.</p>'));
-    if (shared) art.append(h('div', { class: 'box tip' }, h('p', {}, h('b', {}, 'Sdílený test: '), cfg.n), h('p', { class: 'mut' }, `${num(cfg.c, 'otázka', 'otázky', 'otázek')}, ${cfg.m === 'z' ? 'zkouška' : 'procvičování'}${cfg.t ? `, ${cfg.t} min` : ''}. Můžeš ho rovnou spustit, nebo si ho níže upravit.`), h('button', { class: 'btn primary', onclick: start }, 'Spustit sdílený test')));
+    if (shared) art.append(h('div', { class: 'box tip' }, h('p', {}, h('b', {}, 'Připravený test: '), cfg.n), h('p', { class: 'mut' }, `${num(cfg.c, 'otázka', 'otázky', 'otázek')}, ${cfg.m === 'z' ? 'zkouška' : 'procvičování'}${cfg.t ? `, ${cfg.t} min` : ''}. Můžeš ho rovnou spustit, nebo si ho níže upravit.`), h('button', { class: 'btn primary', onclick: start }, 'Spustit tento test')));
 
     /* rychlé sestavy */
     const set = (sel, n) => { S = ids(sel); cfg.n = n; build(art, (draft(), cfg)); };

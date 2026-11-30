@@ -604,3 +604,38 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .sim .rotor2 { transform-box: fill-box; transform-origin: center; } .sim .rotor2.go-d { animation: rot-d .3s ease-out; } .sim .rotor2.go-u { animation: rot-u .3s ease-out; } .sim .mov.go-d { animation: mov-d .16s ease-out; } .sim .mov.go-u { animation: mov-u .16s ease-out; }
 @keyframes rot-d { from { transform: rotate(-90deg); } } @keyframes rot-u { from { transform: rotate(90deg); } } @keyframes mov-d { from { transform: translateY(-19px); } } @keyframes mov-u { from { transform: translateY(19px); } }
 @media (prefers-reduced-motion: reduce) { .sim .rotor2, .sim .mov { animation: none !important; } }
+
+/* asistent */
+.asbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; position: relative; }
+.asbtn:hover { border-color: var(--ink); }
+.asq1 { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--paper); font: 600 13px/20px Inter, sans-serif; text-align: center; }
+.asbtn.new::after { content: ''; position: absolute; right: 2px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent2); border: 2px solid var(--bg); }
+.aspanel { position: fixed; z-index: 35; right: 16px; top: 69px; bottom: 16px; width: 400px; max-width: calc(100vw - 32px); display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 8px 40px rgba(0, 0, 0, .18); overflow: hidden; }
+.aspanel[hidden], .asring[hidden] { display: none; }
+.ashead { display: flex; align-items: center; gap: 10px; padding: 10px 12px 0 16px; }
+.ashead b { font: 600 18px/1.2 Fraunces, Georgia, serif; flex: 1; }
+.asq { padding: 10px 16px 8px; } .asq .nsearch { height: 42px; font-size: 16px; background: var(--bg); }
+.astabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; border-bottom: 1px solid var(--rule); } .astabs[hidden] { display: none; }
+.astabs .chip { padding-inline: 10px; }
+.asbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 15px; line-height: 1.5; }
+.asbody h3 { font-size: 17px; margin: 16px 0 8px; }
+.asg { padding: 10px 12px; margin: 8px 0; background: var(--soft); border-radius: 10px; }
+.asg > p, .asd > p { margin: 4px 0; overflow-wrap: anywhere; } .asg .row2 { margin: 8px 0 2px; }
+.asl { display: block; width: 100%; padding: 8px 10px; margin: 0 -10px; width: calc(100% + 20px); border: 0; border-radius: 8px; background: none; color: var(--ink); font: 400 14.5px/1.4 Inter, sans-serif; text-align: left; text-decoration: none; cursor: pointer; min-height: 40px; }
+.asl + .asl { border-top: 1px solid var(--rule); border-radius: 0 0 8px 8px; }
+.asl:hover { background: var(--paper); } .asl b { display: block; font-weight: 500; } .asl .mut { display: block; font-size: 13px; }
+.asd { border-bottom: 1px solid var(--rule); } .asd summary { padding: 9px 0; cursor: pointer; font-weight: 500; min-height: 40px; }
+.asnote { font-size: 13.5px; margin: 10px 0; }
+.assay:not(:empty) { padding: 10px 16px; background: var(--ink); color: var(--paper); font-size: 14.5px; }
+.asring { position: fixed; z-index: 60; pointer-events: none; border: 3px solid var(--accent); border-radius: 10px; box-shadow: 0 0 0 9999px rgba(20, 15, 10, .32); }
+.ascard { position: fixed; z-index: 61; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: 460px; max-width: calc(100vw - 24px); max-height: 46vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 8px 40px rgba(0, 0, 0, .3); padding-bottom: 8px; font-size: 15.5px; }
+.ascard > p { margin: 6px 16px; } .ascard .row2 { padding: 0 16px; justify-content: flex-end; } .asok { display: block; padding: 0 16px; color: var(--good); font-weight: 500; }
+.homeas { width: 100%; text-align: left; font: inherit; cursor: pointer; margin-top: 10px; }
+@media (max-width: 640px) {
+  .ast1 { display: none; } .asbtn { width: 36px; padding: 0; justify-content: center; }
+  .aspanel { left: 0; right: 0; width: auto; max-width: none; top: auto; bottom: 0; height: 84vh; height: 84dvh; border-radius: 16px 16px 0 0; border-width: 1px 0 0; z-index: 45; }
+  .ascard { bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 480px) { .status { display: none; } }
+@media print { .aspanel, .asring, .ascard, .asbtn { display: none !important; } }
+.ascard.up { bottom: auto; top: 69px; }

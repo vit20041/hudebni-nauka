@@ -157,7 +157,7 @@ function kjTest() {
     box.append(h('div', { class: 'row2' }, sub, prog), out, h('div', { class: 'row2' }, h('button', { class: 'btn ghost', onclick: () => { build(); box.scrollIntoView(); } }, 'Nový test')));
   }
   const L = store.get('kjtest', []);
-  box.append(h('button', { class: 'btn primary', onclick: build }, 'Začít cvičný test'), L.length ? h('p', { class: 'hint' }, 'Poslední výsledky: ' + L.slice(-5).map(x => x[1] + '/20').join(', ')) : null);
+  box.append(h('button', { class: 'btn primary', onclick: build }, 'Začít cvičný test'), L.length ? h('p', { class: 'hint' }, 'Poslední výsledky: ' + L.slice(-5).map(x => x[1] + '/20').join(', ')) : '');
   return box;
 }
 Chapters.push({
