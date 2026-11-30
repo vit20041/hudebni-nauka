@@ -581,3 +581,12 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .vysw button.on { background: var(--paper); color: var(--accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
 .vysw button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 @media print { .vysw { display: none; } .vyb[hidden] { display: block !important; } }
+/* přehled třídění nástrojů */
+.trid { display: grid; gap: 14px; margin: 12px 0 20px; }
+.trid section { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px 12px; }
+.trid h4 { margin: 0 0 8px; }
+.trid ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; }
+.trid li { border-top: 2px solid var(--rule); padding-top: 5px; margin: 0; }
+.trid li > b, .trid li > span { display: block; }
+.trid li li { border-top: 1px dashed var(--rule); }
+.trid li ul { margin-top: 5px; grid-template-columns: 1fr; }

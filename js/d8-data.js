@@ -5,11 +5,11 @@
 const NI = (() => {
   const L = [];
   const add = o => L.push(o);
-  const G = { smy: 'smyčcové', drn: 'drnkací', ude: 'úderné strunné', hra: 'hranové', jed: 'jednoplátkové', dvo: 'dvouplátkové', nat: 'nátrubkové', vic: 'dechové vícehlasé', bls: 'bicí samozvučné', blb: 'bicí blanozvučné', ele: 'elektrické a elektronické' };
+  const G = { smy: 'smyčcové', drn: 'drnkací', ude: 'úderné strunné', hra: 'ústní', jed: 'jednoplátkové', dvo: 'dvouplátkové', nat: 'nátrubkové', vic: 'dechové vícehlasé', bls: 'bicí samozvučné', blb: 'bicí blanozvučné', ele: 'elektrické a elektronické' };
   const HS = { smy: 'chordofon', drn: 'chordofon', ude: 'chordofon', hra: 'aerofon', jed: 'aerofon', dvo: 'aerofon', nat: 'aerofon', vic: 'aerofon', bls: 'idiofon', blb: 'membranofon', ele: 'elektrofon' };
   const ORCH = { smy: 'smyčce', hra: 'dřevěné dechové', jed: 'dřevěné dechové', dvo: 'dřevěné dechové', nat: 'žestě', bls: 'bicí', blb: 'bicí' };
 
-  /* ---- hranové ---- */
+  /* ---- ústní (flétny) ---- */
   add({ id: 'pikola', n: 'pikola', g: 'hra', r: [74, 105, 108], iv: ['č8', 1], clef: ['g'], smp: 'piccolo', orch: 1,
     st: 'Malá příčná flétna ze dřeva, plastu nebo kovu. Hmaty jako na flétně, nejhlubší tón je zapsané d¹ (c¹ většina nástrojů nemá).', rej: 'V hloubce slabá a dutá, od zapsaného g² pronikavá. Nejvyšší tóny nejdou potichu.', uz: 'Lesk ve výšce, zdvojení flétny o oktávu výš, pochod, vojenský charakter.', rep: [['Čajkovskij', 'Symfonie č. 4, Scherzo', 'pikola ve středním dílu'], ['Sousa', 'The Stars and Stripes Forever', 'sólový protihlas']] });
   add({ id: 'fletna', n: 'flétna', g: 'hra', r: [60, 96, 98], iv: null, clef: ['g'], smp: 'flute', orch: 1,

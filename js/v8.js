@@ -40,10 +40,10 @@ Dvanáct čistých kvint převyšuje sedm oktáv o *pythagorejské koma* (asi 23
 });
 VY.add('ni-trideni', {
   kjj: [`
-Nástroje se dají třídit podle toho, *co v nich kmitá*: struna, vzduch, blána, nebo celé těleso. U dechových se pak ptáme, co vzduch rozechvěje: hrana, plátek, dva plátky, nebo rty.
+Nástroje se dají třídit podle toho, *co v nich kmitá*: struna, vzduch, blána, nebo celé těleso. U dechových se pak ptáme, co vzduch rozechvěje: proud vzduchu z úst (flétny), plátek, dva plátky, nebo rty.
 
 Pozor na jména: saxofon je z plechu, a přesto patří mezi *dřevěné* nástroje. Rozhoduje plátek, ne materiál.`, `
-Osnova KJJ dělí nástroje podle způsobu tvoření tónu: dechové hranové, jednoplátkové, dvouplátkové, nátrubkové a vícehlasé; strunné smyčcové, drnkací a úderné; bicí blanozvučné a samozvučné; elektrofony. Tabulka uvádí, co kmitá. Zařazení mezi dřevěné a žesťové dechové nezávisí na materiálu, ale na způsobu tvoření tónu: kovová flétna a saxofon jsou dřevěné, dřevěný cink nátrubkový.`],
+Školní třídění podle tvoření tónu má čtyři hlavní skupiny: bicí samozvučné, bicí blanozvučné (laditelné a s neurčitou výškou), strunné (smyčcové, drnkací, úderné) a dechové (dřevěné ústní, dřevěné plátkové, žesťové nátrubkové, vícehlasé); zvlášť stojí elektrofony. Flétny jsou nástroje *ústní*, dále příčné a podélné; akustické texty jim říkají i retné nebo hranové. Tabulka uvádí, co kmitá. Zařazení mezi dřevěné a žesťové dechové nezávisí na materiálu, ale na způsobu tvoření tónu: kovová flétna a saxofon jsou dřevěné, dřevěný cink nátrubkový.`],
   hs: [`
 Odborníci používají systém *Hornbostela a Sachse*. Rozhoduje v něm, zda kmitá *těleso samo* (zvonek), *blána* (buben), *struna* (housle), *vzduch* (flétna), nebo zvuk vzniká *elektricky* (syntezátor). Hodí se na nástroje z celého světa.`, `
 Systém Ericha von Hornbostela a Curta Sachse (1914) třídí podle primárního zdroje kmitání: *idiofony* (1), *membranofony* (2), *chordofony* (3), *aerofony* (4); později přibyly *elektrofony* (5). Dále se dělí desetinným číslováním podle konstrukce a způsobu rozeznění. Příklady jsou v tabulce. Výhodou je nezávislost na evropském orchestru.`],
