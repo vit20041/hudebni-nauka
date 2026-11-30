@@ -12,6 +12,7 @@ nebo zpěvem do mikrofonu.
 - **Díl V – Intonace, rytmus a sluch**: rytmické, melodické a harmonické diktáty se zápisem do not, zpěv z listu (`js/dikt.js`, `js/d5-sluch.js`).
 - **Díl VI – Kontrapunkt**: cantus firmus, druhy kontrapunktu s kontrolou sazby, imitace, fuga (`js/d6-kontrapunkt.js`).
 - **Díl VII – Dějiny hudby**: všech 20 maturitních témat KJJ (seznam 2027), časová osa, losování, cvičení, mapa maturity z hudební teorie (`js/d7-*.js`).
+- **Díl VIII – Nauka o nástrojích**: atlas rozsahů, transpozice, akustika, skupiny nástrojů podle osnov KJJ, tělesa, partitura, poznávání zvuku (`js/zvuky.js`, `js/d8-*.js`).
 
 ## Spuštění
 
@@ -35,6 +36,8 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 - `js/d1-*.js`, `js/d2-*.js`, `js/d3-*.js` – kapitoly jednotlivých dílů
 
 Zdroje třetích stran: font Bravura (SIL OFL, Steinberg) přes jsDelivr; klavírní vzorky Salamander Grand Piano
-(CC-BY 3.0, Alexander Holm) z tonejs.github.io. Výklad a příklady jsou vlastní.
+(CC-BY 3.0, Alexander Holm) z tonejs.github.io; zvuky nástrojů FluidR3 GM
+(CC BY 3.0, Frank Wen) z MIDI.js Soundfonts (gleitz.github.io), načítají se až po kliknutí. Rozsahy nástrojů podle databáze
+MuseScore a Wikipedie. Výklad a příklady jsou vlastní.
 
 Při každém nasazení zvyš číslo `?v=` u skriptů a stylů v `index.html` (GitHub Pages ukládá soubory 10 minut do mezipaměti).

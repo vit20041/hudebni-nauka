@@ -33,9 +33,10 @@ const NZ = (() => {
     if (bufs.some(b => !b)) { if (status) status.textContent = 'zvuk se nepodařilo načíst (je potřeba internet)'; return false; }
     if (status) status.textContent = '';
     const c = Snd.ctx, b = bus(), t0 = c.currentTime + 0.05;
+    const lv = notes.length > 1 && notes[0][1] === notes[1][1] ? 2 : 5; // vzorky jsou tiché (špička asi 0,1)
     notes.forEach(([, t, d], i) => {
       const s = c.createBufferSource(), g = c.createGain(); s.buffer = bufs[i]; s.connect(g); g.connect(b);
-      g.gain.setValueAtTime(1, t0 + t); g.gain.setValueAtTime(1, t0 + t + d); g.gain.linearRampToValueAtTime(0, t0 + t + d + 0.15);
+      g.gain.setValueAtTime(lv, t0 + t); g.gain.setValueAtTime(lv, t0 + t + d); g.gain.linearRampToValueAtTime(0, t0 + t + d + 0.15);
       s.start(t0 + t); s.stop(t0 + t + d + 0.2);
     });
     return true;

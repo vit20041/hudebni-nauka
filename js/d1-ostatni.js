@@ -197,7 +197,7 @@ Chapters.push({
     b.append(Sec('nastroje', 'Nástroje symfonického orchestru',
       P_('Orchestr se dělí na skupiny <b>smyčcových</b>, <b>dřevěných dechových</b>, <b>žesťových</b> a <b>bicích</b> nástrojů, k nimž přistupuje harfa, klavír či celesta. V partituře se píší shora: dřeva, žestě, bicí, (harfa), smyčce.'),
       Tbl(['Nástroj', 'Skupina', 'Ladění strun', 'Klíč', 'Zápis'], INSTR),
-      P_('<b>Transponující nástroje</b> zní jinak, než jsou zapsány. Označení „in B“ znamená, že zapsané c zní jako b. Hráč tak může používat stejné hmaty na nástrojích různé velikosti.'),
+      P_('<b>Transponující nástroje</b> zní jinak, než jsou zapsány. Označení „in B“ znamená, že zapsané c zní jako b. Hráč tak může používat stejné hmaty na nástrojích různé velikosti. Podrobně: <a href="#/ni-atlas">Díl VIII</a>.'),
       tw));
 
     /* hlasy */

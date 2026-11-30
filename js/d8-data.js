@@ -87,7 +87,7 @@ const NI = (() => {
     st: 'Šest strun, pražce, rezonanční korpus. Nylonové struny; westernová kytara má kovové. Pražec = půltón.', hr: 'Apoyando, tirando, rasgueado, tremolo, flažolety, barré, tambora, golpe.', uz: 'Sólo, flamenco, folk, bossa nova.', rep: [['Rodrigo', 'Concierto de Aranjuez', ''], ['Tárrega', 'Recuerdos de la Alhambra', 'tremolo']] });
   add({ id: 'mandolina', n: 'mandolína', g: 'drn', r: [55, 88, 93], iv: null, clef: ['g'], tun: 'g – d¹ – a¹ – e² (čtyři dvojice)', str: [55, 62, 69, 76], smp: null, orch: 0,
     st: 'Ladění jako housle, struny po dvou, hraje se trsátkem.', hr: 'Tremolo nahrazuje dlouhý tón.', uz: 'Italská hudba, bluegrass (Bill Monroe), občas orchestr.', rep: [['Vivaldi', 'Koncert pro mandolínu C dur RV 425', '']] });
-  add({ id: 'banjo', n: 'banjo (pětistrunné)', g: 'drn', r: [48, 81, 87], iv: ['č8', -1], clef: ['g'], tun: 'g¹ – d – g – h – d¹ (znějí, první je krátká struna)', smp: 'banjo', orch: 0,
+  add({ id: 'banjo', n: 'banjo (pětistrunné)', g: 'drn', r: [50, 81, 87], iv: ['č8', -1], clef: ['g'], tun: 'g¹ – d – g – h – d¹ (znějí, první je krátká struna)', smp: 'banjo', orch: 0,
     st: 'Na korpusu je napjatá blána. Krátká pátá struna je nejvýš (re-entrantní ladění).', uz: 'Bluegrass (Earl Scruggs), tenorové banjo v neworleanském jazzu.', rep: [['Earl Scruggs', 'Foggy Mountain Breakdown', '']] });
   add({ id: 'ukulele', n: 'ukulele', g: 'drn', r: [60, 81, 81], iv: null, clef: ['g'], tun: 'g¹ – c¹ – e¹ – a¹', str: [67, 60, 64, 69], smp: null, orch: 0,
     st: 'Čtyři struny, struna g¹ je vyšší než c¹ (re-entrantní ladění).', uz: 'Havajská hudba, pop.', rep: [['Israel Kamakawiwoʻole', 'Over the Rainbow', '']] });
