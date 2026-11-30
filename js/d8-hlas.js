@@ -313,7 +313,7 @@ const HLAS = (() => {
     } });
 
   /* ---------- 5. dech a opora ---------- */
-  const RL = v => 3 + 17 * v, RR = v => -20 + 30 * v, REC = v => RL(v) + RR(v);
+  const REC = DECH.REL; // stejné křivky jako v kapitole Dech
   function dePic(v, ps) {
     const ex = v, dy = 22 + 26 * ex * 1, w = 1 + .07 * ex, X = x => 170 + (x - 170) * w, rec = REC(v), mus = ps - rec;
     let s = `<path class="hl-s" d="M112 -6C112 24 60 22 44 52C32 90 ${r1(46 - 6 * ex)} 190 ${r1(52 - 8 * ex)} 300L${r1(288 + 8 * ex)} 300C${r1(294 + 6 * ex)} 190 308 90 296 52C280 22 228 24 228 -6Z"/>`;
@@ -339,7 +339,7 @@ const HLAS = (() => {
       const pb = h('button', { class: 'btn sm', type: 'button', onclick: () => { if (run) return stop(); run = 1; t0 = performance.now(); pb.textContent = 'zastavit'; raf = requestAnimationFrame(tick); } }, 'ukázat zpívanou frázi');
       upd();
       return Wid(s.title, P_('Hlasivky potřebují stálý tlak. Pružnost těla ale tlačí jinak s plnými a jinak s prázdnými plícemi, svaly proto rozdíl dorovnávají.'), st.el, out, rV, rP, h('div', { class: 'wctl' }, pb, h('button', { class: 'chip', type: 'button', onclick: () => { rP.querySelector('input').value = ps = 8; upd(); } }, 'řeč (8)'), h('button', { class: 'chip', type: 'button', onclick: () => { rP.querySelector('input').value = ps = 20; upd(); } }, 'silný zpěv (20)')), st.legend,
-        note('Doložené: pružnost plic po největším nádechu kolem 20 cm a po výdechu několik cm, pružnost hrudníku +10 a −20 cm (Sundberg 1992 podle Proctora), tlak při řeči asi 8 cm (Zhang 2016: 800 Pa), pokles bránice v klidu asi 2,3 cm a při hlubokém nádechu asi 5,5 cm (ultrazvuková měření, PMC9220962). Dvojnásobný tlak přidá zhruba 9 dB (Sundberg 1992). Odhad: průběh mezi krajními hodnotami je nakreslený přímkou; hodnota 20 cm pro silný zpěv je jen příklad, tlak se mezi lidmi hodně liší a s výškou tónu roste. Trup je schéma, jeho změna tvaru je přibližná.'));
+        note('Doložené: pružnost plic po největším nádechu kolem 20 cm a po výdechu několik cm, pružnost hrudníku +10 a −20 cm (Sundberg 1992 podle Proctora), tlak při řeči asi 8 cm (Zhang 2016: 800 Pa), pokles bránice v klidu asi 2,3 cm a při hlubokém nádechu asi 5,5 cm (ultrazvuková měření, PMC9220962). Dvojnásobný tlak přidá zhruba 9 dB (Sundberg 1992). Odhad: průběh mezi krajními hodnotami; hodnota 20 cm pro silný zpěv je jen příklad, tlak se mezi lidmi hodně liší a s výškou tónu roste. Trup je schéma, jeho změna tvaru je přibližná.'));
     } });
 
   /* ---------- rozsahy a měření ---------- */

@@ -154,9 +154,9 @@
       const q = b.querySelector('#cviceni'); if (q) b.insertBefore(S, q); else b.append(S);
     };
   });
-  const tri = Chapters.findIndex(x => x.id === 'ni-hlas');
+  const tri = Chapters.findIndex(x => x.id === 'ni-dech');
   Chapters.splice(tri, 0, { id: 'ni-simulace', part: 8, n: 0, title: 'Jak nástroje fungují: simulace', short: 'řezy, mechanismy, cesta vzduchu, hmaty', lead: 'Rozcestník ke všem simulacím. Každá je v kapitole svého nástroje.', quizzes: ['n8-casti', 'n8-mechanika'], render: b => {
-    b.append(Sec('prehled', 'Přehled', P_('Na obrázku klepni na číslo a přečti si, co která část dělá. Nic samo nehraje; zvuk zazní až po klepnutí na ▶.'), ...['ni-hlas', 'ni-hranove', 'ni-jednoplatkove', 'ni-dvouplatkove', 'ni-natrubkove', 'ni-vicehlase', 'ni-smyccove', 'ni-drnkaci', 'ni-uderne', 'ni-bici', 'ni-elektro', 'ni-svet'].map(cid => h('div', {}, h('h3', {}, at(cid).title), h('ul', {}, ...order.filter(o => REG[o].ch === cid).map(o => h('li', {}, h('a', { href: `#/${cid}/sim-${o}` }, REG[o].title))))))),
+    b.append(Sec('prehled', 'Přehled', P_('Na obrázku klepni na číslo a přečti si, co která část dělá. Nic samo nehraje; zvuk zazní až po klepnutí na ▶.'), ...['ni-dech', 'ni-hlas', 'ni-hranove', 'ni-jednoplatkove', 'ni-dvouplatkove', 'ni-natrubkove', 'ni-vicehlase', 'ni-smyccove', 'ni-drnkaci', 'ni-uderne', 'ni-bici', 'ni-elektro', 'ni-svet'].map(cid => h('div', {}, h('h3', {}, at(cid).title), h('ul', {}, ...order.filter(o => REG[o].ch === cid).map(o => h('li', {}, h('a', { href: `#/${cid}/sim-${o}` }, REG[o].title))))))),
       Sec('meze', 'Co je zjednodušené', P_('Simulace s celkem, zvětšeným detailem a stupnicí v centimetrech jsou v měřítku; co je doložené, spočítané a odhadnuté, píše poznámka pod každou z nich. Ostatní obrázky jsou schémata. Pohyby jsou zpomalené a výchylky zvětšené. Princip, pořadí dějů a hmaty vycházejí z běžných nástrojů; u konkrétního modelu se podrobnosti liší. Hmaty odpovídají základním prstokladům, hráči na nástroje je ale zatím nekontrolovali. Simulaci nemá každý nástroj z učebnice: chybí třeba harmonium, kontrafagot, zvony nebo sampler.')),
       Sec('cviceni', 'Cvičení', Ex(Q_PART), Ex(Q_MECH)));
   } });

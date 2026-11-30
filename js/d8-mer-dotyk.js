@@ -113,5 +113,10 @@
   HOT["hlas-hrtan"] = C => [{ b: bx(6, 8, 14, 32, 30), t: "táhni za štítnou chrupavku dolů (napnutí hlasivek)", ...dr(C, "Napětí", "y", 1 / 60) }, { b: bx(6, 66, 14, 32, 34), t: "táhni za hlasivky do stran", ax: "x", v: () => C.get("Rozevření"), drag: (p, q, v) => C.set("Rozevření", v + (p[0] - q[0]) * (q[0] > 492 ? 1 : -1) / 50), tap: () => C.flip("nádech", "tón") }];
   HOT["hlas-dech"] = C => [{ b: [56, 166 + .24 * C.get("Vzduch"), 228, 62], t: "táhni za bránici", ...dr(C, "Vzduch", "y", 3.8) }, { b: [480, 20, 46, 190], t: "táhni za sloupec tlaku", ...dr(C, "Tlak", "y", -1 / 3.4) }];
 
+  /* dech */
+  HOT["dech-trup"] = C => [{ b: bx(7, 4, 22, 26, 12), t: "táhni za bránici", ...dr(C, "Vzduch", "y", 1.7) }, { b: bx(7, 48, 24, 13, 11), t: "táhni za bránici", ...dr(C, "Vzduch", "y", 1.7) }, { b: bx(7, 1, 11, 7, 11), t: "táhni za žebra do strany", ...dr(C, "Vzduch", "x", -2) }, { b: bx(7, 44, 36, 6, 12), t: "táhni za břicho dopředu", ...dr(C, "Vzduch", "x", -2) }];
+  HOT["dech-tlak"] = C => [{ b: [60, 30, 410, 270], t: "táhni za bod (svisle objem, do stran tlak)", ax: "xy", v: () => [C.get("Potřebný"), C.get("Vzduch")], drag: (p, q, v) => { C.set("Potřebný", v[0] + (p[0] - q[0]) / 2.5); C.set("Vzduch", v[1] - (p[1] - q[1]) / 2.7); } }];
+  HOT["dech-cirkul"] = C => [{ b: [40, 815, 640, 255], t: "táhni v časovém průběhu", ...dr(C, "Posun", "x", 5.6 / 653) }, { b: [200, 290, 300, 210], t: "klepni na ústa (další krok)", tap: () => { const s = [...C.row(0).children], i = s.findIndex(b => b.classList.contains("on")); s[(i + 1) % s.length].click(); } }];
+
   Object.entries(HOT).forEach(([id, f]) => { const s = REG[id]; if (!s) return; const o = s.wid.bind(s); s.wid = () => { const w = o(); attach(w, f); return w; }; });
 })();
