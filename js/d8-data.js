@@ -89,7 +89,7 @@ const NI = (() => {
     st: 'Ladění jako housle, struny po dvou, hraje se trsátkem.', hr: 'Tremolo nahrazuje dlouhý tón.', uz: 'Italská hudba, bluegrass (Bill Monroe), občas orchestr.', rep: [['Vivaldi', 'Koncert pro mandolínu C dur RV 425', '']] });
   add({ id: 'banjo', n: 'banjo (pětistrunné)', g: 'drn', r: [50, 81, 87], iv: ['č8', -1], clef: ['g'], tun: 'g¹ – d – g – h – d¹ (znějí, první je krátká struna)', smp: 'banjo', orch: 0,
     st: 'Na korpusu je napjatá blána. Krátká pátá struna zní nejvýš, i když leží vedle nejhlubší.', uz: 'Bluegrass (Earl Scruggs), tenorové banjo v neworleanském jazzu.', rep: [['Earl Scruggs', 'Foggy Mountain Breakdown', '']] });
-  add({ id: 'ukulele', n: 'ukulele', g: 'drn', r: [60, 81, 81], iv: null, clef: ['g'], tun: 'g¹ – c¹ – e¹ – a¹', str: [67, 60, 64, 69], smp: null, orch: 0,
+  add({ id: 'ukulele', n: 'ukulele', smp: 'ukulele', g: 'drn', r: [60, 81, 81], iv: null, clef: ['g'], tun: 'g¹ – c¹ – e¹ – a¹', str: [67, 60, 64, 69], smp: null, orch: 0,
     st: 'Čtyři struny, čtvrtá struna g¹ je naladěná výš než třetí c¹.', uz: 'Havajská hudba, pop.', rep: [['Israel Kamakawiwoʻole', 'Over the Rainbow', '']] });
   add({ id: 'cembalo', n: 'cembalo', g: 'drn', r: [29, 89, 89], iv: null, clef: ['g', 'f'], smp: 'harpsichord', orch: 0, grand: 1,
     st: 'Klávesový nástroj, ale strunu rozezní brk (dnes většinou plastové trsátko), proto patří mezi drnkací. Síla úhozu hlasitost téměř nemění, proto se mění skokem pomocí rejstříků 8′ a 4′ (terasová dynamika).', his: 'Hlavní klávesový nástroj baroka spolu s varhanami, generálbas.', uz: 'Barokní hudba, continuo, návrat ve 20. století.', rep: [['Bach', 'Goldbergovské variace', ''], ['D. Scarlatti', 'sonáty', '']] });

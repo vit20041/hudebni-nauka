@@ -495,3 +495,7 @@ button.arow:hover { background: var(--soft); }
 .peds { display: flex; gap: 10px; align-items: stretch; margin: 10px 0; flex-wrap: nowrap; } .ped { text-align: center; flex: 0 1 44px; } .pmid { width: 2px; background: var(--mut); flex: none; }
 .plev { display: block; position: relative; height: 66px; border-left: 2px solid var(--rule); margin: 0 auto 4px; width: 2px; } .plev i { position: absolute; left: -15px; width: 28px; height: 8px; border-radius: 4px; background: var(--accent); } .plev.p0 i { top: 0; } .plev.p1 i { top: 29px; } .plev.p2 i { top: 58px; }
 @media (max-width: 640px) { .arow { grid-template-columns: 92px 1fr; font-size: 12.5px; padding: 8px 0; } .amark:nth-child(even) { display: none; } .addsl { grid-template-columns: 1fr 1fr; } .addsl input { min-height: 34px; } }
+
+/* zdroj zvuku u nástrojů */
+.zinfo { flex-basis: 100%; margin: 2px 0 0; font-size: 14px; color: var(--mut); }
+.zlive { color: var(--good); } .zsyn { color: var(--mut); }

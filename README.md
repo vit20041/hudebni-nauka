@@ -36,8 +36,10 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 - `js/d1-*.js`, `js/d2-*.js`, `js/d3-*.js` – kapitoly jednotlivých dílů
 
 Zdroje třetích stran: font Bravura (SIL OFL, Steinberg) přes jsDelivr; klavírní vzorky Salamander Grand Piano
-(CC-BY 3.0, Alexander Holm) z tonejs.github.io; zvuky nástrojů FluidR3 GM
-(CC BY 3.0, Frank Wen) z MIDI.js Soundfonts (gleitz.github.io), načítají se až po kliknutí. Rozsahy nástrojů podle databáze
+(CC-BY 3.0, Alexander Holm) z tonejs.github.io; zvuky nástrojů ve složce `zvuky/` jsou
+zkrácené a převedené nahrávky VSCO 2 CE a VCSL (CC0, Versilian Studios), MTG Solo Saxophones (CC BY 4.0, MTG / kinwie), jRhodes3d
+(CC BY 4.0, Jeffrey Learman, https://github.com/sfzinstruments/jlearman.jRhodes3d), Karoryfer, Ganjo a FreePats (CC0), jSteelDrum (Unlicense);
+nástroje bez nahrávky hrají z FluidR3 GM (CC BY 3.0, Frank Wen, gleitz.github.io). Vše se načítá až po kliknutí. Rozsahy nástrojů podle databáze
 MuseScore a Wikipedie. Výklad a příklady jsou vlastní.
 
 Při každém nasazení zvyš číslo `?v=` u skriptů a stylů v `index.html` (GitHub Pages ukládá soubory 10 minut do mezipaměti).
