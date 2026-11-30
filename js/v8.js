@@ -99,7 +99,7 @@ VY.add('ni-natrubkove', {
 Zkus bzučet rty do hadice a ozve se tón. Napneš-li rty víc, přeskočíš na vyšší, ale *jen na některé*: ty z harmonické řady. Aby šly zahrát i tóny mezi nimi, musí se trubka *prodloužit*. Na trubce to dělají ventily, na trombonu snižec.
 
 První ventil sníží o celý tón, druhý o půltón, třetí o tři půltóny. V simulaci uvidíš, kudy vzduch jde.`, `
-Bez ventilů znějí jen tóny harmonické řady. Každý ventil zapojí další trubici: 2. ventil −1 půltón, 1. ventil −2, 3. ventil −3; kombinacemi až −6, čímž se zaplní kvinta mezi 2. a 3. harmonickým. Snižec trombonu dělá totéž: sedm poloh po půltónu (−0 až −6). Spojení ventilů vychází ladičsky vysoko, protože jednotlivé smyčky jsou krátké pro už prodlouženou trubici; vyrovnává se vysouváním snižců, čtvrtým ventilem nebo kompenzací. Přehled hmatů je v tabulce.`],
+Bez ventilů znějí jen tóny harmonické řady. Každý ventil zapojí další trubici: 2. ventil −1 půltón, 1. ventil −2, 3. ventil −3; kombinacemi až −6, čímž se zaplní kvinta mezi 2. a 3. harmonickým. Snižec trombonu dělá totéž: sedm poloh po půltónu (−0 až −6). Spojení ventilů vychází ladičsky vysoko, protože jednotlivé smyčky jsou krátké pro už prodlouženou trubici; vyrovnává se vysouváním cuků, čtvrtým ventilem nebo kompenzací. Přehled hmatů je v tabulce.`],
   trubky: [`
 *Trubka* je jasná a průrazná, *křídlovka* má širší a kuželovitou trubku, proto zní měkce. *Kornet* je něco mezi. Nejběžnější je trubka in B. Dusítko zvuk promění: zkus si poslechnout Milese Davise.`, `
 Trubka má převážně válcové vrtání, kornet a křídlovka převahu kuželového; proto je jejich barva měkčí. Orchestrálně se užívá in B a in C, dále in D, Es a pikola in B/A. Dusítka (straight, cup, harmon, plunger, bucket) mění spektrum. Podrobnosti jsou v kartách.`],

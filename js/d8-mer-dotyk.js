@@ -38,7 +38,7 @@
   const dr = (C, l, ax, k) => ({ ax, v: () => C.get(l), drag: (p, q, v) => C.set(l, v + (ax === 'x' ? p[0] - q[0] : p[1] - q[1]) * k) });
 
   /* žestě */
-  HOT.trubka = C => { const u = U('trubka'), e = C.get('Vysunutí'); return [264, 291, 318].map((x, i) => ({ b: bx(u, x - 12, -6, 24, 166), t: 'klepni na píst', tap: () => { C.click(`${i + 1}. píst`); rot(C, i, 'mov'); } })).concat({ b: bx(u, 368 + e, 50, 74, 56), t: 'táhni za snižec 3. ventilu', ...dr(C, 'Vysunutí', 'x', 1 / u) }); };
+  HOT.trubka = C => { const u = U('trubka'), e = C.get('Vysunutí'); return [264, 291, 318].map((x, i) => ({ b: bx(u, x - 12, -6, 24, 166), t: 'klepni na píst', tap: () => { C.click(`${i + 1}. píst`); rot(C, i, 'mov'); } })).concat({ b: bx(u, 368 + e, 50, 74, 56), t: 'táhni za cuk 3. ventilu', ...dr(C, 'Vysunutí', 'x', 1 / u) }); };
   HOT.trombon = C => { const u = U('trombon'), e = C.get('Vysunutí'); return [{ b: bx(u, 160 + e, 144, BXT - 120, 136), t: 'táhni za snižec', ...dr(C, 'Vysunutí', 'x', 1 / u) }, { b: bx(u, -46, 134, 54, 84), t: 'klepni na kvartventil', tap: () => { C.flip('kvartventil', 'bez kvartventilu'); requestAnimationFrame(() => C.w.querySelectorAll('.rotor2').forEach(g => g.classList.add('go-d'))); } }]; };
   const BXT = 740;
   const valves = (id, X, y, r) => C => X.map((x, i) => ({ b: bx(U(id), x - r, y - r, 2 * r, 2 * r), t: 'klepni na ventil', tap: () => { C.click(`${i + 1}. ventil`); rot(C, i, 'rotor2'); } }));
