@@ -11,8 +11,8 @@ const Stats = {
   mastered(id) { const s = this.get(id); return s.hist.length >= 20 && this.pct(id) >= 90; },
 };
 const ALL_QUIZZES = {};
-/* přeškrtnuté D (zmenšený septakord) v HTML textu */
-const dslash = s => String(s).split('D̸').join('<span class="dsl">D</span>'); // id -> definice (pro přehled pokroku)
+/* přeškrtnuté funkce (písmeno + U+0338) v HTML textu */
+const dslash = s => String(s).replace(/([A-Z])\u0338/g, '<span class="dsl">$1</span>');
 
 const Quiz = (() => {
   let active = null;

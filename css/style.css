@@ -315,9 +315,7 @@ svg.staff .colhl { fill: color-mix(in srgb, var(--accent2) 14%, transparent); }
 .vchip.on.v2, .vchip.on.v3 { background: var(--accent2); border-color: var(--accent2); color: #fff; }
 .vchip:disabled { opacity: .4; cursor: default; }
 .rgrid figure.fig { margin: 0; }
-span.dsl { position: relative; display: inline-block; }
-span.dsl::after { content: '/'; position: absolute; left: 0; right: 0; text-align: center; font-weight: 400; }
-svg.staff tspan.dsl { font-weight: 400; }
+.dsl { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 
 /* formy */
 .tline { display: flex; gap: 4px; margin: 10px 0; min-height: 52px; }

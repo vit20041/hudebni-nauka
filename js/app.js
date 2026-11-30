@@ -79,6 +79,7 @@ const App = (() => {
     const body = h('div', { class: 'cbody' });
     art.append(body);
     c.render(body);
+    if (c.part === 2 || c.part === 5) convFn(art);
     // obsah kapitoly
     const secs = $$('section.sec', body);
     if (secs.length > 2) {
@@ -91,6 +92,24 @@ const App = (() => {
     art.append(pn);
     main.append(art);
   }
+
+  /* funkční značky v pevném textu podle Nastavení; .rie (výklad obou značení) zůstává beze změny */
+  function convFn(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(n => { if (n.parentElement.closest('svg, .rie')) return; const t = H.txt(n.data); if (t !== n.data) n.data = t; });
+  }
+  /* přeškrtnuté funkce v HTML: písmeno + U+0338 → <span class="dsl"> */
+  function strike(root) {
+    const list = [];
+    if (root.nodeType === 3) list.push(root);
+    else { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) list.push(w.currentNode); }
+    list.forEach(n => {
+      if (!n.parentElement || !/[A-Z]̸/.test(n.data) || n.parentElement.closest('svg, option, textarea')) return;
+      n.replaceWith(...n.data.split(/((?:[A-Z]̸)+)/).filter(Boolean).map(p => p[1] === '̸' ? h('span', { class: 'dsl' }, p.replace(/̸/g, '')) : p));
+    });
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(strike))).observe(main, { childList: true, subtree: true });
 
   function renderHome() {
     const art = h('article', { class: 'chap home' });
@@ -200,7 +219,7 @@ const App = (() => {
       Sec('midi', 'MIDI klávesy', P_('Připoj MIDI klávesy USB kabelem a povol přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
         h('div', { class: 'srow' }, h('button', { class: 'btn', onclick: () => Midi.start() }, 'Povolit MIDI'), midiSt)),
       Sec('znaceni', 'Značení harmonie', P_('Jak popisovat akordy pod osnovou v Dílu II.'),
-        h('div', { class: 'srow' }, h('select', { onchange: e => store.set('hlab', e.target.value) }, ...[['fn', 'funkční značky (T, S⁶, D⁷, Tp…)'], ['deg', 'stupně (I, IV⁶, V⁷, VI…)'], ['both', 'obojí']].map(([v, l]) => h('option', { value: v, selected: store.get('hlab', 'fn') === v }, l)))),
+        h('div', { class: 'srow' }, h('select', { onchange: e => store.set('hlab', e.target.value) }, ...[['skola', 'školní značky (přeškrtnuté S, TD, ST, D; v moll °T, °S; K⁶₄)'], ['fn', 'Riemannovy značky (Sp, Dp, Tp; v moll t, s; D⁶₄)'], ['deg', 'stupně (I, ii⁶, V⁷, vi, vii°…)'], ['both', 'školní značky i stupně']].map(([v, l]) => h('option', { value: v, selected: H.style() === v }, l)))),
         P_('Mollová část akordových značek v Dílu IV.'),
         h('div', { class: 'srow' }, h('select', { onchange: e => store.set('jsym', e.target.value) }, ...[['mi', 'Cmi7 (školní skripta KJJ)'], ['m', 'Cm7'], ['-', 'C-7']].map(([v, l]) => h('option', { value: v, selected: store.get('jsym', 'mi') === v }, l))))),
       Sec('pc', 'Klávesnice počítače', P_('Bílé klávesy: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> (c až c o oktávu výš), černé: <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd>/<kbd>Y</kbd> <kbd>U</kbd>. <kbd>Q</kbd> a <kbd>X</kbd> posouvají o oktávu dolů a nahoru.'),

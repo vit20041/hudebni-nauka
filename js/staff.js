@@ -289,27 +289,29 @@ const Staff = (() => {
       if (!P.it.tie) return;
       const nxt = placed.slice(i + 1).find(q => q.it.t === 'n');
       if (!nxt) return;
-      const a = heads.find(hh => hh.idx === i), bi = placed.indexOf(nxt), b = heads.find(hh => hh.idx === bi);
-      if (!a || !b) return;
-      const up = a.up; const yy = yPos(a.si, a.pos) + (up ? 0.7 * S : -0.7 * S);
-      const xa = a.x + a.w + 1, xb = b.x - 1, c = up ? 0.9 * S : -0.9 * S;
-      gMain.append(el('path', { d: `M${xa} ${yy}Q${(xa + xb) / 2} ${yy + c} ${xb} ${yy}Q${(xa + xb) / 2} ${yy + c * 1.35} ${xa} ${yy}Z`, class: 'tie' }));
+      const bi = placed.indexOf(nxt), hb = heads.filter(x => x.idx === bi);
+      let pairs = heads.filter(x => x.idx === i && x.si === 0).map(a => [a, hb.find(b => b.si === 0 && b.pos === a.pos)]).filter(p => p[1]);
+      if (!pairs.length) pairs = [[heads.find(x => x.idx === i), hb[0]]].filter(p => p[0] && p[1]);
+      pairs.forEach(([a, b]) => {
+        const up = a.up; const yy = yPos(a.si, a.pos) + (up ? 0.7 * S : -0.7 * S);
+        const xa = a.x + a.w + 1, xb = b.x - 1, c = up ? 0.9 * S : -0.9 * S;
+        gMain.append(el('path', { d: `M${xa} ${yy}Q${(xa + xb) / 2} ${yy + c} ${xb} ${yy}Q${(xa + xb) / 2} ${yy + c * 1.35} ${xa} ${yy}Z`, class: 'tie' }));
+      });
     });
 
     function labelBelow(g, cx, t) {
       const yb = yPos(staves.length - 1, Math.min(lo[staves.length - 1] + 2 + (labLines - 1) * 3.4, -3));
       if (String(t).includes('\n')) { // číslice generálbasu pod sebou
-        String(t).split('\n').forEach((ln, i) => g.append(el('text', { x: cx, y: yb + i * 15, class: 'lab', 'text-anchor': 'middle' }, ln)));
+        String(t).split('\n').forEach((ln, i) => g.append(labText(el('text', { x: cx, y: yb + i * 15, class: 'lab', 'text-anchor': 'middle' }), ln)));
         return;
       }
 
-      const tx = el('text', { x: cx, y: yb, class: 'lab', 'text-anchor': 'middle' });
-      // „D̸“ (přeškrtnuté D): kombinující lomítko nahradíme vlastním přeškrtnutím
-      String(t).split(/(D̸)/).forEach(part => {
-        if (part === 'D̸') { tx.append(el('tspan', {}, 'D'), el('tspan', { dx: '-0.62em', class: 'dsl' }, '/')); }
-        else if (part) tx.append(el('tspan', part.startsWith('⁹') ? { dx: '0.08em' } : {}, part));
-      });
-      g.append(tx);
+      g.append(labText(el('text', { x: cx, y: yb, class: 'lab', 'text-anchor': 'middle' }), t));
+    }
+    // přeškrtnutá funkce: písmena s U+0338 nahradíme přeškrtnutým textem
+    function labText(tx, t) {
+      String(t).split(/((?:[A-Z]̸)+)/).forEach(part => { if (part) tx.append(part[1] === '̸' ? el('tspan', { class: 'dsl' }, part.replace(/̸/g, '')) : document.createTextNode(part)); });
+      return tx;
     }
 
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);

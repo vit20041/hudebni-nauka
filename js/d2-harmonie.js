@@ -1,4 +1,4 @@
-/* Díl II – Harmonie: kapitoly 1–6 */
+/* Díl II – Harmonie: kapitoly 2–7 */
 'use strict';
 const HX = (() => {
   const keyPool = (mode, maxAcc = 3) => T.KEYS.filter(k => k.mode === mode && Math.abs(k.acc) <= maxAcc).map(k => k.acc);
@@ -146,9 +146,9 @@ const HX = (() => {
   return { demo, sandbox, chyba, sluch, rozbor, polohaQ, d7Q, keyPool };
 })();
 
-/* ============ II.1 Čtyřhlasá sazba ============ */
+/* ============ II.2 Čtyřhlasá sazba ============ */
 Chapters.push({
-  id: 'h-sazba', part: 2, n: 1, title: 'Čtyřhlasá sazba', short: 'hlasy, rozsahy, poloha, zdvojení, paralely',
+  id: 'h-sazba', part: 2, n: 2, title: 'Čtyřhlasá sazba', short: 'hlasy, rozsahy, poloha, zdvojení, paralely',
   lead: 'Harmonie se učí na čtyřhlasé sazbě soprán – alt – tenor – bas. V této kapitole jsou pravidla, podle kterých se akordy rozestavují a spojují.',
   quizzes: ['h-poloha', 'h-chyba1'],
   render(b) {
@@ -195,9 +195,9 @@ Chapters.push({
   }
 });
 
-/* ============ II.2 Hlavní funkce a kadence ============ */
+/* ============ II.3 Hlavní funkce a kadence ============ */
 Chapters.push({
-  id: 'h-funkce', part: 2, n: 2, title: 'Hlavní funkce T – S – D a kadence', short: 'tónika, subdominanta, dominanta; spojování; závěry',
+  id: 'h-funkce', part: 2, n: 3, title: 'Hlavní funkce T – S – D a kadence', short: 'tónika, subdominanta, dominanta; spojování; závěry',
   lead: 'Tři hlavní funkce, dva způsoby spojování akordů a harmonické závěry.',
   quizzes: ['h-bas1', 'h-sop1', 'h-sluch1', 'h-rozbor1'],
   render(b) {
@@ -207,7 +207,7 @@ Chapters.push({
         h('li', { html: '<b>tónika (T)</b> – I. stupeň, klid, střed tóniny,' }),
         h('li', { html: '<b>subdominanta (S)</b> – IV. stupeň, odklon od tóniky, směřuje k dominantě,' }),
         h('li', { html: '<b>dominanta (D)</b> – V. stupeň, napětí; obsahuje <b>citlivý tón</b>, který táhne do tóniky.' })),
-      Box('def', '<p>Funkční značky vycházejí z teorie Huga Riemanna. Pod osnovou je píšeme velkými písmeny pro durové akordy (T, S, D) a malými pro mollové (t, s). Obrat se značí číslicemi (T⁶, D⁶₄, D⁷). V <a href="#/nastaveni">Nastavení</a> lze přepnout na stupňové značení (I, IV, V).</p>')));
+      Box('def', '<p>Funkční značky vycházejí z teorie Huga Riemanna. Učebnice používá <b>školní značky</b>: mollová tónika a subdominanta mají vlevo nahoře kolečko <span class="rie">(°T, °S)</span>, vedlejší stupně přeškrtnutou značku. Riemannova tradice píše mollové akordy malými písmeny (t, s). Obrat se značí číslicemi (T⁶, T⁶₄, D⁷). V <a href="#/nastaveni">Nastavení</a> lze přepnout na Riemannovy značky nebo na stupně (I, ii, V). Přehled je v <a href="#/h-uvod">úvodu</a>.</p>')));
     b.append(Sec('spojovani', 'Harmonické a melodické spojení',
       P_('<b>Harmonické spojení</b>: mají-li akordy společný tón, zůstane ve stejném hlase ležet a ostatní hlasy jdou nejkratší cestou (T → S, T → D, S → T, D → T).'),
       HX.demo(['T', 'S'], 0, 'dur', 'T → S: společný tón c zůstává ve stejném hlase.'),
@@ -227,11 +227,11 @@ Chapters.push({
   }
 });
 
-/* ============ II.3 Sextakordy a kvartsextakordy ============ */
+/* ============ II.4 Sextakordy a kvartsextakordy ============ */
 Chapters.push({
-  id: 'h-obraty', part: 2, n: 3, title: 'Sextakordy a kvartsextakordy', short: 'zdvojení v obratech, kadenční K⁶₄',
-  lead: 'Obraty hlavních funkcí zpestřují basovou linku. Kvartsextakord se používá jen ve třech přesně daných situacích.',
-  quizzes: ['h-bas2', 'h-bas7', 'h-chyba2', 'h-rozbor2'],
+  id: 'h-obraty', part: 2, n: 4, title: 'Sextakordy a kvartsextakordy', short: 'zdvojení v obratech, kadenční K⁶₄',
+  lead: 'Obraty hlavních funkcí zpestřují basovou linku. Kvartsextakord se používá jen ve čtyřech přesně daných situacích.',
+  quizzes: ['h-bas2', 'h-bas7', 'h-bas10', 'h-chyba2', 'h-rozbor2'],
   render(b) {
     b.append(Sec('sextakordy', 'Sextakordy',
       P_('V sextakordu je v basu tercie. Při zdvojení platí: <b>v durovém sextakordu nezdvojujeme tercii</b> (basový tón). Zdvojujeme základní tón nebo kvintu. V mollovém sextakordu je zdvojení tercie možné.'),
@@ -239,29 +239,32 @@ Chapters.push({
       HX.demo(['T', 'S6', 'D', 'T'], 0, 'dur', 'T – S⁶ – D – T: bas jde krokem dolů.'),
       HX.demo(['T', 'D6', 'T'], 0, 'dur', 'D⁶ má v basu citlivý tón, ten jde do tóniky.')));
     b.append(Sec('kvartsextakordy', 'Kvartsextakordy',
-      P_('Kvartsextakord (kvinta v basu) zní nestabilně, protože obsahuje kvartu nad basem. V harmonii se používá jen třemi způsoby. Vždy v něm <b>zdvojujeme basový tón</b>.'),
+      P_('Kvartsextakord (kvinta v basu) zní nestabilně, protože obsahuje kvartu nad basem. V klasické harmonii se používá čtyřmi způsoby. Ve čtyřhlasu v něm <b>zdvojujeme basový tón</b>.'),
       h('ul', {},
-        h('li', { html: '<b>kadenční kvartsextakord</b> – tónický kvintakord nad dominantním basem před dominantou (D⁶₄ – D⁵₃). Sexta a kvarta nad basem klesají o stupeň do kvinty a tercie dominanty. Stojí na těžké době,' }),
+        h('li', { html: '<b>kadenční kvartsextakord</b> – tónický kvintakord nad dominantním basem před dominantou (K⁶₄ – D). Sexta a kvarta nad basem klesají o stupeň do kvinty a tercie dominanty. Stojí na těžké době,' }),
         h('li', { html: '<b>průchodný</b> – vznikne na lehké době mezi dvěma polohami téže funkce při krokovém pohybu basu (např. T – D⁶₄ – T⁶),' }),
-        h('li', { html: '<b>prodlevový</b> – nad ležícím basem (např. T – S⁶₄ – T).' })),
+        h('li', { html: '<b>střídavý (prodlevový, sousední)</b> – na lehké době nad ležícím basem, dva horní hlasy vystoupí o krok a vrátí se (např. T – S⁶₄ – T),' }),
+        h('li', { html: '<b>následný</b> – na lehké době: akord leží a bas odskočí ze základního tónu na kvintu (T – T⁶₄), jak to dělá doprovod valčíku nebo pochodu.' })),
       h('div', { class: 'rgrid' },
-        HX.demo(['T', 'S', 'K64', 'D', 'T'], 0, 'dur', 'Kadenční: T – S – D⁶₄ – D – T.'),
+        HX.demo(['T', 'S', 'K64', 'D', 'T'], 0, 'dur', 'Kadenční: T – S – K⁶₄ – D – T.'),
         HX.demo(['T', 'pD64', 'T6'], 0, 'dur', 'Průchodný: T – D⁶₄ – T⁶, bas c – d – e.'),
         HX.demo(['S', 'pT64', 'S6'], 0, 'dur', 'Průchodný: S – T⁶₄ – S⁶, bas f – g – a.'),
-        HX.demo(['T', 'nS64', 'T'], 0, 'dur', 'Prodlevový: T – S⁶₄ – T, bas leží.')),
+        HX.demo(['T', 'nS64', 'T'], 0, 'dur', 'Střídavý (prodlevový): T – S⁶₄ – T, bas leží.'),
+        HX.demo(['T', 'fT64', 'S', 'D', 'T'], 0, 'dur', 'Následný: T – T⁶₄ – S – D – T, bas odskočí na kvintu.')),
 
-      Box('def', '<p>Kadenční kvartsextakord se v české literatuře značí jako <b>D⁶₄ – ⁵₃</b>: chápe se jako zdržení dominanty. V některých učebnicích se značí jako T⁶₄. Funkčně ale patří k dominantě.</p>')));
+      Box('def', '<p>Kadenční kvartsextakord se značí <span class="rie"><b>K⁶₄</b> nebo <b>D⁶₄</b></span>. Skládá se sice z tónů tónického kvintakordu, ale je to <b>dvojitý průtah</b> nad dominantním basem, a proto má dominantní funkci. Od následného T⁶₄ ho odlišíš podle doby (těžká) a podle pokračování do D.</p>')));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas2', title: 'Harmonizace basu – obraty a K⁶₄', level: 2, given: 'B', dur: true, options: [{ key: 'n', label: 'Počet akordů', values: [[5, '5'], [6, '6'], [8, '8']], def: 6 }] })),
-      Ex(Satb.quiz({ id: 'h-bas7', title: 'Harmonizace basu – průchodný a prodlevový kvartsextakord', level: 7, given: 'B' })),
+      Ex(Satb.quiz({ id: 'h-bas7', title: 'Harmonizace basu – průchodný a střídavý kvartsextakord', level: 7, given: 'B' })),
+      Ex(Satb.quiz({ id: 'h-bas10', title: 'Harmonizace basu – následný kvartsextakord', level: 10, given: 'B' })),
       Ex(HX.chyba('h-chyba2', 'Najdi chybu ve spojení', 2)),
       Ex(HX.rozbor('h-rozbor2', 'Harmonický rozbor – obraty', 2))));
   }
 });
 
-/* ============ II.4 Dominantní septakord ============ */
+/* ============ II.5 Dominantní septakord ============ */
 Chapters.push({
-  id: 'h-d7', part: 2, n: 4, title: 'Dominantní septakord', short: 'D⁷, úplný a neúplný, obraty a rozvody',
+  id: 'h-d7', part: 2, n: 5, title: 'Dominantní septakord', short: 'D⁷, úplný a neúplný, obraty a rozvody',
   lead: 'Dominanta se septimou má nejsilnější tah do tóniky. Septima i citlivý tón mají pevně daný rozvod.',
   quizzes: ['h-d7rozvod', 'h-bas3', 'h-sluch3'],
   render(b) {
@@ -287,41 +290,47 @@ Chapters.push({
   }
 });
 
-/* ============ II.5 Vedlejší funkce a klamný spoj ============ */
+/* ============ II.6 Vedlejší funkce a klamný spoj ============ */
 Chapters.push({
-  id: 'h-vedlejsi', part: 2, n: 5, title: 'Vedlejší funkce a klamný spoj', short: 'Tp, Sp, Dp; D → Tp',
-  lead: 'Mollové kvintakordy na II., III. a VI. stupni dur zastupují hlavní funkce a obohacují harmonii.',
-  quizzes: ['h-bas4', 'h-sop4', 'h-rozbor4', 'h-chyba4'],
+  id: 'h-vedlejsi', part: 2, n: 6, title: 'Vedlejší funkce a klamný spoj', short: 'II., III., VI. a VII. stupeň; klamný spoj',
+  lead: 'Kvintakordy na II., III., VI. a VII. stupni dur zastupují hlavní funkce a obohacují harmonii.',
+  quizzes: ['h-bas4', 'h-sop4', 'h-rozbor4', 'h-veta', 'h-chyba4'],
   render(b) {
-    b.append(Sec('paralely', 'Paralely hlavních funkcí',
-      P_('Každá hlavní funkce v dur má <b>paralelu</b>, tedy mollový kvintakord o malou tercii níž. Paralela má s hlavní funkcí dva společné tóny:'),
-      Tbl(['Funkce', 'Stupeň', 'V C dur', 'Zastupuje'], [['Tp – tóniková paralela', 'VI.', 'a – c – e', 'tóniku (hlavně v klamném spoji)'], ['Sp – subdominantová paralela', 'II.', 'd – f – a', 'subdominantu, vede k D (Sp – D – T)'], ['Dp – dominantová paralela', 'III.', 'e – g – h', 'dominantu (méně častá)']]),
-      P_('Subdominantová paralela se často používá v sextakordu (Sp⁶, bas f). Ten patří k nejčastějším předdominantním akordům.'),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'Sp', 'D', 'T'], 0, 'dur', 'T – Sp – D – T'), HX.demo(['T', 'Sp6', 'K64', 'D', 'T'], 0, 'dur', 'T – Sp⁶ – D⁶₄ – D – T'))));
+    b.append(Sec('paralely', 'Vedlejší stupně a jejich značky',
+      P_('Kvintakordy na II., III. a VI. stupni dur jsou mollové. S hlavní funkcí o tercii vedle mají dva společné tóny, proto ji zastupují. Školní značka se <b>přeškrtává</b>: přeškrtnuté S je neúplná subdominanta, přeškrtnuté D neúplná dominanta, dvojitá značka leží mezi dvěma funkcemi.'),
+      h('div', { class: 'rie' }, Tbl(['Stupeň', 'V C dur', 'Školní značka', 'Název', 'Riemann', 'Zastupuje'], [['ii', 'd – f – a', 'S̸', 'neúplná subdominanta (supertónika)', 'Sp', 'subdominantu, vede k D'], ['iii', 'e – g – h', 'T̸D̸', 'tónikodominanta (horní medianta)', 'Dp', 'tóniku i dominantu, méně častá'], ['vi', 'a – c – e', 'S̸T̸', 'subtónika (spodní medianta)', 'Tp', 'tóniku (hlavně v klamném spoji) i subdominantu'], ['vii°', 'h – d – f', 'D̸', 'neúplná dominanta (akord na citlivém tónu)', 'D̸', 'dominantu: je to D⁷ bez základního tónu']])),
+      Box('def', '<p class="rie">Riemann chápe mollové stupně jako <b>paralely</b> hlavních funkcí (Sp, Dp, Tp), o malou tercii níž. Jde o tytéž akordy, jen jinak zapsané. Značky v Dílu II se řídí <a href="#/nastaveni">Nastavením</a>.</p>'),
+      P_('Kvintakord <b>VII. stupně</b> se používá hlavně jako <b>sextakord</b> (D̸⁶): v basu je tercie, tu je dobré zdvojit. Citlivý tón se nezdvojuje a jde do tóniky.'),
+      HX.demo(['T', 'VII6', 'T6', 'S', 'D', 'T'], 0, 'dur', 'T – D̸⁶ – T⁶ – S – D – T: bas c – d – e.'),
+      P_('Kvintakord II. stupně se často používá v sextakordu (Sp⁶, bas f). Ten patří k nejčastějším předdominantním akordům.'),
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'Sp', 'D', 'T'], 0, 'dur', 'T – Sp – D – T'), HX.demo(['T', 'Sp6', 'K64', 'D', 'T'], 0, 'dur', 'T – Sp⁶ – K⁶₄ – D – T'))));
     b.append(Sec('klamny', 'Klamný spoj',
-      P_('Když dominanta místo do tóniky postoupí do <b>tónikové paralely</b> (D → Tp, V → VI), vzniká <b>klamný spoj</b> (klamný závěr). Ucho čeká tóniku, a proto spoj překvapí.'),
+      P_('Když dominanta místo do tóniky postoupí na <b>VI. stupeň</b> (D → Tp, V → vi), vzniká <b>klamný spoj</b> (klamný závěr). Ucho čeká tóniku, a proto spoj překvapí.'),
       h('ul', {}, h('li', { html: '<b>citlivý tón jde vždy nahoru</b> do tóniky (ve všech hlasech),' }), h('li', { html: 'ostatní hlasy jdou <b>proti basu</b> (bas stoupá o sekundu, horní hlasy klesají),' }), h('li', { html: 'v Tp je proto <b>zdvojená tercie</b>. Tady je to správně a kontrola to neoznačí.' })),
       HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], 0, 'dur', 'T – S – D – Tp (klamný spoj) – S – D – T')));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas4', title: 'Harmonizace basu – vedlejší funkce', level: 4, given: 'B', dur: true })),
       Ex(Satb.quiz({ id: 'h-sop4', title: 'Harmonizace sopránu – vedlejší funkce', level: 4, given: 'S', dur: true })),
       Ex(HX.rozbor('h-rozbor4', 'Harmonický rozbor – všechny funkce', 4)),
+      Ex(HU.veta('h-veta', 'Rozbor celé věty')),
       Ex(HX.chyba('h-chyba4', 'Najdi chybu – i s D⁷ a klamným spojem', 4))));
   }
 });
 
-/* ============ II.6 Mollová harmonie ============ */
+/* ============ II.7 Mollová harmonie ============ */
 Chapters.push({
-  id: 'h-moll', part: 2, n: 6, title: 'Mollová harmonie', short: 't, s, D z harmonické moll; zv2; tP',
+  id: 'h-moll', part: 2, n: 7, title: 'Mollová harmonie', short: '°T, °S, D z harmonické moll; zvětšená sekunda',
   lead: 'V moll se pro dominantu používá harmonická mollová stupnice. Zvýšený VII. stupeň přináší citlivý tón, ale i nebezpečnou zvětšenou sekundu.',
   quizzes: ['h-bas-moll', 'h-chyba-moll', 'h-sluch-moll'],
   render(b) {
     b.append(Sec('funkce', 'Funkce v moll',
-      P_('Mollová tónika (t) a subdominanta (s) jsou mollové kvintakordy. Dominanta se bere z <b>harmonické</b> mollové stupnice se zvýšeným VII. stupněm, takže je <b>durová (D)</b> a obsahuje citlivý tón. Zvýšený tón píšeme vždy jako náhodnou posuvku.'),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'c moll: t – s – D – t'), HX.demo(['T', 'S6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: t – s⁶ – D⁶₄ – D⁷ – t')),
+      P_('Mollová tónika (°T) a subdominanta (°S) jsou mollové kvintakordy. Dominanta se bere z <b>harmonické</b> mollové stupnice se zvýšeným VII. stupněm, takže je <b>durová (D, bez kolečka)</b> a obsahuje citlivý tón. Mollová dominanta z aiolské stupnice se značí °D. Zvýšený tón píšeme vždy jako náhodnou posuvku.'),
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'c moll: °T – °S – D – °T'), HX.demo(['T', 'S6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S⁶ – K⁶₄ – D⁷ – °T')),
+      P_('Na II. stupni moll je <b>zmenšený</b> kvintakord (ii°), neúplná subdominanta °S̸. Používá se nejčastěji jako sextakord před dominantou:'),
+      HX.demo(['T', 'IIm6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S̸⁶ – K⁶₄ – D⁷ – °T'),
       Box('pozor', '<p>Mezi VI. a VII. stupněm harmonické moll je <b>zvětšená sekunda</b> (v a moll f – gis). Ve spojení s → D proto nesmí žádný hlas jít přímo z VI. na VII. stupeň. Kontrola takový krok označí jako chybu.</p>'),
       P_('Klamný spoj v moll vede D → tP (VI. stupeň, durový kvintakord). I tady jde citlivý tón nahoru a tercie tP se zdvojuje.'),
-      HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], -1, 'moll', 'd moll: t – s – D – tP – s – D – t'),
+      HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], -1, 'moll', 'd moll: °T – °S – D – tP – °S – D – °T'),
       Box('tip', '<p>Opačně se v dur používá <b>mollová subdominanta</b> (v C dur f – as – c), přejatá ze stejnojmenné moll. Probereme ji spolu s dalšími přejatými akordy v kapitole o alteraci.</p>')));
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas-moll', title: 'Harmonizace basu v moll', level: 3, given: 'B', minorOnly: true })),

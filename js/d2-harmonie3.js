@@ -1,4 +1,4 @@
-/* Díl II – Harmonie: kapitoly 9–12 (melodické tóny, generálbas, harmonizace melodie, sekvence a modulace) */
+/* Díl II – Harmonie: kapitoly 10–13 (melodické tóny, generálbas, harmonizace melodie, sekvence a modulace) */
 'use strict';
 const HX3 = (() => {
   /* ---------- melodické tóny ---------- */
@@ -163,9 +163,9 @@ const HX3 = (() => {
     const al = d => T.fromDia(d, T.keyAlt(acc, ((d % 7) + 7) % 7));
     const C = [[35, 32, 30, 28], [35, 33, 31, 24]]; // c² g¹ e¹ c¹ → c² a¹ f¹ f
     const cols = [], labs = [];
-    const DEG = ['T', 'S', 'VII', 'Dp', 'Tp', 'Sp', 'D', 'T'];
+    const DEG = ['T', 'S', 'VII5', 'Dp', 'Tp', 'Sp', 'D', 'T'];
     for (let r = 0; r < 4; r++) C.forEach(ch => cols.push(ch.map(d => al(d + off - r))));
-    DEG.forEach(x => labs.push({ lab: x, labDeg: x, tn: [] }));
+    DEG.forEach(x => labs.push(H.spec(x, K)));
     return { K, cols, labs };
   }
   const tailOf = B => pick([['S', 'D7', 'T'], ['S', 'K64', 'D', 'T']]).map(t => H.spec(t, B));
@@ -234,7 +234,7 @@ const HX3 = (() => {
   return { MT, melodic, melDraw, melPlay, melDemo, figures, figLab, withFigs, FIG, FIGN, figChord, succession, melodyQuiz, sequence, chromMod, enhMod, modWidget };
 })();
 
-/* ============ II.9 Melodické tóny ============ */
+/* ============ II.10 Melodické tóny ============ */
 const MEL_TYP = {
   id: 'h-mel-typ', title: 'Urči melodický tón', desc: 'Plná červená hlavička je melodický tón. Urči jeho druh podle toho, jak k němu hlas přichází a jak ho opouští.',
   gen: () => {
@@ -248,16 +248,17 @@ const MEL_TYP = {
   }
 };
 Chapters.push({
-  id: 'h-melodicke', part: 2, n: 9, title: 'Melodické tóny', short: 'průchod, střídavý tón, průtah, anticipace, prodleva',
+  id: 'h-melodicke', part: 2, n: 10, title: 'Melodické tóny', short: 'průchod, střídavý tón, průtah, anticipace, následný tón, prodleva',
   lead: 'Hlasy nemusí zpívat jen tóny akordů. Melodické (neakordické) tóny je spojují a zdobí. Každý druh poznáš podle toho, jak k němu hlas přichází a jak z něj odchází.',
-  quizzes: ['h-mel-typ', 'h-mel-pojmy'],
+  quizzes: ['h-mel-typ', 'h-mel-druh', 'h-mel-pojmy'],
   render(b) {
     b.append(Sec('prehled', 'Přehled',
       Tbl(['Druh', 'Příchod', 'Odchod', 'Doba'], [
         ['<b>průchod</b>', 'krokem', 'krokem stejným směrem', 'obvykle lehká'],
         ['<b>střídavý tón</b>', 'krokem', 'krokem zpět na tentýž tón', 'obvykle lehká'],
         ['<b>průtah</b>', 'tón zůstane ležet z předchozího akordu (příprava)', 'krokem, nejčastěji dolů (rozvod)', 'těžká'],
-        ['<b>anticipace</b>', 'krokem nebo skokem', 'tón se zopakuje v následujícím akordu', 'lehká, těsně před změnou'],
+        ['<b>anticipace</b>', 'krokem nebo skokem', 'tón se zopakuje v následujícím akordu (opuštěná odskočí)', 'lehká, těsně před změnou'],
+        ['<b>následný tón</b>', 'skokem z jiného tónu téhož akordu', 'volně', 'lehká'],
         ['<b>prodleva</b>', 'tón akordu', 'leží (většinou v basu), zatímco se akordy nad ním mění', 'přes víc dob'],
       ]),
       Box('def', '<p>V ukázkách jsou <b>tóny akordů prázdné hlavičky</b>, melodický tón je <b>plná červená hlavička</b>. Zapsané jsou výšky, ne přesné délky; délky uslyšíš při přehrání.</p>')));
@@ -269,13 +270,14 @@ Chapters.push({
       P_('Rozvodný tón průtahu nemá zároveň znít v jiném horním hlase, průtah by ztratil smysl.'),
       P_('<b>Anticipace</b> předjímá tón následujícího akordu, typicky v sopránu před závěrečnou tónikou.'),
       h('div', { class: 'rgrid' }, HX3.melDemo('prutah', 'průtah'), HX3.melDemo('anticipace', 'anticipace'))));
+    b.append(MT2.section());
     const K = H.key(0, 'dur'); const P = T.P;
     const ped = [[P(0, 0, 5), P(4, 0, 4), P(2, 0, 4), P(0, 0, 3)], [P(0, 0, 5), P(5, 0, 4), P(3, 0, 4), P(0, 0, 3)], [P(6, 0, 4), P(4, 0, 4), P(3, 0, 4), P(0, 0, 3)], [P(0, 0, 5), P(4, 0, 4), P(2, 0, 4), P(0, 0, 3)]];
     b.append(Sec('prodleva', 'Prodleva',
       P_('<b>Prodleva</b> je dlouho držený tón, nejčastěji tónika nebo dominanta v basu. Začíná a končí jako akordický tón, mezitím nemusí do akordů patřit. <b>Tónická prodleva</b> potvrzuje závěr, <b>dominantní prodleva</b> stupňuje napětí (například před reprízou sonátové formy).'),
       HX2.show(K, ['T', 'S', 'D⁷', 'T'].map(l => ({ lab: l, labDeg: l, tn: [] })), ped, 'Tónická prodleva c: T – S – D⁷ – T nad ležícím basem (ve třetím akordu c do D⁷ nepatří).')));
-    b.append(Sec('cviceni', 'Cvičení', Ex(MEL_TYP),
-      Ex(F3TERMS('h-mel-pojmy', 'Pojmy', [['průchod', 'krokem přijde a stejným směrem krokem odejde'], ['střídavý tón', 'krokem se odchýlí a vrátí na tentýž tón'], ['průtah', 'tón z předchozího akordu zůstane a krokem se rozvede'], ['anticipace', 'předjímá tón následujícího akordu'], ['prodleva', 'držený tón, nad kterým se mění akordy'], ['příprava průtahu', 'tón je součástí předchozího akordu'], ['rozvod průtahu', 'krok z disonance do akordického tónu']]))));
+    b.append(Sec('cviceni', 'Cvičení', Ex(MEL_TYP), Ex(MT2.quiz),
+      Ex(F3TERMS('h-mel-pojmy', 'Pojmy', [['průchod', 'krokem přijde a stejným směrem krokem odejde'], ['střídavý tón', 'krokem se odchýlí a vrátí na tentýž tón'], ['průtah', 'tón z předchozího akordu zůstane a krokem se rozvede'], ['anticipace', 'předjímá tón následujícího akordu'], ['následný tón', 'další tón téhož akordu dosažený skokem'], ['opuštěný melodický tón', 'odejde skokem místo kroku'], ['volně nastupující tón', 'nastoupí bez přípravy nebo skokem'], ['nepravidelný průtah', 'průtah na lehké době'], ['prodleva', 'držený tón, nad kterým se mění akordy'], ['příprava průtahu', 'tón je součástí předchozího akordu'], ['rozvod průtahu', 'krok z disonance do akordického tónu']]))));
   }
 });
 /* cvičení na pojmy (díl III se načítá později, proto vlastní verze) */
@@ -283,9 +285,9 @@ function F3TERMS(id, title, list) {
   return { id, title, gen: () => { const [a, c] = pick(list); return { html: `Co je <b>${a}</b>?`, choices: makeChoices(c, list.map(x => x[1]), 4), answer: c, explain: `${a} – ${c}` }; } };
 }
 
-/* ============ II.10 Generálbas ============ */
+/* ============ II.11 Generálbas ============ */
 Chapters.push({
-  id: 'h-generalbas', part: 2, n: 10, title: 'Generálbas', short: 'číslovaný bas a jeho realizace',
+  id: 'h-generalbas', part: 2, n: 11, title: 'Generálbas', short: 'číslovaný bas a jeho realizace',
   lead: 'V baroku se zapisoval jen bas s číslicemi a hráč harmonii doplňoval sám. Číslice udávají intervaly nad basem. Dnes je generálbas výborné cvičení v rychlém myšlení v akordech.',
   quizzes: ['h-gb-cti', 'h-gb-znacka', 'h-gb-real'],
   render(b) {
@@ -336,9 +338,9 @@ Chapters.push({
 });
 function FIGTXT(f) { return f === '5/3' ? 'bez číslic (5, 3)' : f.split('/').join(' ') + ' – ' + HX3.FIGN[f]; }
 
-/* ============ II.11 Harmonizace melodie ============ */
+/* ============ II.12 Harmonizace melodie ============ */
 Chapters.push({
-  id: 'h-melodie', part: 2, n: 11, title: 'Harmonizace melodie', short: 'vlastní volba funkcí k danému sopránu',
+  id: 'h-melodie', part: 2, n: 12, title: 'Harmonizace melodie', short: 'vlastní volba funkcí k danému sopránu',
   lead: 'Dosud byly funkce předepsané. Teď je volíš sám: ke každému tónu melodie najdeš akord, který ho obsahuje a logicky navazuje.',
   quizzes: ['h-mel-f', 'h-mel-fs'],
   render(b) {
@@ -357,7 +359,7 @@ Chapters.push({
   }
 });
 
-/* ============ II.12 Sekvence, chromatická a enharmonická modulace ============ */
+/* ============ II.13 Sekvence, chromatická a enharmonická modulace ============ */
 const ENH_KAM = {
   id: 'h-enh-kam', title: 'Kam vede enharmonická záměna?', desc: 'Výchozí tónina a přepsaný akord jsou vidět, závěr ne. Urči cílovou tóninu.',
   gen: () => {
@@ -375,7 +377,7 @@ const ENH_KAM = {
   }
 };
 Chapters.push({
-  id: 'h-sekvence', part: 2, n: 12, title: 'Sekvence, chromatická a enharmonická modulace', short: 'kvintový sled, modulace do vzdálených tónin',
+  id: 'h-sekvence', part: 2, n: 13, title: 'Sekvence, chromatická a enharmonická modulace', short: 'kvintový sled, modulace do vzdálených tónin',
   lead: 'Sekvence posouvá krátký model po stupních. Chromatická a enharmonická modulace otevírají cestu do vzdálených tónin.',
   quizzes: ['h-sekv-q', 'h-enh-kam'],
   render(b) {

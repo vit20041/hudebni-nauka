@@ -189,7 +189,7 @@ Chapters.push({
   lead: 'Spojení II–V–I je základní buňka jazzové harmonie. Stejné „dominantní jádro“ může mířit i do jiných stupňů.',
   quizzes: ['j-251q', 'j-mimo', 'j-rozbor', 'j-prog-sluch'],
   render(b) {
-    b.append(Sec('jadro', 'Dominantní jádro', P_('<b>IImi7 – V7</b> míří do dur, <b>IImi7(b5) – V7(b9)</b> do moll. Vodicí tóny klesají: septima IImi7 se stane tercií V7, tercie zůstává a stane se septimou.'),
+    b.append(Sec('jadro', 'Dominantní jádro', P_('<b>IImi7 – V7</b> míří do dur, <b>IImi7(b5) – V7(b9)</b> do moll. Vodicí tóny: septima IImi7 klesne o půltón do tercie V7, tercie IImi7 zůstane ležet a stane se septimou V7.'),
       JX.band('II–V–I s kapelou', [{ n: 'dur', bars: ['IImi7', 'V7', 'Imaj7', 'Imaj7'], bpm: 140 }, { n: 'moll', bars: ['IIhd', 'V7b9', 'Imi6', 'Imi6'], bpm: 130 }, { n: 'krátká II–V', bars: ['IImi7 V7', 'Imaj7', 'IImi7 V7', 'Imaj7'], bpm: 140 }, { n: 'turnaround I–VI–II–V', bars: ['Imaj7 VImi7', 'IImi7 V7', 'IIImi7 V7/II', 'IImi7 V7'], bpm: 140 }])));
     b.append(Sec('mimo', 'Mimotonální dominanty', P_('Pět mimotonálních dominant míří do dočasných tónik: <b>V7/II, V7/III, V7/IV, V7/V, V7/VI</b>. Před každou může stát její střídavá dominanta (IImi7 nebo IImi7(b5)) a každou může nahradit tritónová substituce <b>subV7/x</b>. Dominanty se mohou i řetězit (V7/III – V7/VI – V7/II – V7/V…).'),
       JX.band('Příklady', [{ n: 'V7/II', bars: ['Imaj7', 'V7/II', 'IImi7', 'V7'], bpm: 130 }, { n: 'II–V do IV', bars: ['Imaj7', 'IImi7/IV V7/IV', 'IVmaj7', 'V7'], bpm: 130 }, { n: 'sled dominant', bars: ['V7/VI', 'V7/II', 'V7/V', 'V7'], bpm: 150 }, { n: 'subV7/IV', bars: ['Imaj7', 'subV7/IV', 'IVmaj7', 'V7'], bpm: 130 }])));

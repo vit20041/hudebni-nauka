@@ -1,4 +1,4 @@
-/* Díl II – Harmonie: kapitoly 7–8 (vedlejší dominanty a modulace, alterace) */
+/* Díl II – Harmonie: kapitoly 8–9 (vedlejší dominanty a modulace, alterace) */
 'use strict';
 const HX2 = (() => {
   /* zobrazení libovolného čtyřhlasu (specs + sol) s přehráním */
@@ -53,9 +53,9 @@ const MOD_KAM = {
   }
 };
 
-/* ============ II.7 Vedlejší dominanty a modulace ============ */
+/* ============ II.8 Vedlejší dominanty a modulace ============ */
 Chapters.push({
-  id: 'h-modulace', part: 2, n: 7, title: 'Vedlejší dominanty a modulace', short: '(D), (D⁷), dvojitá dominanta; modulace přes společný akord',
+  id: 'h-modulace', part: 2, n: 8, title: 'Vedlejší dominanty a modulace', short: '(D), (D⁷), dvojitá dominanta; modulace přes společný akord',
   lead: 'Každý durový nebo mollový akord tóniny si může půjčit vlastní dominantu. Odtud je už jen krok k modulaci, tedy přechodu do jiné tóniny.',
   quizzes: ['h-bas5', 'h-rozbor5', 'h-modul', 'h-modul-kam'],
   render(b) {
@@ -77,7 +77,7 @@ Chapters.push({
         HX.demo(['T', 'D7S', 'S', 'D', 'T'], 0, 'dur', 'T – (D⁷) – S – D – T'),
         HX.demo(['T', 'S', 'DD', 'D', 'T'], 0, 'dur', 'dvojitá dominanta: T – S – (D) – D – T'),
         HX.demo(['T', 'D7Tp', 'Tp', 'S', 'D7', 'T'], 0, 'dur', 'T – (D⁷) – Tp – S – D⁷ – T'),
-        HX.demo(['T', 'Sp', 'DD', 'K64', 'D', 'T'], 0, 'dur', 'Sp – (D) – D⁶₄ – D – T')),
+        HX.demo(['T', 'Sp', 'DD', 'K64', 'D', 'T'], 0, 'dur', 'Sp – (D) – K⁶₄ – D – T')),
       Box('tip', '<p><b>Dvojitá dominanta</b> (dominanta dominanty, v C dur d–fis–a) je nejčastější vedlejší dominanta. Často ji následuje kadenční kvartsextakord.</p>')));
 
     b.append(Sec('modulace', 'Modulace',
@@ -107,28 +107,28 @@ Chapters.push({
 });
 
 
-/* ============ II.8 Alterace a neapolský sextakord ============ */
+/* ============ II.9 Alterace a neapolský sextakord ============ */
 Chapters.push({
-  id: 'h-alterace', part: 2, n: 8, title: 'Alterace a neapolský sextakord', short: 'mollová subdominanta v dur, N⁶, zmenšený septakord, zvětšené sextakordy',
+  id: 'h-alterace', part: 2, n: 9, title: 'Alterace a neapolský sextakord', short: 'mollová subdominanta v dur, N⁶, zmenšený septakord, zvětšené sextakordy',
   lead: 'Chromaticky změněné (alterované) akordy zostřují tah k cíli. Snížené tóny táhnou dolů, zvýšené nahoru.',
   quizzes: ['h-bas6', 'h-bas8', 'h-alt-urci', 'h-rozbor6'],
   render(b) {
     b.append(Sec('princip', 'Co je alterace',
       P_('<b>Alterace</b> je chromatická změna tónu akordu o půltón. Zvýšený tón se chová jako citlivý tón a pokračuje <b>nahoru</b>, snížený tón pokračuje <b>dolů</b>. Alterované akordy vznikají také <b>přejímáním</b> ze stejnojmenné tóniny (mixtura dur–moll).')));
     b.append(Sec('sm', 'Mollová subdominanta v dur',
-      P_('V dur můžeme použít subdominantu ze stejnojmenné moll: v C dur <b>f – as – c</b> místo f – a – c. Snížená tercie (as) klesá do g. Značí se malým <b>s</b>.'),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'sm', 'D', 'T'], 0, 'dur', 'T – S – s – D – T (a → as v jednom hlase)'), HX.demo(['T', 'sm', 'K64', 'D7', 'T'], 0, 'dur', 'T – s – D⁶₄ – D⁷ – T'))));
+      P_('V dur můžeme použít subdominantu ze stejnojmenné moll: v C dur <b>f – as – c</b> místo f – a – c. Snížená tercie (as) klesá do g. Značí se <b>°S</b>.'),
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'sm', 'D', 'T'], 0, 'dur', 'T – S – °S – D – T (a → as v jednom hlase)'), HX.demo(['T', 'sm', 'K64', 'D7', 'T'], 0, 'dur', 'T – °S – K⁶₄ – D⁷ – T'))));
     b.append(Sec('neapol', 'Neapolský sextakord',
       P_('<b>Neapolský sextakord (N⁶)</b> je durový kvintakord na <b>sníženém II. stupni</b>, používaný v sextakordu. V c moll i v C dur je to <b>des – f – as</b> s basem f. Funkčně patří k subdominantě.'),
       h('ul', {},
         h('li', { html: 'zdvojuje se <b>basový tón</b> (tercie, f), snížený základní tón se nezdvojuje,' }),
         h('li', { html: 'snížený tón des klesá: buď přímo k citlivému tónu h (melodická zmenšená tercie), nebo přes c v kadenčním kvartsextakordu,' }),
         h('li', { html: 'v N⁶ → D je přípustný nepravý vztah des – d, kontrola ho u neapolského sextakordu nehlásí.' })),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'N6', 'D7', 'T'], -3, 'moll', 'c moll: t – N⁶ – D⁷ – t'), HX.demo(['T', 'N6', 'K64', 'D', 'T'], -3, 'moll', 'c moll: t – N⁶ – D⁶₄ – D – t'), HX.demo(['T', 'N6', 'K64', 'D7', 'T'], 0, 'dur', 'C dur: T – N⁶ – D⁶₄ – D⁷ – T'))));
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'N6', 'D7', 'T'], -3, 'moll', 'c moll: °T – N⁶ – D⁷ – °T'), HX.demo(['T', 'N6', 'K64', 'D', 'T'], -3, 'moll', 'c moll: °T – N⁶ – K⁶₄ – D – °T'), HX.demo(['T', 'N6', 'K64', 'D7', 'T'], 0, 'dur', 'C dur: T – N⁶ – K⁶₄ – D⁷ – T'))));
     b.append(Sec('zmensene', 'Zmenšený septakord',
       P_('Na zvýšeném VII. stupni harmonické moll vzniká <b>zmenšený septakord</b> (v a moll gis – h – d – f), složený ze tří malých tercií. Funkčně je to dominantní nónový akord bez základního tónu, značí se <b>přeškrtnutým D⁹</b> (<span class="dsl">D</span>⁹). Citlivý tón jde nahoru, septima (f) dolů. Do tóniky se rozvádí jako dominanta.'),
       P_('V dur se používá alterovaný, se sníženou septimou (v C dur h – d – f – as). Protože se oktáva dělí na stejné malé tercie, zní každý zmenšený septakord enharmonicky stejně jako tři další. Proto se hodí k <b>enharmonické modulaci</b> do vzdálených tónin.'),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'VII7', 'T'], 0, 'moll', 'a moll: t – s – <span class="dsl">D</span>⁹ – t'), HX.demo(['T', 'Tp', 'VII7', 'T'], 0, 'dur', 'C dur: T – Tp – <span class="dsl">D</span>⁹ (h–d–f–as) – T'))));
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'VII7', 'T'], 0, 'moll', 'a moll: °T – °S – <span class="dsl">D</span>⁹ – °T'), HX.demo(['T', 'Tp', 'VII7', 'T'], 0, 'dur', 'C dur: T – Tp – <span class="dsl">D</span>⁹ (h–d–f–as) – T'))));
     // zvětšené sextakordy – ruční sazba v c moll
     const K = H.key(-3, 'moll'); const c1 = T.P(0, 0, 4);
     const lab = (l, d) => ({ lab: l, labDeg: d || l, tn: [] });
@@ -137,16 +137,16 @@ Chapters.push({
     const K64 = [T.P(4, 0, 4), T.P(2, -1, 4), T.P(0, 0, 4), T.P(4, 0, 3)], Dg = [T.P(4, 0, 4), T.P(1, 0, 4), T.P(6, 0, 3), T.P(4, 0, 3)];
     b.append(Sec('zvetsene', 'Zvětšené sextakordy',
       P_('Mezi basem na sníženém VI. stupni (as) a zvýšeným IV. stupněm (fis) je <b>zvětšená sexta</b>. Oba tóny se rozbíhají do oktávy na dominantě g. Podle dalších tónů rozlišujeme tři druhy:'),
-      Tbl(['Druh', 'Tóny v c moll', 'Rozvod'], [['italský', 'as – c – fis', 'do D'], ['francouzský', 'as – c – d – fis', 'do D'], ['německý', 'as – c – es – fis', 'do D⁶₄ – D, aby nevznikly paralelní kvinty (as–es → g–d)']]),
+      Tbl(['Druh', 'Tóny v c moll', 'Rozvod'], [['italský', 'as – c – fis', 'do D'], ['francouzský', 'as – c – d – fis', 'do D'], ['německý', 'as – c – es – fis', 'do K⁶₄ – D, aby nevznikly paralelní kvinty (as–es → g–d)']]),
       h('div', { class: 'rgrid' },
         HX2.show(K, [lab('It⁺⁶'), lab('D')], [It, D], 'italský zvětšený sextakord → D'),
         HX2.show(K, [lab('Fr⁺⁶'), lab('D')], [Fr, D], 'francouzský → D'),
-        HX2.show(K, [lab('Ger⁺⁶'), lab('D⁶₄'), lab('D')], [Ger, K64, Dg], 'německý → D⁶₄ → D')),
+        HX2.show(K, [lab('Ger⁺⁶'), lab(H.fnLabel(H.spec('K64', K)), 'i⁶₄'), lab('D')], [Ger, K64, Dg], 'německý → K⁶₄ → D')),
       Box('tip', '<p>Editor zvětšené sextakordy kontroluje: bas klesá o půltón, zvýšený IV. stupeň stoupá o půltón, tóny zvětšené sexty se nezdvojují. V italském se zdvojuje I. stupeň.</p>')));
     b.append(Sec('dominanta', 'Nónový akord a alterovaná kvinta dominanty',
       P_('<b>Dominantní nónový akord (D⁹)</b> má pět tónů, ve čtyřhlasu se proto vynechává <b>kvinta</b>. Nona leží aspoň o nonu nad základním tónem, nejlépe nad tercií, a rozvádí se o stupeň <b>dolů</b> stejně jako septima. V dur je velká (v C dur a), v moll malá (v c moll as).'),
       P_('<b>Kvinta dominanty</b> se dá alterovat: <b>zvýšená</b> (v C dur g – h – dis) jde nahoru do tercie tóniky, <b>snížená</b> (g – h – des – f) dolů do základního tónu tóniky. Alterovaný tón se nezdvojuje.'),
-      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D9', 'T'], 0, 'dur', 'C dur: T – S – D⁹ – T'), HX.demo(['T', 'S', 'D9', 'T'], -3, 'moll', 'c moll: t – s – D⁹ – t'), HX.demo(['T', 'Dz', 'T'], 0, 'dur', 'zvýšená kvinta: T – D(5♯) – T'), HX.demo(['T', 'S', 'D7sn', 'T'], 0, 'dur', 'snížená kvinta: T – S – D⁷(5♭) – T'))));
+      h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D9', 'T'], 0, 'dur', 'C dur: T – S – D⁹ – T'), HX.demo(['T', 'S', 'D9', 'T'], -3, 'moll', 'c moll: °T – °S – D⁹ – °T'), HX.demo(['T', 'Dz', 'T'], 0, 'dur', 'zvýšená kvinta: T – D(5♯) – T'), HX.demo(['T', 'S', 'D7sn', 'T'], 0, 'dur', 'snížená kvinta: T – S – D⁷(5♭) – T'))));
 
 
     const TYPES = ['neapolský sextakord', 'mollová subdominanta v dur', 'zmenšený septakord', 'vedlejší dominanta', 'zvětšený sextakord'];

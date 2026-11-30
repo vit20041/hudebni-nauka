@@ -40,6 +40,8 @@ const H = (() => {
     VII7: { alt: 'VII7', inv: 0, sev: true },
     // průchodný a prodlevový kvartsextakord
     pD64: { fn: 'D', deg: 4, inv: 2, six: 'pass' }, pT64: { fn: 'T', deg: 0, inv: 2, six: 'pass' }, nS64: { fn: 'S', deg: 3, inv: 2, six: 'ped' },
+    // následný kvartsextakord, kvintakord VII. stupně, sextakord II. stupně v moll
+    fT64: { fn: 'T', deg: 0, inv: 2, six: 'foll' }, VII5: { fn: 'D̸', deg: 6, inv: 0 }, VII6: { fn: 'D̸', deg: 6, inv: 1 }, IIm6: { fn: 'S̸', deg: 1, inv: 1 },
     // zvětšené sextakordy, nónový akord (čtyřhlas: bez kvinty), alterovaná kvinta dominanty
     It6: { aug: 'It', inv: 0 }, Fr6: { aug: 'Fr', inv: 0 }, Ger6: { aug: 'Ger', inv: 0 },
     D9: { fn: 'D', deg: 4, inv: 0, sev: true, nine: true },
@@ -73,7 +75,7 @@ const H = (() => {
       s.tn = [['1', 0], ['3', 2], ['5', 4]].map(([role, o]) => ({ ...K.sc[(r + o) % 7], role }));
       if (s.sev) s.tn.push({ ...K.sc[(r + 6) % 7], role: '7' });
       if (K.mode === 'moll' && MINOR_FN[s.fn]) s.fn = MINOR_FN[s.fn];
-      if (s.deg === 4 && !s.cad64) s.dom = K.sc[0];
+      if ((s.deg === 4 || s.deg === 6) && !s.cad64) s.dom = K.sc[0];
       if (s.nine) s.tn = [...s.tn.filter(t => t.role !== '5'), { ...K.sc[5], role: '9' }];
       if (s.ch5) { const t5 = s.tn.find(t => t.role === '5'); t5.alt += s.ch5; s.altT = { step: t5.step, alt: t5.alt }; }
 
@@ -92,21 +94,39 @@ const H = (() => {
     if (s.sev) return SUPF[[7, 65, 43, 2][s.inv]];
     return SUPF[['', 6, 64][s.inv]];
   }
+  /* značení: skola (přeškrtnuté funkce, kolečko v moll) | fn (Riemann) | deg (stupně) | both (škola + stupně) */
+  const style = () => store.get('hlab', 'skola');
+  const SKOLA = { Tp: 'S̸T̸', Sp: 'S̸', Dp: 'T̸D̸', t: '°T', s: '°S', tP: '°S̸T̸°' };
   function fnLabel(s) {
     if (s.lab) return s.lab;
     if (s.sec) return `(D${figure(s)})`;
-    return (s.cad64 ? 'D' : s.fn) + figure(s);
+    const rie = style() === 'fn';
+    if (s.cad64) return (rie ? 'D' : 'K') + figure(s);
+    if (s.tok === 'IIm6') return '°' + s.fn + figure(s);
+    return (rie ? s.fn : SKOLA[s.fn] || s.fn) + figure(s);
+  }
+  /* převod funkčních značek v pevném textu (zdrojový text: Tp, Sp, Dp, tP, °T, °S, K⁶₄) */
+  function txt(str) {
+    if (style() === 'fn') return str.replace(/K⁶₄/g, 'D⁶₄').replace(/°T(?!̸)/g, 't').replace(/°S(?!̸)/g, 's');
+    return str.replace(/(?<!\p{L})(Tp|Sp|Dp|tP)(?!\p{L})/gu, m => SKOLA[m]);
+  }
+  /* druh kvintakordu → velká (dur) / malá (moll) římská číslice, ° zmenšený, + zvětšený */
+  function roman(deg, tn) {
+    const semi = r => { const a = P4(tn.find(t => t.role === '1')), t = tn.find(x => x.role === r); return t ? ((T.midi(P4(t)) - T.midi(a)) % 12 + 12) % 12 : null; };
+    const t3 = semi('3'), t5 = semi('5');
+    return t3 === 3 ? ROMAN[deg].toLowerCase() + (t5 === 6 ? '°' : '') : ROMAN[deg] + (t5 === 8 ? '+' : '');
   }
   function degLabel(s) {
     if (s.labDeg) return s.labDeg;
-    if (s.sec) return `V${figure(s)}/${ROMAN[s.tgt]}`;
+    if (s.sec) { const r = (k, role) => ({ ...s.K.sc[(s.tgt + k) % 7], role }); return `V${figure(s)}/${roman(s.tgt, [r(0, '1'), r(2, '3'), r(4, '5')])}`; }
     if (s.alt === 'N') return '♭II⁶';
-    if (s.alt === 'VII7') return 'VII⁷';
+    if (s.alt === 'VII7') return 'vii°⁷';
     if (s.aug) return s.fn;
-    return (s.cad64 ? 'I' : ROMAN[s.deg]) + figure(s);
+    if (s.ch5) return 'V' + figure(s);
+    return roman(s.cad64 ? 0 : s.deg, s.tn) + figure(s);
   }
   function label(s, mode) {
-    mode = mode || store.get('hlab', 'fn');
+    mode = mode || style();
     if (mode === 'deg') return degLabel(s);
     if (mode === 'both') return `${fnLabel(s)} (${degLabel(s)})`;
     return fnLabel(s);
@@ -232,6 +252,7 @@ const H = (() => {
     if (dirs.every(d => d === 1) || dirs.every(d => d === -1)) add('varování', 'smer', 'všechny hlasy jdou stejným směrem', [0, 1, 2, 3]);
     // průchodný kvartsextakord: bas krokem; prodlevový: bas leží
     for (const s of [sx, sy]) {
+      if (s.six === 'foll' && s === sy && sx.deg !== sy.deg) add('chyba', 'six', 'následný kvartsextakord patří k předchozímu akordu (bas odskočí na jeho kvintu)', [3]);
       if (s.six === 'pass' && Math.abs(T.dia(X[3]) - T.dia(Y[3])) !== 1) add('chyba', 'six', 'do průchodného kvartsextakordu a z něj jde bas krokem', [3]);
       if (s.six === 'ped' && !T.eq(X[3], Y[3])) add('chyba', 'six', 'u prodlevového kvartsextakordu zůstává bas ležet', [3]);
     }
@@ -364,21 +385,23 @@ const H = (() => {
     DSp: ['Sp', 'Sp6'], D7Sp: ['Sp', 'Sp6'], DTp: ['Tp'], D7Tp: ['Tp'],
     sm: ['D', 'D7', 'K64'], sm6: ['D', 'D7', 'K64'], N6: ['D', 'K64', 'D7'], VII7: ['T'],
   };
+  SUCC.T.push('fT64', 'VII6', 'IIm6'); SUCC.T6.push('VII6', 'IIm6'); SUCC.S.push('VII6', 'IIm6'); SUCC.Sp6.push('VII6');
   SUCC.T.push('pD64', 'nS64', 'It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'); SUCC.T6.push('pD64', 'It6', 'Ger6');
   SUCC.S.push('pT64', 'It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'); SUCC.S6.push('pT64', 'D9', 'D7sn'); SUCC.Sp.push('D9', 'D7sn', 'Dz'); SUCC.Tp.push('Fr6', 'Ger6');
-  Object.assign(SUCC, { pD64: ['T', 'T6'], pT64: ['S', 'S6'], nS64: ['T'], It6: ['D'], Fr6: ['D'], Ger6: ['K64'], D9: ['T'], Dz: ['T'], D7sn: ['T'] });
+  Object.assign(SUCC, { pD64: ['T', 'T6'], pT64: ['S', 'S6'], nS64: ['T'], It6: ['D'], Fr6: ['D'], Ger6: ['K64'], fT64: ['S', 'T6', 'Sp6', 'IIm6'], VII6: ['T', 'T6'], IIm6: ['D', 'D7', 'K64', 'VII7'], D9: ['T'], Dz: ['T'], D7sn: ['T'] });
   const L1 = ['T', 'S', 'D'], L2 = [...L1, 'T6', 'S6', 'D6', 'K64'], L3 = [...L2, 'D7', 'D65', 'D43', 'D2'], L4 = [...L3, 'Tp', 'Sp', 'Sp6'];
   const L5 = [...L4, 'D7S', 'D65S', 'DD', 'D7D', 'D65D', 'DSp', 'D7Sp', 'DTp', 'D7Tp'];
   const L6 = [...L5, 'sm', 'N6', 'VII7'];
   const N7 = ['pD64', 'pT64', 'nS64'], N8 = ['It6', 'Fr6', 'Ger6', 'D9', 'Dz', 'D7sn'];
-  const LEVEL = { 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: L6, 7: [...L3, ...N7], 8: [...L4, ...N8] };
-  const NEW = { 7: N7, 8: N8 }; // akordy, z nichž má zadání obsahovat aspoň jeden
+  const N9 = ['fT64', 'VII6', 'IIm6', 'pD64', 'nS64', 'VII7'];
+  const LEVEL = { 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: L6, 7: [...L3, ...N7], 8: [...L4, ...N8], 9: [...L4, ...N9], 10: [...L2, 'fT64'] };
+  const NEW = { 7: N7, 8: N8, 9: N9.filter(t => t !== 'VII7'), 10: ['fT64'] }; // akordy, z nichž má zadání obsahovat aspoň jeden
 
   const MINOR_BAN = new Set(['Sp', 'Sp6', 'Dp', 'DSp', 'D7Sp', 'sm', 'sm6', 'Dz']);
   // T → VII7 jen jako náhrada dominanty: přidat do následníků
   ['T', 'T6', 'S', 'S6', 'Sp', 'Tp'].forEach(k => SUCC[k].push('VII7'));
   function progression(level, n, mode = 'dur', only) {
-    const avail = new Set((only || LEVEL[level]).filter(t => mode === 'dur' || !MINOR_BAN.has(t)));
+    const avail = new Set((only || LEVEL[level]).filter(t => mode === 'dur' ? t !== 'IIm6' : !MINOR_BAN.has(t)));
     const newer = NEW[level] ? new Set(NEW[level].filter(t => avail.has(t))) : level >= 5 ? new Set((only || LEVEL[level]).filter(t => !LEVEL[level - 1].includes(t))) : null;
     for (let tries = 0; tries < 4000; tries++) {
       const seq = ['T'];
@@ -453,5 +476,5 @@ const H = (() => {
     return T.spellMidi(m);
   }
 
-  return { VN, VNAME, RANGE, key, spec, tones, bassRole, label, fnLabel, degLabel, figure, check, chordIssues, pairIssues, solve, voicings, progression, task, modTask, spellIn, same, TOK, LEVEL, isP, REL };
+  return { VN, VNAME, RANGE, key, spec, tones, bassRole, label, fnLabel, degLabel, txt, style, figure, check, chordIssues, pairIssues, solve, voicings, progression, task, modTask, spellIn, same, TOK, LEVEL, isP, REL };
 })();
