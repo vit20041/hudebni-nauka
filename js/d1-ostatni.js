@@ -208,7 +208,7 @@ Chapters.push({
     b.append(Sec('hlasy', 'Lidské hlasy',
       P_('Ženské hlasy: <b>soprán</b> (vysoký), <b>mezzosoprán</b>, <b>alt</b> (hluboký). Mužské hlasy: <b>tenor</b> (vysoký), <b>baryton</b>, <b>bas</b> (hluboký). Dětský hlas odpovídá rozsahem zhruba sopránu a altu.'),
       Fig(vf, 'Orientační rozsahy pro čtyřhlasou sazbu: soprán c¹–g², alt g–d², tenor c–g¹, bas F–d¹. Tyto meze budou platit v Dílu II.'),
-      Box('tip', '<p>Tenorový part se ve sborové literatuře často píše do houslového klíče s osmičkou dole. Zní pak o oktávu níž, než je zapsán. V harmonických cvičeních se tenor píše do basové osnovy spolu s basem.</p>')));
+      Box('tip', '<p>Tenorový part se ve sborové literatuře často píše do houslového klíče s osmičkou dole. Zní pak o oktávu níž, než je zapsán. V harmonických cvičeních se tenor píše do basové osnovy spolu s basem. Podrobně o hlasu: <a href="#/ni-hlas">Lidský hlas</a>.</p>')));
 
     b.append(Sec('cviceni', 'Cvičení',
       Ex({

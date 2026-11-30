@@ -148,5 +148,13 @@ const NZ = (() => {
       o.start(t0); o.stop(t0 + dur + 0.15);
     });
   }
-  return { play, take, phrase, sines, PHR, REAL, SRC, real, info, span, clamp, fit, src };
+  /* jeden tón z harmonických (a[k] = hlasitost k-té), volitelně vibrato a šum dechu */
+  function wave(a, f0, dur = 1.4, o = {}) {
+    const c = Snd.ensure(), b = bus(), t0 = c.currentTime + 0.03, g = c.createGain(), w = c.createOscillator();
+    w.setPeriodicWave(c.createPeriodicWave(new Float32Array(a.length), Float32Array.from(a))); w.frequency.value = f0; w.connect(g); g.connect(b);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.3, t0 + .06); g.gain.setValueAtTime(.3, t0 + dur); g.gain.linearRampToValueAtTime(0, t0 + dur + .12); w.start(t0); w.stop(t0 + dur + .2);
+    if (o.vib) { const l = c.createOscillator(), d = c.createGain(); l.frequency.value = 5.5; d.gain.setValueAtTime(0, t0 + .25); d.gain.linearRampToValueAtTime(35, t0 + .7); l.connect(d); d.connect(w.detune); l.start(t0); l.stop(t0 + dur + .2); }
+    if (o.noise) { const n = c.createBuffer(1, Math.ceil(c.sampleRate * (dur + .2)), c.sampleRate), x = n.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; const s = c.createBufferSource(), q = c.createBiquadFilter(), e = c.createGain(); s.buffer = n; q.type = "bandpass"; q.frequency.value = 2200; q.Q.value = .6; e.gain.value = o.noise; s.connect(q); q.connect(e); e.connect(g); s.start(t0); s.stop(t0 + dur + .2); }
+  }
+  return { wave, play, take, phrase, sines, PHR, REAL, SRC, real, info, span, clamp, fit, src };
 })();

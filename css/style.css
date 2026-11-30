@@ -639,3 +639,11 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 @media (max-width: 480px) { .status { display: none; } }
 @media print { .aspanel, .asring, .ascard, .asbtn { display: none !important; } }
 .ascard.up { bottom: auto; top: 69px; }
+/* lidský hlas */
+.sim [class^="hl-"] { stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sim .hl-s { fill: color-mix(in srgb, #e3b18f 34%, var(--paper)); } .sim .hl-m { fill: color-mix(in srgb, #c4574f 48%, var(--paper)); } .sim .hl-t { fill: color-mix(in srgb, #d98a80 42%, var(--paper)); } .sim .hl-b { fill: color-mix(in srgb, #e8dcc0 75%, var(--paper)); } .sim .hl-c { fill: color-mix(in srgb, #9fc0d4 60%, var(--paper)); }
+.sim .hl-c.thy { fill-opacity: .55; } .sim .hl-c.lt { fill-opacity: .8; } .sim .hl-f { fill: color-mix(in srgb, #f6e7cf 85%, var(--paper)); } .sim .hl-f2, .sim .hl-f3 { fill: color-mix(in srgb, #e8a59a 55%, var(--paper)); } .sim .hl-l { fill: color-mix(in srgb, #f4e3b0 85%, var(--paper)); }
+.sim .hl-m2 { fill: color-mix(in srgb, #c4574f 45%, var(--paper)); } .sim .hl-m2.on { fill: var(--accent); } .sim .hl-rib { fill: none; stroke: color-mix(in srgb, #b7a67c 70%, var(--ink)); stroke-width: 5; opacity: .45; stroke-linecap: round; } .sim .hl-dia { fill: none; stroke: color-mix(in srgb, #c4574f 75%, var(--ink)); stroke-width: 6; stroke-linecap: round; }
+.sim .vr.hl-v { stroke: var(--ink); stroke-width: 1.2; } .sim .hole.hl-g { stroke-width: .8; } .sim .hl-e1 { fill: color-mix(in srgb, var(--accent2) 30%, var(--paper)); } .sim .hl-e2 { fill: color-mix(in srgb, var(--accent) 55%, var(--paper)); } .sim .hl-e3 { fill: color-mix(in srgb, var(--accent2) 70%, var(--paper)); } .sim .hl-e4 { fill: var(--accent); }
+.sim .line.b2 { stroke: var(--accent); stroke-width: 2.5; }
+.sim .hz.dxy { cursor: move; touch-action: none; }

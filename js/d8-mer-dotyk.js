@@ -19,7 +19,7 @@
   function attach(w, make) {
     const box = w.querySelector('.simbox'); if (!box) return; const C = ctl(w), list = () => make(C); let cur = null, raf = 0, mute = 0;
     const draw = () => { raf = 0; if (cur) return; const L = list(); box.querySelectorAll('svg.sim').forEach(svg => { let g = svg.querySelector(':scope > .hzs'); if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'hzs'); const ref = svg.classList.contains('simz') ? svg.querySelector(':scope > .ov') : svg.querySelector(':scope > .mk'); svg.insertBefore(g, ref || null); }
-      const s = L.map(q => `<rect class="hz ${q.drag || q.hold ? q.ax === 'y' || q.hold ? 'dy' : 'dx' : ''}" x="${r2(q.b[0])}" y="${r2(q.b[1])}" width="${r2(q.b[2])}" height="${r2(q.b[3])}" rx="4"><title>${q.t}</title></rect>`).join(''); if (g._s !== s) { g._s = s; g.innerHTML = s; } }); };
+      const s = L.map(q => `<rect class="hz ${q.drag || q.hold ? q.ax === "xy" ? "dxy" : q.ax === "y" || q.hold ? "dy" : "dx" : ""}" x="${r2(q.b[0])}" y="${r2(q.b[1])}" width="${r2(q.b[2])}" height="${r2(q.b[3])}" rx="4"><title>${q.t}</title></rect>`).join(''); if (g._s !== s) { g._s = s; g.innerHTML = s; } }); };
     new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(draw); }).observe(box, { childList: true, subtree: true }); draw();
     const pt = (svg, e) => { const m = svg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [p.x, p.y, m.a]; };
     const find = p => { const slop = q => [Math.max(0, 18 * p[2] - q.b[2] / 2), Math.max(0, 18 * p[2] - q.b[3] / 2)]; return list().filter(q => { const [a, b] = slop(q); return p[0] >= q.b[0] - a && p[0] <= q.b[0] + q.b[2] + a && p[1] >= q.b[1] - b && p[1] <= q.b[1] + q.b[3] + b; }).map(q => ({ q, i: p[0] >= q.b[0] && p[0] <= q.b[0] + q.b[2] && p[1] >= q.b[1] && p[1] <= q.b[1] + q.b[3], a: q.b[2] * q.b[3], d: Math.hypot(p[0] - q.b[0] - q.b[2] / 2, p[1] - q.b[1] - q.b[3] / 2) })).sort((x, y) => y.i - x.i || (x.i ? x.a - y.a : x.d - y.d)).map(z => z.q)[0]; };
@@ -102,6 +102,16 @@
   HOT.didgeridoo = C => [{ b: bx(.34, -240, -150, 230, 270), t: 'klepni na ústa (druh dechu)', tap: () => C.flip('cirkulační dech', 'obyčejný dech') }];
   HOT.panova = C => Array.from({ length: 12 }, (_, i) => ({ b: [23 + i * 36, 30, 32, 100], t: 'klepni na píšťalu', tap: () => { C.set('Píšťala', i); C.play(); } }));
   HOT.mbira = C => Array.from({ length: 9 }, (_, i) => ({ b: [129 + i * 25, 66, 22, 100], t: 'klepni na jazýček', tap: () => C.set('Jazýček', i) }));
+
+  /* lidský hlas */
+  HOT["hlas-rez"] = C => { const u = 3, hr = 10 * C.get("Hrtan"), x0 = 34 - 10 * C.get("Vysunutí"); return [
+    { b: bx(u, 52, 84, 52, 44), t: "táhni za jazyk", ax: "xy", v: () => [C.get("Jazyk"), C.get("Hřbet")], drag: (p, q, v) => { C.set("Jazyk", v[0] - (p[0] - q[0]) / u * .07); C.set("Hřbet", v[1] - (p[1] - q[1]) / u * .06); } },
+    { b: bx(u, x0 - 6, 62, 16, 26), t: "táhni za rty (svisle otevření, do stran vysunutí)", ax: "xy", v: () => [C.get("Vysunutí"), C.get("Otevření")], drag: (p, q, v) => { C.set("Vysunutí", v[0] - (p[0] - q[0]) / u * .1); C.set("Otevření", v[1] + (p[1] - q[1]) / u * .25); } },
+    { b: bx(u, 82, 162 + hr, 40, 34), t: "táhni za hrtan nahoru a dolů", ...dr(C, "Hrtan", "y", .1 / u) },
+    { b: bx(u, 84, 56, 36, 28), t: "klepni na měkké patro", tap: () => C.click("měkké patro") }]; };
+  HOT["hlas-hlasivky"] = C => [{ b: bx(7, 0, 0, 44, 33), t: "klepni na hlasivky shora (dýchání / tón)", tap: () => C.flip("dýchání", "vyvážený") }, { b: bx(7, 52, 12, 40, 18), t: "klepni na řez (další mechanismus)", tap: () => { const i = [0, 1, 2, 3].find(k => C.on("mechanismus " + k)); C.click("mechanismus " + (i + 1) % 4); } }];
+  HOT["hlas-hrtan"] = C => [{ b: bx(6, 8, 14, 32, 30), t: "táhni za štítnou chrupavku dolů (napnutí hlasivek)", ...dr(C, "Napětí", "y", 1 / 60) }, { b: bx(6, 66, 14, 32, 34), t: "táhni za hlasivky do stran", ax: "x", v: () => C.get("Rozevření"), drag: (p, q, v) => C.set("Rozevření", v + (p[0] - q[0]) * (q[0] > 492 ? 1 : -1) / 50), tap: () => C.flip("nádech", "tón") }];
+  HOT["hlas-dech"] = C => [{ b: [56, 166 + .24 * C.get("Vzduch"), 228, 62], t: "táhni za bránici", ...dr(C, "Vzduch", "y", 3.8) }, { b: [480, 20, 46, 190], t: "táhni za sloupec tlaku", ...dr(C, "Tlak", "y", -1 / 3.4) }];
 
   Object.entries(HOT).forEach(([id, f]) => { const s = REG[id]; if (!s) return; const o = s.wid.bind(s); s.wid = () => { const w = o(); attach(w, f); return w; }; });
 })();
