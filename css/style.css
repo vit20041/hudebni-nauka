@@ -568,3 +568,11 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 @media (prefers-reduced-motion: reduce) { .sim .air { animation: none; } .sim .rotor { transition: none; } }
 
 .btn.busy { opacity: .55; cursor: progress; }
+
+/* ---------- dvojí výklad ---------- */
+.vy { margin: 0 0 14px; } .vyb { max-width: 72ch; } .vyb[hidden] { display: none; }
+.vysw { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--soft); }
+.vysw button { font: inherit; font-size: 14px; font-weight: 600; color: var(--mut); background: none; border: 0; border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+.vysw button.on { background: var(--paper); color: var(--accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.vysw button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+@media print { .vysw { display: none; } .vyb[hidden] { display: block !important; } }
