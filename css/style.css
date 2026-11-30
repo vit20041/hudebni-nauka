@@ -554,7 +554,9 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .sim .rotor { transform-origin: 240px 150px; transition: transform .35s; }
 .sim .air { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 12; animation: simair .7s linear infinite; pointer-events: none; }
 .sim .snd.done { stroke: none; animation: none; }
-.sim .wv { pointer-events: none; } .sim .wv path { fill: none; } .sim .prs { stroke: var(--accent); stroke-linecap: butt; } .sim .prs.neg { stroke: var(--accent2); } .sim .mol { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; opacity: .55; } .sim .env { stroke: var(--accent); stroke-width: 1; opacity: .35; } .sim .wl { stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; } .sim .rad { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+.sim .wv { pointer-events: none; } .sim .wv path { fill: none; } .sim .wv .prs { fill: var(--accent); } .sim .wv .prs.neg { fill: var(--accent2); } .sim .lay { stroke: var(--ink); stroke-width: 1; opacity: .4; } .sim .wl { stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; } .sim .rad { stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+.sim .wv .env { stroke: var(--accent); stroke-width: 1; opacity: .4; stroke-dasharray: 3 4; } .sim .wl.out { opacity: .75; }
+.simtube { margin: 6px auto 0; max-width: 640px; } .simtube p { margin: 0; font-size: 14px; } .simtube .wv path { stroke-linejoin: round; }
 .simw { font-size: 14px; margin: 4px 0 6px; } .sim .pulse.thin { stroke-width: 1.6; opacity: .8; }
 .paused .air, .simq .air { animation: none; }
 @keyframes simair { to { stroke-dashoffset: -14; } }
