@@ -71,10 +71,10 @@
   /* ---------- steelpan ---------- */
   { const U = .8, p = pl(U), CQ = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5], NT = []; CQ.forEach((c, i) => { const a = -Math.PI / 2 - i * Math.PI / 6 + Math.PI; [[208, 60, 50, 47], [116, 72, 31, 28], [57, 84, 21, 19]].forEach(([r, b, w, hh], o) => { const m = b + c; if (o < 2 || c <= 4) NT.push([m, r * Math.cos(a), r * Math.sin(a), w, hh, a]); }); }); NT.sort((x, y) => x[0] - y[0]);
     const draw = S => cir(U, 0, 0, 285, 'metal') + cir(U, 0, 0, 270, 'case') + NT.map((n, i) => G(U * n[1], U * n[2], `<ellipse class="${i === S.i ? 'felt' : 'metal'} n" rx="${U * n[4]}" ry="${U * n[3]}"/>`, r2(n[5] * 180 / Math.PI))).join('') + NT.map(n => `<text class="sm" style="font-size:${n[3] > 45 ? 14 : 9}px" x="${r2(U * n[1])}" y="${r2(U * n[2] + 4)}" text-anchor="middle">${T.name(NI.sp(n[0]), { oct: false })}</text>`).join('');
-    scene('steel', { title: 'Ocelový buben: pole na jedné ploše', ch: 'ni-svet', U, W: 470, H: 470, X0: -235, Y0: -235, s: { i: 0 }, draw, smp: 'steel_drums', midi: S => NT[S.i][0], views: [['střed', BX(U, -120, -120, 240, 240)], ['krajní pole', BX(U, -160, 60, 320, 225)]],
+    REG.steel = scene('steel', { title: 'Ocelový buben: pole na jedné ploše', ch: 'ni-svet', U, W: 470, H: 470, X0: -235, Y0: -235, s: { i: 0 }, draw, smp: 'steel_drums', midi: S => NT[S.i][0], views: [['střed', BX(U, -120, -120, 240, 240)], ['krajní pole', BX(U, -160, 60, 320, 225)]],
       parts: [[...p(0, 250), 'tónové pole', 'Vyklepaná oblast, která kmitá sama za sebe a dá svůj tón.'], [...p(0, 60), 'vyšší tóny', 'Menší pole blíž středu; u běžného uspořádání leží oktávy na stejném paprsku.'], [...p(-268, -60), 'okraj pánve', 'Dno sudu vyklepané dovnitř. Nástroj vznikl ve 30. a 40. letech 20. století na Trinidadu.']],
       say: S => `Pole <b>${nm(NT[S.i][0])}</b>.`, ctl: (S, up) => [slider('Tónové pole', 0, NT.length - 1, 0, 1, v => { S.i = v; up(); })],
-      note: 'Tenorová pánev shora, průměr asi 57 cm, pole v kvintovém kruhu (sousední krajní pole jsou vždy o kvintu). Velikosti polí jsou odhad, nástroje se v počtu a rozsahu polí liší.' }); }
+      note: 'Tenorová pánev shora, průměr asi 57 cm, pole v kvintovém kruhu (sousední krajní pole jsou vždy o kvintu). Velikosti polí jsou odhad, nástroje se v počtu a rozsahu polí liší.' }); REG.steel.NT = NT; }
 
   /* ---------- sitár, koto ---------- */
   { const U = .42, p = pl(U), NT = 1060, BR = 170, fr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 19, 20, 21, 22].map(k => NT - 890 * 2 ** (0) * (1 - 2 ** (-k / 12)));

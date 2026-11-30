@@ -37,14 +37,14 @@
     VX.forEach((x, i) => {
       const on = v[i], dy = on ? STR : 0; o += `<g class="valve" data-v="${i}"><rect x="${r2(U * (x - 13))}" y="${-10}" width="${26 * U}" height="${174 * U}" fill="transparent"/>`;
       if (i) o += rec(U, x - 18, YM - 6.6, 9, 13.2, 'metal');
-      o += rec(U, x - 1.6, -2 + dy, 3.2, 26, 'metal') + `<ellipse class="keybone n" cx="${r2(U * x)}" cy="${r2(U * (-3 + dy))}" rx="${r2(6.8 * U)}" ry="${2 * U}"/>` + rec(U, x - 7, -2 + dy, 14, 3, 'metal');
+      o += `<g class="mov" data-v="${i}">` + rec(U, x - 1.6, -2 + dy, 3.2, 26, 'metal') + `<ellipse class="keybone n" cx="${r2(U * x)}" cy="${r2(U * (-3 + dy))}" rx="${r2(6.8 * U)}" ry="${2 * U}"/>` + rec(U, x - 7, -2 + dy, 14, 3, "metal") + "</g>";
       o += rec(U, x - 10, 30, 20, 122, sect ? 'case' : 'metal') + rec(U, x - 10.8, 22, 21.6, 9, 'metal', 2) + rec(U, x - 10.8, 150, 21.6, 10, 'metal', 2) + rec(U, x - 3, 159, 6, 3, 'metal');
       if (sect) {
-        o += rec(U, x - 7.6, 31 + dy, 15.2, 22, 'pist') + rec(U, x - 8.4, 52 + dy, 16.8, 72, 'pist') + rec(U, x - 5.5, 33 + dy, 11, 19, 'case', 0);
+        o += `<g class="mov" data-v="${i}">` + rec(U, x - 7.6, 31 + dy, 15.2, 22, 'pist') + rec(U, x - 8.4, 52 + dy, 16.8, 72, 'pist') + rec(U, x - 5.5, 33 + dy, 11, 19, 'case', 0);
         const y0 = 33 + dy; let sp = `M${r2(U * (x - 4.5))} ${r2(U * 51)}`; for (let j = 1; j <= 9; j++) sp += `L${r2(U * (x + (j % 2 ? 4.5 : -4.5)))} ${r2(U * (51 - (51 - y0) * j / 9))}`;
         o += `<path class="spring n" d="${sp}"/>` + rec(U, x - 8.8, 50.5, 17.6, 2, 'black', 0);
         const ch = (s, p) => { const q = [s, ...p].map(([a, c]) => [a, c - (on ? 0 : STR)]); return bore(U, [q[0][0], q[0][1], 0], [['p', q.slice(1)]]).d(0, undefined, 1); }, W = r2(7.2 * U);
-        o += `<path class="chan2 ${on ? '' : 'off'}" style="stroke-width:${W}" d="${ch([x + 8.5, YM], pIn[i](x))}${ch(pFrom[i](x), pOut[i](x))}"/><path class="chan2 ${on ? 'off' : ''}" style="stroke-width:${W}" d="M${r2(U * (x - 8.5))} ${r2(U * (YM + dy))}H${r2(U * (x + 8.5))}"/>`;
+        o += `<path class="chan2 ${on ? '' : 'off'}" style="stroke-width:${W}" d="${ch([x + 8.5, YM], pIn[i](x))}${ch(pFrom[i](x), pOut[i](x))}"/><path class="chan2 ${on ? 'off' : ''}" style="stroke-width:${W}" d="M${r2(U * (x - 8.5))} ${r2(U * (YM + dy))}H${r2(U * (x + 8.5))}"/>` + "</g>";
       }
       if (i === 1) o += `<rect class="${sect ? 'ln' : 'metal2'} n" x="${r2(U * (x - 6))}" y="${r2(U * (YB - 7.5))}" width="${r2(14 * U)}" height="${r2(31.5 * U)}" rx="${r2(7 * U)}" ${on || !sect ? '' : 'style="stroke-dasharray:3 3"'}/>`;
       o += txt(U * x, U * 146, i + 1, 'middle', 'vn') + '</g>';
@@ -64,7 +64,6 @@
       for (let m = 54; m <= 84; m++) ton.append(h('option', { value: m }, T.name(NI.sp(m))));
       const hs = harm([2, 3, 4, 5, 6, 8], () => n, x => { n = x; upd(); });
       const er = h('input', { type: 'range', min: 0, max: 25, step: 1, value: 0, 'aria-label': 'Vysunutí snižce třetího ventilu', oninput: ev => { e = +ev.target.value; upd(true, true); } });
-      st.on = box => box.querySelectorAll('.valve').forEach(g => g.addEventListener('click', () => { const i = +g.dataset.v; v[i] = !v[i]; bt.draw(); upd(); }));
       const upd = (keep, quiet) => {
         st.set(trPic(v, e, false, n), trPic(v, e, true, n)); if (!keep) ton.value = ''; if (!quiet) sd.ch();
         const k = semi(v), add = VS.reduce((a, x, i) => a + (v[i] ? LOOP[i] : 0), 0) + (v[2] ? 2 * e : 0), c = Math.round(1200 * Math.log2(TL * 2 ** (k / 12) / (TL + add))), fix = Math.round((TL * 2 ** (k / 12) - TL - add) / 2) + e;
@@ -95,7 +94,7 @@
     o += rec(U, 58, 154, 10, 92, 'metal', 2) + rec(U, 40, 230, 80, 20, 'metal', 4) + rec(U, 40, 150, 80, 20, 'metal', 4);
     const sl = bore(U, [100 + e, 240, 0], [['p', [[BX - 40 + e, 240]]], ['p', [[BX - 40 + e, 240]]], ['a', 40, -180], ['p', [[100 + e, 160]]]]);
     o += pipe(sl, 7.9, 0, sl.L, { w: 1.1, c: 'metal2' }) + rec(U, 190 + e, 152, 11, 96, 'metal', 2) + rec(U, BX - 46 + e, 230, 6, 20, 'metal') + rec(U, BX - 46 + e, 150, 6, 20, 'metal') + lin(U, [[[BX - 14 + e, 258], [BX - 8 + e, 276], [BX + 16 + e, 276]]]);
-    o += cir(U, -20, 160, 25, 'case') + cir(U, -20, 160, 19, 'pist') + `<path class="chan2" style="stroke-width:${r2(11 * U)}" d="${f ? `M${U * -1} ${U * 160}Q${U * -20} ${U * 160} ${U * -20} ${U * 141}M${U * -39} ${U * 160}Q${U * -20} ${U * 160} ${U * -20} ${U * 179}` : `M${U * -1} ${U * 160}H${U * -39}`}"/>` + lin(U, [[[-20, 185], [-34, 214]]], 'line');
+    o += cir(U, -20, 160, 25, "case") + `<g class="rotor2" data-v="8">` + cir(U, -20, 160, 19, "pist") + `<path class="chan2" style="stroke-width:${r2(11 * U)}" d="${f ? `M${U * -1} ${U * 160}Q${U * -20} ${U * 160} ${U * -20} ${U * 141}M${U * -39} ${U * 160}Q${U * -20} ${U * 160} ${U * -20} ${U * 179}` : `M${U * -1} ${U * 160}H${U * -39}`}"/>` + "</g>" + lin(U, [[[-20, 185], [-34, 214]]], 'line');
     for (let i = 1; i <= 7; i++) { const x = extOf(i, f); if (x > 605) continue; o += `<path class="line n" ${i === p ? 'style="stroke:var(--accent);stroke-width:3"' : ''} d="M${r2(U * (195 + x))} ${U * 272}v14"/>` + txt(r2(U * (195 + x)), U * 272 + 30, i, 'middle', i === p ? 'b' : 'sm'); }
     if (n) { const w = tbBore(e, f); o += snd(w.d(0, w.L, 5), { w: 'brass', n, h: 2.7, ws: wsOf(w, bR(w), 70), R: 60, s: 2 ** (-(p - 1 + (f ? 5 : 0)) / 12), em: [[U * 362, U * 20, 0, U * 106]] }); }
     return o;
@@ -145,8 +144,8 @@
     const coil = bore(U, [5, 5, -90], [['a', 78, -360], ['a', 70, -360]]); o += pipe(coil, 5.9, 0, coil.L, { w: .9, c: b ? 'metal' : 'metal2' });
     HX.forEach((x, i) => [false, true].forEach(bb => { const p = hFold(i, bb), q = bore(U, [...p[0], 0], [['p', p.slice(1)]]); o += pipe(q, 4.8, 12, q.L - 12, { w: .8, in: 0, c: v[i] && bb === b ? 'metal2' : 'metal' }); }));
     const rail = bore(U, [-20, 5, 0], [['p', [[178, 5]]]]); o += pipe(rail, 5.9, 0, rail.L, { w: .9 });
-    const rot = (x, l, on, dir) => cir(U, x, 5, 20, 'case') + cir(U, x, 5, 16, 'pist') + `<path class="chan2" style="stroke-width:${r2(8 * U)}" d="${on ? `M${U * (x - 16)} ${U * 5}Q${U * (x - 4)} ${U * 5} ${U * (x - 5)} ${U * (5 + dir * 15)}M${U * (x + 16)} ${U * 5}Q${U * (x + 4)} ${U * 5} ${U * (x + 5)} ${U * (5 + dir * 15)}` : `M${U * (x - 16)} ${U * 5}H${U * (x + 16)}`}"/>` + txt(r2(U * x), r2(U * 10), l, 'middle', 'sm');
-    o += rot(5, b ? 'B' : 'F', !b, -1) + HX.map((x, i) => rot(x, i + 1, v[i], b ? 1 : -1)).join('');
+    const rot = (x, l, on, dir, vi = l - 1) => cir(U, x, 5, 20, "case") + `<g class="rotor2" data-v="${vi}">` + cir(U, x, 5, 16, "pist") + `<path class="chan2" style="stroke-width:${r2(8 * U)}" d="${on ? `M${U * (x - 16)} ${U * 5}Q${U * (x - 4)} ${U * 5} ${U * (x - 5)} ${U * (5 + dir * 15)}M${U * (x + 16)} ${U * 5}Q${U * (x + 4)} ${U * 5} ${U * (x + 5)} ${U * (5 + dir * 15)}` : `M${U * (x - 16)} ${U * 5}H${U * (x + 16)}`}"/>` + "</g>" + txt(r2(U * x), r2(U * 10), l, 'middle', 'sm');
+    o += rot(5, b ? "B" : "F", !b, -1, 9) + HX.map((x, i) => rot(x, i + 1, v[i], b ? 1 : -1)).join('');
     o += poly(U, refl([[-260, 12], [-255, 12], [-238, 8], [-205, 4.6], [-190, 4.4]], -145), 'metal') + (sect ? poly(U, refl([[-260, 8.7], [-252, 6], [-240, 2.4], [-190, 3.6]], -145), 'vr') : '');
     const E = w.at(L); o += `<g transform="translate(${r2(U * E[0])} ${r2(U * E[1])}) rotate(${r2(E[2] + 180)})"><path class="skin n" d="M${-70 * U} ${-34 * U}Q${20 * U} ${-50 * U} ${96 * U} ${-20 * U}Q${120 * U} 0 ${92 * U} ${14 * U}Q${20 * U} ${40 * U} ${-70 * U} ${34 * U}Z"/></g>`;
     if (n) { const q = hoBore(b, v), Z = q.at(q.L); o += snd(q.d(0, q.L, 5), { w: 'brass', n, h: 3.4, ws: wsOf(q, hoR(q), 80), R: 46, s: (b ? 1.335 : 1) * 2 ** (-sumHV(v) / 12), em: [[U * Z[0], U * Z[1], Z[2], U * 150]] }); }
@@ -176,7 +175,7 @@
     const U = GU, b = G0, R = gR(b), sv = b.segs.filter(g => g.t === 'a' && g.R === 30)[0].s; let o = pipe(b, R, sv + 30 * Math.PI / 2 + 260, b.L, { w: 1.4, st: 8 });
     GX.forEach((x, i) => { const p = gFold(i), q = bore(U, [...p[0], 0], [['p', p.slice(1)]]); o += pipe(q, 7.2, 14, q.L - 14, { w: 1.2, in: 0, c: v[i] ? 'metal2' : 'metal' }); });
     o += pipe(b, R, 40, sv + 30 * Math.PI / 2 + 270, { w: 1.2 });
-    GX.forEach((x, i) => { o += cir(U, x, 360, 30, 'case') + cir(U, x, 360, 24, 'pist') + `<path class="chan2" style="stroke-width:${r2(13 * U)}" d="${v[i] ? `M${U * (x - 24)} ${U * 360}Q${U * (x - 6)} ${U * 360} ${U * (x - 8)} ${U * 383}M${U * (x + 24)} ${U * 360}Q${U * (x + 6)} ${U * 360} ${U * (x + 8)} ${U * 383}` : `M${U * (x - 24)} ${U * 360}H${U * (x + 24)}`}"/>` + txt(r2(U * x), r2(U * 320), i + 1, 'middle', 'sm'); });
+    GX.forEach((x, i) => { o += cir(U, x, 360, 30, "case") + `<g class="rotor2" data-v="${i}">` + cir(U, x, 360, 24, "pist") + `<path class="chan2" style="stroke-width:${r2(13 * U)}" d="${v[i] ? `M${U * (x - 24)} ${U * 360}Q${U * (x - 6)} ${U * 360} ${U * (x - 8)} ${U * 383}M${U * (x + 24)} ${U * 360}Q${U * (x + 6)} ${U * 360} ${U * (x + 8)} ${U * 383}` : `M${U * (x - 24)} ${U * 360}H${U * (x + 24)}`}"/>` + "</g>" + txt(r2(U * x), r2(U * 320), i + 1, 'middle', 'sm'); });
     o += poly(U, refl([[-210, 20], [-204, 20], [-180, 15], [-150, 7], [-120, 8]], 150), 'metal') + (sect ? poly(U, refl([[-210, 16.5], [-200, 15], [-184, 9], [-172, 4.2], [-120, 6.5]], 150), 'vr') : '');
     if (n) { const q = tuBore(v), Z = q.at(q.L); o += snd(q.d(0, q.L, 8), { w: 'brass', n, h: 4, ws: wsOf(q, gR(q), 90), R: 40, s: .6 * 2 ** (-sumGV(v) / 12), em: [[U * Z[0], U * Z[1], Z[2], U * 215]] }); }
     return o;

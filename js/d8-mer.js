@@ -34,7 +34,7 @@ const MER = (() => {
     const box = [s.X0 || 0, s.Y0 || 0, s.W, s.H], V = s.views;
     const svg = (b, cls, k) => `<svg class="sim ${cls}" style="--k:${r2(k)}" viewBox="${b.map(r2).join(' ')}" role="img" aria-label="${s.title}"><g class="sb"></g><g class="ov"></g></svg>`;
     const el = h('div', { class: 'simbox' }), top = h('div', { html: svg(box, 'simf', 1) }), det = h('div', { class: 'simzoom' });
-    const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Klepni na rámeček v celku nebo na název detailu. V detailu klepni na číslo.');
+    const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Modré rámečky a názvy přepínají detail, čísla popisují díly.');
     const vc = h('div', { class: 'wctl' }), chips = h('div', { class: 'simp' });
     el.append(top, vc, det);
     let cur = s.v0 || 0, pi = -1, last = ['', null], dscan = null;
@@ -43,7 +43,7 @@ const MER = (() => {
     const st = { el, box, $: q => top.querySelector(q) }, dst = { el: det, quiet: true };
     function frames() {
       ovT.innerHTML = ruler(box, s.U, 1) + V.map((v, i) => `<rect class="zf ${i === cur ? 'on' : ''}" data-i="${i}" x="${r2(v[1][0])}" y="${r2(v[1][1])}" width="${r2(v[1][2])}" height="${r2(v[1][3])}" rx="4"/>`).join('');
-      ovT.querySelectorAll('.zf').forEach(z => z.addEventListener('click', () => go(+z.dataset.i)));
+      ovT.querySelectorAll('.zf').forEach(z => z.addEventListener("click", e => { const k = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest("[data-k]")).find(Boolean); if (k) k.dispatchEvent(new MouseEvent("click")); else go(+z.dataset.i); }));
       vc.innerHTML = ''; V.forEach((v, i) => vc.append(h('button', { class: 'chip' + (i === cur ? ' on' : ''), type: 'button', 'aria-pressed': String(i === cur), onclick: () => go(i) }, v[0])));
     }
     function shell() {

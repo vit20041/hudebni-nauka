@@ -77,8 +77,8 @@
   }
   function base(M) { const { I, U, b } = M; if (!I.bore) return `<g>${I.body(U)}</g>`;
     const L = b.L; return `<path class="black n" d="${b.out(d => sxR(d) + 4 + Math.min(4, d * .1), 0, 74)}"/>` + `<path class="reed n" d="${b.out(d => 2.2, 2, 60)}" transform="translate(0 6)"/>` + pipe(b, sxR, 70, L, { w: 1.2, st: 4 }) + `<path class="metal2 n" d="${b.out(d => sxR(d) + 3, 238, 246)}${b.out(d => sxR(d) + 3, 728, 734)}${b.out(d => sxR(d) + 3, 868, 874)}"/>`; }
-  function draw(M, m, det) {
-    const { I, U, b, holes, end } = M, x = I.f[m], on = id => x.k.includes(id), half = id => x.k.includes(id + '½'); let o = base(M);
+  function draw(M, m, det, cx) {
+    const { I, U, b, holes, end } = M, x = cx || I.f[m], on = id => x.k.includes(id), half = id => x.k.includes(id + '½'); let o = base(M);
     const st = holes.map(q => ({ ...q, c: shut(q.rule, on), hf: typeof q.rule === 'string' && half(q.rule.replace('!', '')) }));
     const open = st.filter(q => !q.c && q.m && !q.hf).sort((p, q) => p.p - q.p)[0], e = open ? open.p : end;
     let w = '';
@@ -87,13 +87,13 @@
     st.forEach(q => {
       let [X, Y, A] = b.at(Math.min(q.p, b.L)); if (I.bore) { const R = I.r(q.p) * .55 * q.side; X += -R * Math.sin(A * RAD) * -1; Y += R * Math.cos(A * RAD) * -1; }
       const rr = Math.max(q.d / 2 + (I.bore ? 2 : k2(I)), 2.4), key = I.bore || q.rule[0] === '!' || q.d > 9 || I === D.fletna;
-      if (key) o += cir(U, X, Y, rr, q.c ? 'key on' : 'key') + (q.c ? '' : cir(U, X, Y, q.d / 2, 'hole'));
-      else o += cir(U, X, Y, q.d / 2 + 1, 'metal2') + cir(U, X, Y, q.d / 2, q.c ? 'key on' : 'hole') + (q.hf ? `<path class="keyh" d="M${r2(U * X)} ${r2(U * (Y - q.d / 2))}A${r2(U * q.d / 2)} ${r2(U * q.d / 2)} 0 0 0 ${r2(U * X)} ${r2(U * (Y + q.d / 2))}Z"/>` : '');
+      const dk = typeof q.rule === "string" ? q.rule.replace("!", "").split("|")[0] : ""; if (dk) o += `<g data-k="${dk}">`; if (key) o += cir(U, X, Y, rr, q.c ? 'key on' : 'key') + (q.c ? '' : cir(U, X, Y, q.d / 2, 'hole'));
+      else o += cir(U, X, Y, q.d / 2 + 1, 'metal2') + cir(U, X, Y, q.d / 2, q.c ? 'key on' : 'hole') + (q.hf ? `<path class="keyh" d="M${r2(U * X)} ${r2(U * (Y - q.d / 2))}A${r2(U * q.d / 2)} ${r2(U * q.d / 2)} 0 0 0 ${r2(U * X)} ${r2(U * (Y + q.d / 2))}Z"/>` : ''); if (dk) o += "</g>";
       if (det && q.m) o += `<text class="sm" x="${r2(U * X + (I.bore ? U * (I.r(q.p) + 8) * q.side * 1 : 0))}" y="${r2(U * Y + (I.bore ? 3 : U * 26))}" text-anchor="${I.bore ? (q.side > 0 ? 'start' : 'end') : 'middle'}">${T.name(NI.sp(q.m)).replace(/\s/g, '')}</text>`;
     });
     if (open) { const [X, Y] = b.at(open.p); if (!I.bore) o += `<path class="arrow" d="M${r2(U * X)} ${r2(-U * 30)}V${r2(-U * 16)}"/>`; }
     // prsty
-    if (!det) { const g = I.keys.map(([id, l, kx, ky, d]) => { const r = d === 'o' ? 14 : 10, c = on(id) ? 'on' : half(id) ? 'half' : ''; return `<circle class="key ${c}" cx="${kx}" cy="${ky}" r="${r}"/>` + (half(id) ? `<path class="keyh" d="M${kx} ${ky - r}A${r} ${r} 0 0 0 ${kx} ${ky + r}Z"/>` : '') + (d === 'o' ? txt(kx, ky + 5, id, 'middle', 'sm') : txt(kx, ky + 23, l, 'middle', 'sm')); }).join(''); o += `<g transform="translate(${I.bore ? `${I.kx - 60} ${I.ky}` : `0 70`})">${I.bore ? txt(34, -28, 'levá ruka', 'start', 'sm') + txt(34, 172, 'pravá ruka', 'start', 'sm') : ''}${g}</g>`; }
+    if (!det) { const g = I.keys.map(([id, l, kx, ky, d]) => { const r = d === 'o' ? 14 : 10, c = on(id) ? 'on' : half(id) ? 'half' : ''; return `<g data-k="${id}"><circle class="key ${c}" cx="${kx}" cy="${ky}" r="${r}"/>` + (half(id) ? `<path class="keyh" d="M${kx} ${ky - r}A${r} ${r} 0 0 0 ${kx} ${ky + r}Z"/>` : '') + (d === 'o' ? txt(kx, ky + 5, id, 'middle', 'sm') : txt(kx, ky + 23, l, "middle", "sm")) + "</g>"; }).join(''); o += `<g transform="translate(${I.bore ? `${I.kx - 60} ${I.ky}` : `0 70`})">${I.bore ? txt(34, -28, 'levá ruka', 'start', 'sm') + txt(34, 172, 'pravá ruka', 'start', 'sm') : ''}${g}</g>`; }
     return o;
   }
   const k2 = I => I === D.fletna ? 1.6 : 1.4;
@@ -103,13 +103,15 @@
     const parts = I.parts.map(([x, y, n, d]) => I.bore ? [x, y, n, d] : [U * x, U * y, n, d]);
     const s = reg('hmat-' + k, { title: 'Hmaty: ' + I.t, ch: I.ch, U, W, H: I.bore ? I.H : k === 'klarinet' ? 290 : 256, X0, Y0: I.bore ? I.Y0 : -58, v0: 1, parts, views, pic: null, model: M,
       wid() {
-        const st = duo(s), ms = Object.keys(I.f).map(Number).sort((a, b) => a - b); let i = Math.max(0, ms.indexOf(67)); const out = wout(), sw = h('div', { class: 'qstaff' }), sd = sound(I.smp, () => ms[i] + I.tr);
-        const sel = h('select', { 'aria-label': 'Tón', onchange: e => { i = ms.indexOf(+e.target.value); upd(); } }, ...ms.map(m => h('option', { value: m }, T.name(NI.sp(m)))));
-        const upd = () => { const m = ms[i], x = I.f[m]; sel.value = m; st.set(draw(M, m, false), draw(M, m, true)); sd.ch(); sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'g' }], items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [NI.sp(m)] }, { t: 'sp', w: 2 }], minWidth: 120, fit: true }));
+        const st = duo(s), ms = Object.keys(I.f).map(Number).sort((a, b) => a - b); let i = Math.max(0, ms.indexOf(67)); const out = wout(), sw = h("div", { class: "qstaff" }); let own = null; const sd = sound(I.smp, () => own ? (own.t == null ? null : own.t + I.tr) : ms[i] + I.tr);
+        const sel = h('select', { 'aria-label': 'Tón', onchange: e => { i = ms.indexOf(+e.target.value); own = null; upd(); } }, ...ms.map(m => h('option', { value: m }, T.name(NI.sp(m)))));
+        const tap = id => { const base = own ? own.k : I.f[ms[i]].k.map(z => z.replace("½", "")), k = base.includes(id) ? base.filter(z => z !== id) : [...base, id], S = [...new Set(k)].sort().join(" "), cur = own ? own.n || 1 : I.f[ms[i]].n, hit = ms.filter(m => [...new Set(I.f[m].k)].sort().join(" ") === S); if (hit.length) { own = null; i = ms.indexOf(hit.find(m => I.f[m].n === cur) || hit[0]); return upd(); } const on = z => k.includes(z), op = M.holes.filter(q => q.m && !shut(q.rule, on)).sort((p, q) => p.p - q.p)[0]; own = { k, n: 1, t: op ? op.m : null }; upd(); };
+        st.on = box => box.querySelectorAll("[data-k]").forEach(g => g.addEventListener("click", () => tap(g.dataset.k)));
+        const upd = () => { if (own) { st.set(draw(M, 0, false, own), draw(M, 0, true, own)); sd.ch(); sel.value = ""; sw.innerHTML = ""; out.innerHTML = `Vlastní hmat, v základní tabulce není. ` + (own.t == null ? "Všechny otvory s vlastním tónem jsou zakryté." : `První otevřený otvor odpovídá zapsanému <b>${nm(own.t)}</b>; skutečný tón bude kvůli zakrytým otvorům pod ním spíš o něco níž.`); return; } const m = ms[i], x = I.f[m]; sel.value = m; st.set(draw(M, m, false), draw(M, m, true)); sd.ch(); sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'g' }], items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [NI.sp(m)] }, { t: 'sp', w: 2 }], minWidth: 120, fit: true }));
           out.innerHTML = `Zapsané <b>${nm(m)}</b>${I.tr ? `, zní <b>${nm(m + I.tr)}</b>` : ''}. ${x.n === 1 ? 'Kmitá základní tón: sloupec končí u prvního otevřeného otvoru.' : x.n === 2 ? 'Hmat je přefouknutý do oktávy (2. harmonický).' : x.n === 3 ? 'Hmat je přefouknutý do duodecimy (3. harmonický).' : 'Vysoký tón s vidlicovým hmatem: otevřený otvor uprostřed pomáhá vyššímu harmonickému, délka sloupce se nedá určit jedním otvorem, a proto tu vlna není.'}`; };
         upd();
-        return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { i = Math.min(ms.length - 1, i + 1); upd(); } }, '▶'), ...sd.els), sw, st.el, out, st.legend,
-          note(`V měřítku. Vyplněné kolečko = zakryto nebo stisknuto, černý střed = otevřený otvor. V detailu je u každého otvoru tón, který zazní, když je první otevřený. ${I.nt}`));
+        return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { own = null; i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { own = null; i = Math.min(ms.length - 1, i + 1); upd(); } }, '▶'), ...sd.els), sw, st.el, out, st.legend,
+          note(`Klepnutím na kolečko nebo otvor si složíš vlastní hmat. V měřítku. Vyplněné kolečko = zakryto nebo stisknuto, černý střed = otevřený otvor. V detailu je u každého otvoru tón, který zazní, když je první otevřený. ${I.nt}`));
       } });
   });
   /* části: stejný obrázek bez hmatů */
