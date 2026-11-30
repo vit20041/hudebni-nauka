@@ -1,21 +1,28 @@
 /* Díl VII – Dějiny hudby: kapitoly podle maturitních témat, časová osa, losování */
 'use strict';
+/* chronologické pořadí kapitol: číslo maturitního tématu → období (řadí se podle začátku látky) */
+const DH_OBD = { 1: 'celé dějiny', 3: '4.–14. století', 5: '15.–16. století', 7: '1600–1750', 9: '1750–1820', 11: '1. polovina 19. století a novoromantismus', 13: '19. století', 15: 'konec 19. století a kolem 1900', 2: '19. století – 1917', 17: '1900–1945', 4: '20. léta', 6: '20. léta a Osvobozené divadlo', 8: '30. léta', 10: '40. léta', 12: '40. a 50. léta', 19: 'od 1945', 14: '50. a 60. léta', 16: '60. léta', 18: '70. léta', 20: '70.–90. léta' };
+const DH_ORD = [1, 3, 5, 7, 9, 11, 13, 15, 2, 17, 4, 6, 8, 10, 12, 19, 14, 16, 18, 20];
+DH.sort((a, b) => DH_ORD.indexOf(a.n) - DH_ORD.indexOf(b.n));
+const DH_SK = d => d.kind === 'k' ? 'artificiální' : 'jazz a populární';
 const D7 = (() => {
   const SRC_DH = 'https://www.kjj.cz/site/files/maturita/2027/Maturitni_temata_DH_2027.pdf';
   const SRC_HT = 'https://www.kjj.cz/site/files/maturita/2027/Maturitni_temata_HT_2027.pdf';
   const strip = s => s.replace(/<[^>]+>/g, '');
   /* autor → první dílo jako otázka; díla, která má v tématu víc lidí, se vynechají */
   const works = list => { const o = []; list.forEach(([n, , , w]) => w.split('; ').forEach(x => { if (x && x.length > 3) o.push([x, n]); })); return o.filter(([x]) => o.filter(y => y[0] === x).length === 1); };
-  const people = d => Tbl(['Osobnost', 'Data', 'Význam', 'Díla a nahrávky'], d.who.map(([n, y, t, w]) => [`<b>${n}</b>`, y, t, w || '–']));
+  /* rok pro řazení tabulky osobností (př. n. l. záporně, století = jeho střed, bez data na konec) */
+  const rok = s => { const st = /(\d{1,2})\.(?:\D{0,12}\d{1,2}\.)?[^\d]*stol/.exec(s), m = /\d{3,4}/.exec(s); if (/př\. n/.test(s)) return st ? -(+st[1] * 100 - 50) : m ? -m[0] : -500; if (m) return +m[0]; return st ? +st[1] * 100 - 50 : 9999; };
+  const people = d => Tbl(['Osobnost', 'Data', 'Význam', 'Díla a nahrávky'], d.who.map((x, i) => [x, rok(x[1]), i]).sort((a, c) => a[1] - c[1] || a[2] - c[2]).map(([[n, y, t, w]]) => [`<b>${n}</b>`, y, t, w || '–']));
   function outline(d) {
     return `<ol>${d.secs.map(s => `<li>${s[0]}</li>`).join('')}</ol><p><b>Jména, která musí zaznít:</b> ${d.who.slice(0, 8).map(x => x[0]).join(', ')}.</p><p><b>Pojmy:</b> ${d.terms.slice(0, 8).map(x => x[0]).join(', ')}.</p>`;
   }
   function chapter(d, order) {
     const ids = ['autor', 'kdo', 'pojmy', 'qa'].map(k => `dh${d.n}-${k}`);
     Chapters.push({
-      id: 'dh-' + d.n, part: 7, n: order, title: d.t, short: d.s, lead: d.intro, quizzes: ids,
+      id: 'dh-' + d.n, part: 7, n: order, title: d.t, short: `${DH_OBD[d.n]} · ${d.s}`, lead: d.intro, quizzes: ids,
       render(b) {
-        b.append(Box('tip', `<p>Maturitní téma <b>${d.n}</b> z předmětu Dějiny hudby (KJJ, seznam pro rok 2027).</p>`));
+        b.append(Box('tip', `<p>Období: <b>${DH_OBD[d.n]}</b> (${DH_SK(d)} hudba). Maturitní téma <b>č. ${d.n}</b> z předmětu Dějiny hudby (KJJ, seznam pro rok 2027).</p>`));
         d.secs.forEach(([t, html], i) => b.append(Sec(`o${i}`, t, h('div', { class: 'dhtext', html: html.replace(/<table class="tbl">/g, '<div class="tblw"><table class="tbl">').replace(/<\/table>/g, '</table></div>') }))));
         b.append(Sec('osobnosti', 'Osobnosti a díla', people(d), P_('Roky bez pomlčky (<b>*1930</b>) uvádějí jen narození.')));
         b.append(Sec('pojmy', 'Pojmy', Tbl(['Pojem', 'Význam'], d.terms.map(([a, c]) => [`<b>${a}</b>`, c]))));
@@ -59,8 +66,8 @@ Chapters.push({
   id: 'dh-prehled', part: 7, n: 1, title: 'Jak se učit dějiny hudby', short: 'přehled maturitních témat, losování, časová osa', lead: 'Dějiny hudby jsou maturitní předmět. Tato část pokrývá všech dvacet zveřejněných témat: artificiální hudbu i jazz a populární hudbu.',
   quizzes: ['dh-poradi', 'dh-stoleti', 'dh-vse', 'dh-dilo'],
   render(b) {
-    b.append(Sec('temata', 'Dvacet témat', P_(`Podle zveřejněného seznamu <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Maturitní témata – Dějiny hudby 2027</a> (Konzervatoř Jaroslava Ježka). <b>Seznam si vždy ověř pro svůj rok.</b> Lichá témata jsou artificiální hudba, sudá jazz a populární hudba.`),
-      Tbl(['Č.', 'Téma', 'Obsah'], DH.map(d => [d.n, `<a href="#/dh-${d.n}">${d.t}</a>`, d.s]))));
+    b.append(Sec('temata', 'Dvacet témat', P_(`Podle zveřejněného seznamu <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Maturitní témata – Dějiny hudby 2027</a> (Konzervatoř Jaroslava Ježka). <b>Seznam si vždy ověř pro svůj rok.</b> Škola témata čísluje střídavě: lichá jsou artificiální hudba, sudá jazz a populární hudba. Tady jsou seřazena <b>chronologicky</b> podle začátku probírané látky, číslo maturitního tématu je v posledním sloupci.`),
+      Tbl(['Období', 'Téma', 'Obsah', 'Maturitní č.'], DH.map(d => [DH_OBD[d.n], `<a href="#/dh-${d.n}">${d.t}</a>`, d.s + (d.kind === 'k' ? '' : ' <span class="mut">(jazz a populární hudba)</span>'), d.n]))));
     b.append(Box('pozor', '<p>Texty jsou vlastní shrnutí, ne školní materiál. V listopadu 2026 jsem data života osobností porovnal s Wikidaty a díla, premiéry, vydání a události s Wikipedií, českou scénu zčásti i s dalšími zdroji. Výklad slohů a hodnocení významu ověřené po větách nejsou. Data starých mistrů jsou přibližná. Najdeš-li chybu nebo se liší výklad tvého učitele, platí učitel.</p>'));
     b.append(Sec('losovani', 'Vylosuj si téma', D7.draw20()));
     b.append(Sec('osa', 'Časová osa', D7.timeline()));

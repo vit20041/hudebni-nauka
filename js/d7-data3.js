@@ -71,5 +71,5 @@
       ['Česká hudba po roce 1945', '<ul><li><b>1945–1948</b> doznívá meziválečná moderna; emigrace (Martinů se nevrátil natrvalo)</li><li><b>50. léta</b>: masové kantáty, státní dozor, folklorismus (soubory), <b>Svaz československých skladatelů</b></li><li><b>60. léta</b>: tvůrčí skupiny Nové hudby (pražská skupina, Komorní harmonie Libora <b>Peška</b>), <b>Musica viva pragensis</b>; Kopelent, Komorous, Klusák, Vostřák, Ladislav <b>Kupkovič</b> na Slovensku</li><li><b>normalizace</b>: část skladatelů bez možnosti provádět díla; chráněnější prostor byly film, sbory a chrám; <b>Petr Eben</b></li><li><b>po 1989</b>: otevření, návraty, smíření stylů</li></ul><p>Opera: Josef <b>Berg</b>, Iša <b>Krejčí</b>, Jan <b>Klusák</b>; scénická a filmová hudba jako obživa i laboratoř (Zdeněk <b>Liška</b> – elektronika a deformované zvuky).</p>'],
     ],
   };
-  DH.forEach(d => { if (X[d.n]) d.secs.push(...X[d.n]); });
+  DH.forEach(d => { if (!X[d.n]) return; const uvod = x => /^(Souvislosti|Společenské pozadí)$/.test(x[0]); d.secs.unshift(...X[d.n].filter(uvod)); d.secs.push(...X[d.n].filter(x => !uvod(x))); });
 })();
