@@ -74,6 +74,7 @@ const NZ = (() => {
     ['Karoryfer Growlybass', 'https://github.com/sfzinstruments/karoryfer.growlybass', CC0, 'Karoryfer Lecolds', 'baskytara'],
     ['Ganjo', 'https://github.com/sfzinstruments/ganjo', CC0, 'itsclipping', 'banjo'],
     ['jSteelDrum', 'https://github.com/sfzinstruments/jlearman.SteelDrum', 'Unlicense (volné dílo)', 'Jeffrey Learman', 'ocelové bubny'],
+    ['Virtuosity Drums', 'https://github.com/sfzinstruments/virtuosity_drums', CC0, 'Virtuosity Musical Instruments, hraje Austin McMahon', 'bicí souprava a claves (doprovodná kapela a rytmické mřížky)'],
     ['FreePats', 'https://github.com/freepats', CC0, 'projekt FreePats: Roberto (zenvoid.org), Jeff Stauffer, Gilles Sadowski, Mateusz Dąbrowski', 'klasická kytara, elektrická kytara čistá i zkreslená, akordeon, dudy, ukulele, tympány (nahrávky z VCSL)'],
   ];
   const cache = new Map(); // "nástroj/tón" -> Promise<{b, t}|null>
@@ -108,6 +109,8 @@ const NZ = (() => {
     }
     return cache.get(k);
   }
+  /* nahrávka jedné výšky pro kapelu: Promise<{b, t, rate}|null> */
+  const take = (smp, m) => { const [k, rate] = src(smp, m); return load(smp, k).then(x => x && { b: x.b, t: x.t, rate }); };
   /* notes: [[midi, začátek s, délka s]]; vrací true, když se podařilo přehrát */
   async function play(smp, notes, status) {
     Snd.stopAll(); Snd.ensure();
@@ -145,5 +148,5 @@ const NZ = (() => {
       o.start(t0); o.stop(t0 + dur + 0.15);
     });
   }
-  return { play, phrase, sines, PHR, REAL, SRC, real, info, span, clamp, fit, src };
+  return { play, take, phrase, sines, PHR, REAL, SRC, real, info, span, clamp, fit, src };
 })();

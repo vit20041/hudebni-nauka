@@ -157,11 +157,29 @@ const Band = (() => {
     return { ev, v };
   }
   const DR = { swing: 'swing', bossa: 'bossa', rock: 'rock', ballad: null };
+  /* basa z nahrávek: kontrabas, v rocku baskytara; co není načtené, zahraje klavír */
+  const BS = new Map(), BI = st => st === 'rock' ? 'electric_bass_finger' : 'acoustic_bass', BG = { acoustic_bass: 0.9, electric_bass_finger: 0.8 };
+  const bassFit = (st, m) => st !== 'rock' && m > 55 ? m - 12 : m; // kontrabasové nahrávky výš nesahají
+  const bassLoad = (st, m) => { const s = BI(st), k = s + m; if (!BS.has(k)) { BS.set(k, null); return NZ.take(s, m).then(x => { if (x) BS.set(k, x); else BS.delete(k); }); } return Promise.resolve(); };
+  function bass(st, m, t, d, vel) {
+    m = bassFit(st, m); const x = BS.get(BI(st) + m);
+    if (x) Snd.buf(x.b, x.t, x.rate, t + 0.01, d, vel * BG[BI(st)]); else { bassLoad(st, m); Snd.note(m, t, d, vel); }
+  }
+  const drumKinds = st => { const g = DR[st] && J.GROOVE[DR[st]]; return g ? Object.keys(g.p).map(k => dk(st, k)) : []; };
+  const dk = (st, k) => st === 'swing' && k === 'hat' ? 'pedal' : k; // ve swingu hraje hi-hat nohou
+  function prep(flat, st, mute) {
+    const ms = new Set(); let prev = null;
+    if (!mute.bass) flat.forEach((ch, i) => { const { ev, v } = events(ch, flat[(i + 1) % flat.length], st, prev, 0); prev = v; ev.forEach(e => { if (e[0] === 'bass') ms.add(bassFit(st, e[2])); }); });
+    return Promise.all([mute.chord && BS.size ? null : Snd.ready(), mute.drums ? null : Snd.kit(drumKinds(st)), Promise.race([Promise.all([...ms].map(m => bassLoad(st, m))), new Promise(r => setTimeout(r, 2500))])]);
+  }
   function start(chart, o) {
     Snd.stopAll(); stop();
     const flat = chart.flat(); if (!flat.length) return;
+    Snd.ensure(); on = o;
+    prep(flat, o.style(), o.mute ? o.mute() : {}).then(() => { if (on === o && !(o.host && !o.host.isConnected)) go(flat, o); }); // mezitím zastaveno → nehraje
+  }
+  function go(flat, o) {
     const ctx = Snd.ensure(); let i = 0, t = ctx.currentTime + 0.15, prev = null, pos = 0, rounds = 0;
-    on = o;
     const beat = () => 60 / (o.bpm ? o.bpm() : 120);
     if (o.count) for (let k = 0; k < 4; k++) { Snd.click(t - ctx.currentTime, k === 0); t += beat(); }
     const tick = () => {
@@ -171,11 +189,11 @@ const Band = (() => {
         const mute = o.mute ? o.mute() : {};
         const { ev, v } = events(ch, nx, o.style(), prev, pos % 4); prev = v;
         ev.forEach(([k, tb, m, d, vel]) => {
-          if (k === 'bass' && !mute.bass) Snd.note(m, rel + tb * bt, d * bt, vel);
+          if (k === 'bass' && !mute.bass) bass(o.style(), m, rel + tb * bt, d * bt, vel);
           if (k === 'chord' && !mute.chord) m.forEach(x => Snd.note(x, rel + tb * bt, d * bt, vel));
         });
         const g = DR[o.style()] && J.GROOVE[DR[o.style()]];
-        if (g && !mute.drums) Object.entries(g.p).forEach(([k, arr]) => arr.forEach(s => { const at = s * g.len / g.st - pos % g.len; if (at >= -1e-6 && at < ch.beats - 1e-6) Snd.drum(k, rel + at * bt, VOL[k] * 0.8); }));
+        if (g && !mute.drums) Object.entries(g.p).forEach(([k, arr]) => arr.forEach(s => { const at = s * g.len / g.st - pos % g.len; if (at >= -1e-6 && at < ch.beats - 1e-6) Snd.drum(dk(o.style(), k), rel + at * bt + 0.01, VOL[k] * 0.8); }));
         const idx = i; hl.push(setTimeout(() => o.onChord && o.onChord(idx), Math.max(0, rel * 1000)));
         t += ch.beats * bt; pos += ch.beats; i++;
         if (i >= flat.length) { i = 0; rounds++; if (o.rounds && rounds >= o.rounds) { hl.push(setTimeout(stop, (t - ctx.currentTime) * 1000)); clearInterval(timer); return; } }
@@ -186,8 +204,12 @@ const Band = (() => {
   /* samotný groove */
   function groove(k, reps = 2) {
     Snd.stopAll(); const g = J.GROOVE[k], bt = 60 / g.bpm;
-    const n = reps * (g.len === 8 ? 1 : 2);
-    for (let r = 0; r < n; r++) Object.entries(g.p).forEach(([d, arr]) => arr.forEach(s => Snd.drum(d, 0.1 + (r * g.len + s * g.len / g.st) * bt, VOL[d])));
+    const n = reps * (g.len === 8 ? 1 : 2), my = ++gid;
+    Snd.kit(Object.keys(g.p).map(d => dk(k, d))).then(() => { if (my === gid) hits(k, g, n, bt); });
+  }
+  let gid = 0; document.addEventListener('snd-stop', () => { gid++; });
+  function hits(k, g, n, bt) {
+    for (let r = 0; r < n; r++) Object.entries(g.p).forEach(([d, arr]) => arr.forEach(s => Snd.drum(dk(k, d), 0.1 + (r * g.len + s * g.len / g.st) * bt, VOL[d])));
   }
   document.addEventListener('snd-stop', stop);
   return { start, stop, groove, get playing() { return !!on; } };

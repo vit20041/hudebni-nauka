@@ -64,7 +64,7 @@ const Quiz = (() => {
       if (q.staff) { const w = h('div', { class: 'qstaff' }); w.append(Staff.draw({ scale: 1.5, ...q.staff })); prompt.append(w); }
       if (q.node) prompt.append(q.node);
       if (q.play) {
-        const pb = h('button', { class: 'btn', onclick: () => { Snd.stopAll(); q.play(); } }, '▶ Přehrát');
+        const pb = h('button', { class: 'btn', onclick: () => { Snd.stopAll(); Snd.when(() => q.play(), pb); } }, '▶ Přehrát');
         prompt.append(pb);
       }
       const modes = [];
@@ -228,8 +228,8 @@ const Quiz = (() => {
       ctrl.innerHTML = '';
       const nb = h('button', { class: 'btn primary', onclick: X ? X.next : next }, X ? (X.last() ? 'Vyhodnotit test  ⏎' : 'Další otázka  ⏎') : 'Další příklad  ⏎');
       ctrl.append(nb);
-      if (q.play) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.play(); } }, '▶ Přehrát'));
-      if (q.solutionPlay) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.solutionPlay(); } }, '▶ Přehrát řešení'));
+      if (q.play) ctrl.append(h('button', { class: 'btn ghost', onclick: e => { const b = e.currentTarget; Snd.stopAll(); Snd.when(() => q.play(), b); } }, '▶ Přehrát'));
+      if (q.solutionPlay) ctrl.append(h('button', { class: 'btn ghost', onclick: e => { const b = e.currentTarget; Snd.stopAll(); Snd.when(() => q.solutionPlay(), b); } }, '▶ Přehrát řešení'));
       nb.focus({ preventScroll: true });
       Bus.emit('quizDone', { id: def.id, ok });
     }

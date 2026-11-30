@@ -28,7 +28,7 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 
 - `js/theory.js` – tóny, intervaly, stupnice, akordy, české názvosloví
 - `js/staff.js` – vlastní notová sazba (SVG, font Bravura/SMuFL)
-- `js/audio.js` – zvuk (vzorky Salamander Grand Piano, náhradní syntéza)
+- `js/audio.js` – zvuk (vzorky Salamander Grand Piano, náhradní syntéza; bicí z nahrávek ve `zvuky/drums`, kapela hraje na nahraný kontrabas nebo baskytaru)
 - `js/io.js` – klaviatura, klávesnice počítače, Web MIDI, detekce výšky tónu z mikrofonu
 - `js/quiz.js` – rámec cvičení a ukládání pokroku (localStorage)
 - `js/app.js` – navigace, laboratoř, nastavení, přehled pokroku
@@ -39,7 +39,7 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 Zdroje třetích stran: font Bravura (SIL OFL, Steinberg) přes jsDelivr; klavírní vzorky Salamander Grand Piano
 (CC-BY 3.0, Alexander Holm) z tonejs.github.io; zvuky nástrojů ve složce `zvuky/` jsou
 zkrácené a převedené nahrávky VSCO 2 CE a VCSL (CC0, Versilian Studios), MTG Solo Saxophones (CC BY 4.0, MTG / kinwie), jRhodes3d
-(CC BY 4.0, Jeffrey Learman, https://github.com/sfzinstruments/jlearman.jRhodes3d), Karoryfer, Ganjo a FreePats (CC0), jSteelDrum (Unlicense);
+(CC BY 4.0, Jeffrey Learman, https://github.com/sfzinstruments/jlearman.jRhodes3d), Karoryfer, Ganjo, FreePats a Virtuosity Drums (CC0), jSteelDrum (Unlicense);
 nástroje bez nahrávky hrají z FluidR3 GM (CC BY 3.0, Frank Wen, gleitz.github.io). Vše se načítá až po kliknutí. Rozsahy nástrojů podle databáze
 MuseScore a Wikipedie. Výklad a příklady jsou vlastní.
 

@@ -21,7 +21,7 @@ const Tbl = (head, rows, cls = '') => h('div', { class: 'tblw' }, h('table', { c
   h('thead', {}, h('tr', {}, ...head.map(x => h('th', { html: x })))),
   h('tbody', {}, ...rows.map(r => h('tr', {}, ...r.map(x => h('td', { html: String(x) })))))));
 const Ex = (def) => { const w = h('div', { class: 'exwrap' }); Quiz.mount(w, def); return w; };
-const PlayBtn = (label, fn, cls = '') => h('button', { class: 'btn sm ' + cls, onclick: fn }, '▶ ' + label);
+const PlayBtn = (label, fn, cls = '') => h('button', { class: 'btn sm ' + cls, onclick: e => { const b = e.currentTarget; Snd.when(() => fn(e), b); } }, '▶ ' + label);
 
 const App = (() => {
   const main = $('#main');
@@ -258,7 +258,7 @@ const App = (() => {
       } else micB.textContent = 'Mikrofon nepovolen';
     } }, Mic.running ? 'Vypnout mikrofon' : '🎤 Zapnout mikrofon');
     art.append(
-      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza. Na telefonu se stahuje úspornější sada. Když na iPhonu není nic slyšet, vypni tichý režim (přepínač na boku).'),
+      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza. Na telefonu se stahuje úspornější sada, a to jen tehdy, když je klavír potřeba. Kapela hraje na nahraný kontrabas (v rocku na baskytaru) a nahranou bicí soupravu; když se nahrávky nenačtou, zastoupí je klavír a syntéza. Když na iPhonu není nic slyšet, vypni tichý režim (přepínač na boku).'),
         h('div', { class: 'srow' }, h('label', {}, 'Hlasitost'), vol, snd), h('div', { class: 'srow' }, PlayBtn('Zkušební akord', () => Snd.chord([60, 64, 67, 72])))),
       Sec('midi', 'MIDI klávesy', P_('Připoj MIDI klávesy USB kabelem a povol přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
         h('div', { class: 'srow' }, h('button', { class: 'btn', onclick: () => Midi.start() }, 'Povolit MIDI'), midiSt)),
