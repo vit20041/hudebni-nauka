@@ -9,12 +9,12 @@ const SIM = (() => {
   const tube = (d, w = 18, cls = '') => `<path class="t0 ${cls}" d="${d}" stroke-width="${w}"/><path class="t1" d="${d}" stroke-width="${w - 5}"/>`;
   const air = (d, cls = '') => `<path class="air ${cls}" d="${d}"/>`;
   const txt = (x, y, t, a = 'middle', cls = '') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${t}</text>`;
-  const marks = parts => parts.map((p, i) => `<g class="mk" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="12"/><text x="${p[0]}" y="${p[1] + 5}" text-anchor="middle">${i + 1}</text></g>`).join('');
+  const marks = (parts, W = 480) => parts.map((p, i) => `<g class="mk" data-i="${i}" transform="translate(${p[0]} ${p[1]}) scale(${W > 520 ? 1.15 : 1})"><circle r="12"/><text y="5" text-anchor="middle">${i + 1}</text></g>`).join('');
   const svgStr = (s, inner, mk) => `<svg class="sim" viewBox="0 0 ${s.W} ${s.H}" role="img" aria-label="${s.title}"><g class="sb">${inner}</g>${mk}</svg>`;
 
   /* plocha s obrázkem a očíslovanými částmi */
   function stage(s) {
-    const el = h('div', { class: 'simbox', html: svgStr(s, '', marks(s.parts)) }), body = el.querySelector('.sb');
+    const el = h('div', { class: 'simbox', html: svgStr(s, '', marks(s.parts, s.W)) }), body = el.querySelector('.sb');
     const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Klepni na číslo a dozvíš se, co která část dělá.');
     const chips = h('div', { class: 'simp' }, ...s.parts.map((p, i) => h('button', { class: 'chip', type: 'button', onclick: () => show(i) }, `${i + 1} ${p[2]}`)));
     const ms = [...el.querySelectorAll('.mk')];
@@ -38,36 +38,41 @@ const SIM = (() => {
   const reg = (id, s) => { REG[id] = { id, ...s }; return REG[id]; };
   const note = t => P_(`<span class="mut">${t}</span>`);
 
-  /* ---------- trubka ---------- */
-  const VX = [190, 260, 330], VS = [2, 1, 3], VL = [86, 44, 130]; // poloha ventilu, půltóny, hloubka smyčky
+  /* ---------- trubka (pohled z boku, ventily v řezu) ---------- */
+  const VX = [205, 262, 319], VS = [2, 1, 3]; // osy pístů, půltóny
   const HP = { 2: 60, 3: 67, 4: 72, 5: 76, 6: 79, 8: 84 }; // zapsané přirozené tóny in B
+  /* průchody ve stisknutém pístu: vlevo/vpravo ve výši 230 je hlavní trubice, ve 204 a 178 vývody snižce */
+  const vIn = (i, x) => [`C${x + 4} 230 ${x + 16} 178 ${x - 20} 178`, `C${x + 8} 230 ${x + 2} 224 ${x + 2} 206`, `C${x + 2} 230 ${x + 2} 204 ${x + 20} 204`][i];
+  const vOut = (i, x) => [`C${x - 2} 204 ${x - 2} 230 ${x - 20} 230`, `C${x - 16} 176 ${x - 4} 230 ${x - 20} 230`, `C${x - 16} 178 ${x - 4} 230 ${x - 20} 230`][i];
+  const vFrom = (i, x) => [`${x - 20} 204`, `${x + 2} 178`, `${x + 20} 178`][i];
+  const VLOOP = [x => `H134 A13 13 0 0 0 134 204 H${x - 20}`, x => `L${x + 2} 178`, x => `H409 A13 13 0 0 0 409 178 H${x + 20}`];
   const trPath = v => {
-    let d = 'M62 32 H400 A50 50 0 0 1 400 132 H353';
-    [2, 1, 0].forEach(i => { const x = VX[i]; if (!v[i]) d += ` H${x - 23}`; else d += ` C${x + 12} 132 ${x + 12} 150 ${x + 12} 200 V${200 + VL[i]} A12 12 0 0 1 ${x - 12} ${200 + VL[i]} V200 C${x - 12} 150 ${x - 12} 132 ${x - 23} 132`; });
-    return d + ' H70 Q36 132 36 166 V366 Q36 400 70 400 H330';
+    let d = 'M10 118 H390 A56 56 0 0 1 390 230';
+    [2, 1, 0].forEach(i => { const x = VX[i]; d += ` H${x + 20} ` + (v[i] ? vIn(i, x) + ' ' + VLOOP[i](x) + ' ' + vOut(i, x) : `H${x - 20}`); });
+    return d + ' H140 A71 71 0 0 1 140 88 H545';
   };
   const trPic = v => {
-    let o = '<path class="metal" d="M14 18 Q30 32 14 46 L24 46 Q36 36 62 38 V26 Q36 28 24 18 Z"/>';
-    o += tube('M62 32 H400 A50 50 0 0 1 400 132 H345', 18) + tube('M175 132 H70 Q36 132 36 166 V366 Q36 400 70 400 H320', 18);
-    o += '<path class="metal" d="M318 391 C380 390 420 384 470 340 V460 C420 416 380 410 318 409 Z"/><path class="t1f" d="M318 394 C380 393 424 388 470 348 V452 C424 412 380 407 318 406 Z"/>';
-    o += tube('M213 132 H237', 18) + tube('M283 132 H307', 18);
-    VX.forEach((x, i) => { o += tube(`M${x + 12} 196 V${200 + VL[i]} A12 12 0 0 1 ${x - 12} ${200 + VL[i]} V196`, 14); });
+    let o = tube('M190 230 H140 A71 71 0 0 1 140 88 H420', 15) + '<path class="metal" d="M416 80.5 C470 80 508 74 548 32 V144 C508 102 470 96 416 95.5 Z"/><path class="t1f" d="M416 83 C472 83 512 76 544 44 V132 C512 100 472 93 416 93 Z"/>';
+    o += tube('M335 204 H409 A13 13 0 0 0 409 178 H335', 12) + tube('M189 178 H134 A13 13 0 0 0 134 204 H189', 12) + '<circle class="line" cx="398" cy="156" r="9"/><path class="line" d="M398 165 V172 M120 168 q-12 -14 -2 -22"/>';
+    o += tube('M50 118 H390 A56 56 0 0 1 390 230 H334', 14) + '<path class="line thick" d="M372 109 V127 M372 221 V239"/><path class="line" d="M352 104 q10 -26 30 -10"/><path class="metal" d="M4 104 Q18 118 4 132 L12 134 Q24 123 54 122 V114 Q24 113 12 102 Z"/>';
     VX.forEach((x, i) => {
-      const dy = v[i] ? 26 : 0, on = v[i];
-      o += `<g class="valve" data-v="${i}"><rect class="case" x="${x - 27}" y="86" width="54" height="116" rx="5"/>`;
-      o += `<rect class="metal" x="${x - 4}" y="${52 + dy}" width="8" height="${48}"/><rect class="metal" x="${x - 17}" y="${44 + dy}" width="34" height="10" rx="5"/>`;
-      o += `<rect class="pist" x="${x - 22}" y="${98 + dy}" width="44" height="72" rx="3"/>`;
-      o += `<path class="chan ${on ? 'off' : ''}" d="M${x - 23} ${132 + dy} H${x + 23}"/><path class="chan ${on ? '' : 'off'}" d="M${x + 23} ${106 + dy} C${x + 12} ${106 + dy} ${x + 12} ${124 + dy} ${x + 12} ${170 + dy} M${x - 23} ${106 + dy} C${x - 12} ${106 + dy} ${x - 12} ${124 + dy} ${x - 12} ${170 + dy}"/>`;
-      if (!on) o += `<path class="spring" d="M${x - 14} 172 l28 5 l-28 5 l28 5 l-28 5 l28 5"/>`;
-      o += txt(x, 222 + VL[i] + 14, i + 1 + '.', 'middle', 'vn') + '</g>';
+      const on = v[i], dy = on ? 39 : 0;
+      if (i) o += tube(`M${x - 38} 230 H${x - 19}`, 14);
+      o += `<g class="valve" data-v="${i}"><rect class="metal" x="${x - 12}" y="296" width="24" height="14" rx="4"/><rect class="case" x="${x - 24}" y="56" width="48" height="244" rx="4"/><path class="line thin" d="M${x - 24} 72 H${x + 24} M${x - 24} 288 H${x + 24}"/>`;
+      o += `<rect class="metal" x="${x - 3}" y="${18 + dy}" width="6" height="${50}"/><ellipse class="metal" cx="${x}" cy="${12 + dy}" rx="17" ry="6"/><rect class="metal" x="${x - 15}" y="${46}" width="30" height="12" rx="3"/>`;
+      o += `<rect class="pist" x="${x - 20}" y="${125 + dy}" width="40" height="126" rx="2"/><path class="line thin" d="M${x - 16} ${125 + dy} V${68 + dy} H${x + 16} V${125 + dy}"/>`;
+      const hh = on ? (118 - 70 - dy) / 8 : 6; let sp = `M${x - 9} 118`; for (let j = 1; j <= 8; j++) sp += ` L${x + (j % 2 ? 9 : -9)} ${r1(118 - j * hh)}`; o += `<path class="spring" d="${sp}"/><rect class="black" x="${x - 22}" y="118" width="44" height="4"/>`;
+      o += `<g transform="translate(0 ${dy - 39})"><path class="chan ${on ? '' : 'off'}" d="M${x + 20} 230 ${vIn(i, x)} M${vFrom(i, x)} ${vOut(i, x)}"/></g><path class="chan ${on ? 'off' : ''}" d="M${x - 20} ${230 + dy} H${x + 20}"/>`;
+      if (i === 1) o += `<rect class="line" x="${x - 7}" y="169" width="18" height="44" rx="9" ${on ? '' : 'style="stroke-dasharray:3 3"'}/>`;
+      o += txt(x, 330, i + 1 + '.', 'middle', 'vn') + '</g>';
     });
     return o + air(trPath(v));
   };
   const VN = v => [1, 2, 3].filter((x, i) => v[i]).join(' + ') || 'žádný';
   const semi = v => VS.reduce((s, x, i) => s + (v[i] ? x : 0), 0);
-  const TRP = [[24, 64, 'nátrubek', 'Rty se v něm rozkmitají. Kotlík a zúžení za ním ovlivňují barvu i snadnost nasazení.'], [120, 60, 'ústní trubice', 'Vede vzduch od nátrubku dopředu k ladicímu snižci (anglicky leadpipe).'], [452, 82, 'ladicí snižec', 'Vytažením se celá trubka prodlouží a ladění klesne.'], [400, 162, 'třetí ventil', 'Vzduch do něj vejde jako první. Stisknutím se přidá délka na malou tercii.'], [294, 162, 'druhý ventil', 'Nejkratší smyčka, sníží tón o půltón.'], [146, 162, 'první ventil', 'Sníží tón o celý tón. Je nejblíž hráči a vzduch jím projde naposled.'], [366, 310, 'snižec třetího ventilu', 'Při hře se vysouvá prstem, aby dolaďoval příliš vysoké spoje 1 + 3 a 1 + 2 + 3.'], [62, 330, 'oblouk korpusu', 'Za prvním ventilem se trubice obrací dopředu k ozvučníku.'], [420, 430, 'ozvučník', 'Roztrub, kterým se zvuk vyzařuje do prostoru; nejvíc vysoké tóny.']];
+  const TRP = [[30, 86, 'nátrubek', 'Rty se v něm rozkmitají. Kotlík a zúžení za ním ovlivňují barvu i snadnost nasazení.'], [100, 138, 'ústní trubice', 'Vede vzduch od nátrubku podél ventilů dopředu k ladicímu snižci (anglicky leadpipe).'], [446, 190, 'ladicí snižec', 'Vytažením se celá trubka prodlouží a ladění klesne.'], [354, 268, 'třetí ventil', 'Vzduch do něj vejde jako první, protože je nejdál od hráče. Stisknutím se přidá délka na malou tercii.'], [290, 268, 'druhý ventil', 'Nejkratší smyčka, sníží tón o půltón. Trčí do strany směrem k nám, proto je z ní vidět jen obloučkový konec.'], [170, 268, 'první ventil', 'Sníží tón o celý tón. Je nejblíž hráči a vzduch jím projde naposled.'], [420, 150, 'snižec třetího ventilu', 'Při hře se vysouvá prstem za kroužek, aby dolaďoval příliš vysoké spoje 1 + 3 a 1 + 2 + 3.'], [108, 190, 'snižec prvního ventilu', 'Míří k hráči. Bývá na něm spoušť nebo sedlo pro palec.'], [58, 214, 'oblouk korpusu', 'Za prvním ventilem se trubice u hráče obrací zpátky dopředu k ozvučníku.'], [500, 88, 'ozvučník', 'Roztrub, kterým se zvuk vyzařuje do prostoru; nejvíc vysoké tóny.'], [262, 92, 'pružina', 'Opírá se o pevné vodítko (tmavý proužek) a vrací píst nahoru.'], [319, 264, 'píst', 'Dutý váleček se třemi průchody: jedním rovným a dvěma, které se uplatní až po stisknutí.']];
   reg('trubka', {
-    title: 'Trubka: písty a cesta vzduchu', ch: 'ni-natrubkove', W: 480, H: 468, parts: TRP, pic: () => trPic([false, false, false]),
+    title: 'Trubka: písty a cesta vzduchu', ch: 'ni-natrubkove', W: 560, H: 340, parts: TRP, pic: () => trPic([false, false, false]),
     wid() {
       const s = REG.trubka, st = stage(s); let v = [false, false, false], n = 3; const out = h('div', { class: 'wout', 'aria-live': 'polite' }), zs = h('span', { class: 'mut', 'aria-live': 'polite' });
       const w = () => HP[n] - semi(v);
@@ -83,7 +88,7 @@ const SIM = (() => {
       ton.append(h('option', { value: '' }, 'najít hmat…')); for (let m = 54; m <= 84; m++) ton.append(h('option', { value: m }, T.name(NI.sp(m))));
       upd();
       return Wid(s.title, P_('Klepni na píst. Sleduj, kudy jde vzduch: v klidu prochází pístem rovně, po stisknutí ho píst pošle oklikou přes snižec.'), bt, st.el, out, h('div', { class: 'wctl' }, h('label', {}, 'Rty naladí ', sel), h('label', {}, 'Zapsaný tón ', ton), play('trumpet', () => w() - 2, zs), zs), st.legend,
-        note('Trubky jsou na obrázku rozložené do roviny, aby se nekřížily: snižce jsou nakreslené pod ventily a ozvučník dole. Ve skutečnosti vedou průchody pístem šikmo a ústí na jeho boku. Pořadí, kterým vzduch ventily prochází (3, 2, 1), a poměr délek odpovídají běžné trubce in B.'));
+        note('Pohled z boku, ventily jsou v řezu. Ústní trubice vede ve skutečnosti vedle ventilů a průchody v pístu jsou natočené do různých stran, takže se do něj vejdou blíž k sobě a zdvih je kratší než tady. Pořadí, kterým vzduch ventily prochází (3, 2, 1), a poměr délek odpovídají běžné trubce in B.'));
     },
   });
 
@@ -107,21 +112,24 @@ const SIM = (() => {
   });
 
   /* ---------- trombon ---------- */
-  const PX = p => 225 + 2.8 * 135 * (2 ** ((p - 1) / 12) - 1);
-  const tbAir = x => `M96 250 H${x} A28 28 0 0 1 ${x} 306 H60 Q28 306 28 274 V92 Q28 60 60 60 H320`;
+  const TBE = p => 3.5 * 135 * (2 ** ((p - 1) / 12) - 1), PX = p => 365 + TBE(p);
+  const tbAir = x => `M124 156 H${r1(x)} A20 20 0 0 0 ${r1(x)} 116 H56 A32 32 0 0 1 56 52 H232`;
   const tbPic = p => {
-    const x = PX(p);
-    return tube('M96 250 H215', 14) + tube('M215 306 H60 Q28 306 28 274 V92 Q28 60 60 60 H260', 14) + `<path class="metal" d="M256 53 C320 52 350 44 400 8 V112 C350 76 320 68 256 67 Z"/><path class="t1f" d="M256 56 C322 55 354 48 400 17 V103 C354 72 322 65 256 64 Z"/>`
-      + '<path class="metal" d="M74 236 Q86 250 74 264 L82 262 Q92 254 104 255 V245 Q92 246 82 238 Z"/><rect class="metal" x="98" y="238" width="7" height="80"/><g class="slide">' + tube(`M124 250 H${x} A28 28 0 0 1 ${x} 306 H124`, 20, 'sl') + `<rect class="metal" x="122" y="238" width="7" height="80"/></g>` + air(tbAir(x));
+    const e = TBE(p), x = r1(365 + e);
+    let o = tube('M176 116 H56 A32 32 0 0 1 56 52 H120', 13) + '<path class="metal" d="M116 45.5 C180 44 222 38 246 6 V98 C222 66 180 60 116 58.5 Z"/><path class="t1f" d="M116 48 C182 47 226 41 242 18 V86 C226 63 182 57 116 56 Z"/><path class="line thick" d="M96 52 V116 M30 33 l10 8 M30 135 l10 -8"/><ellipse class="metal" cx="26" cy="84" rx="9" ry="20"/>';
+    o += tube('M134 116 H360 M134 156 H360', 9) + '<path class="metal" d="M108 144 Q120 156 108 168 L116 168 Q124 161 138 160 V152 Q124 151 116 144 Z"/><rect class="metal" x="146" y="112" width="6" height="48"/>';
+    o += tube(`M${r1(176 + e)} 116 H${x} A20 20 0 0 1 ${x} 156 H${r1(176 + e)}`, 15, 'sl') + `<rect class="metal" x="${r1(180 + e)}" y="112" width="7" height="48"/><path class="line" d="M${r1(382 + e)} 150 l10 12"/>`;
+    for (let i = 1; i <= 7; i++) o += `<path class="line thin" ${i === p ? 'style="stroke:var(--accent);stroke-width:3"' : ''} d="M${r1(183 + TBE(i))} 176 v12"/>${txt(r1(183 + TBE(i)), 206, i, 'middle', i === p ? 'b' : 'sm')}`;
+    return o + air(tbAir(365 + e));
   };
   reg('trombon', {
-    title: 'Trombon: snižec a polohy', ch: 'ni-natrubkove', W: 480, H: 354, parts: [[60, 226, 'nátrubek', 'Větší kotlík než u trubky.'], [170, 224, 'vnitřní trubky', 'Pevné, po nich se snižec posouvá.'], [290, 224, 'snižec', 'Pohyblivá vnější trubka ve tvaru U. Vysunutím se délka mění na obou ramenech zároveň.'], [112, 338, 'příčka', 'Za ni hráč snižec drží.'], [54, 180, 'ladicí oblouk', 'Dolaďuje celý nástroj.'], [420, 60, 'ozvučník', 'Vyzařuje zvuk do prostoru.']], pic: () => tbPic(1),
+    title: 'Trombon: snižec a polohy', ch: 'ni-natrubkove', W: 600, H: 216, parts: [[100, 178, 'nátrubek', 'Větší kotlík než u trubky.'], [156, 92, 'vnitřní trubky', 'Pevné, po nich se snižec posouvá.'], [330, 136, 'snižec', 'Pohyblivá vnější trubka ve tvaru U. Vysunutím se délka mění na obou ramenech zároveň.'], [206, 136, 'příčka snižce', 'Za ni hráč snižec drží. Čísla dole ukazují, kde je v jednotlivých polohách.'], [14, 50, 'ladicí oblouk', 'Je za hlavou hráče; dolaďuje celý nástroj.'], [58, 84, 'protizávaží', 'Vyvažuje váhu snižce (mají ho jen některé nástroje).'], [268, 52, 'ozvučník', 'Příčka je ve třetí poloze zhruba vedle jeho okraje.']], pic: () => tbPic(1),
     wid() {
       const s = REG.trombon, st = stage(s); let p = 1, n = 3; const HT = { 2: 46, 3: 53, 4: 58, 5: 62, 6: 65, 8: 70 }, out = h('div', { class: 'wout', 'aria-live': 'polite' }), zs = h('span', { class: 'mut', 'aria-live': 'polite' });
       const upd = () => { st.set(tbPic(p)); const cm = Math.round(270 * (2 ** ((p - 1) / 12) - 1) / 2); out.innerHTML = `<b>${p}. poloha</b>: snižec je vysunutý asi o ${cm} cm, trubice se prodlouží o dvojnásobek. Tón <b>${nm(HT[n] - p + 1)}</b>.`; };
       upd();
       return Wid(s.title, range('Poloha snižce', 1, 7, 1, 1, x => { p = x; upd(); }), st.el, out, h('div', { class: 'wctl' }, h('label', {}, 'Rty naladí ', h('select', { 'aria-label': 'Přirozený tón', onchange: e => { n = +e.target.value; upd(); } }, ...Object.keys(HT).map(k => h('option', { value: k, selected: +k === n }, `${k}. harmonický`)))), play('trombone', () => HT[n] - p + 1, zs), zs), st.legend,
-        note('Vzdálenosti jsou spočítané z délky trubice asi 270 cm (tenorový trombon in B). Každá další poloha je o kousek dál než předchozí, protože půltón je stálý poměr délek. V praxi hráč polohy dolaďuje sluchem.'));
+        note('Část s ozvučníkem je nakreslená nad snižcem, ve skutečnosti jsou obě roviny pootočené proti sobě. Vzdálenosti jsou spočítané z délky trubice asi 270 cm (tenorový trombon in B). Každá další poloha je o kousek dál než předchozí, protože půltón je stálý poměr délek. V praxi hráč polohy dolaďuje sluchem.'));
     },
   });
 
@@ -182,19 +190,52 @@ const SIM = (() => {
     let up = '', dn = ''; for (let i = 0; i <= 60; i++) { const u = i / 60, a = 25 * A(u); up += `${i ? 'L' : 'M'}${r1(50 + L * u)} ${r1(204 - a)} `; dn = `L${r1(50 + L * u)} ${r1(204 + a)} ` + dn; }
     return o + `<path class="wave" d="${up}${dn}Z"/>`;
   }
-  Object.entries(HM).forEach(([k, I]) => reg('hmat-' + k, {
-    title: 'Hmaty: ' + I.t, ch: { fletna: 'ni-hranove', zobcova: 'ni-hranove', sax: 'ni-jednoplatkove', klarinet: 'ni-jednoplatkove' }[k], W: 480, H: 244, parts: [], pic: null,
+  const addHm = (k, chp, I) => reg('hmat-' + k, {
+    title: 'Hmaty: ' + I.t, ch: chp, W: 480, H: 244, parts: [], pic: null,
     wid() {
       const s = REG['hmat-' + k], st = stage(s), M = Object.keys(I.f).map(Number).sort((a, b) => a - b); let i = M.indexOf(67) < 0 ? 5 : M.indexOf(67); const out = h('div', { class: 'wout', 'aria-live': 'polite' }), zs = h('span', { class: 'mut', 'aria-live': 'polite' }), sw = h('div', { class: 'qstaff' });
       const sel = h('select', { 'aria-label': 'Tón', onchange: e => { i = M.indexOf(+e.target.value); upd(); } }, ...M.map(m => h('option', { value: m }, T.name(NI.sp(m)))));
-      const upd = () => { const m = M[i], x = I.f[m]; sel.value = m; st.set(hmPic(I, m)); sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'g' }], items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [NI.sp(m)] }, { t: 'sp', w: 2 }], minWidth: 120, fit: true }));
+      const upd = () => { const m = M[i], x = I.f[m]; sel.value = m; st.set(hmPic(I, m)); sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: I.clef || 'g' }], items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [NI.sp(m)] }, { t: 'sp', w: 2 }], minWidth: 120, fit: true }));
         out.innerHTML = `Zapsané <b>${nm(m)}</b>${I.tr ? `, zní <b>${nm(m + I.tr)}</b>` : ''}. ${x.n === 1 ? 'Kmitá základní tón sloupce.' : x.n === 2 ? 'Hmat je přefouknutý do oktávy (2. harmonický).' : 'Hmat je přefouknutý do duodecimy (3. harmonický).'}`; };
       upd();
       return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { i = Math.min(M.length - 1, i + 1); upd(); } }, '▶'), play(I.smp, () => M[i] + I.tr, zs), zs), h('div', { class: 'simh' }, sw, st.el), out,
         note(`Plné kolečko = zakrytý otvor nebo stisknutá klapka. Velká kolečka jsou hlavní otvory zleva od hlavice či hubičky, malá postranní klapky. Pás dole je kmitající vzduchový sloupec: délka je spočítaná z výšky tónu, obrys ukazuje, kde je střídání ${I.pipe === 'o' ? 'proudění vzduchu největší (na obou koncích)' : cl(I)}. ${I.note}`));
     },
-  }));
+  });
+  Object.entries(HM).forEach(([k, I]) => addHm(k, { fletna: 'ni-hranove', zobcova: 'ni-hranove', sax: 'ni-jednoplatkove', klarinet: 'ni-jednoplatkove' }[k], I));
   function cl(I) { return I.pipe === 'u' ? 'proudění vzduchu největší (u plátku žádné, na konci největší)' : 'tlaku největší (u plátku; směrem k ozvučníku se kužel rozšiřuje a tlak slábne)'; }
+
+  /* ---------- fagot ---------- */
+  const FGP = 'M22 132 L40 126 Q64 96 78 122 Q82 130 82 150 V446 Q82 462 100 462 Q118 462 118 446 V16';
+  const FL1 = [['1', 208], ['2', 240], ['3', 272]], FR1 = [['4', 352], ['5', 384], ['6', 416]];
+  /* u = kmitající část trubice (0–1, null = neukazovat), on = funkce „je zakryté“ */
+  const fgPic = (u, on) => {
+    let o = '<path class="reed" d="M2 136 L24 127 L27 136 L5 146 Z"/>' + tube('M24 132 L40 126 Q64 96 78 122 Q82 130 82 156', 7) + '<path class="wood" d="M70 150 H94 L96 330 H68 Z"/><path class="wood dark" d="M106 64 H130 L132 330 H104 Z"/><path class="wood dark" d="M108 20 Q104 12 106 8 H130 Q132 12 128 20 L130 60 H106 Z"/><path class="keybone" d="M104 6 H132 V14 H104 Z"/><path class="wood" d="M62 326 H138 V470 Q138 482 126 482 H74 Q62 482 62 470 Z"/><path class="metal" d="M60 324 H140 V334 H60 Z M60 466 H140 V474 H60 Z M102 60 H134 V68 H102 Z"/>';
+    o += `<path class="t1" style="stroke:var(--soft)" d="M82 150 V446 Q82 462 100 462 Q118 462 118 446 V16" stroke-width="9"/>`;
+    if (u != null) o += `<path pathLength="100" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-dasharray:${r1(u * 100)} 200;opacity:.8" d="${FGP}"/>`;
+    [...FL1, ...FR1].forEach(([id, y]) => { const s = on ? (on(id) ? 'on' : on(id + '½') ? 'half' : '') : ''; o += `<circle class="key ${s}" cx="${+id < 4 ? 82 : 88}" cy="${y}" r="7"/>`; });
+    [196, 224, 256, 292].forEach(y => { o += `<rect class="metal" x="134" y="${y}" width="12" height="16" rx="5"/>`; });
+    return o + '<path class="line thin" d="M146 196 V308 M60 360 V440"/>';
+  };
+  const FGK = [['1', 200, 60], ['2', 236, 60], ['3', 272, 60], ['lEs', 312, 60, 'es'], ['lCis', 346, 60, 'cis'],
+    ['lB', 200, 146, 'B¹'], ['lH', 234, 146, 'H¹'], ['lC', 268, 146, 'C'], ['lD', 302, 146, 'D'], ['fa', 346, 146, 'a'], ['Cis', 380, 146, 'cis'], ['W', 420, 146, 'piano'],
+    ['4', 200, 250], ['5', 236, 250], ['6', 272, 250], ['F', 312, 250, 'f'], ['As', 346, 250, 'gis'],
+    ['tB', 200, 336, 'b'], ['E', 234, 336, 'e'], ['Fis', 268, 336, 'fis']];
+  const FGF = {}; Object.entries({ 34: 'lB lH lC lD 123 E 456 F', 35: 'lH lC lD 123 E 456 F', 36: 'lC lD 123 E 456 F', 37: 'lC lD 123 lCis E 456 F', 38: 'lD 123 E 456 F', 39: 'lD 123 lEs E 456 F', 40: 'W 123 E 456 F', 41: 'W 123 456 F', 42: 'W 123 Fis 456 F', 43: 'W 123 456', 44: 'W 123 456 As', 45: 'W 123 45', 46: 'W 123 tB 45', 47: 'W 123 4', 48: 'W 123', 49: 'lD Cis W 123', 50: 'W 12', 51: 'W 13', 52: 'W 1', 53: 'W', 54: 'W h23 Fis 456 F', 55: 'W h23 lEs 456', 56: 'W h23 456 As', 57: '123 45', 58: '123 tB 45', 59: '123 4', 60: '123', 61: 'lD Cis 123', 62: '12', 63: '12 456', 64: '13 lEs 456', 65: '13 lEs 45', 66: '23 lEs tB 45', 67: 'W h23 lEs 4 F', 68: 'W h23 lEs 6', 69: 'fa Cis 123 lEs 6', 70: 'fa Cis 123 lEs 45 F' }).forEach(([m, s]) => { FGF[m] = { n: +m < 54 ? 1 : +m < 63 ? 2 : 0, k: s.split(' ').flatMap(t => /^h?[1-6]+$/.test(t) ? (t[0] === 'h' ? ['1½', ...t.slice(1)] : [...t]) : [t]) }; });
+  const FGU = [882, 800, 730, 690, 650, 615, 560, 520, 480, 440, 400, 366, 350, 334, 302, 260, 222, 206, 190, 158]; // kam až je trubice zakrytá (délky na obrázku, B¹ až f)
+  const fgHm = m => { const x = FGF[m], on = id => x.k.includes(id), base = m - (x.n === 2 ? 12 : 0); let o = fgPic(x.n ? FGU[base - 34] / 882 : null, on);
+    o += txt(192, 30, 'levá ruka: prsty', 'start', 'sm') + txt(192, 116, 'levý palec', 'start', 'sm') + txt(192, 220, 'pravá ruka: prsty', 'start', 'sm') + txt(192, 306, 'pravý palec', 'start', 'sm');
+    FGK.forEach(([id, X, Y, l]) => { const r = l ? 11 : 14, hf = on(id + '½'); o += `<circle class="key ${on(id) ? 'on' : hf ? 'half' : ''}" cx="${X}" cy="${Y}" r="${r}"/>${hf ? `<path class="keyh" d="M${X} ${Y - r} A${r} ${r} 0 0 0 ${X} ${Y + r} Z"/>` : ''}${l ? txt(X, Y + 28, l, 'middle', 'sm') : txt(X, Y + 5, id, 'middle', 'sm')}`; });
+    return o; };
+  reg('hmat-fagot', { title: 'Hmaty fagotu', ch: 'ni-dvouplatkove', W: 450, H: 490, parts: [], pic: null, wid() {
+    const s = REG['hmat-fagot'], st = stage(s), M = Object.keys(FGF).map(Number); let i = M.indexOf(48); const out = h('div', { class: 'wout', 'aria-live': 'polite' }), zs = h('span', { class: 'mut', 'aria-live': 'polite' }), sw = h('div', { class: 'qstaff' });
+    const sel = h('select', { 'aria-label': 'Tón', onchange: e => { i = M.indexOf(+e.target.value); upd(); } }, ...M.map(m => h('option', { value: m }, T.name(NI.sp(m)))));
+    const upd = () => { const m = M[i], x = FGF[m]; sel.value = m; st.set(fgHm(m)); sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'f' }], items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [NI.sp(m)] }, { t: 'sp', w: 2 }], minWidth: 120, fit: true }));
+      out.innerHTML = `<b>${nm(m)}</b>. ${x.n === 1 ? (m < 41 ? 'Hluboké tóny: prsty drží všechno zakryté a klapky levého palce přidávají basový díl a hlavici.' : 'Kmitá základní tón části vyznačené v trubici.') : x.n === 2 ? (m < 57 ? 'Přefouknuto do oktávy. Levý ukazovák kryje otvor jen zčásti.' : 'Přefouknuto do oktávy stejným hmatem; klapka piano je puštěná.') : 'Vidlicový hmat: otevřené otvory uprostřed pomáhají vyšším harmonickým. Zakrytá část se tu nedá jednoduše vyznačit, proto v trubici nic vyznačeného není.'}`; };
+    upd();
+    return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { i = Math.min(M.length - 1, i + 1); upd(); } }, '▶'), play('bassoon', () => M[i], zs), zs), h('div', { class: 'simh' }, sw, st.el), out,
+      note('Německý (Heckelův) systém, celý běžný rozsah B¹ až b¹. Hmaty jsou porovnané se základní tabulkou The Woodwind Fingering Guide; u mnoha tónů existují další a hráč je volí podle nástroje a strojku. Červeně je vyznačeno, kam až je trubice zakrytá; jde o schéma, skutečné otvory vedou dřevem šikmo. Klapky, které tady chybí, základní hmaty nepotřebují.'));
+  } });
 
   /* ---------- z čeho se skládají ---------- */
   const joint = (x, w, hh, c = 'black', y = 70) => `<rect class="${c}" x="${x}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="3"/>`;
@@ -204,9 +245,9 @@ const SIM = (() => {
     klarinet: ['Klarinet: části', 'ni-jednoplatkove', 140, () => '<path class="black" d="M8 78 L52 56 H60 V84 H8 Z"/><path class="reed" d="M10 80 L56 80 V86 H30 Z"/>' + joint(62, 40, 34) + joint(106, 140, 28) + joint(250, 140, 28) + '<path class="black" d="M394 56 H410 C440 56 452 40 470 30 V110 C452 100 440 84 410 84 H394 Z"/>' + keysRow(122, 232, 6) + keysRow(266, 376, 6), [[30, 118, 'hubička s plátkem', 'Plátek kmitá proti hraně hubičky.'], [82, 118, 'soudek', 'Krátký díl; povytažením se nástroj ladí.'], [176, 118, 'horní díl', 'Levá ruka, rejstříková klapka vzadu.'], [320, 118, 'dolní díl', 'Pravá ruka.'], [436, 124, 'ozvučník', 'Uplatní se hlavně u nejhlubších tónů, u ostatních zvuk vychází otvory.']]],
     hoboj: ['Hoboj: části', 'ni-dvouplatkove', 140, () => '<path class="reed" d="M8 64 L44 66 V74 L8 76 Z"/>' + joint(44, 24, 8, 'metal') + '<path class="black" d="M70 62 H226 V80 L70 76 Z"/><path class="black" d="M230 58 H376 V84 L230 80 Z"/><path class="black" d="M380 58 H400 C420 56 440 46 452 44 Q470 52 470 70 Q470 88 452 96 C440 94 420 84 400 84 H380 Z"/>' + keysRow(90, 212, 7) + keysRow(246, 362, 7), [[26, 108, 'strojek', 'Dva plátky z třtiny. Hráči si je často vyrábějí sami.'], [148, 112, 'horní díl', 'Kuželovité vrtání se zvolna rozšiřuje.'], [302, 116, 'dolní díl', 'Pravá ruka.'], [430, 124, 'ozvučník', 'U anglického rohu má hruškovitý tvar a strojek sedí na ohnutém esu.']]],
     sax: ['Saxofon: části a cesta vzduchu', 'ni-jednoplatkove', 330, () => '<path class="black" d="M20 52 L70 34 V56 L20 60 Z"/><path class="metal" d="M66 36 Q150 14 172 60 L180 64 L206 250 Q214 300 262 296 Q306 290 308 236 L330 120 Q340 84 400 72 L406 196 Q372 204 358 250 Q346 326 262 326 Q176 326 166 256 L150 72 Q140 50 66 56 Z"/>' + [90, 112, 134, 168, 190, 212].map((y, i) => `<circle class="key" cx="${164 + (y - 90) * .16 + 8}" cy="${y}" r="8"/>`).join('') + air('M20 56 L70 46 Q146 30 162 66 L184 250 Q196 312 262 312 Q326 310 334 240 Q344 150 400 134'), [[44, 86, 'hubička', 'Podobná klarinetové, ale s jiným vrtáním.'], [128, 24, 'eso', 'Kovový nástavec s korkem, na kterém se ladí posunutím hubičky. Je na něm horní oktávová klapka.'], [134, 190, 'korpus', 'Kuželová trubice s velkými otvory krytými klapkami.'], [262, 286, 'koleno', 'Spojuje korpus s ozvučníkem.'], [436, 130, 'ozvučník', 'Roztrub; nejvíc se uplatní u nejhlubších tónů.']]],
-    fagot: ['Fagot: části a cesta vzduchu', 'ni-dvouplatkove', 420, () => '<path class="reed" d="M30 150 L64 138 L66 146 L32 158 Z"/>' + tube('M64 142 Q130 110 178 130 Q196 140 196 170', 8) + tube('M196 150 V300', 20, 'wd') + tube('M236 50 V300', 24, 'wd') + '<rect class="wood" x="178" y="290" width="82" height="112" rx="10"/><path class="t1" d="M196 290 V360 Q196 382 216 382 Q236 382 236 360 V290" stroke-width="13"/><rect class="black" x="222" y="14" width="28" height="44" rx="6"/>' + air('M34 153 L64 142 Q130 110 178 130 Q196 140 196 170 V360 Q196 382 216 382 Q236 382 236 360 V14'), [[44, 186, 'strojek', 'Dvojitý plátek, větší než u hoboje.'], [124, 94, 'eso', 'Zahnutá kovová trubička; výměnou za jinou délku se ladí.'], [160, 220, 'křídlo', 'První, užší díl; levá ruka.'], [292, 350, 'bota', 'Vrtání se v ní obrací o 180° a vede zpátky nahoru.'], [270, 190, 'basový díl', 'Širší stoupající díl, obsluhuje ho levý palec.'], [276, 36, 'hlavice (ozvučník)', 'Vrchol nástroje. Celá trubice měří kolem dvou a půl metru.']]],
+    fagot: ['Fagot: části a cesta vzduchu', 'ni-dvouplatkove', 490, () => `<g transform="translate(150 0)">${fgPic(null, null)}${air(FGP)}</g>`, [[164, 170, 'strojek', 'Dvojitý plátek, větší než u hoboje. Hráči si ho často vyrábějí sami.'], [206, 78, 'eso', 'Zahnutá kovová trubička s drobným otvorem, který zavírá klapka piano. Výměnou za jinou délku se ladí.'], [196, 240, 'křídlo', 'První, užší díl pro levou ruku. Otvory jsou vrtané šikmo, aby na ně prsty dosáhly.'], [196, 380, 'bota', 'Vrtání se v ní obrací o 180° a vede zpátky nahoru. Obsluhuje ji pravá ruka.'], [314, 440, 'spodní koleno', 'Kovový oblouk na dně boty, pod víčkem.'], [314, 150, 'basový díl', 'Širší stoupající díl.'], [314, 250, 'klapky levého palce', 'Přidávají nejhlubší tóny od D dolů.'], [300, 30, 'hlavice (ozvučník)', 'Vrchol nástroje. Celá trubice měří asi dva a půl metru.']]],
   };
   Object.entries(PRT).forEach(([k, [title, chp, H, pic, parts]]) => reg('cast-' + k, { title, ch: chp, W: 480, H, parts, pic, wid() { const s = REG['cast-' + k], st = stage(s); st.set(pic()); return Wid(title, st.el, st.legend); } }));
 
-  return { REG, reg, stage, loop, tube, air, txt, r1, nm, chipRow, range, play, note, svgStr, marks, EXC };
+  return { REG, reg, addHm, stage, loop, tube, air, txt, r1, nm, chipRow, range, play, note, svgStr, marks, EXC };
 })();
