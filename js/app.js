@@ -28,7 +28,7 @@ const App = (() => {
   const nav = $('#nav');
 
   /* obsah: hledání nahoře, díly jako rozbalovací seznam (otevřený je jeden), nástroje dole */
-  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
+  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['testy', '✎', 'Testy', 'Testy – sestav si vlastní'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const curId = () => location.hash.replace(/^#\/?/, '').split('/')[0] || '';
   let navBody = null, navQ = null, openPart = 0; // openPart: 1… = otevřený díl, 0 = vše sbalené
@@ -108,9 +108,10 @@ const App = (() => {
     else if (id === 'pokrok') renderProgress();
     else if (id === 'nastaveni') renderSettings();
     else if (id === 'sluch') renderEar();
+    else if (id === 'testy') Testy.render(main, anchor);
     else renderHome();
     syncNav();
-    if (anchor) { const t = document.getElementById(anchor); if (t) t.scrollIntoView(); }
+    if (anchor && id !== 'testy') { const t = document.getElementById(anchor); if (t) t.scrollIntoView(); }
     else main.scrollTop = 0, window.scrollTo(0, 0);
   }
 
@@ -157,6 +158,7 @@ const App = (() => {
     const art = h('article', { class: 'chap home' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Interaktivní učebnice'), h('h1', {}, 'Hudební nauka a harmonie'),
       h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáš výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
+    art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestav si test z libovolných kapitol i vlastních otázek, procvičuj nebo si dej zkoušku a pošli ho spolužákům odkazem.')));
     PARTS.forEach((pt, pi) => {
       const grid = h('div', { class: 'hgrid' });
       Chapters.filter(c => c.part === pi + 1).forEach(c => {

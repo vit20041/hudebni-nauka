@@ -19,7 +19,8 @@ const Quiz = (() => {
   const MODE_LABEL = { choice: 'Výběr', piano: 'Klaviatura / MIDI', sing: 'Zpěv', write: 'Zápis do osnovy' };
 
   function mount(host, def) {
-    ALL_QUIZZES[def.id] = def;
+    const X = def.exam || null; // běh testu: { silent, done(ok, odpověď), next(), last() }
+    if (!X) ALL_QUIZZES[def.id] = def;
     const opts = {};
     (def.options || []).forEach(o => { opts[o.key] = store.get(`qo:${def.id}:${o.key}`, o.def ?? o.values[0][0]); });
     const box = h('div', { class: 'quiz', id: 'q-' + def.id });
@@ -40,21 +41,22 @@ const Quiz = (() => {
     const ctrl = h('div', { class: 'qctrl' });
     body.append(prompt, input, fb, ctrl);
     const start = h('button', { class: 'btn primary', onclick: () => { box.classList.add('live'); start.remove(); next(); } }, 'Začít cvičení');
-    box.append(head, optRow, modeRow, body);
-    body.append(start);
+    if (X) box.classList.add('live', 'exam');
+    box.append(...(X ? [modeRow, body] : [head, optRow, modeRow, body]));
+    if (!X) body.append(start);
     host.append(box);
-    let q = null, mode = null, done = false, cleanup = [];
+    let q = null, mode = null, done = false, cleanup = [], given = null, pendOk = null;
     let modePref = store.get('qm:' + def.id, null);
     const score = () => {
       const s = Stats.get(def.id), p = Stats.pct(def.id);
       head.querySelector('.qscore').innerHTML = s.n ? `<b>${p} %</b><span>posledních ${s.hist.length} · celkem ${s.ok}/${s.n}</span>${Stats.mastered(def.id) ? '<i class="ok">zvládnuto</i>' : ''}` : '<span>zatím bez pokusu</span>';
     };
-    score();
+    if (!X) score();
 
     function clean() { cleanup.forEach(f => f()); cleanup = []; }
     function next() {
       if (!box.classList.contains('live')) return;
-      clean(); done = false;
+      clean(); done = false; given = pendOk = null;
       if (typeof FG !== 'undefined') FG.stop(); else Snd.stopAll(); // nový příklad: nic nehraje, dokud uživatel neklikne
       q = def.gen(opts);
       prompt.innerHTML = ''; input.innerHTML = ''; fb.innerHTML = ''; fb.className = 'qfb'; ctrl.innerHTML = '';
@@ -78,19 +80,22 @@ const Quiz = (() => {
         onclick: () => { modePref = m; store.set('qm:' + def.id, m); mode = m; $$('.chip', modeRow).forEach(b => { b.classList.toggle('on', b.textContent === MODE_LABEL[m]); b.setAttribute('aria-selected', b.textContent === MODE_LABEL[m]); }); renderInput(); }
       }, MODE_LABEL[m])));
       renderInput();
-      ctrl.append(h('button', { class: 'btn ghost', onclick: () => { if (!done) finish(false, true); } }, 'Ukázat řešení'));
+      if (X && X.silent && mode === 'choice') ctrl.append(confirmBtn);
+      ctrl.append(h('button', { class: 'btn ghost', onclick: () => { if (!done) { given = null; finish(false, true); } } }, X && X.silent ? 'Nevím, přeskočit' : 'Ukázat řešení'));
       active = api;
       if (innerWidth <= 640) { const r = prompt.getBoundingClientRect(); if (r.top < 64 || r.top > innerHeight * 0.6) prompt.scrollIntoView({ block: 'start' }); }
     }
 
+    const confirmBtn = h('button', { class: 'btn primary', onclick: () => { if (!done && pendOk !== null) finish(pendOk); } }, 'Potvrdit');
     function renderInput() {
+      pendOk = null; confirmBtn.disabled = true; confirmBtn.hidden = mode !== 'choice';
       clean(); input.innerHTML = '';
       if (done) return;
       if (mode === 'choice') {
         const wrap = h('div', { class: 'choices' + (q.choices.length > 6 ? ' many' : '') });
         q.choices.forEach(c => {
           const val = typeof c === 'object' ? c.value : c, lab = typeof c === 'object' ? c.label : c;
-          wrap.append(h('button', { class: 'choice', html: dslash(lab), onclick: e => { if (done) return; const ok = Array.isArray(q.answer) ? q.answer.includes(val) : val === q.answer; e.currentTarget.classList.add(ok ? 'good' : 'bad'); finish(ok); } }));
+          wrap.append(h('button', { class: 'choice', html: dslash(lab), onclick: e => { if (done) return; const ok = Array.isArray(q.answer) ? q.answer.includes(val) : val === q.answer; given = lab; if (X && X.silent) { $$('.choice', wrap).forEach(b => b.classList.remove('sel')); e.currentTarget.classList.add('sel'); pendOk = ok; confirmBtn.disabled = false; return; } e.currentTarget.classList.add(ok ? 'good' : 'bad'); finish(ok); } }));
         });
         input.append(wrap);
       }
@@ -210,7 +215,8 @@ const Quiz = (() => {
 
     function finish(ok, gaveUp = false) {
       if (done) return; done = true;
-      Stats.add(def.id, ok && !gaveUp); score();
+      if (X) { if (q.onDone) q.onDone(ok); X.done(ok && !gaveUp, gaveUp ? null : given); if (X.silent) return; }
+      else { Stats.add(def.id, ok && !gaveUp); score(); }
       fb.className = 'qfb ' + (gaveUp ? 'show' : ok ? 'good' : 'bad');
       fb.innerHTML = `<b>${gaveUp ? 'Řešení' : ok ? 'Správně' : 'Špatně'}</b>${q.explain ? ' · ' + dslash(q.explain) : ''}`;
       if (q.after) q.after(fb);
@@ -218,9 +224,9 @@ const Quiz = (() => {
         $$('.choice', input).forEach((b, i) => { const c = q.choices[i]; const val = typeof c === 'object' ? c.value : c; if (Array.isArray(q.answer) ? q.answer.includes(val) : val === q.answer) b.classList.add('right'); b.disabled = true; });
       }
       if (q.solutionStaff) { const w = h('div', { class: 'qstaff sol' }); w.append(Staff.draw({ scale: 1.3, ...q.solutionStaff })); fb.append(w); }
-      if (q.onDone) q.onDone(ok);
+      if (q.onDone && !X) q.onDone(ok);
       ctrl.innerHTML = '';
-      const nb = h('button', { class: 'btn primary', onclick: next }, 'Další příklad  ⏎');
+      const nb = h('button', { class: 'btn primary', onclick: X ? X.next : next }, X ? (X.last() ? 'Vyhodnotit test  ⏎' : 'Další otázka  ⏎') : 'Další příklad  ⏎');
       ctrl.append(nb);
       if (q.play) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.play(); } }, '▶ Přehrát'));
       if (q.solutionPlay) ctrl.append(h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); q.solutionPlay(); } }, '▶ Přehrát řešení'));
