@@ -598,3 +598,4 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .sim.simz text { font-size: calc(15px * var(--k)); } .sim.simz text.sm { font-size: calc(12px * var(--k)); } .sim.simz .mk text { font-size: 14px; }
 .simz .wl, .simz .rad, .simz .lay { vector-effect: non-scaling-stroke; } .sim .ruler .line { stroke: var(--mut); } .sim .ruler text { fill: var(--mut); }
 .simzoom { margin-top: 6px; }
+.sim .st { fill: none; stroke: color-mix(in srgb, var(--ink) 60%, var(--metal)); stroke-width: .5; } .sim .st.cu { stroke: #b5651d; stroke-width: .9; } .simz .st { stroke-width: 1; } .simz .st.cu { stroke-width: 2; } .sim .kob { fill: none; stroke: color-mix(in srgb, #6b3d16 70%, var(--paper)); vector-effect: none; stroke-linejoin: round; } .sim .pins { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; fill: none; }

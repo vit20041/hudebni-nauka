@@ -15,6 +15,7 @@ const SIM = (() => {
 
   /* plocha s obrázkem a očíslovanými částmi */
   function stage(s) {
+    if (s.views) return MER.duo(s);
     const el = h('div', { class: 'simbox', html: svgStr(s, '', marks(s.parts, s.W)) }), body = el.querySelector('.sb');
     const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Klepni na číslo a dozvíš se, co která část dělá.');
     const chips = h('div', { class: 'simp' }, ...s.parts.map((p, i) => h('button', { class: 'chip', type: 'button', onclick: () => show(i) }, `${i + 1} ${p[2]}`)));
