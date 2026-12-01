@@ -654,3 +654,4 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .dbar { height: 14px; border-radius: 7px; background: var(--soft); border: 1px solid var(--rule); overflow: hidden; margin: 10px 0; } .dbar i { display: block; height: 100%; width: 0; background: var(--accent); }
 .sim text.hal { paint-order: stroke; stroke: var(--paper); stroke-width: 4; }
 .sim text.lg { font-size: 21px; font-weight: 500; }
+.navst { margin: 22px 0 0; font-size: 13px; } .navst a { color: inherit; display: inline-block; padding: 4px 0; }

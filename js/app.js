@@ -109,6 +109,7 @@ const App = (() => {
     else if (id === 'nastaveni') renderSettings();
     else if (id === 'sluch') renderEar();
     else if (id === 'testy') Testy.render(main, anchor);
+    else if (id === 'navstevy') Navstevy.render(main);
     else renderHome();
     syncNav();
     if (anchor && id !== 'testy') { const t = document.getElementById(anchor); if (t) { t.scrollIntoView(); let mv = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(n => addEventListener(n, () => { mv = true; }, { once: true, passive: true })); [350, 1000].forEach(ms => setTimeout(() => { if (!mv && t.isConnected) t.scrollIntoView(); }, ms)); } }
@@ -178,6 +179,7 @@ const App = (() => {
         h('li', { html: '<b>Klávesnice počítače</b> – řada <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> jsou bílé klávesy od c¹, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd> <kbd>U</kbd> černé; <kbd>Q</kbd>/<kbd>X</kbd> posune o oktávu.' }),
         h('li', { html: '<b>MIDI klávesy</b> – zapni v <a href="#/nastaveni">Nastavení</a> (Chrome nebo Edge).' }),
         h('li', { html: '<b>Mikrofon</b> – u cvičení se zpěvem; stránka rozpozná výšku jednoho zpívaného tónu.' }))));
+    const nv = Navstevy.link(); if (nv) art.append(nv);
     main.append(art);
   }
 

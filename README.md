@@ -33,6 +33,7 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 - `js/io.js` – klaviatura, klávesnice počítače, Web MIDI, detekce výšky tónu z mikrofonu
 - `js/quiz.js` – rámec cvičení a ukládání pokroku (localStorage)
 - `js/app.js` – navigace, laboratoř, nastavení, přehled pokroku
+- `js/navstevy.js` – počítání návštěv přes GoatCounter (`KOD` je jméno účtu, prázdný = vypnuto), stránka `#/navstevy`
 - `js/harm.js` – funkce, kontrola čtyřhlasu, řešitel (dynamické programování), generátor zadání
 - `js/satb.js` – editor čtyřhlasé sazby
 - `js/d1-*.js`, `js/d2-*.js`, `js/d3-*.js` – kapitoly jednotlivých dílů
