@@ -4,6 +4,14 @@ Interaktivní učebnice hudební nauky a harmonie pro studium na konzervatoři: 
 sluchová výchova a cvičení s odpovídáním výběrem, hrou na klaviaturu / MIDI klávesy, zápisem do osnovy
 nebo zpěvem do mikrofonu.
 
+**Menu je rozdělené podle předmětů** společného odborného základu ŠVP Hudba KJJ (kap. 7.6) a nahoře je záložka
+**Maturita** (zkoušky profilové části, 20 témat z hudební teorie se skladbami a odkazy, 20 témat z dějin hudby).
+Každý předmět začíná přehledem: cíl předmětu, ročníky a hodiny podle zaměření, maturitní témata, tematické celky
+po ročnících s výsledky vzdělávání a učivem a s odkazy na kapitoly. Přeřazení kapitol a přehledy jsou v `js/predmety.js`,
+osnovy vytažené z PDF ŠVP v `js/svp-data.js`. Kapitoly se dál definují v souborech `d1`–`d8` se starým číslem dílu
+v `part`; `predmety.js` ho uloží do `c.dil` a do `part` dá pořadí předmětu. Adresy kapitol se nezměnily.
+Díly odpovídají předmětům takto:
+
 - **Díl I – Hudební nauka** (hotovo): tón a notový zápis, rytmus a takt, posuvky, intervaly, stupnice a tóniny,
   akordy, tempo / dynamika / přednes, formy, nástroje a hlasy.
 - **Díl II – Harmonie**: úvod a školní značení (přeškrtnuté funkce, °T °S; v Nastavení lze přepnout na Riemanna nebo stupně), čtyřhlasá sazba s automatickou kontrolou vedení hlasů a vzorovým řešením, T–S–D a kadence, obraty a K⁶₄, D⁷, vedlejší funkce a klamný spoj, mollová harmonie, vedlejší dominanty a modulace, alterace (N⁶, mollová subdominanta, zmenšený septakord, zvětšené sextakordy, D⁹, alterovaná dominanta), melodické tóny, generálbas, harmonizace melodie, sekvence a chromatická i enharmonická modulace.

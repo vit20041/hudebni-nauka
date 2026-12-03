@@ -83,7 +83,7 @@ const HPOP = [['50. léta', 'rhythm and blues, rock\'n\'roll', 'Chuck Berry, Lit
 const HCZ = [['20.–30. léta', 'Osvobozené divadlo', 'Jaroslav Ježek, Jiří Voskovec, Jan Werich'], ['30. léta', 'taneční orchestry', 'R. A. Dvorský a jeho Melody Boys'], ['30.–40. léta', 'český swing', 'Karel Vlach, Kamil Běhounek, Emil Ludvík'], ['od 1959', 'Semafor', 'Jiří Suchý a Jiří Šlitr'], ['60. léta', 'bigbít a pop', 'Olympic, Matadors, Golden Kids (Marta Kubišová, Helena Vondráčková, Václav Neckář)'], ['60. léta', 'moderní jazz', 'SHQ Karla Velebného, Gustav Brom'], ['po 1968', 'jazzmani v zahraničí', 'Jan Hammer, Miroslav Vitouš, Jiří (George) Mráz'], ['70. léta', 'jazz rock', 'Jazz Q (Martin Kratochvíl), Energit (Luboš Andršt)']];
 Chapters.push({
   id: 'j-dejiny', part: 4, n: 12, title: 'Dějiny jazzu a populární hudby', short: 'styly, osobnosti, česká scéna',
-  lead: 'Přehled stylů a osobností podle osnovy předmětu Dějiny popu a jazzu. Podrobně je v <a href="#/dh-prehled">Dílu VII</a>.',
+  lead: 'Přehled stylů a osobností podle osnovy předmětu Dějiny popu a jazzu. Podrobně po maturitních tématech v <a href="#/p-dpj">Dějinách popu a jazzu</a>.',
   quizzes: ['j-h-styl', 'j-h-osoba', 'j-h-cz', 'j-h-rad'],
   render(b) {
     const ul = L => Tbl(['Období', 'Styl', 'Osobnosti a znaky'], L);
@@ -171,9 +171,7 @@ Chapters.push({
     b.append(Sec('ustni', 'Ústní část: intonace a rytmus', Ex(KJ_TON), Ex(KJ_HORNI), Ex(KJ_POCET), Ex(KJ_RYT), P_('Určování intervalů a akordů sluchem: <a href="#/sluch">Sluchová výchova</a>. Čtení rytmu ze zápisu: <a href="#/rytmus">kapitola Rytmus</a>.')));
     b.append(Sec('pis', 'Písemná část po okruzích', Ex(KJ_ZN), Ex(KJ_FCE)));
     const a = (id, t) => `<a href="#/${id}">${t}</a>`;
-    b.append(Sec('osnovy', 'Osnovy KJJ a tato učebnice', P_('Předměty a ročníky podle školního vzdělávacího programu Hudba (hodiny se u jednotlivých zaměření liší):'), Tbl(['Předmět', 'Ročník', 'Kde'], [
-      ['Všeobecná hudební nauka', '1.', 'Díl I'], ['Intonace, rytmus a sluchová analýza', '1.–4.', 'Díl V – ' + a('s-plan', 'plán podle ročníků')], ['Harmonie', '2.–3.', 'Díl II'], ['Žánrová harmonie', '3.–4.', 'Díl IV, kapitoly 1–9'], ['Hudební formy a analýza skladeb', '1.–4. podle zaměření', 'Díl III'], ['Dějiny popu a jazzu', '3.–4.', a('j-dejiny', 'kapitola 12')], ['Improvizace', 'od 2. ročníku podle zaměření', a('j-improvizace', 'kapitola 11')], ['Instrumentace a aranžování', 'podle zaměření', a('j-voicing', 'kapitola 9') + ', ' + a('ni-partitura', 'VIII.16')], ['Kontrapunkt', '3.–4. podle zaměření', 'Díl VI'], ['Nauka o nástrojích', '1. (případně 2.) podle zaměření', 'Díl VIII – ' + a('ni-atlas', 'atlas a kapitoly')], ['Dějiny hudby', '1.–4.', 'Díl VII – ' + a('dh-prehled', 'maturitní témata')], ['Maturita z hudební teorie', '4.', a('ht-maturita', 'mapa témat')]]),
-      P_('Žánrová harmonie – 3. ročník: ' + [a('j-znacky', 'značky'), a('j-stupnice', 'tenze a avoid'), a('j-diatonika', 'diatonika'), a('j-dominanta', 'dominanta, subV'), a('j-251', 'mimotonální funkce'), a('j-vypujcky', 'výpůjčky z moll')].join(', ') + '. 4. ročník: ' + [a('j-blues', 'nedominantní dominanty'), a('j-modalni', 'modální a nefunkční harmonie'), a('j-voicing', 'voicingy')].join(', ') + '.')));
+    b.append(Sec('osnovy', 'Osnovy KJJ a tato učebnice', P_('Každý předmět společného odborného základu má v menu vlastní záložku. První kapitolou je přehled učiva po ročnících podle školního vzdělávacího programu Hudba s odkazy na kapitoly učebnice:'), h('ul', {}, ...PRED.S.filter(s => s.svp).map(s => h('li', { html: PRED.subjLink(s.k) }))), P_('Co z toho patří k maturitě, ukazuje záložka ' + a('p-mz', 'Maturita') + '.')));
   }
 });
 App.EarSets.push(['Přijímačky KJJ a groove', [KJ_POCET, KJ_TON, KJ_HORNI, KJ_RYT, J_GROOVE]]);

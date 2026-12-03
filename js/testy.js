@@ -12,12 +12,13 @@ const Testy = (() => {
   const earIds = () => new Set(App.EarSets.flatMap(([, d]) => d.map(x => x.id)));
   const reg = c => { if (!c.quizzes.every(id => ALL_QUIZZES[id])) c.render(h('div')); };
   function regEar() { earOnly().forEach(d => { ALL_QUIZZES[d.id] = ALL_QUIZZES[d.id] || d; }); }
-  /* výběr (d:díl, c:kapitola, q:cvičení, e:) → Set id cvičení */
+  /* výběr (p:předmět, d:starý díl z dřívějších odkazů, c:kapitola, q:cvičení, e:) → Set id cvičení */
   function ids(sel) {
     const S = new Set(), known = new Set([...chaps().flatMap(c => c.quizzes), ...earOnly().map(d => d.id)]);
     sel.forEach(t => {
       const v = t.slice(2);
-      if (t[0] === 'd') chaps().filter(c => String(c.part) === v).forEach(c => c.quizzes.forEach(q => S.add(q)));
+      if (t[0] === 'p') chaps().filter(c => c.k === v).forEach(c => c.quizzes.forEach(q => S.add(q)));
+      if (t[0] === 'd') chaps().filter(c => String(c.dil) === v).forEach(c => c.quizzes.forEach(q => S.add(q)));
       if (t[0] === 'c') (chaps().find(c => c.id === v) || { quizzes: [] }).quizzes.forEach(q => S.add(q));
       if (t[0] === 'e') earOnly().forEach(d => S.add(d.id));
       if (t[0] === 'q' && known.has(v)) S.add(v);
@@ -29,7 +30,7 @@ const Testy = (() => {
     const o = [], used = new Set();
     PARTS.forEach((p, i) => {
       const L = chaps().filter(c => c.part === i + 1); if (!L.length) return;
-      if (L.every(c => c.quizzes.every(q => S.has(q)))) { o.push('d:' + (i + 1)); L.forEach(c => c.quizzes.forEach(q => used.add(q))); }
+      if (L.every(c => c.quizzes.every(q => S.has(q)))) { o.push('p:' + p.k); L.forEach(c => c.quizzes.forEach(q => used.add(q))); }
     });
     chaps().forEach(c => { if (c.quizzes.some(q => !used.has(q)) && c.quizzes.every(q => S.has(q))) { o.push('c:' + c.id); c.quizzes.forEach(q => used.add(q)); } });
     const E = earOnly(); if (E.length && E.every(d => S.has(d.id))) { o.push('e:'); E.forEach(d => used.add(d.id)); }
@@ -192,16 +193,16 @@ const Testy = (() => {
     /* rychlé sestavy */
     const set = (sel, n) => { S = ids(sel); cfg.n = n; build(art, (draft(), cfg)); };
     const dh = kind => ['c:dh-prehled', ...DH.filter(d => kind === 'k' ? d.kind === 'k' : d.kind !== 'k').map(d => 'c:dh-' + d.n)];
-    const all = [...PARTS.map((p, i) => 'd:' + (i + 1)), 'e:'];
+    const all = [...PARTS.map(p => 'p:' + p.k), 'e:'];
     art.append(Sec('t-rychle', 'Rychlé sestavy', h('div', { class: 'wctl' },
       h('button', { class: 'chip', onclick: () => set(all, 'Ze všeho') }, 'ze všeho'),
-      ...PARTS.map((p, i) => h('button', { class: 'chip', onclick: () => set(['d:' + (i + 1)], p.title) }, `${p.n} ${p.title}`)),
+      ...PARTS.filter(p => chaps().some(c => c.k === p.k)).map(p => h('button', { class: 'chip', onclick: () => set(['p:' + p.k], p.title) }, p.title)),
       h('button', { class: 'chip', onclick: () => set(dh('k'), 'Dějiny: artificiální hudba') }, 'dějiny: artificiální'),
       h('button', { class: 'chip', onclick: () => set(dh('j'), 'Dějiny: jazz a populární hudba') }, 'dějiny: jazz a populární'),
       h('button', { class: 'chip', onclick: () => set([...ear].map(q => 'q:' + q), 'Sluchová výchova') }, 'jen sluch'),
       h('button', { class: 'chip', onclick: () => set([], 'Můj test') }, 'zrušit výběr'))));
 
-    /* strom dílů, kapitol a cvičení */
+    /* strom předmětů, kapitol a cvičení */
     const tree = h('div', { class: 'ttree' });
     const tri = (el, n, all2) => { el.checked = n === all2 && all2 > 0; el.indeterminate = n > 0 && n < all2; };
     const refresh = [];
@@ -217,14 +218,14 @@ const Testy = (() => {
     const title = q => (ALL_QUIZZES[q] || {}).title || q;
     PARTS.forEach((p, i) => {
       const L = chaps().filter(c => c.part === i + 1), qs = [...new Set(L.flatMap(c => c.quizzes))]; if (!L.length) return;
-      const cb = h('input', { type: 'checkbox', 'aria-label': 'Celý díl ' + p.title, onclick: e => e.stopPropagation(), onchange: e => { qs.forEach(q => e.target.checked ? S.add(q) : S.delete(q)); redraw(); } });
+      const cb = h('input', { type: 'checkbox', 'aria-label': 'Celý předmět ' + p.title, onclick: e => e.stopPropagation(), onchange: e => { qs.forEach(q => e.target.checked ? S.add(q) : S.delete(q)); redraw(); } });
       const cnt = h('span', { class: 'mut' }); refresh.push(() => { const n = qs.filter(q => S.has(q)).length; tri(cb, n, qs.length); cnt.textContent = n ? `${n}/${qs.length}` : String(qs.length); });
-      const d = h('details', { class: 'tpart' }, h('summary', {}, cb, h('b', {}, `${p.n}. ${p.title}`), cnt)); let done = false;
+      const d = h('details', { class: 'tpart' }, h('summary', {}, cb, h('b', {}, p.title), cnt)); let done = false;
       d.addEventListener('toggle', () => { if (done || !d.open) return; done = true; d.append(...L.map(c => mkGroup(c.title, c.quizzes, () => reg(c), title))); refresh.forEach(f => f()); });
       tree.append(d);
     });
     const E = earOnly(); if (E.length) { regEar(); tree.append(h('div', { class: 'tpart tpear' }, mkGroup('Další sluchová cvičení', E.map(d => d.id), () => { }, title))); }
-    art.append(Sec('t-obsah', 'Co má v testu být', P_('Zaškrtni celý díl, kapitoly nebo jednotlivá cvičení (rozbalí se klepnutím na název).'), tree));
+    art.append(Sec('t-obsah', 'Co má v testu být', P_('Zaškrtni celý předmět, kapitoly nebo jednotlivá cvičení (rozbalí se klepnutím na název).'), tree));
 
     /* vlastní otázky */
     const st = h('p', { class: 'mut', 'aria-live': 'polite' });

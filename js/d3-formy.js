@@ -117,7 +117,7 @@ Chapters.push({
         ['dvojperioda (16 taktů)', 'dvě periody spojené jako větší předvětí a závětí'],
       ]),
       per,
-      P_('Hotovou melodickou periodu najdeš v <a href="#/formy">kapitole 8 Dílu I</a>.'),
+      P_('Hotovou melodickou periodu najdeš v kapitole <a href="#/formy">Hudební formy, nástroje a hlasy</a> (Všeobecná hudební nauka).'),
       F3.listen([['Beethoven', 'Symfonie č. 5 c moll op. 67, 1. věta', 'celá věta vyrůstá z jediného čtyřtónového motivu'], ['Mozart', 'Sonáta A dur KV 331, 1. věta – téma', 'pravidelná osmitaktová perioda']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({

@@ -113,7 +113,7 @@ const Asistent = (() => {
       const kap = $$('#main button').find(b => /Hrát s kapelou/.test(b.textContent));
       if (kap) out.push(Card('Kapela', 'Na této stránce je doprovod ke hraní.', [show('Ukázat', () => $$('#main button').find(b => /Hrát s kapelou/.test(b.textContent)), 'Hrát s kapelou', 'Nastav postup a tempo a klepni sem. Stejným tlačítkem doprovod zastavíš.')]));
       if ($$('#main button').some(b => b.textContent.trim() === 'Vzorové řešení')) out.push(Card('Editor sazby', 'Zapiš hlasy a nech si je zkontrolovat.', [B('Jak na to', 'tour:ctyrhlas')]));
-      if (c.part === 7) out.push(Card('Dějiny', 'Nejdřív zkus o tématu mluvit zpaměti, pak porovnej s osnovou odpovědi.', [B('Průvodce', 'tour:dejiny'), B('Vylosovat téma', '#/dh-prehled/losovani')]));
+      if (c.dil === 7) out.push(Card('Dějiny', 'Nejdřív zkus o tématu mluvit zpaměti, pak porovnej s osnovou odpovědi.', [B('Průvodce', 'tour:dejiny'), B('Vylosovat téma', '#/dh-prehled/losovani')]));
       const nextC = Chapters[Chapters.indexOf(c) + 1];
       if (nextC) out.push(h('div', { class: 'asg' }, h('b', {}, 'Další kapitola'), A(nextC.title, '#/' + nextC.id, nextC.short)));
     } else if (id === 'lab') out.push(H3('Laboratoř'), Card('Co hraju', 'Zahraj tóny a stránka pojmenuje interval nebo akord. Myší zapni „Podržet tóny po puštění“.', [B('Průvodce hraním', 'tour:klavesy'), B('Povolit MIDI', 'do:midi')]));
@@ -125,7 +125,7 @@ const Asistent = (() => {
       out.push(H3(lc ? 'Pokračuj' : 'Začni tady'));
       if (lc) out.push(h('div', { class: 'asg' }, A(lc.title, '#/' + lc.id + (last.sec ? '/' + last.sec : ''), 'tady se naposledy četlo')));
       out.push(Card('První kroky', 'Krátká prohlídka stránky, zabere asi minutu.', [B('Spustit prohlídku', 'tour:zacatek', 'btn sm primary')]));
-      out.push(Card('Kde začít', 'Základy jsou v Dílu I, jazz v Dílu IV, dějiny k maturitě v Dílu VII.', [B('Tón a zápis', '#/ton'), B('Přijímačky', 'tour:prijimacky'), B('Dějiny', 'tour:dejiny')]));
+      out.push(Card('Kde začít', 'Menu je rozdělené podle předmětů ŠVP. Základy jsou ve Všeobecné hudební nauce, jazz v Žánrové harmonii, všechno k maturitě v záložce Maturita.', [B('Tón a zápis', '#/ton'), B('Přijímačky', 'tour:prijimacky'), B('Dějiny', 'tour:dejiny')]));
     }
     out.push(h('p', { class: 'mut asnote' }, 'Nevíš si s něčím rady? Napiš to nahoru do políčka, třeba „nic neslyším“ nebo „co je tritón“.'));
     return out;
@@ -169,7 +169,7 @@ const Asistent = (() => {
     const p = store.get('as:plan', null), today = p && p.d === day0() && p.L.every(x => qOwner(x[0]));
     const sel = (lab, vals, v, f) => h('label', { class: 'qopt' }, h('span', {}, lab), h('select', { 'aria-label': lab, onchange: e => f(+e.target.value) }, ...vals.map(([a, b]) => h('option', { value: a, selected: a === v }, b))));
     const form = h('div', { class: 'asg' }, h('b', {}, today ? 'Jiný plán' : 'Plán na dnešek'), h('p', {}, 'Vybere slabá cvičení, dlouho neprocvičená a něco nového. Na každé cvičení počítá deset příkladů.'),
-      h('div', { class: 'qopts' }, sel('Čas', [[10, 'asi 10 minut'], [20, 'asi 20 minut'], [40, 'asi 40 minut']], pMin, v => { pMin = v; }), sel('Zaměření', [[0, 'celá učebnice'], ...PARTS.map((x, i) => [i + 1, x.title])], pPart, v => { pPart = v; })),
+      h('div', { class: 'qopts' }, sel('Čas', [[10, 'asi 10 minut'], [20, 'asi 20 minut'], [40, 'asi 40 minut']], pMin, v => { pMin = v; }), sel('Zaměření', [[0, 'celá učebnice'], ...PARTS.map((x, i) => [i + 1, x.title]).filter(([i]) => Chapters.some(c => c.part === i && (c.quizzes || []).length))], pPart, v => { pPart = v; })),
       h('button', { class: 'btn sm primary', type: 'button', onclick: () => { makePlan(pMin, pPart); draw(); body.scrollTop = 0; } }, 'Sestavit plán'));
     const out = [];
     if (today) {

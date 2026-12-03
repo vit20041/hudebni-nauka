@@ -64,7 +64,7 @@ const JX = (() => {
   }
   return { inst, band, playProg, chText, terms, qa, BANK, VIS, rozbor, sluchProg };
 })();
-const BBOX = () => Box('pozor', '<p>V jazzu a popu se píše mezinárodně: <b>B</b> = české h, <b>Bb</b> = české b. Stejně značí i školní skripta KJJ. V Dílu IV jsou proto akordy a tóny mezinárodně, mollovou část značky (mi / m / –) přepneš v <a href="#/nastaveni">Nastavení</a>.</p>');
+const BBOX = () => Box('pozor', '<p>V jazzu a popu se píše mezinárodně: <b>B</b> = české h, <b>Bb</b> = české b. Stejně značí i školní skripta KJJ. V Žánrové harmonii jsou proto akordy a tóny mezinárodně, mollovou část značky (mi / m / –) přepneš v <a href="#/nastaveni">Nastavení</a>.</p>');
 
 /* ============ IV.1 Akordové značky ============ */
 const QL = { tri: ['maj', 'mi', 'dim', 'aug', 'sus4'], sept: ['maj7', '7', 'mi7', 'hd', 'dim7', 'mimaj7'], six: ['6', 'mi6', 'add9', 'sus7', 'maj7s5'], ten: ['maj9', '9', 'mi9', '7b9', '7s9', '7s11', '7b13', '13', 'mi11'] };

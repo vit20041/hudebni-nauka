@@ -91,7 +91,7 @@ Chapters.push({
     b.append(Sec('zanry', 'Harmonie podle žánrů',
       Tbl(['Oblast', 'Typické znaky'], [
         ['klasicko-romantická', 'terciová stavba, dur-moll, hierarchie funkcí, pravidla čtyřhlasu'],
-        ['jazzová', 'základem je septakord; tenze 9, 11, 13, alterace, reharmonizace, akordové značky (<a href="#/j-znacky">Díl IV</a>)'],
+        ['jazzová', 'základem je septakord; tenze 9, 11, 13, alterace, reharmonizace, akordové značky (<a href="#/j-znacky">Žánrová harmonie</a>)'],
         ['populární a rocková', 'diatonika, mody, blues; opakované postupy bez nutného rozvodu, power akordy, paralelní kvinty'],
         ['vážná hudba 20. a 21. století', 'kvartová a sekundová stavba, polytonalita (Stravinskij), atonalita a dodekafonie (Schönberg), spektralismus (Haas)'],
       ])));

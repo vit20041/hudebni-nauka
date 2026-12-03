@@ -357,7 +357,7 @@ const HLAS = (() => {
       lo = hi = last = null; b.textContent = 'Ukončit měření'; show();
       off = Mic.on(r => { if (!b.isConnected) { if (off) { off(); off = null; Mic.stop(); } return; } if (!r) { tn.textContent = '–'; last = null; return; } tn.textContent = mName(r.note); const now = performance.now(); if (r.note !== last) { last = r.note; since = now; return; } if (now - since > 500 && r.note >= 33 && r.note <= 96) { const a = lo, c = hi; lo = lo == null ? r.note : Math.min(lo, r.note); hi = hi == null ? r.note : Math.max(hi, r.note); if (a !== lo || c !== hi) show(); } });
     } }, '🎤 Změřit můj rozsah');
-    return Wid('Rozsahy a tvůj hlas', h('p', { class: 'mut' }, 'Široký pruh je orientační sólový rozsah, úzký pruh rozsah ve čtyřhlasé sazbě z Dílu II.'), fig, h('div', { class: 'row2' }, b, tn), st, note('Měření nevydává žádný zvuk a nic nenahrává. Nesnaž se o krajní tóny za každou cenu, při nepohodlí přestaň. Mikrofon může u hlubokých tónů chybovat o oktávu.'));
+    return Wid('Rozsahy a tvůj hlas', h('p', { class: 'mut' }, 'Široký pruh je orientační sólový rozsah, úzký pruh rozsah ve čtyřhlasé sazbě z Harmonie.'), fig, h('div', { class: 'row2' }, b, tn), st, note('Měření nevydává žádný zvuk a nic nenahrává. Nesnaž se o krajní tóny za každou cenu, při nepohodlí přestaň. Mikrofon může u hlubokých tónů chybovat o oktávu.'));
   }
   return { V, CZ, tract, base, sing, amps, peaks, area, H, M, OB, rangeFig, rangeTool, mName, hzNote };
 })();
