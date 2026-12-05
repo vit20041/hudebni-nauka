@@ -1,0 +1,28 @@
+# Hudební nauka (KJJ) – výtah pro Claude
+
+Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main. ~2,4 MB JS: **nikdy nečíst celé soubory**, hledat Grep a číst jen výřezy (offset/limit). Velké: svp-data.js, d8-nastroje.js, d7-data1/2.js.
+
+## Pravidla od Víta
+- Česky, přirozeně; Základ = tykat, bez žertů a obrazných rčení. Připomínky testerům = vykat.
+- Mobil 320/375 px. Zvuk nikdy nehrát sám.
+- Verze: všech ~86 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=46 → příště 47).
+- Commit jen vlastní soubory (ne `git add -A`); v téže složce bývá souběžná session. Push = nasazení → před pushem se zeptat.
+- Neověřitelná fakta neměnit, jen vypsat Vítovi.
+- Terminologie: flétny „dřevěné ústní“; trubka/roh/tuba „ladicí cuk“, „snižec“ jen trombon; harmonie „spoj“ (ne spojení), poloha „terciová“; přísný spoj = společný tón leží, ostatní krokem; volný = neváže/skoky; melodický = bez společného tónu proti basu.
+- Bash heredoc se složitou češtinou padá → Write + perl s `use utf8`.
+
+## Architektura
+- Menu: js/predmety.js (PRED.S 13 předmětů ŠVP, MAP celek→kapitoly, HT 20 maturitních témat, HT_KDE). Kapitola p-<klíč> = přehled předmětu; Maturita = p-mz, ht-maturita, dh-prehled. c.dil = starý díl I–VIII (adresy zůstávají), c.part = pořadí. Osnovy: js/svp-data.js (z PDF ŠVP Hudba 2022, kap. 7.6).
+- Obsah dílů: d1 nauka, d2 harmonie (harm.js, satb.js), d3 formy, d4 jazz, d5 sluch (dikt.js), d6 kontrapunkt, d7 dějiny (d7-data1–3; d7-data3 posouvá čísla oddílů o0,o1…), d8 nástroje.
+- Rozšíření předmětů: js/dN-rozsireni.js (oddíly S[id] před Cvičení, ADDQ cvičení) + texty js/vNb.js. Hotovo: d1 (NR), d2 (v2b), d3 (FR), d6 (KR, potřebuje F3), d7 (DHR + v7f, cvičení dh-chrono). Zbývá: žánrová harmonie, dějiny popu a jazzu, nástroje, IRSA… – pořadí volí Vít.
+- Dvojí výklad Základ / Do hloubky: js/vyklad.js (VY.add, klíč = id oddílu), texty v1–v8, v7a–g. Při změně dějin upravit i v7*.
+- Maturita HT: js/ht-vyklad.js (HTV[n]), cvičení ht-*.
+- Testy: js/testy.js (#/testy), Quiz.mount def.exam; tokeny p:<klíč>, staré d:N.
+- Cvičebnice: js/cv-*.js. Testeři: js/tester.js (přezdívka, připomínky, #/pripominky, #/sprava), Supabase projekt qobsuyxslzkmlxelkgbo, SQL v tools/supabase.sql (nutné GRANTy). Návštěvy: js/navstevy.js (GoatCounter).
+- Asistent: js/asistent.js + asistent-data.js (klávesa ?).
+- Zvuky: zvuky/<id>/<midi>.mp3, js/zvuky.js, audio.js (Snd.when/ready, Snd.kit). Licence jen CC0/CC BY/Unlicense, ne Philharmonia ani GPL.
+- Simulace nástrojů: d8-sim1–3 (SIM.REG), měřítko d8-mer*.js (MER), ovládání d8-mer-dotyk.js (HOT – nové simulace přidat), zapojení SIM.wire() na konci d8-mer-bici.js; vlny d8-vlny.js; hlas d8-hlas*.js, dech d8-dech*.js.
+- Lokální server: tools/serve.ps1.
+
+## Neověřeno (nikdo odborně nečetl)
+Nové výklady, simulace, hmaty, zvuky (nikdo neposlouchal), hlas a dech (lékař/učitel ne), fakta o skladbách HT psaná zpaměti, přiřazení celků ŠVP ke kapitolám. Bez kapitol: Sborový zpěv, Zpracování nahrávky, Akustika, Management.
