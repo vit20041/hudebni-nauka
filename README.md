@@ -6,6 +6,9 @@ nebo zpěvem do mikrofonu.
 
 **Menu je rozdělené podle předmětů** společného odborného základu ŠVP Hudba KJJ (kap. 7.6) a nahoře je záložka
 **Maturita** (zkoušky profilové části, 20 témat z hudební teorie se skladbami a odkazy, 20 témat z dějin hudby).
+Záložka **Přijímačky** je příprava k talentové zkoušce na KJJ (přijímací řízení 2027/2028): termíny, obsah hudebně
+teoretické zkoušky a požadavky všech zaměření s odkazy na dokumenty školy, cvičení podle zkušebního testu KJJ
+(intervaly, akordy, značky, stupnice s akordem, doplnění rytmu), ústní část a cvičný test se stejným složením (`js/prijimacky.js`).
 Každý předmět začíná přehledem: cíl předmětu, ročníky a hodiny podle zaměření, maturitní témata, tematické celky
 po ročnících s výsledky vzdělávání a učivem a s odkazy na kapitoly. Přeřazení kapitol a přehledy jsou v `js/predmety.js`,
 osnovy vytažené z PDF ŠVP v `js/svp-data.js`. Kapitoly se dál definují v souborech `d1`–`d8` se starým číslem dílu
@@ -47,6 +50,8 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
   `tools/supabase.md`, tabulky a pravidla v `tools/supabase.sql`; dokud `SB_URL`/`SB_KEY` chybí, připomínky čekají v prohlížeči.
 - `js/cv-*.js` – cvičebnice s generovanými příklady: nauka a nástroje (`cv-nauka.js`, i společné pomůcky `CV`), harmonie,
   sluch, dějiny a maturitní trenažér. Kapitola nese předmět v `subj`, takže ji `predmety.js` nepřeřazuje podle dílu.
+- `js/prijimacky.js` – záložka Přijímačky (předmět `pz`, bez přehledu `p-pz`): přehled podle dokumentů KJJ, cvičení `pz-*`,
+  cvičný test podle vzoru školy (Quiz.mount v režimu zkoušky); načítá se před `predmety.js`.
 - `js/harm.js` – funkce, kontrola čtyřhlasu, řešitel (dynamické programování), generátor zadání
 - `js/satb.js` – editor čtyřhlasé sazby
 - `js/d1-*.js`, `js/d2-*.js`, `js/d3-*.js` – kapitoly jednotlivých dílů

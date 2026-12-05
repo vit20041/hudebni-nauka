@@ -6,6 +6,7 @@ const PRED = (() => {
   /* k: klíč do odkazů, n: zkratka v menu (podle ŠVP), svp: název osnovy v SVP_OSNOVY, mz: maturitní předmět, do kterého učivo patří */
   const S = [
     { k: 'mz', n: 'MZ', title: 'Maturita', sub: 'odborné předměty: hudební teorie a dějiny hudby, témata 2027' },
+    { k: 'pz', n: 'PZ', title: 'Přijímačky', sub: 'talentová zkouška na KJJ 2027: požadavky, cvičení, cvičný test', noOv: 1 },
     { k: 'irsa', n: 'IRSA', title: 'Intonace, rytmus a sluchová analýza', svp: 'INTONACE, RYTMUS A SLUCHOVÁ ANALÝZA', sub: 'diktáty, intonace, rytmus, paměť' },
     { k: 'hn', n: 'HN', title: 'Všeobecná hudební nauka', svp: 'VŠEOBECNÁ HUDEBNÍ NAUKA', mz: 'ht', sub: 'zápis, intervaly, stupnice, akordy, terminologie' },
     { k: 'har', n: 'HAR', title: 'Harmonie', svp: 'HARMONIE', mz: 'ht', sub: 'funkční harmonie, čtyřhlas, modulace, alterace' },
@@ -28,12 +29,12 @@ const PRED = (() => {
   const DH_K = id => { const n = +id.slice(3); return n % 2 ? 'dh' : 'dpj'; };
   function subj(c) {
     if (c.id === 'ht-maturita' || c.id === 'dh-prehled') return 'mz';
-    if (c.id === 'kjj') return 'hn';
+    if (c.id === 'kjj') return 'pz';
     if (c.id === 'j-dejiny') return 'dpj';
     return { 1: 'hn', 2: 'har', 3: 'hf', 4: 'zh', 5: 'irsa', 6: 'cp', 8: 'nan' }[c.dil] || (c.dil === 7 ? DH_K(c.id) : 'hn');
   }
   /* pořadí v rámci předmětu: dějiny podle témat chronologicky (už seřazené v d7), jinak původní pořadí */
-  const FIRST = { mz: ['p-mz', 'ht-maturita', 'dh-prehled'], dpj: ['p-dpj', 'j-dejiny'] };
+  const FIRST = { mz: ['p-mz', 'ht-maturita', 'dh-prehled'], pz: ['pz-prehled', 'pz-pisemna', 'pz-ustni', 'pz-test', 'kjj'], dpj: ['p-dpj', 'j-dejiny'] };
 
   /* tematický celek ze ŠVP → kapitoly učebnice (regulární výraz na název celku) */
   const MAP = {
@@ -81,7 +82,7 @@ const PRED = (() => {
     PARTS.length = 0; S.forEach(s => PARTS.push(s));
     Chapters.forEach(c => { if (c.dil === undefined) { c.dil = c.part; c.k = c.subj || subj(c); } });
     S.forEach(s => {
-      if (s.k === 'mz' || Chapters.some(c => c.id === 'p-' + s.k)) return;
+      if (s.k === 'mz' || s.noOv || Chapters.some(c => c.id === 'p-' + s.k)) return;
       Chapters.push({ id: 'p-' + s.k, dil: 0, k: s.k, n: 0, title: 'Přehled předmětu', short: 'učivo po ročnících podle ŠVP, kapitoly, maturita', lead: '', quizzes: [], render: b => overview(s, b) });
     });
     if (!Chapters.some(c => c.id === 'p-mz')) Chapters.push({ id: 'p-mz', dil: 0, k: 'mz', n: 0, title: 'Maturita z odborných předmětů', short: 'zkoušky profilové části, co do nich patří, kde se připravit', lead: 'Zaměření Hudba: praktická zkouška z hlavního oboru a dvě ústní zkoušky, Hudební teorie a Dějiny hudby.', quizzes: [], render: maturita });
