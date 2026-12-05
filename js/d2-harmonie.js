@@ -8,6 +8,7 @@ const HX = (() => {
     const specs = toks.map(t => H.spec(t, K));
     const opt = o.spoj ? { spoj: o.spoj } : undefined;
     const sol = o.sol || H.solve(specs, K, o.fix || [], opt) || H.solve(specs, K, [], opt) || H.solve(specs, K);
+    if (!sol) { console.warn('HX.demo: řešení nenalezeno', toks.join(' ')); return Fig(h('p', { class: 'mut' }, toks.join(' – ')), cap); }
     const w = h('div', { class: 'qstaff' });
     w.append(Satb.draw(sol, { K, specs, scale: o.scale || 1.2, minWidth: o.minWidth }));
     // pod ukázkou vypíše druh každého spoje
@@ -329,7 +330,7 @@ Chapters.push({
       P_('<b>Přísný spoj</b>: společný tón zůstane ve stejném hlase ležet a ostatní horní hlasy jdou do nejbližších tónů následujícího akordu, krokem. Bas jde svou cestou (v základním tvaru ze základního tónu na základní tón).'),
       HX.demo(['T', 'S', 'T', 'D', 'T'], 0, 'dur', 'T – S – T – D – T přísně: c, popřípadě g, leží v jednom hlase po celou dobu.', { spoj: 'prisny', kinds: true }),
       HX.demo(['T', 'Tp', 'Sp', 'D', 'T'], 0, 'dur', 'S vedlejšími funkcemi: v terciovém vztahu leží dva tóny.', { spoj: 'prisny', kinds: true }),
-      HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'V moll stejně; mezi °S a D (sekundový vztah) jdou horní hlasy proti basu a tím se vyhnou zvětšené sekundě.', { spoj: 'prisny', kinds: true })));
+      HX.demo(['T', 'S', 'D', 'T'], 0, 'moll', 'V moll stejně; mezi °S a D (sekundový vztah) jdou horní hlasy proti basu a tím se vyhnou zvětšené sekundě.', { spoj: 'prisny', kinds: true })));
     b.append(Sec('melodicky', 'Melodický spoj (akordy bez společného tónu)',
       P_('Akordy v <b>sekundovém vztahu</b> (S → D, D → Tp) společný tón nemají. Horní tři hlasy jdou <b>protipohybem k basu</b> do nejbližších tónů. Kdyby šly stejným směrem jako bas, vznikly by paralelní kvinty a oktávy.'),
       h('div', { class: 'rgrid' },
