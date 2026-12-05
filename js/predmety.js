@@ -91,7 +91,7 @@ const PRED = (() => {
     const cnt = {};
     Chapters.forEach(c => { c.part = idx(c.k); c.n = c.id.startsWith('p-') ? '≡' : (cnt[c.k] = (cnt[c.k] || 0) + 1); });
     const dp = Chapters.find(c => c.id === 'dh-prehled'); if (dp) { dp.title = 'Maturita z dějin hudby'; dp.short = 'dvacet témat chronologicky, losování, časová osa, cvičení'; }
-    const hm = Chapters.find(c => c.id === 'ht-maturita'); if (hm) { hm.short = 'dvacet témat, skladby k rozboru, kde je látka'; hm.render = htMaturita; }
+    const hm = Chapters.find(c => c.id === 'ht-maturita'); if (hm) { hm.short = 'dvacet témat, skladby k rozboru, kde je látka'; hm.render = htMaturita; hm.quizzes = ['ht-skladba', 'ht-kontrola', 'ht-pojmy', ...HT.map(([n]) => `ht${n}-qa`).filter((q, i) => HTV_(HT[i][0]))]; hm.short = 'dvacet témat s výkladem, rozbor skladeb, cvičení'; }
   }
 
   /* --- vykreslení --- */
@@ -191,7 +191,21 @@ const PRED = (() => {
     11: ['akordy', 'j-znacky', 'h-uvod'], 12: ['h-uvod', 'h-sazba', 'h-funkce', 'h-obraty'], 13: ['h-d7', 'h-alterace'], 14: ['h-alterace', 'h-sekvence'], 15: ['h-modulace', 'h-sekvence'],
     16: ['f-stavba', 'f-pisnove', 'f-velka'], 17: ['f-variace'], 18: ['f-rondo'], 19: ['f-sonata'], 20: ['f-cykly'],
   };
+  /* výklad k tématu z js/ht-vyklad.js */
+  const HTV_ = n => (typeof HTV === 'undefined' ? null : HTV[n]);
+  function vyklad(n) {
+    const v = HTV_(n); if (!v) return [];
+    return [
+      h('h4', { class: 'htv' }, 'Co říct'), h('ol', { class: 'htco' }, ...v.co.map(x => h('li', { html: x }))),
+      v.pojmy && v.pojmy.length ? h('details', { class: 'svpd' }, h('summary', {}, `Pojmy (${v.pojmy.length})`), Tbl(['Pojem', 'Význam'], v.pojmy.map(([a, c]) => [`<b>${a}</b>`, c]))) : null,
+      h('h4', { class: 'htv' }, 'Rozbor skladby'), h('div', { class: 'htsk', html: v.skladba }),
+      v.qa && v.qa.length ? h('details', { class: 'svpd' }, h('summary', {}, `Kontrolní otázky (${v.qa.length})`), Ex(JX.qa(`ht${n}-qa`, `Téma ${n} – otázky`, v.qa))) : null,
+    ];
+  }
+  const qSkladba = () => ({ id: 'ht-skladba', title: 'Skladba a téma', gen: () => { const [n, t, sk] = pick(HT); return { html: `Ke kterému tématu patří skladba <b>${sk}</b>?`, choices: makeChoices(t, HT.map(x => x[1]), 4), answer: t, explain: `Téma ${n}: ${t}` }; } });
+  const qPojem = () => { const P = HT.flatMap(([n, t]) => ((HTV_(n) || {}).pojmy || []).map(p => [p[0], p[1], n, t])); return { id: 'ht-pojmy', title: 'Pojem a význam', gen: () => { const [a, c, n] = pick(P); return { html: `Co znamená <b>${a}</b>?`, choices: makeChoices(c, P.map(x => x[1]), 4), answer: c, explain: `${a}: ${c} (téma ${n})` }; } }; };
   function htMaturita(b) {
+    b.append(Box('pozor', '<p>Výklad je vlastní shrnutí podle běžných učebnic harmonie a jazzové harmonie, ne školní materiál. Rozbory skladeb uvádějí obecně známé údaje a návod, na co se v notách dívat; akordy jazzových standardů se v různých vydáních liší. Platí noty a výklad tvého učitele.</p>'));
     b.append(Sec('mapa', 'Dvacet témat', P_(`Podle seznamu <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Maturitní témata – Hudební teorie 2027</a>. Podle ŠVP zahrnují učivo předmětů ${['hn', 'har', 'zh', 'cp', 'hf'].map(subjLink).join(', ')}. Skladba u tématu je k rozboru: obstarej si noty, v učebnici je jen látka.`),
       Tbl(['Č.', 'Téma', 'Skladba', 'Předmět'], HT.map(([n, t, sk, k]) => [n, `<a href="#/ht-maturita/t${n}">${t}</a>`, sk, k.map(x => `<a href="#/p-${x}">${S[idx(x) - 1].n}</a>`).join(', ')]))));
     const sec = Sec('temata', 'Témata podrobně');
@@ -200,9 +214,11 @@ const PRED = (() => {
       sec.append(h('section', { class: 'svpr', id: 't' + n }, h('h3', {}, `${n}. ${t}`),
         h('p', { html: `<b>Skladba k rozboru:</b> ${sk}` }),
         h('p', { html: `<b>Předmět:</b> ${k.map(subjLink).join(', ')}` }),
-        L.length ? h('p', { html: `<b>Látka v učebnici:</b> ${L.map(link).join(', ')}` }) : null));
+        L.length ? h('p', { html: `<b>Látka v učebnici:</b> ${L.map(link).join(', ')}` }) : null,
+        ...vyklad(n)));
     });
     b.append(sec);
+    b.append(Sec('cviceni', 'Cvičení ze všech témat', Ex(qSkladba()), Ex(JX.qa('ht-kontrola', 'Kontrolní otázky ze všech témat', HT.flatMap(([n]) => (HTV[n] || {}).qa || []))), Ex(qPojem())));
     b.append(Sec('priprava', 'Jak rozebírat skladbu', h('ol', {}, ...['tónina, takt, tempo, obsazení a sloh; zařazení do dějin,', 'forma: díly, periody, předvětí a závětí, kadence,', 'melodika a motivy: čím začíná, jak se obměňuje,', 'harmonie: funkce nebo stupně, mimotonální dominanty, modulace, zvláštní akordy,', 'sazba a rytmus: homofonie, imitace, vrstvy, groove,', 'souvislost s tématem: ukázat v notách přesně to, o čem se mluví.'].map(x => h('li', {}, x)))));
   }
 

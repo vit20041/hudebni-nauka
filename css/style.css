@@ -670,3 +670,6 @@ svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0
 .svpd ul { margin: 4px 0 6px; padding-left: 20px; font-size: 14.5px; }
 .svpu { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 8px; }
 @media (max-width: 640px) { .svpr { padding: 12px; } .svpc { padding-left: 18px; } .svpd > summary { min-height: 40px; display: flex; align-items: center; } }
+.htv { margin: 14px 0 4px; font: 600 13px Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+.htco { margin: 0; padding-left: 22px; } .htco li { margin: 6px 0; }
+.htsk p { margin: 6px 0; } .htsk ul { margin: 4px 0; padding-left: 20px; }
