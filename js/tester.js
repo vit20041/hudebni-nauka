@@ -23,8 +23,8 @@ const Tester = (() => {
   function drawChip() {
     if (!chip) return;
     const n = nick();
-    chip.textContent = n ? n : 'Přezdívka';
-    chip.title = n ? `Přihlášen jako ${n} (klikni pro změnu)` : 'Zadej přezdívku, ať vím, od koho připomínky jsou';
+    chip.textContent = n ? n : 'Jméno';
+    chip.title = n ? `Připomínky odesíláte jako ${n} (kliknutím změníte)` : 'Zadejte jméno nebo přezdívku, pod kterou budete posílat připomínky';
     chip.classList.toggle('none', !n);
   }
 
@@ -43,15 +43,15 @@ const Tester = (() => {
   }
 
   function askNick(then) {
-    const inp = h('input', { type: 'text', class: 'tin', maxlength: 40, value: nick(), placeholder: 'např. Kuba z 2.B', autocomplete: 'nickname' });
+    const inp = h('input', { type: 'text', class: 'tin', maxlength: 40, value: nick(), placeholder: 'např. Mgr. Novák nebo Jana (2.B)', autocomplete: 'nickname' });
     const save = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } setNick(v); d.close(); if (then) then(); };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
-    const d = dialog('Přezdívka',
-      h('p', { html: 'Zadej přezdívku, pod kterou mi budou chodit tvoje připomínky a hodnocení. Nemusí to být skutečné jméno. Ukládá se jen v tomto prohlížeči a posílá se jen s připomínkou.' }),
+    const d = dialog('Jméno nebo přezdívka',
+      h('p', { html: 'Zadejte prosím jméno nebo přezdívku, pod kterou budou odcházet Vaše připomínky a hodnocení. Uloží se pouze v tomto prohlížeči a odesílá se jen spolu s připomínkou.' }),
       inp,
       h('div', { class: 'tdrow' }, h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Uložit'),
-        nick() ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { setNick(''); d.close(); } }, 'Odebrat přezdívku')
-          : h('button', { class: 'btn ghost', type: 'button', onclick: () => { store.set('nickAsked', 1); d.close(); if (then) then(); } }, 'Pokračovat bez přezdívky')));
+        nick() ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { setNick(''); d.close(); } }, 'Odebrat jméno')
+          : h('button', { class: 'btn ghost', type: 'button', onclick: () => { store.set('nickAsked', 1); d.close(); if (then) then(); } }, 'Pokračovat bez jména')));
     store.set('nickAsked', 1);
   }
 
@@ -100,7 +100,7 @@ const Tester = (() => {
     } catch (e) { console.warn('Připomínky se zatím neodeslaly:', e.message || e); return -1; }
   }
   async function send(row) {
-    const full = { nick: nick() || 'anonym', prohlizec: navigator.userAgent.slice(0, 200), klient_kdy: new Date().toISOString(), ...row };
+    const full = { nick: nick() || 'bez jména', prohlizec: navigator.userAgent.slice(0, 200), klient_kdy: new Date().toISOString(), ...row };
     store.set('fbq', [...queue(), full]);
     if (!on()) return 'fronta';
     return (await flush()) > 0 ? 'ok' : 'fronta';
@@ -111,18 +111,18 @@ const Tester = (() => {
     if (!nick() && !store.get('nickAsked', 0)) return askNick(() => feedback(pre));
     const w = where();
     const druh = h('select', { class: 'tin' }, ...DRUH.map(([v, l]) => h('option', { value: v, selected: v === (pre.druh || 'chyba') }, l)));
-    const txt = h('textarea', { class: 'tin', rows: 6, maxlength: 4000, placeholder: 'Co je špatně nebo co by se hodilo? Klidně i konkrétní příklad, tón nebo akord.' });
+    const txt = h('textarea', { class: 'tin', rows: 6, maxlength: 4000, placeholder: 'Popište prosím, co je chybně nebo co by bylo vhodné doplnit. Pomůže i konkrétní příklad, tón nebo akord.' });
     const out = h('p', { class: 'tmsg', 'aria-live': 'polite' });
     const go = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
-      const t = txt.value.trim(); if (!t) { txt.focus(); out.textContent = 'Napiš prosím, o co jde.'; return; }
+      const t = txt.value.trim(); if (!t) { txt.focus(); out.textContent = 'Vyplňte prosím text připomínky.'; return; }
       go.disabled = true; out.textContent = 'Odesílám…';
       const r = await send({ druh: druh.value, text: t, stranka: w.stranka, nazev: w.nazev, cviceni: pre.cviceni || null });
-      out.innerHTML = r === 'ok' ? '<b>Díky, připomínka odešla.</b> Odpověď uvidíš v <a href="#/pripominky">Mých připomínkách</a>.' : '<b>Díky, připomínka je uložená.</b> Odešle se, jakmile bude spojení s databází.';
+      out.innerHTML = r === 'ok' ? '<b>Děkujeme, připomínka byla odeslána.</b> Odpověď najdete v části <a href="#/pripominky">Moje připomínky</a>.' : '<b>Děkujeme, připomínka je uložena.</b> Odešle se automaticky, jakmile bude k dispozici spojení.';
       txt.value = ''; go.disabled = false; drawBadge();
       setTimeout(() => { if (out.isConnected && !txt.value) d.close(); }, 2600);
     } }, 'Odeslat');
     const d = dialog('Připomínka',
-      h('p', { class: 'tsub', html: `Stránka: <b>${esc(w.nazev)}</b>${pre.cvTitle ? `<br>Cvičení: <b>${esc(pre.cvTitle)}</b>` : ''}<br>Odesílá: <b>${esc(nick() || 'anonym')}</b> <a href="#" class="tchg">změnit</a>` }),
+      h('p', { class: 'tsub', html: `Stránka: <b>${esc(w.nazev)}</b>${pre.cvTitle ? `<br>Cvičení: <b>${esc(pre.cvTitle)}</b>` : ''}<br>Odesílá: <b>${esc(nick() || 'bez jména')}</b> <a href="#" class="tchg">změnit</a>` }),
       h('label', { class: 'tlab' }, 'Druh', druh), h('label', { class: 'tlab' }, 'Text', txt),
       h('div', { class: 'tdrow' }, go, h('a', { href: '#/pripominky', class: 'btn ghost', onclick: () => d.close() }, 'Moje připomínky')), out);
     d.wrap.querySelector('.tchg').addEventListener('click', e => { e.preventDefault(); d.close(); askNick(() => feedback(pre)); });
@@ -131,15 +131,15 @@ const Tester = (() => {
   /* ---------- hodnocení cvičení (volá Quiz.mount) ---------- */
   function quizBar(def, box) {
     const key = 'rt:' + def.id, cur = store.get(key, 0);
-    const bar = h('div', { class: 'trate' }, h('span', { class: 'mut' }, 'Jak se ti cvičení líbí?'));
+    const bar = h('div', { class: 'trate' }, h('span', { class: 'mut' }, 'Je cvičení užitečné?'));
     const mk = (v, ic, lab) => h('button', { class: 'chip' + (cur === v ? ' on' : ''), type: 'button', title: lab, 'aria-label': lab, 'aria-pressed': String(cur === v), onclick: async e => {
       store.set(key, v); $$('.chip', bar).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
       e.currentTarget.classList.add('on'); e.currentTarget.setAttribute('aria-pressed', 'true');
       const w = where(), s = Stats.get(def.id);
-      await send({ druh: 'hodnoceni', hodnoceni: v, cviceni: def.id, text: `${def.title} · ${v > 0 ? 'líbí se' : 'nelíbí se'} · moje úspěšnost ${Stats.pct(def.id) ?? '–'} % z ${s.n} pokusů`, stranka: w.stranka, nazev: w.nazev });
+      await send({ druh: 'hodnoceni', hodnoceni: v, cviceni: def.id, text: `${def.title} · ${v > 0 ? 'užitečné' : 'neužitečné'} · úspěšnost ${Stats.pct(def.id) ?? '–'} % z ${s.n} pokusů`, stranka: w.stranka, nazev: w.nazev });
       if (v < 0) feedback({ druh: 'reseni', cviceni: def.id, cvTitle: def.title });
     } }, ic);
-    bar.append(mk(1, '👍', 'Líbí se'), mk(-1, '👎', 'Nelíbí se'),
+    bar.append(mk(1, '👍 Ano', 'Cvičení je užitečné'), mk(-1, '👎 Ne', 'Cvičení není užitečné'),
       h('button', { class: 'chip', type: 'button', onclick: () => feedback({ druh: 'reseni', cviceni: def.id, cvTitle: def.title }) }, '✎ Připomínka k cvičení'));
     box.append(bar);
   }
@@ -152,7 +152,7 @@ const Tester = (() => {
       const { c, u } = await user();
       const { data } = await c.from('pripominky').select('id, odpoved_kdy').eq('user_id', u.id).not('odpoved', 'is', null);
       const seen = store.get('fbSeen', 0), n = (data || []).filter(r => +new Date(r.odpoved_kdy) > seen).length;
-      badgeBtn.classList.toggle('new', n > 0); badgeBtn.title = n ? `Máš ${n} ${n === 1 ? 'novou odpověď' : n < 5 ? 'nové odpovědi' : 'nových odpovědí'}` : 'Napsat připomínku k této stránce';
+      badgeBtn.classList.toggle('new', n > 0); badgeBtn.title = n ? `Máte ${n} ${n === 1 ? 'novou odpověď' : n < 5 ? 'nové odpovědi' : 'nových odpovědí'} na připomínky` : 'Napsat připomínku k této stránce';
     } catch { }
   }
 
@@ -170,20 +170,20 @@ const Tester = (() => {
     return el;
   }
   async function renderMine(main) {
-    const b = page(main, 'Pro testery', 'Moje připomínky', 'Tady vidíš, co jsi poslal(a), v jakém je to stavu a co ti správce odpověděl. Připomínky se váží k tomuto prohlížeči.');
-    b.append(h('div', { class: 'tdrow' }, h('button', { class: 'btn primary', type: 'button', onclick: () => feedback() }, '✎ Nová připomínka'), h('button', { class: 'btn ghost', type: 'button', onclick: () => askNick(() => App.route()) }, nick() ? `Přezdívka: ${nick()}` : 'Zadat přezdívku')));
+    const b = page(main, 'Zpětná vazba', 'Moje připomínky', 'Přehled odeslaných připomínek, jejich stav a odpovědi správce. Připomínky jsou vázány na tento prohlížeč.');
+    b.append(h('div', { class: 'tdrow' }, h('button', { class: 'btn primary', type: 'button', onclick: () => feedback() }, '✎ Nová připomínka'), h('button', { class: 'btn ghost', type: 'button', onclick: () => askNick(() => App.route()) }, nick() ? `Jméno: ${nick()}` : 'Zadat jméno')));
     if (on() && queue().length) await flush();
     const q = queue();
-    if (q.length) b.append(Sec('ceka', `Čeká na odeslání (${q.length})`, P_(on() ? 'Nepodařilo se je zatím odeslat, zkusím to znovu.' : 'Spojení s databází zatím není nastavené, připomínky se odešlou samy, až bude.'), h('div', {}, ...q.map(r => item({ ...r, created_at: r.klient_kdy, stav: 'nova' })))));
+    if (q.length) b.append(Sec('ceka', `Čeká na odeslání (${q.length})`, P_(on() ? 'Připomínky se zatím nepodařilo odeslat; odeslání se zopakuje automaticky.' : 'Spojení zatím není k dispozici, připomínky se odešlou automaticky později.'), h('div', {}, ...q.map(r => item({ ...r, created_at: r.klient_kdy, stav: 'nova' })))));
     if (!on()) return;
     const box = h('div', {}, P_('Načítám…')); b.append(Sec('odeslane', 'Odeslané', box));
     try {
       const { c, u } = await user(!!store.get('fbSent', 0));
-      if (!u) { box.innerHTML = ''; box.append(P_('Zatím jsi z tohoto prohlížeče nic neposlal(a).')); return; }
+      if (!u) { box.innerHTML = ''; box.append(P_('Z tohoto prohlížeče zatím nebyla odeslána žádná připomínka.')); return; }
       const { data, error } = await c.from('pripominky').select('*').eq('user_id', u.id).order('created_at', { ascending: false });
       if (error) throw error;
       box.innerHTML = '';
-      if (!data.length) box.append(P_('Zatím jsi z tohoto prohlížeče nic neposlal(a).'));
+      if (!data.length) box.append(P_('Z tohoto prohlížeče zatím nebyla odeslána žádná připomínka.'));
       data.filter(r => r.druh !== 'hodnoceni' || r.odpoved).forEach(r => box.append(item(r)));
       const rt = data.filter(r => r.druh === 'hodnoceni' && !r.odpoved).length;
       if (rt) box.append(P_(`<span class="mut">K tomu ${rt} hodnocení cvičení.</span>`));
@@ -212,7 +212,7 @@ const Tester = (() => {
         App.route();
       };
       pw.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-      box.append(P_('Přihlas se účtem správce ze Supabase (Authentication → Users).' + (u && u.is_anonymous ? ' Tento prohlížeč je teď přihlášený jako tester; přihlášením správce se jeho anonymní účet odpojí a připomínky odeslané odtud uvidíš už jen ve správě.' : '')), h('div', { class: 'tform' }, em, pw, h('button', { class: 'btn primary', type: 'button', onclick: login }, 'Přihlásit')), msg);
+      box.append(P_('Přihlaste se účtem správce.' + (u && u.is_anonymous ? ' V tomto prohlížeči jsou již odeslané připomínky pod anonymním účtem; po přihlášení správce budou k dispozici pouze ve správě.' : '')), h('div', { class: 'tform' }, em, pw, h('button', { class: 'btn primary', type: 'button', onclick: login }, 'Přihlásit')), msg);
       return;
     }
     const { data: sp } = await c.from('spravci').select('user_id').eq('user_id', u.id);

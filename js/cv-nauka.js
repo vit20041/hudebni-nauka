@@ -33,7 +33,7 @@ const CV = (() => {
       id: o.id, part: o.part, subj: o.k, n: 0, title: o.title, short: o.short, lead: o.lead,
       quizzes: defs.map(d => d.id),
       render(b) {
-        b.append(Box('tip', `<p>${defs.length} cvičení, většina se generuje znovu při každém příkladu, takže se neopakují. U každého cvičení můžeš dát 👍 / 👎 nebo napsat připomínku.${o.tip ? ' ' + o.tip : ''}</p>`));
+        b.append(Box('tip', `<p>${defs.length} cvičení, většina se generuje znovu při každém příkladu, takže se neopakují. U každého cvičení lze zadat hodnocení nebo připomínku.${o.tip ? ' ' + o.tip : ''}</p>`));
         o.sets.forEach(([sid, t, ds, intro]) => b.append(Sec(sid, t, intro ? P_(intro) : null, ...ds.map(Ex))));
       },
     });
