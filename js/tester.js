@@ -4,8 +4,8 @@
 'use strict';
 const Tester = (() => {
   /* ===== nastavení: adresa projektu a veřejný (anon / publishable) klíč ze Supabase → Project Settings → API ===== */
-  const SB_URL = '';
-  const SB_KEY = '';
+  const SB_URL = 'https://qobsuyxslzkmlxelkgbo.supabase.co';
+  const SB_KEY = 'sb_publishable_AS7i5p5lqdiWi-IK6dW_ow_X_BIqGaq'; // veřejný klíč, smí být ve zdrojáku (data chrání RLS)
   const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
   const on = () => !!(SB_URL && SB_KEY);
 
@@ -172,12 +172,12 @@ const Tester = (() => {
   async function renderMine(main) {
     const b = page(main, 'Pro testery', 'Moje připomínky', 'Tady vidíš, co jsi poslal(a), v jakém je to stavu a co ti správce odpověděl. Připomínky se váží k tomuto prohlížeči.');
     b.append(h('div', { class: 'tdrow' }, h('button', { class: 'btn primary', type: 'button', onclick: () => feedback() }, '✎ Nová připomínka'), h('button', { class: 'btn ghost', type: 'button', onclick: () => askNick(() => App.route()) }, nick() ? `Přezdívka: ${nick()}` : 'Zadat přezdívku')));
+    if (on() && queue().length) await flush();
     const q = queue();
     if (q.length) b.append(Sec('ceka', `Čeká na odeslání (${q.length})`, P_(on() ? 'Nepodařilo se je zatím odeslat, zkusím to znovu.' : 'Spojení s databází zatím není nastavené, připomínky se odešlou samy, až bude.'), h('div', {}, ...q.map(r => item({ ...r, created_at: r.klient_kdy, stav: 'nova' })))));
     if (!on()) return;
     const box = h('div', {}, P_('Načítám…')); b.append(Sec('odeslane', 'Odeslané', box));
     try {
-      await flush();
       const { c, u } = await user(!!store.get('fbSent', 0));
       if (!u) { box.innerHTML = ''; box.append(P_('Zatím jsi z tohoto prohlížeče nic neposlal(a).')); return; }
       const { data, error } = await c.from('pripominky').select('*').eq('user_id', u.id).order('created_at', { ascending: false });

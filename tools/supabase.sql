@@ -31,6 +31,11 @@ language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.spravci where user_id = (select auth.uid()));
 $$;
 
+-- nové projekty nevystavují tabulky z SQL automaticky: přístup pro přihlášené (i anonymní) uživatele, řádky dál hlídá RLS
+grant select, insert, update, delete on public.pripominky to authenticated;
+grant select on public.spravci to authenticated;
+grant execute on function public.je_spravce() to authenticated;
+
 alter table public.pripominky enable row level security;
 alter table public.spravci enable row level security;
 
