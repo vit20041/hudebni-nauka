@@ -5,7 +5,7 @@ Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main
 ## Pravidla od Víta
 - Česky, přirozeně; Základ = tykat, bez žertů a obrazných rčení. Připomínky testerům = vykat.
 - Mobil 320/375 px. Zvuk nikdy nehrát sám.
-- Verze: všech ~86 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=47 → příště 48).
+- Verze: všech ~91 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=49 → příště 50).
 - Commit jen vlastní soubory (ne `git add -A`); v téže složce bývá souběžná session. Push = nasazení → před pushem se zeptat.
 - Neověřitelná fakta neměnit, jen vypsat Vítovi.
 - Terminologie: flétny „dřevěné ústní“; trubka/roh/tuba „ladicí cuk“, „snižec“ jen trombon; harmonie „spoj“ (ne spojení), poloha „terciová“; přísný spoj = společný tón leží, ostatní krokem; volný = neváže/skoky; melodický = bez společného tónu proti basu.
@@ -14,7 +14,7 @@ Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main
 ## Architektura
 - Menu: js/predmety.js (PRED.S 13 předmětů ŠVP, MAP celek→kapitoly, HT 20 maturitních témat, HT_KDE). Kapitola p-<klíč> = přehled předmětu; Maturita = p-mz, ht-maturita, dh-prehled. c.dil = starý díl I–VIII (adresy zůstávají), c.part = pořadí. Osnovy: js/svp-data.js (z PDF ŠVP Hudba 2022, kap. 7.6).
 - Obsah dílů: d1 nauka, d2 harmonie (harm.js, satb.js), d3 formy, d4 jazz, d5 sluch (dikt.js), d6 kontrapunkt, d7 dějiny (d7-data1–3; d7-data3 posouvá čísla oddílů o0,o1…), d8 nástroje.
-- Rozšíření předmětů: js/dN-rozsireni.js (oddíly S[id] před Cvičení, ADDQ cvičení) + texty js/vNb.js. Hotovo: d1 (NR), d2 (v2b), d3 (FR), d6 (KR, potřebuje F3), d7 (DHR + v7f, cvičení dh-chrono), dějiny popu a jazzu (js/d7-dpj.js DPJ + v7g, cvičení dpj-styly v dh-2). Zbývá: žánrová harmonie, nástroje, IRSA… – pořadí volí Vít.
+- Rozšíření předmětů: js/dN-rozsireni.js (oddíly S[id] před Cvičení, ADDQ cvičení) + texty js/vNb.js. Hotovo: d1 (NR), d2 (v2b), d3 (FR), d6 (KR, potřebuje F3), d7 (DHR + v7f, cvičení dh-chrono), dějiny popu a jazzu (js/d7-dpj.js DPJ + v7g, cvičení dpj-styly v dh-2), d4 žánrová harmonie (ZR + v4b). Zbývá: nástroje, IRSA… – pořadí volí Vít.
 - Dvojí výklad Základ / Do hloubky: js/vyklad.js (VY.add, klíč = id oddílu), texty v1–v8, v7a–g. Při změně dějin upravit i v7*.
 - Maturita HT: js/ht-vyklad.js (HTV[n]), cvičení ht-*.
 - Testy: js/testy.js (#/testy), Quiz.mount def.exam; tokeny p:<klíč>, staré d:N.
