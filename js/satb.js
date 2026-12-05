@@ -115,7 +115,7 @@ const Satb = (() => {
     const chk = h('button', { class: 'btn primary', onclick: () => evaluate() }, 'Zkontrolovat');
     const solB = h('button', { class: 'btn ghost sm', onclick: () => showSolution() }, 'Vzorové řešení');
     function evaluate() {
-      const res = H.check(cols, t.specs, t.K);
+      const res = H.check(cols, t.specs, t.K, t.opt);
       colors = cols.map(() => [null, null, null, null]);
       res.forEach(r => r.voices.forEach(i => {
         const cs = r.pair ? [r.col - 1, r.col] : [r.col];
@@ -133,7 +133,7 @@ const Satb = (() => {
       if (!E.length && t.onSolved) { done = true; render(); t.onSolved(true, false); }
     }
     function showSolution() {
-      const sol = t.sol || H.solve(t.specs, t.K, t.specs.map((_, c) => { const f = {}; [0, 3].forEach(i => { if (fx[c][i]) f[i] = t.fixed[c][i]; }); return f; }));
+      const sol = t.sol || H.solve(t.specs, t.K, t.specs.map((_, c) => { const f = {}; [0, 3].forEach(i => { if (fx[c][i]) f[i] = t.fixed[c][i]; }); return f; }), t.opt);
       if (!sol) { errs.textContent = 'Řešení se nepodařilo najít.'; return; }
       const w = h('div', { class: 'qstaff sol' }, h('div', { class: 'hint' }, 'Vzorové řešení (jedna z možností):'));
       w.append(draw(sol, { K: t.K, specs: t.specs, scale: 1.2 }));
@@ -154,16 +154,16 @@ const Satb = (() => {
       id: def.id, title: def.title, desc: def.desc,
       options: def.options || [...(def.dur || def.minorOnly ? [] : [{ key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }]), { key: 'n', label: 'Počet akordů', values: [[4, '4'], [6, '6'], [8, '8']], def: def.n || 6 }],
       gen: o => {
-        const tk = def.task ? def.task(o) : H.task({ level: def.level, n: o.n || def.n || 6, mode: def.dur ? 'dur' : def.minorOnly ? 'moll' : (o.mode || 'dur'), only: def.only, toks: def.toks ? pick(def.toks) : null, accs: def.accs });
+        const tk = def.task ? def.task(o) : H.task({ level: def.level, n: o.n || def.n || 6, mode: def.dur ? 'dur' : def.minorOnly ? 'moll' : (o.mode || 'dur'), only: def.only, toks: def.toks ? pick(def.toks) : null, accs: def.accs, spoj: def.spoj });
         const which = def.given === 'mix' ? pick(['B', 'S']) : (def.given || 'B');
         const vi = which === 'B' ? 3 : 0;
         const fixed = tk.sol.map(v => { const r = [null, null, null, null]; r[vi] = v[vi]; return r; });
         const q = {
-          html: def.html ? def.html(tk, which) : `<b>${tk.K.name}</b> – ${which === 'B' ? 'zadaný bas: doplň soprán, alt a tenor' : 'zadaný soprán: doplň alt, tenor a bas'}. Funkce jsou pod osnovou.`,
+          html: def.html ? def.html(tk, which) : `<b>${tk.K.name}</b> – ${which === 'B' ? 'zadaný bas: doplň soprán, alt a tenor' : 'zadaný soprán: doplň alt, tenor a bas'}. Funkce jsou pod osnovou.${def.spoj === 'prisny' ? ' Spojuj <b>přísně</b>: společný tón nech ležet, ostatní hlasy krokem; akordy bez společného tónu spoj melodicky.' : def.spoj === 'volny' ? ' Použij aspoň jednou <b>volný spoj</b>.' : ''}`,
           explain: '',
           solutionPlay: () => play(tk.sol),
           custom: (host, finish, onClean) => {
-            const ed = editor(host, { K: tk.K, specs: tk.specs, fixed, sol: null, onSolved: (ok, usedSol) => { q.explain = ok ? 'sazba je bez chyb' : 'zobrazeno vzorové řešení'; finish(ok); } });
+            const ed = editor(host, { K: tk.K, specs: tk.specs, fixed, opt: tk.opt, sol: null, onSolved: (ok, usedSol) => { q.explain = ok ? 'sazba je bez chyb' : 'zobrazeno vzorové řešení'; finish(ok); } });
             onClean(ed.destroy);
           },
         };

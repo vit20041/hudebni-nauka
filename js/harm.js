@@ -208,11 +208,44 @@ const H = (() => {
     return out;
   }
 
-  /* problémy spojení dvou akordů X → Y */
-  function pairIssues(X, Y, sx, sy) {
+  /* ---------- druh spoje dvou akordů ----------
+     stejny: opakovaný akord (změna polohy); prisny: společné tóny leží ve stejném hlase a ostatní horní hlasy jdou krokem;
+     melodicky: akordy bez společného tónu, horní hlasy jdou proti basu do nejbližších tónů; volny: všechno ostatní */
+  const UP = [0, 1, 2];
+  function spojInfo(X, Y, sx, sy) {
+    const common = sx.tn.filter(t => sy.tn.some(u => same(t, u)));
+    const isCommon = p => common.some(t => same(t, p));
+    const d = i => T.midi(Y[i]) - T.midi(X[i]);
+    if (common.length === sx.tn.length && common.length === sy.tn.length) return { kind: 'stejny', common, bad: [] };
+    const bad = [];
+    if (common.length) {
+      UP.forEach(i => {
+        if (isCommon(X[i])) { if (!T.eq(X[i], Y[i])) bad.push({ i, msg: `${VNAME[i]}: společný tón ${T.base(X[i].step, X[i].alt)} má v přísném spoji zůstat ležet` }); }
+        else if (Math.abs(d(i)) > 2) bad.push({ i, msg: `${VNAME[i]}: v přísném spoji jdou ostatní hlasy krokem do nejbližšího tónu` });
+      });
+      return { kind: bad.length ? 'volny' : 'prisny', common, bad };
+    }
+    const db = Math.sign(d(3));
+    const lt = sx.lt && !sx.cad64 ? sx.lt : null;
+    UP.forEach(i => {
+      if (lt && same(X[i], lt) && d(i) === 1) return; // citlivý tón stoupá do tóniky i proti pravidlu (klamný spoj)
+      if (!db || Math.sign(d(i)) !== -db) bad.push({ i, msg: `${VNAME[i]}: akordy nemají společný tón, horní hlasy proto jdou proti basu` });
+      else if (Math.abs(d(i)) > 4) bad.push({ i, msg: `${VNAME[i]}: horní hlas má jít do nejbližšího tónu akordu` });
+    });
+    return { kind: bad.length ? 'volny' : 'melodicky', common, bad };
+  }
+  const SPOJN = { stejny: 'opakovaný akord', prisny: 'přísný', volny: 'volný', melodicky: 'melodický' };
+  const hasVolny = (cols, specs) => cols.some((v, c) => c && spojInfo(cols[c - 1], v, specs[c - 1], specs[c]).kind === 'volny');
+
+  /* problémy spoje dvou akordů X → Y; opt.spoj = 'prisny' hlídá přísný (a u akordů bez společného tónu melodický) spoj */
+  function pairIssues(X, Y, sx, sy, opt) {
     const out = [];
     const add = (sev, type, msg, voices) => out.push({ sev, type, msg, voices });
     if (X.some(p => !p) || Y.some(p => !p)) return out;
+    if (opt && opt.spoj === 'prisny') {
+      const si = spojInfo(X, Y, sx, sy);
+      if (si.kind === 'volny') si.bad.forEach(b => add('chyba', 'spoj', b.msg, [b.i]));
+    }
     const tx = sx.tn;
     // paralely
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
@@ -306,10 +339,12 @@ const H = (() => {
     return out;
   }
 
-  function check(cols, specs) {
+  function check(cols, specs, _K, opt) {
     const res = [];
     cols.forEach((v, c) => chordIssues(v, specs[c], null, c ? specs[c - 1] : null).forEach(x => res.push({ ...x, col: c })));
-    for (let c = 1; c < cols.length; c++) pairIssues(cols[c - 1], cols[c], specs[c - 1], specs[c]).forEach(x => res.push({ ...x, col: c, pair: true }));
+    for (let c = 1; c < cols.length; c++) pairIssues(cols[c - 1], cols[c], specs[c - 1], specs[c], opt).forEach(x => res.push({ ...x, col: c, pair: true }));
+    if (opt && opt.spoj === 'volny' && cols.every(v => v.every(Boolean)) && !hasVolny(cols, specs))
+      res.push({ sev: 'chyba', type: 'spoj', msg: 'žádný spoj není volný: aspoň jednou nech společný tón odejít, nebo změň polohu', voices: [], col: 0 });
     return res;
   }
 
@@ -342,7 +377,7 @@ const H = (() => {
     return out;
   }
   /* nejlepší vedení hlasů pro řadu akordů; fixed[c] = {0: soprán, 3: bas} */
-  function solve(specs, _K, fixed = []) {
+  function solve(specs, _K, fixed = [], opt) {
     const layers = specs.map((s, c) => voicings(s, null, fixed[c] || {}, c ? specs[c - 1] : null));
     if (layers.some(l => !l.length)) return null;
     const back = [layers[0].map(x => ({ cost: x.cost + Math.abs(T.midi(x.v[0]) - 72) * 0.3, back: -1 }))];
@@ -352,11 +387,13 @@ const H = (() => {
       L.forEach((y, j) => {
         P.forEach((x, i) => {
           const base = back[c - 1][i].cost; if (base === Infinity) return;
-          const iss = pairIssues(x.v, y.v, specs[c - 1], specs[c]);
+          const iss = pairIssues(x.v, y.v, specs[c - 1], specs[c], opt);
           if (iss.some(z => z.sev === 'chyba')) return;
+          const kind = opt && opt.spoj && opt.spoj !== 'prisny' ? spojInfo(x.v, y.v, specs[c - 1], specs[c]).kind : '';
+          const bonus = opt && opt.spoj === 'volny' && kind === 'volny' ? -5 : 0;
           let mv = 0;
           for (let k = 0; k < 4; k++) { const d = Math.abs(T.midi(y.v[k]) - T.midi(x.v[k])); mv += k === 3 ? d * 0.4 : k === 0 ? d * 1.2 : d; }
-          const cost = base + y.cost + mv + iss.length * 8;
+          const cost = base + y.cost + mv + iss.length * 8 + bonus;
           if (cost < ND[j].cost) ND[j] = { cost, back: i };
         });
       });
@@ -429,8 +466,9 @@ const H = (() => {
       const K = key(acc, mode);
       const toks = o.toks || progression(o.level, o.n || 6, mode, o.only);
       const specs = toks.map(t => spec(t, K));
-      const sol = solve(specs);
-      if (sol) return { K, specs, sol, toks };
+      const opt = o.spoj ? { spoj: o.spoj } : undefined;
+      const sol = solve(specs, null, [], opt);
+      if (sol && (o.spoj !== 'volny' || hasVolny(sol, specs))) return { K, specs, sol, toks, opt };
     }
     return null;
   }
@@ -476,5 +514,5 @@ const H = (() => {
     return T.spellMidi(m);
   }
 
-  return { VN, VNAME, RANGE, key, spec, tones, bassRole, label, fnLabel, degLabel, txt, style, figure, check, chordIssues, pairIssues, solve, voicings, progression, task, modTask, spellIn, same, TOK, LEVEL, isP, REL };
+  return { spojInfo, SPOJN, hasVolny, VN, VNAME, RANGE, key, spec, tones, bassRole, label, fnLabel, degLabel, txt, style, figure, check, chordIssues, pairIssues, solve, voicings, progression, task, modTask, spellIn, same, TOK, LEVEL, isP, REL };
 })();

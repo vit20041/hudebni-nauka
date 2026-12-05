@@ -6,10 +6,13 @@ const HX = (() => {
   function demo(toks, acc = 0, mode = 'dur', cap, o = {}) {
     const K = H.key(acc, mode);
     const specs = toks.map(t => H.spec(t, K));
-    const sol = o.sol || H.solve(specs, K);
+    const opt = o.spoj ? { spoj: o.spoj } : undefined;
+    const sol = o.sol || H.solve(specs, K, o.fix || [], opt) || H.solve(specs, K, [], opt) || H.solve(specs, K);
     const w = h('div', { class: 'qstaff' });
     w.append(Satb.draw(sol, { K, specs, scale: o.scale || 1.2, minWidth: o.minWidth }));
-    return Fig(h('div', {}, w, h('div', { class: 'row2' }, PlayBtn(o.btn || 'Přehrát', () => Satb.play(sol, o.dur || 1.0)))), cap);
+    // pod ukázkou vypíše druh každého spoje
+    const kinds = o.kinds && sol ? h('p', { class: 'hint spojy' }, 'Spoje: ' + sol.slice(1).map((v, c) => `${H.label(specs[c])} → ${H.label(specs[c + 1])} ${H.SPOJN[H.spojInfo(sol[c], v, specs[c], specs[c + 1]).kind]}`).join(' · ')) : null;
+    return Fig(h('div', {}, w, kinds, h('div', { class: 'row2' }, PlayBtn(o.btn || 'Přehrát', () => Satb.play(sol, o.dur || 1.0)))), cap);
   }
   /* pískoviště: volný zápis s kontrolou */
   function sandbox(presets) {
@@ -28,14 +31,14 @@ const HX = (() => {
     mk();
     return Wid('Pískoviště – piš libovolně, kontrola ukáže chyby', h('div', { class: 'wctl' }, h('label', {}, 'Tónina', keySel), h('label', {}, 'Průběh', prSel)), host);
   }
-  /* --- cvičení: najdi chybu ve spojení dvou akordů --- */
+  /* --- cvičení: najdi chybu ve spoji dvou akordů --- */
   const ERRN = { par5: 'paralelní kvinty', par8: 'paralelní oktávy', ct: 'nerozvedený citlivý tón', sept: 'nerozvedená septima', zvkrok: 'zvětšený melodický krok' };
   function chyba(id, title, level, modes = ['dur']) {
     const PAIRS = [['T', 'S'], ['S', 'D'], ['D', 'T'], ['T', 'D'], ['S', 'T'], ['T', 'Tp'], ['Sp', 'D']].filter(p => level >= 4 || !p.some(x => x === 'Tp' || x === 'Sp'));
     if (level >= 3) PAIRS.push(['D7', 'T'], ['D7', 'T'], ['D65', 'T'], ['D2', 'T6']);
     const types = ['par5', 'par8', 'ct', ...(level >= 3 ? ['sept'] : []), 'zvkrok'];
     return {
-      id, title, desc: 'Je ve spojení akordů chyba? Upozornění (skryté kvinty, zdvojení) se nepočítají.',
+      id, title, desc: 'Je ve spoji akordů chyba? Upozornění (skryté kvinty, zdvojení) se nepočítají.',
       gen: () => {
         for (let k = 0; k < 400; k++) {
           const mode = pick(modes); const K = H.key(pick(keyPool(mode, 2)), mode);
@@ -53,11 +56,11 @@ const HX = (() => {
           const ans = ts.length ? ERRN[ts[0]] : 'bez chyby';
           const cols = [va.v, vb.v];
           return {
-            html: `<b>${K.name}</b>: je v tomto spojení chyba?`,
+            html: `<b>${K.name}</b>: je v tomto spoji chyba?`,
             node: (() => { const w = h('div', { class: 'qstaff' }); w.append(Satb.draw(cols, { K, specs: [sa, sb], scale: 1.3 })); return w; })(),
             choices: ['bez chyby', ...types.map(t => ERRN[t])], answer: ans,
             solutionPlay: () => Satb.play(cols),
-            explain: iss.length ? iss.map(x => x.msg).join('; ') : 'spojení je správné',
+            explain: iss.length ? iss.map(x => x.msg).join('; ') : 'spoj je správný',
           };
         }
       }
@@ -108,9 +111,9 @@ const HX = (() => {
       const v = pick(H.voicings(s, K)).v;
       const tesna = T.midi(v[0]) - T.midi(v[2]) <= 12;
       const role = H.tones(s, K).find(t => H.same(t, v[0])).role;
-      const mel = { 1: 'oktávová', 3: 'tercová', 5: 'kvintová' }[role];
+      const mel = { 1: 'oktávová', 3: 'terciová', 5: 'kvintová' }[role];
       const ans = `${tesna ? 'těsná' : 'široká'}, ${mel}`;
-      const ch = []; for (const a of ['těsná', 'široká']) for (const b of ['oktávová', 'tercová', 'kvintová']) ch.push(`${a}, ${b}`);
+      const ch = []; for (const a of ['těsná', 'široká']) for (const b of ['oktávová', 'terciová', 'kvintová']) ch.push(`${a}, ${b}`);
       return {
         html: `<b>${K.name}</b>, akord ${H.label(s)}: jaká je jeho poloha?`,
         node: (() => { const w = h('div', { class: 'qstaff' }); w.append(Satb.draw([v], { K, specs: [s], scale: 1.4, minWidth: 200 })); return w; })(),
@@ -144,7 +147,66 @@ const HX = (() => {
       }
     }
   };
-  return { demo, sandbox, chyba, sluch, rozbor, polohaQ, d7Q, keyPool };
+  /* --- spoje: dvojice akordů podle vztahu --- */
+  const SP_PAIRS = {
+    kvint: [['T', 'S'], ['T', 'D'], ['S', 'T'], ['D', 'T'], ['Sp', 'D'], ['Tp', 'Sp']],
+    terc: [['T', 'Tp'], ['Tp', 'T'], ['S', 'Sp'], ['Sp', 'S'], ['Tp', 'S'], ['S', 'Tp']],
+    sek: [['S', 'D'], ['D', 'Tp'], ['T', 'Sp'], ['Sp', 'T']],
+  };
+  const spPairs = (mode, groups) => groups.flatMap(g => SP_PAIRS[g]).filter(p => mode === 'dur' || !p.some(x => x === 'Sp'));
+  const smallStaff = (cols, K, specs) => { const w = h('div', { class: 'qstaff' }); w.append(Satb.draw(cols, { K, specs, scale: 1.3, minWidth: 260 })); return w; };
+  /* urči druh spoje */
+  const spojDruhQ = {
+    id: 'h-spoj-druh', title: 'Urči druh spoje', desc: 'Podívej se, co dělají hlasy mezi akordy, a urči, jestli je spoj přísný, volný, nebo melodický.',
+    options: [{ key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }],
+    gen: o => {
+      const want = pick(['prisny', 'prisny', 'volny', 'volny', 'melodicky']);
+      for (let k = 0; k < 600; k++) {
+        const mode = o.mode === 'mix' ? pick(['dur', 'moll']) : (o.mode || 'dur');
+        const K = H.key(pick(keyPool(mode, 3)), mode);
+        const pr = pick(spPairs(mode, want === 'melodicky' ? ['sek'] : ['kvint', 'kvint', 'terc']));
+        const sa = H.spec(pr[0], K), sb = H.spec(pr[1], K);
+        const va = pick(H.voicings(sa, K)); if (!va) continue;
+        const ok = H.voicings(sb, K, {}, sa).filter(y => !H.pairIssues(va.v, y.v, sa, sb).some(z => z.sev === 'chyba') && H.spojInfo(va.v, y.v, sa, sb).kind === want);
+        if (!ok.length) continue;
+        ok.sort((a, b) => a.cost - b.cost);
+        const vb = pick(ok.slice(0, 6));
+        const cols = [va.v, vb.v], si = H.spojInfo(va.v, vb.v, sa, sb);
+        const com = si.common.map(t => T.base(t.step, t.alt)).join(', ');
+        const why = { prisny: `společný tón (${com}) zůstal ležet ve stejném hlase, ostatní hlasy šly krokem`, volny: `akordy mají společný tón (${com}), ale ${si.bad.map(b => b.msg.split(':')[0]).join(' a ')} ${si.bad.length > 1 ? 'se pohnuly' : 'se pohnul'} jinak než v přísném spoji`, melodicky: 'akordy nemají společný tón a horní hlasy jdou proti basu do nejbližších tónů' }[want];
+        return {
+          html: `<b>${K.name}</b>: jaký je to spoj?`, node: smallStaff(cols, K, [sa, sb]),
+          choices: ['přísný', 'volný', 'melodický'], answer: H.SPOJN[want], solutionPlay: () => Satb.play(cols), explain: why,
+        };
+      }
+    }
+  };
+  /* spoj dva akordy přísně / volně: první akord je zadaný celý */
+  function spojDvaQ(id, title, spoj) {
+    return {
+      id, title, desc: spoj === 'prisny' ? 'První akord je zadaný. Připoj druhý přísným spojem (u akordů bez společného tónu melodickým).' : 'První akord je zadaný. Připoj druhý volným spojem: společný tón nemusí ležet, hlasy se mohou přeskupit.',
+      options: [{ key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }, { key: 'ved', label: 'Akordy', values: [['hl', 'hlavní (T, S, D)'], ['ved', 'i vedlejší']] }],
+      gen: o => {
+        const opt = { spoj };
+        for (let k = 0; k < 300; k++) {
+          const mode = o.mode === 'mix' ? pick(['dur', 'moll']) : (o.mode || 'dur');
+          const K = H.key(pick(keyPool(mode, 3)), mode);
+          const groups = spoj === 'volny' ? ['kvint', 'terc'] : ['kvint', 'terc', 'sek'];
+          const pr = pick(spPairs(mode, groups).filter(p => o.ved === 'ved' || p.every(x => ['T', 'S', 'D'].includes(x))));
+          const specs = pr.map(t => H.spec(t, K));
+          const va = pick(H.voicings(specs[0], K)); if (!va) continue;
+          const good = H.voicings(specs[1], K, {}, specs[0]).filter(y => !H.check([va.v, y.v], specs, K, opt).some(z => z.sev === 'chyba'));
+          if (!good.length) continue;
+          const q = {
+            html: `<b>${K.name}</b>: připoj ${H.label(specs[1])} k zadanému ${H.label(specs[0])} <b>${spoj === 'prisny' ? 'přísně' : 'volně'}</b>.`, explain: '',
+            custom: (host, finish, onClean) => { const ed = Satb.editor(host, { K, specs, fixed: [va.v, null], opt, sol: [va.v, good.sort((a, b) => a.cost - b.cost)[0].v], onSolved: ok => { q.explain = ok ? 'spoj je správný' : 'zobrazeno vzorové řešení'; finish(ok); } }); onClean(ed.destroy); },
+          };
+          return q;
+        }
+      }
+    };
+  }
+  return { demo, sandbox, chyba, sluch, rozbor, polohaQ, d7Q, keyPool, spojDruhQ, spojDvaQ };
 })();
 
 /* ============ II.2 Čtyřhlasá sazba ============ */
@@ -162,7 +224,7 @@ Chapters.push({
         sw.append(Satb.draw([v], { K, specs: [s], scale: 1.5, minWidth: 220 }));
         const tesna = T.midi(v[0]) - T.midi(v[2]) <= 12;
         const role = H.tones(s, K).find(t => H.same(t, v[0])).role;
-        out.innerHTML = `${i + 1}/${all.length}: <b>${tesna ? 'těsná' : 'široká'}</b> poloha, <b>${{ 1: 'oktávová', 3: 'tercová', 5: 'kvintová' }[role]}</b> melodická poloha · ${v.map(p => T.name(p)).join(' – ')}`;
+        out.innerHTML = `${i + 1}/${all.length}: <b>${tesna ? 'těsná' : 'široká'}</b> poloha, <b>${{ 1: 'oktávová', 3: 'terciová', 5: 'kvintová' }[role]}</b> melodická poloha · ${v.map(p => T.name(p)).join(' – ')}`;
       };
       upd();
       return Wid('Rozestavení tónického kvintakordu C dur (zdvojený základní tón)', h('div', { class: 'wctl' }, h('button', { class: 'btn sm', onclick: () => { i = (i + all.length - 1) % all.length; upd(); } }, '◀ Předchozí'), h('button', { class: 'btn sm', onclick: () => { i = (i + 1) % all.length; upd(); } }, 'Další ▶'), PlayBtn('Přehrát', () => Satb.play([all[i].v]))), sw, out);
@@ -176,7 +238,7 @@ Chapters.push({
       h('ul', {},
         h('li', { html: '<b>těsná poloha</b>: soprán, alt a tenor jsou co nejblíž u sebe, mezi sopránem a tenorem je nejvýše oktáva,' }),
         h('li', { html: '<b>široká poloha</b>: mezi sousedními horními hlasy by se dal vložit další tón akordu,' }),
-        h('li', { html: '<b>melodická poloha</b> podle tónu v sopránu: <b>oktávová</b> (základní tón), <b>tercová</b> (tercie), <b>kvintová</b> (kvinta).' })),
+        h('li', { html: '<b>melodická poloha</b> podle tónu v sopránu: <b>oktávová</b> (základní tón), <b>terciová</b> (tercie), <b>kvintová</b> (kvinta).' })),
       vw));
     b.append(Sec('pravidla', 'Pravidla vedení hlasů',
       P_('Hlasy se pohybují co nejplynuleji, nejlépe krokem. Při spojování akordů rozlišujeme <b>pohyb přímý</b> (hlasy jdou stejným směrem), <b>protipohyb</b> (opačným směrem) a <b>pohyb boční</b> (jeden hlas stojí).'),
@@ -189,10 +251,10 @@ Chapters.push({
         ['<b>skryté kvinty a oktávy</b> mezi krajními hlasy – přímým pohybem do čisté kvinty/oktávy, soprán skokem', '<span class="w">upozornění</span>'],
         ['zdvojená tercie, vynechaná kvinta, překročení hlasů, všechny hlasy stejným směrem, skok o septimu', '<span class="w">upozornění</span>'],
       ]),
-      HX.demo(['T', 'S', 'D', 'T'], 0, 'dur', 'Vzorové spojení T – S – D – T v C dur: hlasy se pohybují co nejméně, společné tóny zůstávají.'),
+      HX.demo(['T', 'S', 'D', 'T'], 0, 'dur', 'Vzorový spoj T – S – D – T v C dur: hlasy se pohybují co nejméně, společné tóny zůstávají.'),
       Box('tip', '<p>Kontrola v editoru ukazuje <b>chyby</b> červeně a <b>upozornění</b> žlutě. Cvičení je splněné, když v sazbě nezůstane žádná chyba.</p>'),
       HX.sandbox([['T', 'S', 'D', 'T'], ['T', 'D', 'T', 'S', 'D', 'T'], ['T', 'S6', 'K64', 'D', 'T'], ['T', 'D7', 'T'], ['T', 'Tp', 'Sp', 'D', 'T']])));
-    b.append(Sec('cviceni', 'Cvičení', Ex(HX.polohaQ), Ex(HX.chyba('h-chyba1', 'Najdi chybu ve spojení', 1))));
+    b.append(Sec('cviceni', 'Cvičení', Ex(HX.polohaQ), Ex(HX.chyba('h-chyba1', 'Najdi chybu ve spoji', 1))));
   }
 });
 
@@ -209,11 +271,12 @@ Chapters.push({
         h('li', { html: '<b>subdominanta (S)</b> – IV. stupeň, odklon od tóniky, směřuje k dominantě,' }),
         h('li', { html: '<b>dominanta (D)</b> – V. stupeň, napětí; obsahuje <b>citlivý tón</b>, který táhne do tóniky.' })),
       Box('def', '<p>Funkční značky vycházejí z teorie Huga Riemanna. Učebnice používá <b>školní značky</b>: mollová tónika a subdominanta mají vlevo nahoře kolečko <span class="rie">(°T, °S)</span>, vedlejší stupně přeškrtnutou značku. Riemannova tradice píše mollové akordy malými písmeny (t, s). Obrat se značí číslicemi (T⁶, T⁶₄, D⁷). V <a href="#/nastaveni">Nastavení</a> lze přepnout na Riemannovy značky nebo na stupně (I, ii, V). Přehled je v <a href="#/h-uvod">úvodu</a>.</p>')));
-    b.append(Sec('spojovani', 'Harmonické a melodické spojení',
-      P_('<b>Harmonické spojení</b>: mají-li akordy společný tón, zůstane ve stejném hlase ležet a ostatní hlasy jdou nejkratší cestou (T → S, T → D, S → T, D → T).'),
-      HX.demo(['T', 'S'], 0, 'dur', 'T → S: společný tón c zůstává ve stejném hlase.'),
-      P_('<b>Melodické spojení</b>: akordy bez společného tónu (S → D). Horní tři hlasy jdou <b>protipohybem k basu</b> do nejbližších tónů. Tak se vyhneme paralelám.'),
-      HX.demo(['S', 'D'], 0, 'dur', 'S → D: bas stoupá, horní hlasy klesají.')));
+    b.append(Sec('spojovani', 'Spojování hlavních funkcí',
+      P_('<b>Přísný spoj</b>: mají-li akordy společný tón, zůstane ve stejném hlase ležet a ostatní hlasy jdou nejkratší cestou (T → S, T → D, S → T, D → T).'),
+      HX.demo(['T', 'S'], 0, 'dur', 'T → S: společný tón c zůstává ve stejném hlase.', { spoj: 'prisny' }),
+      P_('<b>Melodický spoj</b>: akordy bez společného tónu (S → D). Horní tři hlasy jdou <b>protipohybem k basu</b> do nejbližších tónů. Tak se vyhneme paralelám.'),
+      HX.demo(['S', 'D'], 0, 'dur', 'S → D: bas stoupá, horní hlasy klesají.', { spoj: 'prisny' }),
+      Box('tip', '<p>Přísný, volný a melodický spoj podrobně, s ukázkami a cvičeními, jsou v kapitole <a href="#/h-spoje">Spojování akordů: přísný a volný spoj</a>.</p>')));
     b.append(Sec('kadence', 'Kadence (harmonické závěry)',
       Tbl(['Závěr', 'Funkce', 'Charakter'], [['autentický (dokonalý)', 'D – T', 'nejsilnější závěr; dokonalý, má-li v sopránu tóniku'], ['plagální', 'S – T', 'měkký, „amen“'], ['úplná kadence', 'T – S – D – T', 'obsahuje všechny hlavní funkce'], ['poloviční (otevřený) závěr', '… – D', 'končí na dominantě, otevírá pokračování (předvětí periody)']]),
       h('div', { class: 'rgrid' },
@@ -225,6 +288,94 @@ Chapters.push({
       Ex(Satb.quiz({ id: 'h-sop1', title: 'Harmonizace sopránu – T, S, D', level: 1, given: 'S', dur: true, options: [{ key: 'n', label: 'Počet akordů', values: [[4, '4'], [6, '6'], [8, '8']], def: 4 }] })),
       Ex(HX.sluch('h-sluch1', 'Poznej funkce sluchem', 1, 4)),
       Ex(HX.rozbor('h-rozbor1', 'Harmonický rozbor', 1))));
+  }
+});
+
+/* ============ Spojování akordů: přísný a volný spoj ============ */
+Chapters.push({
+  id: 'h-spoje', part: 2, n: 3, title: 'Spojování akordů: přísný a volný spoj', short: 'společné tóny, přísný, volný a melodický spoj, změna polohy',
+  lead: 'Jak se jeden akord ve čtyřhlasu připojí k dalšímu. Přísný spoj drží společné tóny a hýbe hlasy co nejméně, volný spoj dovolí hlasům přeskupit se. Akordy bez společného tónu se spojují melodicky.',
+  quizzes: ['h-spoj-druh', 'h-spoj-prisny', 'h-spoj-volny', 'h-bas-prisny', 'h-bas-prisny2', 'h-sop-prisny', 'h-bas-volny'],
+  render(b) {
+    const tbl = Tbl(['Vztah základních tónů', 'Společné tóny', 'Příklady v C dur', 'Spoj'], [
+      ['kvintový (kvarta / kvinta)', '1', 'T – S, T – D, S – T, D – T, Sp – D', 'přísný: společný tón leží, dva hlasy jdou krokem'],
+      ['terciový (tercie / sexta)', '2', 'T – Tp, Tp – S, S – Sp, Dp – D', 'přísný: dva tóny leží, jeden hlas jde krokem'],
+      ['sekundový (sekunda / septima)', '0', 'S – D, D – Tp, T – Sp', 'melodický: horní hlasy proti basu'],
+      ['stejný akord', 'všechny', 'T – T, T – T⁶', 'změna polohy, hlasy mohou skákat'],
+    ]);
+    // srovnání: stejný průběh přísně a volně
+    const cmp = (() => {
+      const PR = [['T', 'S', 'D', 'T'], ['T', 'D', 'T', 'S', 'D', 'T'], ['T', 'Tp', 'S', 'D', 'T'], ['T', 'S', 'T', 'D', 'T'], ['T', 'Sp', 'D', 'Tp', 'S', 'D', 'T']];
+      const keySel = h('select', {}, ...T.KEYS.filter(k => Math.abs(k.acc) <= 3 && k.mode === 'dur').map(k => h('option', { value: k.acc, selected: k.acc === 0 }, k.name)));
+      const prSel = h('select', {}, ...PR.map((p, i) => h('option', { value: i }, p.join(' – '))));
+      const out = h('div', {});
+      const mk = () => {
+        out.innerHTML = '';
+        const toks = PR[+prSel.value];
+        out.append(HX.demo(toks, +keySel.value, 'dur', 'Přísně: společné tóny leží, horní hlasy se skoro nehýbou, poloha se mění sama podle průběhu.', { spoj: 'prisny', kinds: true }),
+          HX.demo(toks, +keySel.value, 'dur', 'Volně: aspoň jeden spoj přeskupí hlasy, melodie sopránu je pohyblivější.', { spoj: 'volny', kinds: true }));
+      };
+      keySel.onchange = mk; prSel.onchange = mk; mk();
+      return Wid('Stejný průběh přísně a volně', h('div', { class: 'wctl' }, h('label', {}, 'Tónina', keySel), h('label', {}, 'Průběh', prSel)), out);
+    })();
+    b.append(Sec('spolecne', 'Společné tóny a vztahy akordů',
+      P_('Než akordy spojíš, podívej se, kolik mají <b>společných tónů</b>. Podle toho se pozná, jak je spojit.'),
+      tbl,
+      h('div', { class: 'rgrid' },
+        HX.demo(['T', 'D'], 0, 'dur', 'kvintový vztah: společný tón g', { spoj: 'prisny', minWidth: 240 }),
+        HX.demo(['T', 'Tp'], 0, 'dur', 'terciový vztah: společné tóny c a e', { spoj: 'prisny', minWidth: 240 }),
+        HX.demo(['S', 'D'], 0, 'dur', 'sekundový vztah: žádný společný tón', { spoj: 'prisny', minWidth: 240 }))));
+    b.append(Sec('prisny', 'Přísný spoj',
+      P_('<b>Přísný spoj</b>: společný tón zůstane ve stejném hlase ležet a ostatní horní hlasy jdou do nejbližších tónů následujícího akordu, krokem. Bas jde svou cestou (v základním tvaru ze základního tónu na základní tón).'),
+      HX.demo(['T', 'S', 'T', 'D', 'T'], 0, 'dur', 'T – S – T – D – T přísně: c, popřípadě g, leží v jednom hlase po celou dobu.', { spoj: 'prisny', kinds: true }),
+      HX.demo(['T', 'Tp', 'Sp', 'D', 'T'], 0, 'dur', 'S vedlejšími funkcemi: v terciovém vztahu leží dva tóny.', { spoj: 'prisny', kinds: true }),
+      HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'V moll stejně; mezi °S a D (sekundový vztah) jdou horní hlasy proti basu a tím se vyhnou zvětšené sekundě.', { spoj: 'prisny', kinds: true })));
+    b.append(Sec('melodicky', 'Melodický spoj (akordy bez společného tónu)',
+      P_('Akordy v <b>sekundovém vztahu</b> (S → D, D → Tp) společný tón nemají. Horní tři hlasy jdou <b>protipohybem k basu</b> do nejbližších tónů. Kdyby šly stejným směrem jako bas, vznikly by paralelní kvinty a oktávy.'),
+      h('div', { class: 'rgrid' },
+        HX.demo(['S', 'D'], 0, 'dur', 'S → D: bas stoupá f – g, horní hlasy klesají', { spoj: 'prisny', minWidth: 240 }),
+        HX.demo(['D', 'Tp'], 0, 'dur', 'D → Tp (klamný spoj): citlivý tón h stoupá do c, ostatní klesají, tercie a se zdvojí', { spoj: 'prisny', minWidth: 240 })),
+      Box('pozor', '<p>Výjimka platí pro <b>citlivý tón</b>: ten jde vždy o půltón nahoru, i když bas stoupá. Proto má v klamném spoji následující akord zdvojenou tercii.</p>')));
+    b.append(Sec('volny', 'Volný spoj',
+      P_('<b>Volný spoj</b>: společný tón se nedrží, nebo některý horní hlas jde skokem. Hlasy se přeskupí do jiné polohy. Volně spojujeme, když chceme zpěvnější soprán, potřebujeme změnit polohu (třeba hlasy klesly příliš nízko) nebo přejít z těsné polohy do široké.'),
+      h('div', { class: 'rgrid' },
+        HX.demo(['T', 'S'], 0, 'dur', 'T → S volně: soprán skočí z c² na a¹, místo aby ležel na společném tónu c', { spoj: 'volny', kinds: true, fix: [{ 0: T.P(0, 0, 5) }, { 0: T.P(5, 0, 4) }], minWidth: 240 }),
+        HX.demo(['T', 'D'], 0, 'dur', 'T → D volně: soprán skočí z e² na g², poloha se změní z terciové na oktávovou', { spoj: 'volny', kinds: true, fix: [{ 0: T.P(2, 0, 5) }, { 0: T.P(4, 0, 5) }], minWidth: 240 })),
+      Tbl(['I ve volném spoji platí', 'Proč'], [
+        ['žádné paralelní kvinty a oktávy', 'skok nic neomlouvá, ve volném spoji jich naopak hrozí víc'],
+        ['citlivý tón v sopránu jde do tóniky, septima D⁷ klesá', 'rozvody se neruší'],
+        ['skoky v horních hlasech nejvýš o sextu, ne o zvětšený interval', 'hlas musí zůstat zpěvný'],
+        ['po skoku se melodie vrací krokem opačným směrem', 'vyrovná se napětí skoku'],
+        ['rozestupy, rozsahy a zdvojení jako v jednotlivém akordu', 'akord musí zůstat úplný a vyvážený'],
+      ]),
+      cmp));
+    b.append(Sec('stejny', 'Opakování akordu a změna polohy',
+      P_('Když se akord <b>opakuje</b> (T → T, T → T⁶), nemá nic, co by bylo potřeba rozvádět. Horní hlasy se mohou volně přeskupit a bas může skočit o oktávu nebo do obratu. Je to nejpohodlnější místo, kde změnit polohu nebo přejít z těsné do široké.'),
+      HX.demo(['T', 'T', 'S', 'D', 'T'], 0, 'dur', 'Na opakované tónice se změní poloha, potom pokračuje přísný spoj.', { spoj: 'prisny', fix: [{ 0: T.P(4, 0, 4) }, { 0: T.P(4, 0, 5) }], kinds: true })));
+    b.append(Sec('postup', 'Jak spojovat krok za krokem',
+      h('ol', {},
+        h('li', { html: '<b>Bas</b>: napiš basový tón podle funkce a obratu.' }),
+        h('li', { html: '<b>Společné tóny</b>: najdi, které tóny mají oba akordy. V přísném spoji je nech ležet ve stejném hlase.' }),
+        h('li', { html: '<b>Ostatní hlasy</b>: posuň je do nejbližších tónů nového akordu tak, aby byl akord úplný a správně zdvojený.' }),
+        h('li', { html: '<b>Bez společného tónu</b>: horní hlasy proti basu (melodický spoj), citlivý tón vždy nahoru.' }),
+        h('li', { html: '<b>Kontrola</b>: paralelní kvinty a oktávy, rozvod citlivého tónu a septimy, rozestupy a rozsahy, zvětšené kroky.' })),
+      Tbl(['', 'Přísný spoj', 'Volný spoj'], [
+        ['společný tón', 'leží ve stejném hlase', 'může odejít do jiného hlasu'],
+        ['ostatní horní hlasy', 'krokem do nejbližších tónů', 'mohou skočit, nejvýš o sextu'],
+        ['poloha', 'mění se jen tak, jak ji vede průběh', 'dá se změnit záměrně'],
+        ['soprán', 'klidný, často stojí', 'pohyblivější, zpěvnější'],
+        ['riziko', 'hlasy se postupně „sesunou“ nízko', 'paralely a nepřirozené skoky'],
+        ['kdy', 'základní cvičení, nácvik vedení hlasů', 'harmonizace melodie, změna polohy, delší průběhy'],
+      ])));
+    b.append(Sec('cviceni', 'Cvičení',
+      P_('Kontrola v editoru u přísných cvičení hlídá i druh spoje. Ve volném cvičení musí být aspoň jeden spoj volný.'),
+      Ex(HX.spojDruhQ),
+      Ex(HX.spojDvaQ('h-spoj-prisny', 'Spoj dva akordy přísně', 'prisny')),
+      Ex(HX.spojDvaQ('h-spoj-volny', 'Spoj dva akordy volně', 'volny')),
+      Ex(Satb.quiz({ id: 'h-bas-prisny', title: 'Harmonizace basu přísným spojem – T, S, D', level: 1, given: 'B', spoj: 'prisny', n: 6 })),
+      Ex(Satb.quiz({ id: 'h-bas-prisny2', title: 'Harmonizace basu přísným spojem – i vedlejší funkce', level: 4, only: ['T', 'S', 'D', 'Tp', 'Sp'], given: 'B', spoj: 'prisny', dur: true, n: 6 })),
+      Ex(Satb.quiz({ id: 'h-sop-prisny', title: 'Harmonizace sopránu přísným spojem', level: 1, given: 'S', spoj: 'prisny', n: 6 })),
+      Ex(Satb.quiz({ id: 'h-bas-volny', title: 'Harmonizace basu s volným spojem', level: 1, given: 'B', spoj: 'volny', n: 6 }))));
   }
 });
 
@@ -258,7 +409,7 @@ Chapters.push({
       Ex(Satb.quiz({ id: 'h-bas2', title: 'Harmonizace basu – obraty a K⁶₄', level: 2, given: 'B', dur: true, options: [{ key: 'n', label: 'Počet akordů', values: [[5, '5'], [6, '6'], [8, '8']], def: 6 }] })),
       Ex(Satb.quiz({ id: 'h-bas7', title: 'Harmonizace basu – průchodný a střídavý kvartsextakord', level: 7, given: 'B' })),
       Ex(Satb.quiz({ id: 'h-bas10', title: 'Harmonizace basu – následný kvartsextakord', level: 10, given: 'B' })),
-      Ex(HX.chyba('h-chyba2', 'Najdi chybu ve spojení', 2)),
+      Ex(HX.chyba('h-chyba2', 'Najdi chybu ve spoji', 2)),
       Ex(HX.rozbor('h-rozbor2', 'Harmonický rozbor – obraty', 2))));
   }
 });
@@ -329,7 +480,7 @@ Chapters.push({
       h('div', { class: 'rgrid' }, HX.demo(['T', 'S', 'D', 'T'], -3, 'moll', 'c moll: °T – °S – D – °T'), HX.demo(['T', 'S6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S⁶ – K⁶₄ – D⁷ – °T')),
       P_('Na II. stupni moll je <b>zmenšený</b> kvintakord (ii°), neúplná subdominanta °S̸. Používá se nejčastěji jako sextakord před dominantou:'),
       HX.demo(['T', 'IIm6', 'K64', 'D7', 'T'], 0, 'moll', 'a moll: °T – °S̸⁶ – K⁶₄ – D⁷ – °T'),
-      Box('pozor', '<p>Mezi VI. a VII. stupněm harmonické moll je <b>zvětšená sekunda</b> (v a moll f – gis). Ve spojení °S → D proto nesmí žádný hlas jít přímo z VI. na VII. stupeň. Kontrola takový krok označí jako chybu.</p>'),
+      Box('pozor', '<p>Mezi VI. a VII. stupněm harmonické moll je <b>zvětšená sekunda</b> (v a moll f – gis). Ve spoji °S → D proto nesmí žádný hlas jít přímo z VI. na VII. stupeň. Kontrola takový krok označí jako chybu.</p>'),
       P_('Klamný spoj v moll vede D → tP (VI. stupeň, durový kvintakord). I tady jde citlivý tón nahoru a tercie tP se zdvojuje.'),
       HX.demo(['T', 'S', 'D', 'Tp', 'S', 'D', 'T'], -1, 'moll', 'd moll: °T – °S – D – tP – °S – D – °T'),
       Box('tip', '<p>Opačně se v dur používá <b>mollová subdominanta</b> (v C dur f – as – c), přejatá ze stejnojmenné moll. Probereme ji spolu s dalšími přejatými akordy v kapitole o alteraci.</p>')));

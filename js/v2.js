@@ -42,7 +42,7 @@ Když jsou horní hlasy co nejblíž u sebe, je to *těsná* poloha; když by se
 V základním tvaru se zdvojuje přednostně základní tón, méně často kvinta, tercie jen výjimečně. *Citlivý tón* (tercie dominanty) se nezdvojuje, protože by vznikly paralelní oktávy nebo by se jeden z hlasů nerozvedl.
 - *Těsná poloha*: soprán až tenor co nejblíž, mezi sopránem a tenorem nejvýše oktáva.
 - *Široká poloha*: mezi sousední horní hlasy by se dal vložit další akordický tón.
-- *Melodická poloha* podle tónu v sopránu: oktávová (základní tón), tercová, kvintová.`],
+- *Melodická poloha* podle tónu v sopránu: oktávová (základní tón), terciová, kvintová.`],
   pravidla: [`
 Základní myšlenka je prostá: každý hlas je *samostatná melodie*, kterou musí jít pohodlně zazpívat. Takže co nejmenší kroky a žádné velké skoky.
 
@@ -66,12 +66,12 @@ Kvintakordy I., IV. a V. stupně obsahují všechny tóny stupnice a v dur jsou 
 
 T a S, stejně jako T a D, mají společný tón; S a D žádný, a proto se spojují jinak (viz dál). Funkční pojetí pochází od Huga Riemanna.`],
   spojovani: [`
-Když mají dva akordy *společný tón*, nech ho ležet ve stejném hlase a ostatní posuň co nejblíž. To je *harmonické spojení*.
+Když mají dva akordy *společný tón*, nech ho ležet ve stejném hlase a ostatní posuň co nejblíž. To je *přísný spoj*.
 
-Když společný tón nemají (S → D), pošli horní hlasy *proti basu*: bas nahoru, ostatní dolů. To je *melodické spojení* a ochrání tě před paralelami.`, `
-*Harmonické spojení*: společný tón zůstává ve stejném hlase, ostatní hlasy jdou nejkratší cestou (T → S, T → D, S → T, D → T).
+Když společný tón nemají (S → D), pošli horní hlasy *proti basu*: bas nahoru, ostatní dolů. To je *melodický spoj* a ochrání tě před paralelami.`, `
+*Přísný spoj*: společný tón zůstává ve stejném hlase, ostatní hlasy jdou nejkratší cestou (T → S, T → D, S → T, D → T).
 
-*Melodické spojení*: akordy bez společného tónu (S → D). Horní tři hlasy postupují protipohybem k basu do nejbližších tónů, jinak vzniknou paralelní kvinty a oktávy. Bas postupuje o sekundu. Oba způsoby platí pro kvintakordy v základním tvaru; obraty dovolují další řešení.`],
+*Melodický spoj*: akordy bez společného tónu (S → D). Horní tři hlasy postupují protipohybem k basu do nejbližších tónů, jinak vzniknou paralelní kvinty a oktávy. Bas postupuje o sekundu. Oba způsoby platí pro kvintakordy v základním tvaru; obraty a *volný spoj* dovolují další řešení.`],
   kadence: [`
 *Kadence* je hudební interpunkce.
 - D → T: *tečka* (celý závěr),
@@ -80,6 +80,59 @@ Když společný tón nemají (S → D), pošli horní hlasy *proti basu*: bas n
 - D → jinam než do T: *překvapení* (klamný závěr).`, `
 *Kadence* je harmonický závěr, který člení hudební větu a potvrzuje tóninu. Rozlišuje se závěr *autentický* (D–T), *plagální* (S–T), *poloviční* (končí na D, případně na S), *klamný* (D → VI. stupeň) a *úplná kadence* T–S–D–T, která vystaví všechny funkce. Nejsilnější je autentický závěr se základními tvary a tónikou v sopránu na těžké době. Jednotlivé druhy jsou v tabulce a na ukázkách.`],
 });
+VY.add('h-spoje', {
+  spolecne: [`
+Dva akordy za sebou mají často některý tón stejný. Tomu se říká *společný tón*. Kolik jich mají, poznáš podle vzdálenosti jejich základních tónů:
+
+- o kvartu nebo kvintu (T – S, T – D): *jeden* společný tón,
+- o tercii nebo sextu (T – Tp, S – Sp): *dva* společné tóny,
+- o sekundu (S – D): *žádný* společný tón.
+
+Podle toho pak vybereš spoj.`, `
+Vztah dvou kvintakordů se posuzuje podle intervalu jejich základních tónů. Ve *vztahu kvintovém* (kvarta/kvinta) mají akordy jeden společný tón, ve *vztahu terciovém* (tercie/sexta) dva, ve *vztahu sekundovém* (sekunda/septima) žádný. Kvintový vztah je nejsilnější a tvoří páteř funkční harmonie (T – S, D – T); terciový je nejměkčí, protože se mění jen jeden tón (proto Tp tónice dobře zastupuje); sekundový nemá spojnici ve společném tónu a hrozí v něm paralely.
+
+Počet společných tónů určuje, kolik hlasů musí v přísném spoji ležet: v kvintovém vztahu jeden, v terciovém dva. Pravidlo platí pro kvintakordy v základním tvaru. U obratů a septakordů se společné tóny počítají stejně, ale zdvojení a rozvody mohou vynutit jiné vedení.`],
+  prisny: [`
+*Přísný spoj* je základní způsob, jak akordy spojovat:
+
+- společný tón nech ležet ve stejném hlase,
+- ostatní horní hlasy posuň krokem do nejbližšího tónu nového akordu,
+- bas jde ze základního tónu na základní tón.
+
+Hlasy se tak skoro nehýbou a sazba zní klidně a souvisle. U kvintakordů v základním tvaru v něm paralely nevzniknou.`, `
+*Přísný spoj* (v některých učebnicích *harmonický spoj*): společné tóny zůstávají ve stejném hlase jako ležící tóny, ostatní horní hlasy postupují nejkratší cestou, tedy krokem, do nejbližších tónů následujícího akordu. Bas v základním tvaru postupuje mezi základními tóny skokem kvarty či kvinty (kvintový vztah) nebo tercie (terciový vztah).
+
+Přísný spoj zaručuje plynulé vedení hlasů a v kvintovém a terciovém vztahu vylučuje paralelní kvinty a oktávy, protože se aspoň jeden hlas nehýbe a ostatní jdou krokem. Melodická poloha se při něm mění sama: v průběhu T – S – D – T se soprán pohybuje nejvýš o tercii. Nevýhodou je, že se hlasy při delším průběhu mohou postupně posunout k okraji rozsahu a soprán je málo zpěvný. Proto se přísný spoj střídá s volným.
+
+U akordů bez společného tónu přísný spoj nejde. Tam platí spoj melodický (viz dál) a ve cvičeních „spojuj přísně“ se považuje za jeho součást.`],
+  melodicky: [`
+Když akordy nemají žádný společný tón (S → D), nic nemůže ležet. Bas jde o krok nahoru a horní tři hlasy jdou *opačným směrem*, dolů, každý do nejbližšího tónu.
+
+Jen *citlivý tón* jde vždycky nahoru do tóniky, i když by měl podle pravidla jít dolů. Proto má v klamném spoji D → Tp nový akord zdvojenou tercii.`, `
+*Melodický spoj* se užívá u akordů v sekundovém vztahu (S → D, D → Tp, T → Sp). Horní hlasy postupují *protipohybem k basu* do nejbližších tónů následujícího akordu. Kdyby šly přímým pohybem s basem, vznikly by mezi basem a některým hlasem paralelní kvinty nebo oktávy, protože bas jde o sekundu a oba akordy mají stejnou intervalovou stavbu.
+
+V moll chrání protipohyb i před zvětšenou sekundou: ve spoji °S → D v a moll by krok f – gis v jednom hlase byl zvětšenou sekundou, protipohybem jde f dolů na e a gis přijde shora z a.
+
+Výjimkou je *klamný spoj* D → Tp. Citlivý tón musí stoupnout do tóniky, ostatní dva horní hlasy klesají proti basu. Tónika (a v C dur tón c) se tak zdvojí a Tp má zdvojenou tercii, což je tu správně.`],
+  volny: [`
+*Volný spoj* je volnější: společný tón ležet nemusí a některý hlas smí skočit. Hlasy se tím přeskupí do jiné polohy.
+
+Hodí se, když:
+- chceš, aby soprán zněl jako opravdová melodie,
+- se hlasy dostaly moc nízko nebo vysoko,
+- chceš přejít z těsné polohy do široké nebo naopak.
+
+Pozor: i ve volném spoji platí všechna pravidla. Nesmí vzniknout paralelní kvinty ani oktávy a citlivý tón i septima se rozvádějí.`, `
+*Volný spoj*: společný tón se neváže (přejde do jiného hlasu nebo zmizí ze sazby) a jeden či více horních hlasů postupuje skokem. Mění se melodická poloha, popřípadě těsná poloha přechází v širokou. Volný spoj je potřeba hlavně při harmonizaci zadaného sopránu, kde melodie vede skokem, při změně polohy v delších průbězích a tam, kde by přísný spoj vedl k nevhodnému zdvojení.
+
+Omezení: skoky v horních hlasech nejvýš o sextu (oktáva jen výjimečně a v sopránu), nikdy o zvětšený interval; po větším skoku se hlas vrací krokem opačným směrem. Zvlášť je potřeba hlídat paralelní kvinty a oktávy a skryté kvinty a oktávy mezi krajními hlasy, kterým se přísný spoj vyhýbá sám. Rozvod citlivého tónu v sopránu a septimy dominantního septakordu platí beze změny.
+
+Za volný se v této učebnici považuje i spoj akordů bez společného tónu, ve kterém horní hlasy nejdou všechny proti basu.`],
+  stejny: [`
+Když se akord *opakuje*, nemusí se nic rozvádět. Hlasy se mohou přeskupit, bas může skočit o oktávu nebo do obratu. Je to nejlepší místo pro změnu polohy.`, `
+Opakování akordu (T – T, T – T⁶, D – D⁷) je spoj se všemi tóny společnými. Pravidla přísného spoje tu nemají smysl, a proto je to přirozené místo pro *změnu polohy*: horní hlasy mohou skočit, prostřední hlasy si vyměnit tóny, bas může jít o oktávu nebo do obratu. I tady platí zákaz paralel (při výměně tónů mezi hlasy snadno vzniknou paralelní oktávy) a pravidla zdvojení.`],
+});
+
 VY.add('h-obraty', {
   sextakordy: [`
 *Sextakord* má dole tercii. Je lehčí než základní tvar a hlavně díky němu může bas jít *po krocích* místo skákání, třeba c – a – g přes T – S⁶ – D.
