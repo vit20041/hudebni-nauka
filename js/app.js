@@ -110,6 +110,8 @@ const App = (() => {
     else if (id === 'sluch') renderEar();
     else if (id === 'testy') Testy.render(main, anchor);
     else if (id === 'navstevy') Navstevy.render(main);
+    else if (id === 'pripominky') Tester.renderMine(main);
+    else if (id === 'sprava') Tester.renderAdmin(main);
     else renderHome();
     syncNav();
     if (anchor && id !== 'testy') { const t = document.getElementById(anchor); if (t) { t.scrollIntoView(); let mv = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(n => addEventListener(n, () => { mv = true; }, { once: true, passive: true })); [350, 1000].forEach(ms => setTimeout(() => { if (!mv && t.isConnected) t.scrollIntoView(); }, ms)); } }

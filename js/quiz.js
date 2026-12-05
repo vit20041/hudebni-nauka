@@ -44,6 +44,7 @@ const Quiz = (() => {
     if (X) box.classList.add('live', 'exam');
     box.append(...(X ? [modeRow, body] : [head, optRow, modeRow, body]));
     if (!X) body.append(start);
+    if (!X && typeof Tester !== 'undefined') Tester.quizBar(def, box);
     host.append(box);
     let q = null, mode = null, done = false, cleanup = [], given = null, pendOk = null;
     let modePref = store.get('qm:' + def.id, null);

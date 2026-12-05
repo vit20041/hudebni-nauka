@@ -79,7 +79,7 @@ const PRED = (() => {
   /* --- přeřazení kapitol --- */
   function apply() {
     PARTS.length = 0; S.forEach(s => PARTS.push(s));
-    Chapters.forEach(c => { if (c.dil === undefined) { c.dil = c.part; c.k = subj(c); } });
+    Chapters.forEach(c => { if (c.dil === undefined) { c.dil = c.part; c.k = c.subj || subj(c); } });
     S.forEach(s => {
       if (s.k === 'mz' || Chapters.some(c => c.id === 'p-' + s.k)) return;
       Chapters.push({ id: 'p-' + s.k, dil: 0, k: s.k, n: 0, title: 'Přehled předmětu', short: 'učivo po ročnících podle ŠVP, kapitoly, maturita', lead: '', quizzes: [], render: b => overview(s, b) });

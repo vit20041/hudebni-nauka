@@ -42,6 +42,11 @@ powershell -File tools/serve.ps1     # http://localhost:8765/
 - `js/quiz.js` – rámec cvičení a ukládání pokroku (localStorage)
 - `js/app.js` – navigace, laboratoř, nastavení, přehled pokroku
 - `js/navstevy.js` – počítání návštěv přes GoatCounter (`KOD` je jméno účtu, prázdný = vypnuto), stránka `#/navstevy`
+- `js/tester.js` – testeři: přezdívka, tlačítko Připomínka, 👍/👎 u každého cvičení, stránky `#/pripominky` (tester vidí své
+  připomínky a odpovědi) a `#/sprava` (správce odpovídá, mění stav, exportuje CSV). Data v Supabase: nastavení v
+  `tools/supabase.md`, tabulky a pravidla v `tools/supabase.sql`; dokud `SB_URL`/`SB_KEY` chybí, připomínky čekají v prohlížeči.
+- `js/cv-*.js` – cvičebnice s generovanými příklady: nauka a nástroje (`cv-nauka.js`, i společné pomůcky `CV`), harmonie,
+  sluch, dějiny a maturitní trenažér. Kapitola nese předmět v `subj`, takže ji `predmety.js` nepřeřazuje podle dílu.
 - `js/harm.js` – funkce, kontrola čtyřhlasu, řešitel (dynamické programování), generátor zadání
 - `js/satb.js` – editor čtyřhlasé sazby
 - `js/d1-*.js`, `js/d2-*.js`, `js/d3-*.js` – kapitoly jednotlivých dílů

@@ -14,7 +14,7 @@ const Navstevy = (() => {
      Část za kapitolou se vynechává: u Testů v ní bývá obsah sdíleného testu. */
   function page() {
     const id = cur(), h1 = document.querySelector('#main h1');
-    const known = Chapters.some(c => c.id === id) || ['lab', 'pokrok', 'nastaveni', 'sluch', 'testy'].includes(id);
+    const known = Chapters.some(c => c.id === id) || ['lab', 'pokrok', 'nastaveni', 'sluch', 'testy', 'pripominky'].includes(id);
     return { p: known ? '/' + id : '/', t: known ? (h1 ? h1.textContent : id) : 'Úvodní stránka' };
   }
   function from() {
