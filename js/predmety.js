@@ -14,7 +14,6 @@ const PRED = (() => {
     { k: 'hf', n: 'HF', title: 'Hudební formy a analýza skladeb', svp: 'HUDEBNÍ FORMY A ANALÝZA SKLADEB', mz: 'ht', sub: 'stavba, písňové formy, variace, rondo, sonáta, cykly' },
     { k: 'cp', n: 'CP', title: 'Kontrapunkt', svp: 'KONTRAPUNKT', mz: 'ht', sub: 'vokální a instrumentální kontrapunkt, fuga' },
     { k: 'nan', n: 'NAN', title: 'Nauka o nástrojích', svp: 'NAUKA O NÁSTROJÍCH', sub: 'stavba, rozsahy, transpozice, tělesa, partitura' },
-    { k: 'sbz', n: 'SBZ', title: 'Sborový zpěv', svp: 'SBOROVÝ ZPĚV', sub: 'sborová literatura od chorálu po 20. století' },
     { k: 'dh', n: 'DH', title: 'Dějiny hudby', svp: 'DĚJINY HUDBY', mz: 'dh', sub: 'artificiální hudba od starověku po současnost' },
     { k: 'dpj', n: 'DPJ', title: 'Dějiny popu a jazzu', svp: 'DĚJINY POPU A JAZZU', mz: 'dh', sub: 'jazz a populární hudba ve světě i u nás' },
     { k: 'zzn', n: 'ZZN', title: 'Zpracování zvukové nahrávky', svp: 'ZPRACOVÁNÍ ZVUKOVÉ NAHRÁVKY', sub: 'snímání, mix, mastering, distribuce' },
@@ -45,13 +44,12 @@ const PRED = (() => {
     hf: [[/stavebné prvky|Drobné/, ['f-stavba']], [/Malé hudební/, ['f-pisnove']], [/Velké hudební/, ['f-velka']], [/Cykly|Suita|Rozsáhlé/, ['f-cykly']], [/Variac/, ['f-variace']], [/Sonátová/, ['f-sonata']], [/Rondo/, ['f-rondo']], [/XX\.|20\. století|Charakteristické|užité|Jevištní/, ['f-moderni']], [/populární a jazzové/, ['j-blues']], [/Lidský hlas/, ['f-vokalni']]],
     cp: [[/Vokální kontrapunkt|Kontrapunkt jako|Cantus firmus/, ['k-cf']], [/dvouhlasý|Dvojhlas ve vokálním|Přízvučnost/, ['k-11', 'k-21', 'k-syn']], [/Imitační|trojhlas|čtyř a pětihlas/, ['k-imitace']], [/Instrumentální kontrapunkt|Polyfonní|invence|triové|passacaglie|concerta/, ['f-polyfonie', 'k-fuga']], [/Fuga|fugy/, ['k-fuga']], [/Generální bas/, ['h-generalbas']]],
     nan: [[/akustiky/, ['ni-akustika']], [/Rozdělení/, ['ni-trideni', 'ni-atlas']], [/Bicí/, ['ni-bici']], [/Dechové/, ['ni-hranove', 'ni-jednoplatkove', 'ni-dvouplatkove', 'ni-natrubkove']], [/Strunné/, ['ni-smyccove', 'ni-drnkaci', 'ni-uderne']], [/těles/, ['ni-telesa', 'ni-partitura']]],
-    sbz: [[/Lidov|Jednohlasý|Kánon/, ['s-intonace']]],
     dh: [[/Periodizace|pravěku/, ['dh-1']], [/Středověk|monodie|vícehlas/, ['dh-3']], [/renesance/, ['dh-5']], [/baroka/, ['dh-7']], [/klasicismu|vídeňská škola$/, ['dh-9']], [/romantismus/, ['dh-11']], [/Národní|České země|Opera a opereta/, ['dh-13']], [/syntéza|přelomu/, ['dh-15']], [/1\. poloviny|Expresionismus/, ['dh-17']], [/2\. polovin/, ['dh-19']]],
     dpj: [[/Afroamerická|Tradiční jazz/, ['dh-2']], [/big bandů/, ['dh-8']], [/ČSR do/, ['dh-6', 'dh-8']], [/40\. léta USA/, ['dh-10']], [/Československo 40/, ['dh-12', 'dh-14']], [/50\. léta USA/, ['dh-14']], [/ČSSR 1968/, ['dh-18']], [/po r\. 1959/, ['dh-12']], [/po r\. 1969/, ['dh-18', 'dh-20']], [/směry pop/, ['dh-16', 'dh-18', 'dh-20']]],
     aku: [[/hudební akustiky|fyzikální akustiky|fyziologické/, ['ni-akustika']], [/Hudební elektronika/, ['ni-elektro']]],
   };
   /* související kapitoly jiných předmětů (u předmětů bez vlastních kapitol) */
-  const REL = { sbz: ['ni-hlas', 'ni-dech', 's-intonace', 'k-cf', 'f-vokalni'], aku: ['ni-akustika', 'ni-simulace', 'ni-elektro'], zzn: ['ni-akustika', 'ni-elektro'], zhm: ['ni-telesa'] };
+  const REL = { aku: ['ni-akustika', 'ni-simulace', 'ni-elektro'], zzn: ['ni-akustika', 'ni-elektro'], zhm: ['ni-telesa'] };
 
   /* maturitní témata 2027 (pořadí podle školy) a předměty, ze kterých učivo je */
   const HT = [

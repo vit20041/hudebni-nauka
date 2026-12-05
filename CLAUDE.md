@@ -5,7 +5,7 @@ Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main
 ## Pravidla od Víta
 - Česky, přirozeně; Základ = tykat, bez žertů a obrazných rčení. Připomínky testerům = vykat.
 - Mobil 320/375 px. Zvuk nikdy nehrát sám.
-- Verze: všech ~91 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=51 → příště 52).
+- Verze: všech ~91 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=52 → příště 53).
 - Commit jen vlastní soubory (ne `git add -A`); v téže složce bývá souběžná session. Push = nasazení → před pushem se zeptat.
 - Neověřitelná fakta neměnit, jen vypsat Vítovi.
 - Terminologie: flétny „dřevěné ústní“; trubka/roh/tuba „ladicí cuk“, „snižec“ jen trombon; harmonie „spoj“ (ne spojení), poloha „terciová“; přísný spoj = společný tón leží, ostatní krokem; volný = neváže/skoky; melodický = bez společného tónu proti basu.
@@ -25,4 +25,4 @@ Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main
 - Lokální server: tools/serve.ps1.
 
 ## Neověřeno (nikdo odborně nečetl)
-Nové výklady, simulace, hmaty, zvuky (nikdo neposlouchal), hlas a dech (lékař/učitel ne), fakta o skladbách HT psaná zpaměti, přiřazení celků ŠVP ke kapitolám. Bez kapitol: Sborový zpěv, Zpracování nahrávky, Akustika, Management.
+Nové výklady, simulace, hmaty, zvuky (nikdo neposlouchal), hlas a dech (lékař/učitel ne), fakta o skladbách HT psaná zpaměti, přiřazení celků ŠVP ke kapitolám. Bez kapitol: Zpracování nahrávky, Akustika, Management.
