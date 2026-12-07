@@ -291,16 +291,17 @@ const IR = (() => {
   const IVS = ['', 'm2', 'v2', 'm3', 'v3', 'č4', 'tritón', 'č5'];
   const obratJm = (k, i) => { const [adj, gen, iv] = AKK[k]; if (iv.length === 3) return `${adj} ${OBR3[i]}`; return i ? `${OBR4[i]} (obrat ${gen})` : adj; };
   Q.obratZpev = {
-    id: 's-obrat-zpev', title: 'Zazpívej obrat akordu', mode: 'sing', desc: 'Zazní jeden tón akordu. Zazpívej celý akord rozloženě od nejnižšího tónu nahoru. Oktáva nezáleží.',
+    id: 's-obrat-zpev', title: 'Zazpívej akord a jeho obraty', mode: 'sing', desc: 'Vyber druhy akordů a obraty, které chceš cvičit (lze víc najednou). Zazní jeden tón akordu, zazpívej celý akord rozloženě od nejnižšího tónu nahoru. Oktáva nezáleží.',
     options: [
-      { key: 'a', label: 'Akordy', values: [['dm', 'dur a moll'], ['kv', 'všechny kvintakordy'], ['d7', 'dominantní septakord'], ['s7', 'všechny septakordy'], ['vse', 'vše']] },
-      { key: 't', label: 'Tvar', values: [['v', 'základní i obraty'], ['o', 'jen obraty']] },
+      { key: 'ak', label: 'Kvintakordy a septakordy', multi: true, def: ['dur', 'mi'], values: [['dur', 'durový'], ['mi', 'mollový'], ['zm', 'zmenšený'], ['zv', 'zvětšený'], ['d7', 'dominantní sept.'], ['v7', 'velký sept.'], ['mm7', 'malý mollový sept.'], ['hd', 'malý zmenšený sept.'], ['zm7', 'zmenšený sept.'], ['vm7', 'velký mollový sept.']] },
+      { key: 'ob', label: 'Tvar a obraty', multi: true, def: [0, 1, 2], values: [[0, 'základní tvar'], [1, '1. obrat (sextakord, kvintsextakord)'], [2, '2. obrat (kvartsextakord, terckvartakord)'], [3, '3. obrat (sekundakord)']] },
       { key: 'z', label: 'Zazní', values: [['b', 'nejnižší tón'], ['r', 'jiný tón akordu'], ['x', 'náhodně']] },
     ],
     gen: o => {
-      const L = { dm: ['dur', 'mi'], kv: ['dur', 'mi', 'zm', 'zv'], d7: ['d7'], s7: ['d7', 'v7', 'mm7', 'hd', 'zm7', 'vm7'], vse: Object.keys(AKK) }[o.a];
-      const k = pick(L), iv = AKK[k][2], n = iv.length;
-      const i = o.t === 'o' ? 1 + rnd(n - 1) : rnd(n);
+      const L = o.ak.filter(k => AKK[k]);
+      let P = []; (L.length ? L : ['dur']).forEach(k => o.ob.forEach(i => { if (i < AKK[k][2].length) P.push([k, i]); }));
+      if (!P.length) (L.length ? L : ['dur']).forEach(k => AKK[k][2].forEach((_, i) => P.push([k, i])));
+      const [k, i] = pick(P), iv = AKK[k][2], n = iv.length;
       const rel = iv.map((_, j) => iv[(i + j) % n] + 12 * Math.floor((i + j) / n) - iv[i]);
       const b = 50 + rnd(8), ms = rel.map(r => b + r), cl = iv.map((_, j) => CLEN[(i + j) % n]);
       const z = o.z === 'b' ? 0 : o.z === 'r' ? 1 + rnd(n - 1) : rnd(n);

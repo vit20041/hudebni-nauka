@@ -3,9 +3,9 @@
 const Novinky = (() => {
   const N = [
     ['2026-12-07', [
-      'Intonace: nové cvičení Zazpívej obrat akordu (kvintakordy i septakordy v obratech, zazní nejnižší nebo jiný tón akordu).',
       'Intonace: nové cvičení Zazpívej stupeň po kadenci (dur, moll, mody, jeden stupeň nebo řada, i alterované stupně).',
       'Nová stránka Novinky s přehledem úprav.',
+      'Intonace: nové cvičení Zazpívej akord a jeho obraty – druhy akordů (durový, mollový, zmenšený, zvětšený kvintakord, septakordy) i obraty si vybereš tlačítky, víc najednou; zazní nejnižší nebo jiný tón akordu.',
     ]],
     ['2026-12-05', [
       'Odstraněn předmět Sborový zpěv.',

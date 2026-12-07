@@ -29,6 +29,20 @@ const Quiz = (() => {
       h('div', { class: 'qscore' }));
     const optRow = h('div', { class: 'qopts' });
     (def.options || []).forEach(o => {
+      if (o.multi) {
+        /* více hodnot najednou: přepínací tlačítka, aspoň jedno zůstane zapnuté */
+        if (!Array.isArray(opts[o.key])) opts[o.key] = o.def || [o.values[0][0]];
+        const grp = h('div', { class: 'qmulti', role: 'group', 'aria-label': o.label });
+        const sync = () => [...grp.children].forEach((b, i) => { const on = opts[o.key].includes(o.values[i][0]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        o.values.forEach(([v, l]) => grp.append(h('button', { class: 'chip', type: 'button', onclick: () => {
+          const a = opts[o.key], i = a.indexOf(v);
+          if (i >= 0) { if (a.length === 1) return; a.splice(i, 1); } else a.push(v);
+          store.set(`qo:${def.id}:${o.key}`, a); sync(); if (box.classList.contains('live')) next();
+        } }, l)));
+        sync();
+        optRow.append(h('div', { class: 'qopt qoptm' }, h('span', {}, o.label), grp));
+        return;
+      }
       const sel = h('select', { 'aria-label': o.label, onchange: () => { opts[o.key] = isNaN(+sel.value) || sel.value === '' ? sel.value : +sel.value; store.set(`qo:${def.id}:${o.key}`, opts[o.key]); next(); } },
         ...o.values.map(([v, l]) => h('option', { value: v, selected: String(v) === String(opts[o.key]) }, l)));
       optRow.append(h('label', { class: 'qopt' }, h('span', {}, o.label), sel));
