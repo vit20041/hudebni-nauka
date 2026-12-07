@@ -102,6 +102,8 @@ const App = (() => {
     main.innerHTML = '';
     if (typeof FG !== 'undefined') FG.stop(); else Snd.stopAll();
     document.body.classList.remove('navopen');
+    document.body.classList.toggle('solo', id === 'cviceni');
+    if (id === 'cviceni') { renderSolo(anchor); syncNav(); return; }
     const c = Chapters.find(x => x.id === id);
     if (c) renderChapter(c);
     else if (id === 'lab') renderLab();
@@ -158,6 +160,20 @@ const App = (() => {
     });
   }
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(strike))).observe(main, { childList: true, subtree: true });
+
+  /* samostatné cvičení bez menu (#/cviceni/<id>), odkaz pro sdílení */
+  function renderSolo(qid) {
+    const c = Chapters.find(x => (x.quizzes || []).includes(qid));
+    if (c && !ALL_QUIZZES[qid]) c.render(h('div'));
+    const def = ALL_QUIZZES[qid];
+    const art = h('article', { class: 'chap' });
+    if (!def) { art.append(h('p', {}, 'Cvičení nebylo nalezeno. Zkontroluj odkaz.')); main.append(art); return; }
+    art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, c ? c.title : 'Cvičení'),
+      h('p', { class: 'lead' }, 'Ke cvičení se zpěvem potřebuješ mikrofon. Nejlépe funguje se sluchátky, aby mikrofon nezachytil zvuk z reproduktoru.')));
+    Quiz.mount(art, def);
+    scrollTo(0, 0);
+    main.append(art);
+  }
 
   function renderHome() {
     const art = h('article', { class: 'chap home' });

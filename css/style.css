@@ -47,6 +47,9 @@ sup, sub { font-size: .72em; line-height: 0; }
 
 /* rozvržení */
 .layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); max-width: 1440px; margin: 0 auto; }
+body.solo .nav, body.solo .navbtn, body.solo #status, body.solo .asbtn, body.solo .tfb { display: none; }
+body.solo .layout { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
+body.solo .brand { pointer-events: none; }
 .nav { position: sticky; top: 57px; align-self: start; height: calc(100vh - 57px); height: calc(100dvh - 57px); display: flex; flex-direction: column; border-right: 1px solid var(--rule); }
 .nhead { display: flex; gap: 6px; padding: 12px 12px 8px; }
 .nhome { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 18px; }
