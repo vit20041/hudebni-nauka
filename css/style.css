@@ -169,6 +169,11 @@ svg.piano .klab { font: 500 10px Inter, sans-serif; fill: #6b645b; pointer-event
 .qopt select { font: 14px Inter, sans-serif; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); min-height: 36px; }
 .qoptm { flex-basis: 100%; }
 .qmulti { display: flex; flex-wrap: wrap; gap: 6px; }
+.retez { margin: 10px 0; padding-left: 1.6em; }
+.retez li { padding: 3px 0; }
+.retez li.cur { font-weight: 600; color: var(--accent); }
+.retez li.ok { color: var(--mut); }
+.retez li.bad { color: var(--mut); }
 .qmodes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .qmodes:empty { display: none; }
 .qbody { margin-top: 12px; }

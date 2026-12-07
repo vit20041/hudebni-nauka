@@ -317,6 +317,92 @@ const IR = (() => {
     },
   };
 
+  /* ---------- Řetěz obratů nahoru a dolů ---------- */
+  Q.retez = {
+    id: 's-retez-akordu', title: 'Řetěz akordů nahoru a dolů', desc: 'Zazní tón. Zazpívej od něj zadaný akord nahoru, z jeho horního tónu další dolů a tak dál. Každý akord začíná posledním zazpívaným tónem. Oktáva nezáleží.',
+    options: [
+      Q.obratZpev.options[0], Q.obratZpev.options[1],
+      { key: 'sm', label: 'Směr', values: [['s', 'střídavě nahoru a dolů'], ['n', 'náhodně']] },
+      { key: 'zd', label: 'Zadání', values: [['p', 'postupně'], ['c', 'celý řetěz předem']] },
+      { key: 'n', label: 'Akordů', values: [[4, '4'], [6, '6'], [8, '8'], [10, '10']], def: 8 },
+    ],
+    gen: o => {
+      const L = o.ak.filter(k => AKK[k]), P = [];
+      (L.length ? L : ['dur']).forEach(k => o.ob.forEach(i => { if (i < AKK[k][2].length) P.push([k, i]); }));
+      if (!P.length) (L.length ? L : ['dur']).forEach(k => AKK[k][2].forEach((_, i) => P.push([k, i])));
+      const start = 52 + rnd(8); let cur = start, prev = null;
+      const R = [];
+      for (let s = 0; s < o.n; s++) {
+        let up = o.sm === 's' ? s % 2 === 0 : Math.random() < 0.5;
+        if (cur > 67) up = false; else if (cur < 48) up = true;
+        let ki; do ki = pick(P); while (P.length > 1 && prev && ki[0] === prev[0] && ki[1] === prev[1]);
+        prev = ki;
+        const [k, i] = ki, iv = AKK[k][2], n = iv.length;
+        const rel = iv.map((_, j) => iv[(i + j) % n] + 12 * Math.floor((i + j) / n) - iv[i]);
+        const cl = iv.map((_, j) => CLEN[(i + j) % n]);
+        const ms = up ? rel.map(r => cur + r) : rel.map(r => cur - rel[n - 1] + r).reverse();
+        R.push({ jm: obratJm(k, i), up, ms, cl: up ? cl : cl.slice().reverse() });
+        cur = ms[n - 1];
+      }
+      const zadani = (r, j) => `${j + 1}. ${r.jm} ${r.up ? '↑ nahoru' : '↓ dolů'}`;
+      const q = {
+        html: `Zazní tón. Zazpívej řetěz ${o.n} akordů${o.zd === 'p' ? ', další akord se ukáže po zazpívání předchozího' : ''}.`,
+        play: () => Snd.note(start, 0, 1.5),
+        solutionPlay: () => { let t = 0; R.forEach(r => { Snd.melody(r.ms, 0.42, 0.4, t); t += r.ms.length * 0.42 + 0.35; }); },
+        explain: '',
+        custom: (host, finish, onClean) => {
+          let ci = 0, ti = 0, since = 0, fin = false; const bad = new Set();
+          const stBtn = h('button', { class: 'btn', onclick: async () => { const ok = await Mic.start(); stBtn.textContent = ok ? 'Mikrofon běží' : 'Mikrofon nepovolen'; stBtn.disabled = ok; } }, Mic.running ? 'Mikrofon běží' : '🎤 Zapnout mikrofon');
+          if (Mic.running) stBtn.disabled = true;
+          const list = h('ol', { class: 'retez' });
+          const tuner = h('div', { class: 'tuner' }, h('div', { class: 'tn' }, '–'), h('div', { class: 'tbar' }, h('i')), h('div', { class: 'tprog' }));
+          const btnTon = h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); Snd.note(R[ci].ms[0], 0, 1.2); } }, 'Zahrát počáteční tón');
+          const btnHint = h('button', { class: 'btn ghost', onclick: () => { bad.add(ci); Snd.stopAll(); Snd.melody(R[ci].ms, 0.45, 0.43); draw(); } }, 'Nápověda: zahrát akord');
+          const btnSkip = h('button', { class: 'btn ghost', onclick: () => { bad.add(ci); Snd.stopAll(); Snd.melody(R[ci].ms, 0.45, 0.43); nextChord(); } }, 'Nevím, přeskočit');
+          host.append(h('p', { class: 'hint' }, 'Zpívej tóny po jednom a každý chvíli podrž. Nápověda a přeskočení se počítají jako chyba.'),
+            row(stBtn), list, tuner, row(btnTon, btnHint, btnSkip));
+          function draw() {
+            list.innerHTML = '';
+            R.forEach((r, j) => {
+              if (o.zd === 'p' && j > ci) return;
+              const st = j < ci ? (bad.has(j) ? ' ✗' : ' ✓') : '';
+              list.append(h('li', { class: j === ci && !fin ? 'cur' : j < ci ? (bad.has(j) ? 'bad' : 'ok') : '' }, zadani(r, j).replace(/^\d+\. /, '') + st));
+            });
+            const r = R[ci]; if (!r || fin) return;
+            tuner.querySelector('.tprog').innerHTML = r.cl.map((c, i) => `<span class="${i < ti ? 'ok' : i === ti ? 'cur' : ''}">${c}</span>`).join('');
+          }
+          function nextChord() {
+            ci++; ti = 0; since = 0;
+            if (ci >= R.length) {
+              fin = true; draw();
+              const good = R.length - bad.size;
+              q.explain = `správně ${good} z ${R.length}` + (bad.size ? `; chyby: ${[...bad].map(j => j + 1).join(', ')}. akord` : '');
+              finish(bad.size === 0); return;
+            }
+            draw();
+          }
+          const off = Mic.on(m => {
+            if (fin) return;
+            const tn = tuner.querySelector('.tn'), bar = tuner.querySelector('.tbar i');
+            if (!m) { tn.textContent = '–'; bar.style.left = '50%'; since = 0; return; }
+            const tgt = R[ci].ms[ti];
+            const diff = (((m.midi - tgt) * 100 % 1200) + 1800) % 1200 - 600;
+            tn.innerHTML = `${T.name(T.spellMidi(m.note))} <small>${m.cents > 0 ? '+' : ''}${m.cents} c</small>`;
+            bar.style.left = (50 + Math.max(-100, Math.min(100, diff)) / 2) + '%';
+            bar.className = Math.abs(diff) < 40 ? 'good' : '';
+            if (Math.abs(diff) < 40) {
+              if (!since) since = performance.now();
+              if (performance.now() - since > 400) { since = 0; ti++; if (ti >= R[ci].ms.length) nextChord(); else draw(); }
+            } else since = 0;
+          });
+          onClean(off);
+          draw();
+        },
+      };
+      return q;
+    },
+  };
+
   /* ---------- Zpěv stupňů po kadenci ---------- */
   const MODY = {
     dur: ['dur', [0, 2, 4, 5, 7, 9, 11], [[0, 'dur'], [5, 'dur'], [7, '7'], [0, 'dur']]],
@@ -385,7 +471,7 @@ const IR = (() => {
   };
   const S5u = f => { for (let i = 0; i < 300; i++) { const r = f(); if (r) return r; } return null; };
 
-  const ADDQ = { 's-rytmus': [Q.nepr, Q.poly, Q.rytPojmy], 's-diktat': [Q.stupen, Q.modTon], 's-harmonie': [Q.modul], 's-akordy': [Q.septPojmy], 's-intonace': [Q.obratZpev, Q.stupenZpev, Q.intPojmy] };
+  const ADDQ = { 's-rytmus': [Q.nepr, Q.poly, Q.rytPojmy], 's-diktat': [Q.stupen, Q.modTon], 's-harmonie': [Q.modul], 's-akordy': [Q.septPojmy], 's-intonace': [Q.obratZpev, Q.retez, Q.stupenZpev, Q.intPojmy] };
   Object.keys(S).forEach(id => {
     const c = Chapters.find(x => x.id === id); if (!c) return;
     const qs = ADDQ[id] || [];

@@ -3,6 +3,7 @@
 const Novinky = (() => {
   const N = [
     ['2026-12-07', [
+      'Intonace: nové cvičení Řetěz akordů nahoru a dolů – zazní tón, zpívá se akord nahoru, z jeho horního tónu další dolů a tak dál (4 až 10 akordů, střídavě nebo náhodně, zadání postupně nebo celé předem, na konci počet správných).',
       'Intonace: nové cvičení Zazpívej stupeň po kadenci (dur, moll, mody, jeden stupeň nebo řada, i alterované stupně).',
       'Nová stránka Novinky s přehledem úprav.',
       'Intonace: nové cvičení Zazpívej akord a jeho obraty – druhy akordů (durový, mollový, zmenšený, zvětšený kvintakord, septakordy) i obraty si vybereš tlačítky, víc najednou; zazní nejnižší nebo jiný tón akordu.',
