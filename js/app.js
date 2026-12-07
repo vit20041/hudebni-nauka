@@ -164,7 +164,6 @@ const App = (() => {
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Interaktivní učebnice'), h('h1', {}, 'Hudební nauka a harmonie'),
       h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáš výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
     art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestav si test z libovolných kapitol i vlastních otázek, procvičuj nebo si dej zkoušku a pošli ho spolužákům odkazem.')));
-    art.append(h('a', { class: 'hcard htest', href: '#/novinky' }, h('b', {}, '★ Novinky a úpravy'), h('span', { class: 'hs' }, `Co se na stránce změnilo, s datem. Poslední úprava ${Novinky.posledni()}.`)));
     art.append(h('button', { class: 'hcard homeas', type: 'button', onclick: () => Asistent.open() }, h('b', {}, '? Asistent'), h('span', { class: 'hs' }, 'Poradí s ovládáním, provede tě stránkou krok za krokem, sestaví plán cvičení a najde, co hledáš.')));
     PARTS.forEach((pt, pi) => {
       const grid = h('div', { class: 'hgrid' });
@@ -184,6 +183,7 @@ const App = (() => {
         h('li', { html: '<b>Klávesnice počítače</b> – řada <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> jsou bílé klávesy od c¹, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd> <kbd>U</kbd> černé; <kbd>Q</kbd>/<kbd>X</kbd> posune o oktávu.' }),
         h('li', { html: '<b>MIDI klávesy</b> – zapni v <a href="#/nastaveni">Nastavení</a> (Chrome nebo Edge).' }),
         h('li', { html: '<b>Mikrofon</b> – u cvičení se zpěvem; stránka rozpozná výšku jednoho zpívaného tónu.' }))));
+    art.append(h('a', { class: 'hcard htest', href: '#/novinky' }, h('b', {}, '★ Novinky a úpravy'), h('span', { class: 'hs' }, `Co se na stránce změnilo, s datem. Poslední úprava ${Novinky.posledni()}.`)));
     const nv = Navstevy.link(); if (nv) art.append(nv);
     main.append(art);
   }
