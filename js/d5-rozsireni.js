@@ -278,7 +278,113 @@ const IR = (() => {
     ['Jaký je ladicí tón a¹?', '440 Hz', ['432 Hz', '220 Hz', '880 Hz']],
   ]);
 
-  const ADDQ = { 's-rytmus': [Q.nepr, Q.poly, Q.rytPojmy], 's-diktat': [Q.stupen, Q.modTon], 's-harmonie': [Q.modul], 's-akordy': [Q.septPojmy], 's-intonace': [Q.intPojmy] };
+  /* ---------- Zpěv obratů akordů ---------- */
+  const AKK = {
+    dur: ['durový', 'durového kvintakordu', [0, 4, 7]], mi: ['mollový', 'mollového kvintakordu', [0, 3, 7]],
+    zm: ['zmenšený', 'zmenšeného kvintakordu', [0, 3, 6]], zv: ['zvětšený', 'zvětšeného kvintakordu', [0, 4, 8]],
+    d7: ['dominantní septakord', 'dominantního septakordu', [0, 4, 7, 10]], v7: ['velký septakord', 'velkého septakordu', [0, 4, 7, 11]],
+    mm7: ['malý mollový septakord', 'malého mollového septakordu', [0, 3, 7, 10]], hd: ['malý zmenšený (polozmenšený) septakord', 'malého zmenšeného septakordu', [0, 3, 6, 10]],
+    zm7: ['zmenšený septakord', 'zmenšeného septakordu', [0, 3, 6, 9]], vm7: ['velký mollový septakord', 'velkého mollového septakordu', [0, 3, 7, 11]],
+  };
+  const OBR3 = ['kvintakord', 'sextakord', 'kvartsextakord'], OBR4 = ['septakord', 'kvintsextakord', 'terckvartakord', 'sekundakord'];
+  const CLEN = ['základ', 'tercie', 'kvinta', 'septima'], PORADI = ['nejnižší tón', 'druhý tón zdola', 'třetí tón zdola', 'čtvrtý tón zdola'];
+  const IVS = ['', 'm2', 'v2', 'm3', 'v3', 'č4', 'tritón', 'č5'];
+  const obratJm = (k, i) => { const [adj, gen, iv] = AKK[k]; if (iv.length === 3) return `${adj} ${OBR3[i]}`; return i ? `${OBR4[i]} (obrat ${gen})` : adj; };
+  Q.obratZpev = {
+    id: 's-obrat-zpev', title: 'Zazpívej obrat akordu', mode: 'sing', desc: 'Zazní jeden tón akordu. Zazpívej celý akord rozloženě od nejnižšího tónu nahoru. Oktáva nezáleží.',
+    options: [
+      { key: 'a', label: 'Akordy', values: [['dm', 'dur a moll'], ['kv', 'všechny kvintakordy'], ['d7', 'dominantní septakord'], ['s7', 'všechny septakordy'], ['vse', 'vše']] },
+      { key: 't', label: 'Tvar', values: [['v', 'základní i obraty'], ['o', 'jen obraty']] },
+      { key: 'z', label: 'Zazní', values: [['b', 'nejnižší tón'], ['r', 'jiný tón akordu'], ['x', 'náhodně']] },
+    ],
+    gen: o => {
+      const L = { dm: ['dur', 'mi'], kv: ['dur', 'mi', 'zm', 'zv'], d7: ['d7'], s7: ['d7', 'v7', 'mm7', 'hd', 'zm7', 'vm7'], vse: Object.keys(AKK) }[o.a];
+      const k = pick(L), iv = AKK[k][2], n = iv.length;
+      const i = o.t === 'o' ? 1 + rnd(n - 1) : rnd(n);
+      const rel = iv.map((_, j) => iv[(i + j) % n] + 12 * Math.floor((i + j) / n) - iv[i]);
+      const b = 50 + rnd(8), ms = rel.map(r => b + r), cl = iv.map((_, j) => CLEN[(i + j) % n]);
+      const z = o.z === 'b' ? 0 : o.z === 'r' ? 1 + rnd(n - 1) : rnd(n);
+      const jm = obratJm(k, i);
+      return {
+        html: `Zazpívej <b>${jm}</b>. Zazní ${z ? `jeho <b>${cl[z]}</b> (${PORADI[z]})` : `nejnižší tón (${cl[0]})`}.`,
+        play: () => Snd.note(ms[z], 0, 1.5),
+        sing: { notes: ms, labels: cl, hint: 'Zpívej od nejnižšího tónu nahoru, každý tón chvíli podrž. Oktáva nezáleží.' },
+        expect: { notes: ms, seq: true, pc: true, range: [45, 84], hint: 'Zahraj tóny akordu postupně od nejnižšího.' },
+        solutionPlay: () => { Snd.melody(ms, 0.5, 0.48); Snd.chord(ms, n * 0.5 + 0.2, 1.5); },
+        explain: `${jm}: ${cl.join(' – ')}, intervaly zdola ${rel.slice(1).map((r, j) => IVS[r - rel[j]]).join(' + ')}`,
+      };
+    },
+  };
+
+  /* ---------- Zpěv stupňů po kadenci ---------- */
+  const MODY = {
+    dur: ['dur', [0, 2, 4, 5, 7, 9, 11], [[0, 'dur'], [5, 'dur'], [7, '7'], [0, 'dur']]],
+    aio: ['moll přirozená (aiolská)', [0, 2, 3, 5, 7, 8, 10], [[0, 'mi'], [5, 'mi'], [7, 'mi'], [0, 'mi']]],
+    har: ['moll harmonická', [0, 2, 3, 5, 7, 8, 11], [[0, 'mi'], [5, 'mi'], [7, '7'], [0, 'mi']]],
+    mel: ['moll melodická', [0, 2, 3, 5, 7, 9, 11], [[0, 'mi'], [5, 'dur'], [7, '7'], [0, 'mi']]],
+    dor: ['dórská', [0, 2, 3, 5, 7, 9, 10], [[0, 'mi'], [5, 'dur'], [0, 'mi']]],
+    fry: ['frygická', [0, 1, 3, 5, 7, 8, 10], [[0, 'mi'], [1, 'dur'], [0, 'mi']]],
+    lyd: ['lydická', [0, 2, 4, 6, 7, 9, 11], [[0, 'dur'], [2, 'dur'], [0, 'dur']]],
+    mix: ['mixolydická', [0, 2, 4, 5, 7, 9, 10], [[0, 'dur'], [10, 'dur'], [0, 'dur']]],
+  };
+  /* číslo stupně podle durové řady (♭2, ♭3, ♯4, ♭6, ♭7), znaménko podle vlastní stupnice */
+  const REFC = [1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7];
+  const stLab = (pc, SC) => { const d = SC.indexOf(pc); if (d >= 0) return { l: `${d + 1}`, alt: false }; const x = REFC[pc], up = pc > SC[x - 1]; return { l: `${up ? '♯' : '♭'}${x}`, alt: true, w: `${up ? 'zvýšený' : 'snížený'} ${x}. stupeň` }; };
+  Q.stupenZpev = {
+    id: 's-stupen-zpev', title: 'Zazpívej stupeň po kadenci', mode: 'sing', desc: 'Zazní kadence tóniny. Zazpívej zadaný stupeň nebo řadu stupňů. Oktáva nezáleží.',
+    options: [
+      { key: 'k', label: 'Tónina', values: [['dur', 'dur'], ['aio', 'moll přirozená'], ['har', 'moll harmonická'], ['mel', 'moll melodická'], ['dor', 'dórská'], ['fry', 'frygická'], ['lyd', 'lydická'], ['mix', 'mixolydická'], ['nah', 'náhodně']] },
+      { key: 'u', label: 'Úkol', values: [[1, 'jeden stupeň'], [4, 'řada 4 tónů'], [6, 'řada 6 tónů']] },
+      { key: 'r', label: 'Stupně', values: [['h', '1, 3, 5'], ['d', 'všechny v tónině'], ['a', 'i alterované']], def: 'd' },
+    ],
+    gen: o => {
+      const mk = o.k === 'nah' ? pick(Object.keys(MODY)) : o.k, [jm, SC, KAD] = MODY[mk];
+      const t = 55 + rnd(8);
+      const dia = o.r === 'h' ? [0, 2, 4].map(d => SC[d]) : SC;
+      const alt = o.r === 'a' ? [...Array(12).keys()].filter(pc => !SC.includes(pc)) : [];
+      let rel;
+      if (o.u === 1) {
+        const L = dia.filter(pc => pc), pc = alt.length && Math.random() < 0.5 ? pick(alt) : pick(L);
+        rel = [pc];
+      } else {
+        const pool = []; for (let r = -5; r <= 12; r++) { const pc = ((r % 12) + 12) % 12; if (dia.includes(pc) || alt.includes(pc)) pool.push(r); }
+        const isAlt = r => alt.includes(((r % 12) + 12) % 12);
+        rel = S5u(() => {
+          const s = [0];
+          while (s.length < o.u - 1) {
+            const p = s[s.length - 1];
+            let c = pool.filter(r => r !== p && Math.abs(r - p) <= 7);
+            if (isAlt(p)) c = c.filter(r => !isAlt(r) && Math.abs(r - p) <= 2);
+            else if (s.some(isAlt)) c = c.filter(r => !isAlt(r));
+            if (!c.length) return null;
+            const w = c.map(r => isAlt(r) ? 2 : 1 / Math.abs(r - p));
+            let x = Math.random() * w.reduce((a, b) => a + b), j = 0; while ((x -= w[j]) > 0) j++;
+            s.push(c[j]);
+          }
+          const p = s[s.length - 1], end = Math.abs(p) <= Math.abs(p - 12) ? 0 : 12;
+          if (p === end || Math.abs(p - end) > 7 || (isAlt(p) && Math.abs(p - end) > 2)) return null;
+          if (alt.length && !s.some(isAlt)) return null;
+          return [...s, end];
+        }) || [0, SC[2], SC[1], 0];
+      }
+      const ms = rel.map(r => t + r), lab = rel.map(r => stLab(((r % 12) + 12) % 12, SC));
+      const kad = () => seq(KAD.map(([r, q]) => [t + r, q]), 0.8);
+      const sc = [...SC, 12].map(r => t + r);
+      const txt = lab.map(x => x.l).join(' – ');
+      return {
+        html: `Tónina <b>${jm}</b>, zazní kadence. Zazpívej ${o.u === 1 ? `<b>${lab[0].l}. stupeň</b>` : `stupně <b>${txt}</b>`}.`,
+        play: kad,
+        node: row(PlayBtn('kadence', kad), PlayBtn('stupnice', () => Snd.melody(sc, 0.35, 0.33)), PlayBtn('tónika', () => Snd.note(t, 0, 1.2))),
+        sing: { notes: ms, labels: lab.map(x => x.l), hint: 'Zpívej stupně po jednom, každý chvíli podrž. Oktáva nezáleží.' },
+        expect: { notes: ms, seq: true, pc: true, range: [48, 84], hint: o.u === 1 ? 'Zahraj stupeň na klaviatuře.' : 'Zahraj stupně postupně.' },
+        solutionPlay: () => { kad(); Snd.melody(ms, 0.6, 0.55, KAD.length * 0.8 + 0.3); },
+        explain: [txt, ...lab.filter(x => x.alt).map(x => `${x.l} = ${x.w}`)].join('; '),
+      };
+    },
+  };
+  const S5u = f => { for (let i = 0; i < 300; i++) { const r = f(); if (r) return r; } return null; };
+
+  const ADDQ = { 's-rytmus': [Q.nepr, Q.poly, Q.rytPojmy], 's-diktat': [Q.stupen, Q.modTon], 's-harmonie': [Q.modul], 's-akordy': [Q.septPojmy], 's-intonace': [Q.obratZpev, Q.stupenZpev, Q.intPojmy] };
   Object.keys(S).forEach(id => {
     const c = Chapters.find(x => x.id === id); if (!c) return;
     const qs = ADDQ[id] || [];

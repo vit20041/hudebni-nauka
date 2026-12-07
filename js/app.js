@@ -110,6 +110,7 @@ const App = (() => {
     else if (id === 'sluch') renderEar();
     else if (id === 'testy') Testy.render(main, anchor);
     else if (id === 'navstevy') Navstevy.render(main);
+    else if (id === 'novinky') Novinky.render(main);
     else if (id === 'pripominky') Tester.renderMine(main);
     else if (id === 'sprava') Tester.renderAdmin(main);
     else renderHome();
@@ -163,6 +164,7 @@ const App = (() => {
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Interaktivní učebnice'), h('h1', {}, 'Hudební nauka a harmonie'),
       h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáš výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
     art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestav si test z libovolných kapitol i vlastních otázek, procvičuj nebo si dej zkoušku a pošli ho spolužákům odkazem.')));
+    art.append(h('a', { class: 'hcard htest', href: '#/novinky' }, h('b', {}, '★ Novinky a úpravy'), h('span', { class: 'hs' }, `Co se na stránce změnilo, s datem. Poslední úprava ${Novinky.posledni()}.`)));
     art.append(h('button', { class: 'hcard homeas', type: 'button', onclick: () => Asistent.open() }, h('b', {}, '? Asistent'), h('span', { class: 'hs' }, 'Poradí s ovládáním, provede tě stránkou krok za krokem, sestaví plán cvičení a najde, co hledáš.')));
     PARTS.forEach((pt, pi) => {
       const grid = h('div', { class: 'hgrid' });

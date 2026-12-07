@@ -47,7 +47,7 @@ const Quiz = (() => {
     if (!X && typeof Tester !== 'undefined') Tester.quizBar(def, box);
     host.append(box);
     let q = null, mode = null, done = false, cleanup = [], given = null, pendOk = null;
-    let modePref = store.get('qm:' + def.id, null);
+    let modePref = store.get('qm:' + def.id, def.mode || null);
     const score = () => {
       const s = Stats.get(def.id), p = Stats.pct(def.id);
       head.querySelector('.qscore').innerHTML = s.n ? `<b>${p} %</b><span>posledních ${s.hist.length} · celkem ${s.ok}/${s.n}</span>${Stats.mastered(def.id) ? '<i class="ok">zvládnuto</i>' : ''}` : '<span>zatím bez pokusu</span>';
