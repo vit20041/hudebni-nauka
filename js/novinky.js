@@ -3,6 +3,7 @@
 const Novinky = (() => {
   const N = [
     ['2026-12-14', [
+      'Zápis not do osnovy (tón, interval, akord – ve cvičeních i testech): odpověď se vyhodnotí až tlačítkem Potvrdit nebo Enterem. Zapsanou notu jde klepnutím vybrat a posunout šipkami, změnit jí posuvku nebo ji smazat; dále Zpět, Smazat vše a klávesy Delete/Backspace.',
       'Celá učebnice teď vyká (výklady, zadání cvičení, testy, asistent).',
       'Rytmus – čtení, paměť a dvojhlas: popis toho, co zazní před ťukáním, řádek s fázemi (předehra, poslech, ťukání) a volba předehry 1 nebo 2 takty, tlačítko Poslechnout předehru.',
       'Rytmus: časová osnova, po které jede čára podle dob; předehra je v ní šedý takt s čísly dob a každý ťuk se hned zapíše jako nota (zelená včas, oranžová mírně vedle, červená vedle, čárkovaně chybějící).',

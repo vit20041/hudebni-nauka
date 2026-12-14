@@ -188,19 +188,50 @@ const Quiz = (() => {
       const ALTS = [[-2, '𝄫 dvojbéčko'], [-1, '♭ béčko'], [0, 'bez posuvky'], [1, '♯ křížek'], [2, '𝄪 dvojkřížek']];
       const useKey = W.key != null && W.key !== 0;
       const altOf = step => alt === 0 && useKey ? T.keyAlt(W.key, step) : alt;
-      const commit = p => { pend = null; placed.push(p); Snd.note(T.midi(p)); redraw(); if (placed.length >= need) check(); };
-      const nudge = d => { if (!pend) return; const q2 = T.fromDia(T.dia(pend) + d); pend = { ...q2, alt: altOf(q2.step) }; redraw(); };
+      /* zápis se vyhodnotí až tlačítkem Potvrdit; zapsanou notu lze vybrat klepnutím a posunout, změnit posuvku nebo smazat */
+      let sel = null; // index vybrané zapsané noty
+      const need = W.target.length;
+      const commit = p => {
+        pend = null; if (done) return;
+        if (sel != null) placed[sel] = p; else if (placed.length < need) placed.push(p); else { info('Všechny noty jsou zapsané. Opravte je klepnutím na notu, nebo potvrďte.'); return; }
+        Snd.note(T.midi(p)); redraw();
+      };
+      const nudge = d => {
+        if (done) return;
+        if (pend) { const q2 = T.fromDia(T.dia(pend) + d); pend = { ...q2, alt: altOf(q2.step) }; }
+        else if (sel != null) { const q2 = T.fromDia(T.dia(placed[sel]) + d); placed[sel] = { ...q2, alt: altOf(q2.step) }; Snd.note(T.midi(placed[sel])); }
+        redraw();
+      };
+      const delSel = () => { if (done) return; if (pend) pend = null; else if (sel != null) { placed.splice(sel, 1); sel = null; } else placed.pop(); redraw(); };
       const pad = h('div', { class: 'nudge' },
         h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň výš', onclick: () => nudge(1) }, '▲'),
         h('button', { class: 'btn', type: 'button', 'aria-label': 'O stupeň níž', onclick: () => nudge(-1) }, '▼'),
         h('button', { class: 'btn primary', type: 'button', onclick: () => { if (pend && !done) commit(pend); } }, 'Zapsat'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { pend = null; redraw(); } }, 'Zrušit'));
-      ALTS.forEach(([a, l]) => altRow.append(h('button', { class: 'chip' + (a === 0 ? ' on' : ''), onclick: e => { alt = a; if (pend) { pend = { ...pend, alt: altOf(pend.step) }; redraw(); } $$('.chip', altRow).forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, l)));
-      const need = W.target.length;
+      const selPad = h('div', { class: 'nudge' },
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'Vybranou notu o stupeň výš', onclick: () => nudge(1) }, '▲'),
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'Vybranou notu o stupeň níž', onclick: () => nudge(-1) }, '▼'),
+        h('button', { class: 'btn', type: 'button', onclick: delSel }, 'Smazat notu'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { sel = null; redraw(); } }, 'Hotovo'));
+      ALTS.forEach(([a, l]) => altRow.append(h('button', { class: 'chip' + (a === 0 ? ' on' : ''), onclick: e => {
+        alt = a; if (pend) pend = { ...pend, alt: altOf(pend.step) }; else if (sel != null && !done) { placed[sel] = { ...placed[sel], alt: altOf(placed[sel].step) }; Snd.note(T.midi(placed[sel])); }
+        redraw(); $$('.chip', altRow).forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on');
+      } }, l)));
+      const msg = h('p', { class: 'hint wmsg', 'aria-live': 'polite' }); const info = t => { msg.textContent = t; };
+      const okBtn = h('button', { class: 'btn primary wok', type: 'button', onclick: () => { if (!done && placed.length === need) { pend = null; sel = null; check(); } } }, 'Potvrdit');
+      /* klepnutí: na zapsanou notu = výběr, ve sloupci vybrané noty = přesun, jinde = nová nota */
+      const hitNote = (p, L, svg) => {
+        if (W.chord) { const i = placed.findIndex(x => T.dia(x) === T.dia(p)); return i; }
+        const base = (W.items || []).length; let found = -1;
+        placed.forEach((_, k) => { const g = svg.querySelector(`g.it[data-i="${base + k}"]`); if (!g) return; const b = g.getBBox(); if (L.x >= b.x - 6 && L.x <= b.x + b.width + 6) found = k; });
+        return found;
+      };
       const redraw = () => {
         const sl = host2.scrollLeft;
-        pad.classList.toggle('show', !!pend && !done);
-        const shown = [...placed.map(p => ({ ...p, color: 'var(--accent)' })), ...(pend ? [{ ...pend, color: 'var(--accent2)' }] : [])];
+        pad.classList.toggle('show', !!pend && !done); selPad.classList.toggle('show', sel != null && !pend && !done);
+        okBtn.disabled = done || placed.length !== need;
+        if (!done) info(sel != null ? 'Nota je vybraná: klepněte jinam v jejím sloupci, posuňte ji šipkami, změňte posuvku, nebo ji smažte.' : `Zapsáno ${placed.length} z ${need}. ${placed.length === need ? 'Zkontrolujte zápis a stiskněte Potvrdit. Notu opravíte klepnutím na ni.' : 'Notu opravíte klepnutím na ni.'}`);
+        const shown = [...placed.map((p, k) => ({ ...p, color: k === sel ? 'var(--accent2)' : 'var(--accent)' })), ...(pend ? [{ ...pend, color: 'var(--accent2)' }] : [])];
         host2.innerHTML = '';
         const items = (W.items || []).map(x => ({ ...x }));
         const slotItems = shown.map(p => ({ t: 'n', d: 'w', ps: [p] }));
@@ -211,7 +242,16 @@ const Quiz = (() => {
           interactive: {
             hint: false, // název tónu pod kurzorem by prozradil odpověď
             alt: altOf,
-            onClick: (p, si, L) => { if (done) return; if (L.touch) { pend = p; redraw(); } else commit(p); },
+            onClick: (p, si, L) => {
+              if (done) return;
+              const i = hitNote(p, L, svg);
+              if (W.chord) {
+                if (sel == null && i >= 0) { sel = i; pend = null; redraw(); return; } // výběr noty akordu
+                if (sel != null && i === sel) { sel = null; redraw(); return; }
+              } else if (i >= 0 && i !== sel) { sel = i; pend = null; redraw(); return; } // výběr noty
+              else if (i < 0 && sel != null) sel = null; // klepnutí jinam: nová nota
+              if (L.touch) { pend = p; redraw(); } else commit(p);
+            },
           },
         });
         host2.append(svg);
@@ -224,8 +264,12 @@ const Quiz = (() => {
         else ok = placed.every((p, i) => T.eq(p, W.target[i]));
         finish(ok, false, placed);
       };
-      input.append(h('p', { class: 'hint', html: W.hint || 'Klikněte do osnovy. Posuvku vyberte předem tlačítkem.' }), altRow, host2, pad,
-        h('button', { class: 'btn ghost sm', onclick: () => { if (done) return; if (pend) pend = null; else placed.pop(); redraw(); } }, 'Zpět'));
+      const keyDel = e => { if (!input.isConnected) { removeEventListener('keydown', keyDel); return; } if (done || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return; if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); delSel(); } };
+      addEventListener('keydown', keyDel); cleanup.push(() => removeEventListener('keydown', keyDel));
+      input.append(h('p', { class: 'hint', html: W.hint || 'Klikněte do osnovy. Posuvku vyberte předem tlačítkem.' }), altRow, host2, pad, selPad, msg,
+        h('div', { class: 'row2' }, okBtn,
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { if (done) return; if (pend) pend = null; else { placed.pop(); sel = null; } redraw(); } }, 'Zpět'),
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { if (done) return; placed.length = 0; pend = null; sel = null; redraw(); } }, 'Smazat vše')));
       redraw();
     }
 
@@ -284,7 +328,7 @@ const Quiz = (() => {
   }
   addEventListener('keydown', e => {
     if (e.key === 'Enter' && active && active.box.isConnected) {
-      const nb = active.box.querySelector('.qctrl .btn.primary');
+      const nb = active.box.querySelector('.qctrl .btn.primary') || active.box.querySelector('.qinput .wok:not(:disabled)');
       if (nb && document.activeElement !== nb) { e.preventDefault(); nb.click(); }
     }
   });
