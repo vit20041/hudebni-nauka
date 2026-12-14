@@ -19,7 +19,7 @@ const scaleStaff = (tonic, kind, o = {}) => {
 
 const ST_Q = {
   sluch: {
-    id: 'st-sluch', title: 'Poznej stupnici sluchem',
+    id: 'st-sluch', title: 'Poznejte stupnici sluchem',
     options: [{ key: 'set', label: 'Stupnice', values: [['dm', 'dur a tři druhy mollu'], ['mod', 'církevní módy'], ['irsa', 'pentatoniky, bluesová, celotónová'], ['all', 'vše']] }],
     gen: o => {
       const SET = { dm: ['dur', 'aiol', 'harm', 'mel'], mod: ['dur', 'dor', 'fryg', 'lyd', 'mix', 'aiol', 'lokr'], irsa: ['dur', 'pent', 'pentm', 'blues', 'celo'], all: ['dur', 'aiol', 'harm', 'mel', 'dor', 'fryg', 'lyd', 'mix', 'lokr', 'pent', 'celo'] }[o.set];
@@ -116,12 +116,12 @@ Chapters.push({
         sw.innerHTML = '';
         const td = T.P(kd.tonic.step, kd.tonic.alt, kd.tonic.step >= 5 ? 3 : 4);
         sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], key: acc, items: [{ t: 'sp', w: 2 }, { t: 'n', d: 'w', ps: [{ ...td, st: 0 }], lab: kd.name }, { t: 'n', d: 'w', ps: [{ ...T.P(km.tonic.step, km.tonic.alt, km.tonic.step >= 5 ? 3 : 4), st: 0 }], lab: km.name }], fit: true, minWidth: 340, scale: 1.3 }));
-        out.innerHTML = `<b>${kd.name}</b> a paralelní <b>${km.name}</b>: ${T.accText(acc)}${acc ? ' (' + T.accList(acc).join(', ') + ')' : ''}${cur === 6 ? ' · klikni znovu pro enharmonickou tóninu' : ''}`;
+        out.innerHTML = `<b>${kd.name}</b> a paralelní <b>${km.name}</b>: ${T.accText(acc)}${acc ? ' (' + T.accList(acc).join(', ') + ')' : ''}${cur === 6 ? ' · klikněte znovu pro enharmonickou tóninu' : ''}`;
         play = () => { Snd.stopAll(); Snd.chord(T.chord(td, 'dur').map(T.midi), 0, 1.2); Snd.chord(T.chord(T.P(km.tonic.step, km.tonic.alt, km.tonic.step >= 5 ? 3 : 4), 'moll').map(T.midi), 1.4, 1.2); };
       }
       const box = h('div', { class: 'circle' }, svg);
-      setTimeout(() => { segs[0].classList.add('on'); sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], items: [], fit: true, minWidth: 340, scale: 1.3 })); out.innerHTML = 'Klikni na tóninu v kruhu.'; });
-      return Wid('Kvintový kruh – klikni na tóninu', h('div', { class: 'cgrid' }, box, h('div', {}, sw, out, PlayBtn('Durová a paralelní mollová tónika', () => play()))));
+      setTimeout(() => { segs[0].classList.add('on'); sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], items: [], fit: true, minWidth: 340, scale: 1.3 })); out.innerHTML = 'Klikněte na tóninu v kruhu.'; });
+      return Wid('Kvintový kruh – klikněte na tóninu', h('div', { class: 'cgrid' }, box, h('div', {}, sw, out, PlayBtn('Durová a paralelní mollová tónika', () => play()))));
     })();
     const sharpFig = h('div', { class: 'qstaff' });
     sharpFig.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], key: 7, items: [{ t: 'sp', w: 1 }], fit: true, minWidth: 260, scale: 1.2 }));
@@ -158,7 +158,7 @@ Chapters.push({
     const nOpt = { key: 'n', label: 'Posuvek nejvýše', values: [[4, '4'], [7, '7']], def: 7 };
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'st-predzn', title: 'Předznamenání → tónina', desc: 'Podle předznamenání urči tóninu.', options: [nOpt, { key: 'm', label: 'Ptát se na', values: [['dur', 'dur'], ['moll', 'moll'], ['mix', 'obojí']] }],
+        id: 'st-predzn', title: 'Předznamenání → tónina', desc: 'Podle předznamenání určete tóninu.', options: [nOpt, { key: 'm', label: 'Ptát se na', values: [['dur', 'dur'], ['moll', 'moll'], ['mix', 'obojí']] }],
         gen: o => {
           const mode = o.m === 'mix' ? pick(['dur', 'moll']) : o.m;
           const k = pick(keysUpTo(o.n).filter(k => k.mode === mode));
@@ -175,7 +175,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'st-zapis', title: 'Zapiš stupnici', desc: 'Zapiš vzestupnou stupnici od tóniky po oktávu (8 tónů) bez předznamenání, posuvky piš před noty. Na klaviatuře zahraj 8 tónů nahoru.',
+        id: 'st-zapis', title: 'Zapište stupnici', desc: 'Zapište vzestupnou stupnici od tóniky po oktávu (8 tónů) bez předznamenání, posuvky pište před noty. Na klaviatuře zahrajte 8 tónů nahoru.',
         options: [{ key: 'k', label: 'Druh', values: [['dur', 'durová'], ['aiol', 'mollová aiolská'], ['harm', 'mollová harmonická'], ['mel', 'mollová melodická (nahoru)'], ['mix', 'náhodně']] }, { key: 'n', label: 'Posuvek nejvýše', values: [[3, '3'], [5, '5'], [7, '7']], def: 5 }],
         gen: o => {
           const kind = o.k === 'mix' ? pick(['dur', 'aiol', 'harm', 'mel']) : o.k;
@@ -184,10 +184,10 @@ Chapters.push({
           const t = T.P(k.tonic.step, k.tonic.alt, k.tonic.step >= 5 ? 3 : 4);
           const sc = T.scale(t, kind);
           return {
-            html: `Zapiš stupnici <b>${T.base(t.step, t.alt)} ${kind === 'dur' ? 'dur' : 'moll ' + { aiol: 'aiolskou', harm: 'harmonickou', mel: 'melodickou' }[kind]}</b> od tónu ${nameH(t)}.`,
-            write: { clef: 'g', target: sc, hint: 'Klikej postupně zleva doprava. Posuvku vyber předem, „bez posuvky“ zapíše kmenový tón.' },
-            expect: { notes: sc.map(T.midi), seq: true, pc: true, range: [48, 84], hint: 'Zahraj 8 tónů stupnice nahoru (oktáva nerozhoduje).' },
-            sing: { notes: sc.map(T.midi), labels: sc.map(p => T.name(p, { oct: false })), hint: 'Zazpívej stupnici nahoru, každý tón chvíli podrž.' },
+            html: `Zapište stupnici <b>${T.base(t.step, t.alt)} ${kind === 'dur' ? 'dur' : 'moll ' + { aiol: 'aiolskou', harm: 'harmonickou', mel: 'melodickou' }[kind]}</b> od tónu ${nameH(t)}.`,
+            write: { clef: 'g', target: sc, hint: 'Klikej postupně zleva doprava. Posuvku vyberte předem, „bez posuvky“ zapíše kmenový tón.' },
+            expect: { notes: sc.map(T.midi), seq: true, pc: true, range: [48, 84], hint: 'Zahrajte 8 tónů stupnice nahoru (oktáva nerozhoduje).' },
+            sing: { notes: sc.map(T.midi), labels: sc.map(p => T.name(p, { oct: false })), hint: 'Zazpívejte stupnici nahoru, každý tón chvíli podržte.' },
             solutionStaff: { staves: [{ clef: 'g' }], items: sc.map(p => ({ t: 'n', d: 'w', ps: [p] })), minWidth: 400 },
             solutionPlay: () => Snd.melody(sc.map(T.midi), 0.35),
             explain: sc.map(p => T.name(p, { oct: false })).join(' '),
@@ -208,10 +208,10 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'st-zpev', title: 'Zazpívej durovou stupnici', desc: 'Zazní tónika. Zazpívej stupnici nahoru (potřebuješ mikrofon).',
+        id: 'st-zpev', title: 'Zazpívejte durovou stupnici', desc: 'Zazní tónika. Zazpívejte stupnici nahoru (potřebujete mikrofon).',
         gen: () => {
           const m = 55 + rnd(7); const sc = [0, 2, 4, 5, 7, 9, 11, 12].map(x => m + x);
-          return { html: 'Zazpívej durovou stupnici od zahraného tónu.', play: () => Snd.note(m, 0, 1.5), sing: { notes: sc, labels: ROM, hint: 'Zpívej po jednom tónu a každý chvíli podrž. Oktáva nezáleží.' }, solutionPlay: () => Snd.melody(sc, 0.4), explain: 'dobře' };
+          return { html: 'Zazpívejte durovou stupnici od zahraného tónu.', play: () => Snd.note(m, 0, 1.5), sing: { notes: sc, labels: ROM, hint: 'Zpívejte po jednom tónu a každý chvíli podržte. Oktáva nezáleží.' }, solutionPlay: () => Snd.melody(sc, 0.4), explain: 'dobře' };
         }
       })));
     ST_Q.par = () => ALL_QUIZZES['st-pribuzne'].gen({});

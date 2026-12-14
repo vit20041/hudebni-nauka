@@ -111,7 +111,7 @@
           out.innerHTML = `Zapsané <b>${nm(m)}</b>${I.tr ? `, zní <b>${nm(m + I.tr)}</b>` : ''}. ${x.n === 1 ? 'Kmitá základní tón: sloupec končí u prvního otevřeného otvoru.' : x.n === 2 ? 'Hmat je přefouknutý do oktávy (2. harmonický).' : x.n === 3 ? 'Hmat je přefouknutý do duodecimy (3. harmonický).' : 'Vysoký tón s vidlicovým hmatem: otevřený otvor uprostřed pomáhá vyššímu harmonickému, délka sloupce se nedá určit jedním otvorem, a proto tu vlna není.'}`; };
         upd();
         return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { own = null; i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { own = null; i = Math.min(ms.length - 1, i + 1); upd(); } }, '▶'), ...sd.els), sw, st.el, out, st.legend,
-          note(`Klepnutím na kolečko nebo otvor si složíš vlastní hmat. V měřítku. Vyplněné kolečko = zakryto nebo stisknuto, černý střed = otevřený otvor. V detailu je u každého otvoru tón, který zazní, když je první otevřený. ${I.nt}`));
+          note(`Klepnutím na kolečko nebo otvor si složíte vlastní hmat. V měřítku. Vyplněné kolečko = zakryto nebo stisknuto, černý střed = otevřený otvor. V detailu je u každého otvoru tón, který zazní, když je první otevřený. ${I.nt}`));
       } });
   });
   /* části: stejný obrázek bez hmatů */

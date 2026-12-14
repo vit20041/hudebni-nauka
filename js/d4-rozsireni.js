@@ -135,7 +135,7 @@ const ZR = (() => {
       ])),
   ];
   Q.rimske = {
-    id: 'j-rimske', title: 'Značky → římské číslice', desc: 'Urči stupně diatonického postupu v durové tónině.',
+    id: 'j-rimske', title: 'Značky → římské číslice', desc: 'Určete stupně diatonického postupu v durové tónině.',
     gen: () => {
       let t; do { t = T.P(...pick(J.ROOTS), 4); } while (!keyOk(t, IVD));
       const deg = []; while (deg.length < 4) { const d = rnd(7); if (deg[deg.length - 1] !== d) deg.push(d); }
@@ -208,13 +208,13 @@ const ZR = (() => {
       ])),
   ];
   Q.retez = {
-    id: 'j-retez', title: 'Doplň řetěz dominant', desc: 'Kvintový řetěz III7 – VI7 – II7 – V7 – I v různých tóninách.',
+    id: 'j-retez', title: 'Doplňte řetěz dominant', desc: 'Kvintový řetěz III7 – VI7 – II7 – V7 – I v různých tóninách.',
     gen: () => {
       let t; do { t = T.P(...pick(J.ROOTS), 4); } while (!keyOk(t, ['v3', 'v6', 'v2', 'č5']));
       const rr = ['v3', 'v6', 'v2', 'č5'].map(iv => J.sym(T.up(t, iv), '7'));
       const k = rnd(4); const shown = rr.map((x, i) => i === k ? '<b>?</b>' : x).concat(J.n(t)).join(' – ');
       const pool = J.ROOTS.map(r => J.sym(T.P(...r, 4), '7')).filter(x => !rr.includes(x));
-      return { html: `Doplň: ${shown}`, choices: makeChoices(rr[k], pool.concat(rr[k]), 4), answer: rr[k], explain: `${rr.join(' – ')} – ${J.n(t)}: každá dominanta míří o kvintu dolů` };
+      return { html: `Doplňte: ${shown}`, choices: makeChoices(rr[k], pool.concat(rr[k]), 4), answer: rr[k], explain: `${rr.join(' – ')} – ${J.n(t)}: každá dominanta míří o kvintu dolů` };
     }
   };
 
@@ -232,13 +232,13 @@ const ZR = (() => {
         PlayBtn('cliché v dur', () => [[48, 55, 60, 64], [48, 56, 60, 64], [48, 57, 60, 64], [48, 58, 60, 64]].forEach((c, i) => Snd.chord(c, i * 1, 0.95))))),
     Sec('postup', 'Reharmonizace melodie krok za krokem', P_('x'),
       Tbl(['Krok', 'Co udělat'], [
-        ['1. cílové tóny', 'najdi dlouhé a přízvučné tóny melodie'],
-        ['2. vztah k akordu', 'urči, zda je tón akordický, tenze, nebo avoid'],
-        ['3. nový akord', 'vyber akord, pro který je tón akordický nebo tenze'],
-        ['4. závěry frází', 'kadence zachovej, nebo je záměrně obměň (klamný závěr, backdoor)'],
-        ['5. bas', 'zkontroluj vedení basu: krokem, chromaticky, pedál'],
+        ['1. cílové tóny', 'najděte dlouhé a přízvučné tóny melodie'],
+        ['2. vztah k akordu', 'určete, zda je tón akordický, tenze, nebo avoid'],
+        ['3. nový akord', 'vyberte akord, pro který je tón akordický nebo tenze'],
+        ['4. závěry frází', 'kadence zachovejte, nebo je záměrně obměňte (klamný závěr, backdoor)'],
+        ['5. bas', 'zkontrolujte vedení basu: krokem, chromaticky, pedál'],
         ['6. vodicí tóny', 'tercie a septimy mají navazovat krokem nebo ležet'],
-        ['7. zkouška', 'zahraj s melodií a poslouchej, zda reharmonizace neruší melodii'],
+        ['7. zkouška', 'zahrajte s melodií a poslouchejte, zda reharmonizace neruší melodii'],
       ])),
   ];
   Q.reharmPojmy = terms('j-reharm-pojmy', 'Pojmy reharmonizace', [
@@ -272,7 +272,7 @@ const ZR = (() => {
       Tbl(['Skladba', 'Autor'], [['Anthropology', 'Ch. Parker, D. Gillespie'], ['Oleo', 'S. Rollins'], ['Cotton Tail', 'D. Ellington'], ['Moose the Mooche', 'Ch. Parker']])),
   ];
   Q.parker = {
-    id: 'j-parker', title: 'Parker blues a rhythm changes', desc: 'Doplň akordy v taktu.',
+    id: 'j-parker', title: 'Parker blues a rhythm changes', desc: 'Doplňte akordy v taktu.',
     options: [{ key: 'f', label: 'Forma', values: [['mix', 'náhodně'], ['p', 'Parker blues v F'], ['r', 'rhythm changes v Bb']] }],
     gen: o => {
       const f = o.f === 'mix' ? pick(['p', 'r']) : o.f;
@@ -376,7 +376,7 @@ const ZR = (() => {
     ['Proč má bebopová stupnice osm tónů?', 'v osminách pak na doby padají akordické tóny', ['aby byla symetrická', 'kvůli rozsahu saxofonu', 'aby neobsahovala avoid']],
     ['Co je obkroužení (enclosure)?', 'tón nad cílem, tón pod cílem a pak cíl', ['opakování cílového tónu', 'skok o oktávu', 'chromatický běh přes celou oktávu']],
     ['Kde leží chromatický přístup zdola k tónu c?', 'b (h)', ['d', 'bb (b)', 'db']],
-    ['Které tóny bebopové stupnice padají na doby, když hraješ od základního tónu dolů v osminách?', 'akordické tóny', ['tenze', 'chromatické průchody', 'avoid tóny']],
+    ['Které tóny bebopové stupnice padají na doby, když hrajete od základního tónu dolů v osminách?', 'akordické tóny', ['tenze', 'chromatické průchody', 'avoid tóny']],
   ]);
 
   const ADDQ = { 'j-znacky': [Q.varianty], 'j-stupnice': [Q.melmoll, Q.symetrie], 'j-diatonika': [Q.rimske], 'j-dominanta': [Q.domCil], 'j-251': [Q.retez], 'j-vypujcky': [Q.reharmPojmy], 'j-blues': [Q.parker], 'j-modalni': [Q.kvarty], 'j-voicing': [Q.voicPojmy], 'j-improvizace': [Q.bebop] };

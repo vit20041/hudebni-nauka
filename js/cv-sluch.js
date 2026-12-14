@@ -7,7 +7,7 @@
 
   const S7 = { zakl: ['v7', 'd7', 'm7', 'hz7', 'zm7'], vse: ['v7', 'd7', 'm7', 'mv7', 'hz7', 'zm7', 'zv7'] };
   const sept = {
-    id: 'cv-s-septakordy', title: 'Septakordy sluchem', desc: 'Druh septakordu v základním tvaru. Odpověz výběrem, nebo akord zahraj.',
+    id: 'cv-s-septakordy', title: 'Septakordy sluchem', desc: 'Druh septakordu v základním tvaru. Odpovězte výběrem, nebo akord zahrajte.',
     options: [{ key: 'set', label: 'Septakordy', values: [['zakl', 'pět nejčastějších'], ['vse', 'všech sedm']] }, { key: 'how', label: 'Způsob', values: [['harm', 'současně'], ['arp', 'rozloženě nahoru'], ['mix', 'náhodně']] }],
     gen: o => {
       const k = pick(S7[o.set]), r = 48 + rnd(10), ms = ivs(k).map(x => r + x);
@@ -16,7 +16,7 @@
     },
   };
   const obr7 = {
-    id: 'cv-s-obraty-d7', title: 'Obraty dominantního septakordu sluchem', desc: 'Poznáš podle basu: septima v basu = sekundakord, kvinta = terckvartakord…',
+    id: 'cv-s-obraty-d7', title: 'Obraty dominantního septakordu sluchem', desc: 'Poznáte podle basu: septima v basu = sekundakord, kvinta = terckvartakord…',
     gen: () => {
       const r = 50 + rnd(8), base = ivs('d7').map(x => r + x), inv = rnd(4);
       const ms = base.map((m, i) => i < inv ? m + 12 : m).sort((a, b) => a - b);
@@ -52,7 +52,7 @@
   };
   const MODY = ['dur', 'dor', 'fryg', 'lyd', 'mix', 'aiol', 'lokr'];
   const mody = {
-    id: 'cv-s-mody', title: 'Církevní mody sluchem', desc: 'Stupnice od stejného tónu; všímej si charakteristického tónu.',
+    id: 'cv-s-mody', title: 'Církevní mody sluchem', desc: 'Stupnice od stejného tónu; všímejte si charakteristického tónu.',
     options: [{ key: 'set', label: 'Mody', values: [['4', 'dur, dórský, mixolydický, aiolský'], ['7', 'všech sedm']] }, { key: 'how', label: 'Jak', values: [['up', 'nahoru'], ['updown', 'nahoru a dolů']] }],
     gen: o => {
       const set = o.set === '4' ? ['dur', 'dor', 'mix', 'aiol'] : MODY, k = pick(set), t = 55 + rnd(9);
@@ -62,7 +62,7 @@
   };
   const TAKT = [['2/4', 2, 1, 0.55], ['3/4', 3, 1, 0.55], ['4/4', 4, 1, 0.5], ['6/8', 6, 2, 0.28]];
   const takt = {
-    id: 'cv-s-takt', title: 'Poznej takt', desc: 'Těžká doba má bas a silnější akord. Ve 4/4 je vedlejší přízvuk na 3. době, v 6/8 na 4. osmině.',
+    id: 'cv-s-takt', title: 'Poznejte takt', desc: 'Těžká doba má bas a silnější akord. Ve 4/4 je vedlejší přízvuk na 3. době, v 6/8 na 4. osmině.',
     gen: () => {
       const [m, n, , step] = pick(TAKT), t = 55 + rnd(6), ch = [t + 12, t + 16, t + 19], bars = 4;
       const play = () => {
@@ -72,7 +72,7 @@
           ch.forEach(x => Snd.note(x, at, step * 0.8, strong ? 0.75 : half ? 0.42 : 0.2));
         }
       };
-      return { html: 'Jaký takt slyšíš?', play, choices: TAKT.map(x => x[0]), answer: m, explain: `${m}: ${n} ${n < 5 ? 'doby' : 'dob'} v taktu` };
+      return { html: 'Jaký takt slyšíte?', play, choices: TAKT.map(x => x[0]), answer: m, explain: `${m}: ${n} ${n < 5 ? 'doby' : 'dob'} v taktu` };
     },
   };
   const zmena = {
@@ -98,7 +98,7 @@
   };
   const DT = [['dur', 'durový'], ['moll', 'mollový'], ['zm', 'zmenšený'], ['zv', 'zvětšený']];
   const triObr = {
-    id: 'cv-s-kvintakordy-obraty', title: 'Kvintakord: druh i obrat najednou', desc: 'Urči druh kvintakordu a co je v basu.',
+    id: 'cv-s-kvintakordy-obraty', title: 'Kvintakord: druh i obrat najednou', desc: 'Určete druh kvintakordu a co je v basu.',
     gen: () => {
       const [k, n] = pick(DT), r = 52 + rnd(8), inv = rnd(3);
       const ms = ivs(k).map((x, i) => r + x + (i < inv ? 12 : 0)).sort((a, b) => a - b);
@@ -110,7 +110,7 @@
 
   chapter({
     id: 'cv-irsa', part: 5, k: 'irsa', title: 'Cvičebnice sluchu', short: 'septakordy, obraty, kadence, mody, takt, paměť, složené intervaly',
-    lead: 'Další sluchová cvičení k Intonaci, rytmu a sluchové analýze. Pouštěj si příklad, kolikrát potřebuješ; ve sluchátkách se poznává lépe.',
+    lead: 'Další sluchová cvičení k Intonaci, rytmu a sluchové analýze. Pouštěj si příklad, kolikrát potřebujete; ve sluchátkách se poznává lépe.',
     sets: [
       ['akordy', 'Akordy', [sept, obr7, triObr]],
       ['souvislosti', 'Kadence a mody', [kad, mody]],

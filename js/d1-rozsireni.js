@@ -55,7 +55,7 @@ const NR = (() => {
   const HARM = [null, [0, 'č1'], [1, 'č1'], [1, 'č5'], [2, 'č1'], [2, 'v3'], [2, 'č5'], [2, 'm7'], [3, 'č1'], [3, 'v2'], [3, 'v3']];
   const harm = (f, n) => { const [o, iv] = HARM[n]; const p = T.up(f, iv); return T.P(p.step, p.alt, p.oct + o); };
   Q.alikvot = {
-    id: 'ton-alikvot', title: 'Alikvotní řada', desc: 'Urči tón alikvotní řady podle jeho pořadí. Základní tón je 1.',
+    id: 'ton-alikvot', title: 'Alikvotní řada', desc: 'Určete tón alikvotní řady podle jeho pořadí. Základní tón je 1.',
     gen: () => {
       const f = pick([T.P(0, 0, 2), T.P(1, 0, 2), T.P(3, 0, 2), T.P(4, 0, 2), T.P(5, 0, 1)]);
       const n = 2 + rnd(9); const ans = T.name(harm(f, n));
@@ -107,7 +107,7 @@ const NR = (() => {
   };
   const pair = (s, i, j) => `${b(s[i])}–${b(s[j])}`;
   Q.veStupnici = {
-    id: 'iv-ve-stupnici', title: 'Tritón a zvětšená sekunda ve stupnici', desc: 'Najdi ve stupnici charakteristické intervaly: tritón v dur, zvětšenou sekundu a zmenšenou septimu v harmonické moll.',
+    id: 'iv-ve-stupnici', title: 'Tritón a zvětšená sekunda ve stupnici', desc: 'Najděte ve stupnici charakteristické intervaly: tritón v dur, zvětšenou sekundu a zmenšenou septimu v harmonické moll.',
     gen: () => {
       const v = pick(['tri', 'zv2', 'zm7']);
       const k = pick(T.KEYS.filter(x => Math.abs(x.acc) <= 5 && x.mode === (v === 'tri' ? 'dur' : 'moll')));
@@ -150,7 +150,7 @@ const NR = (() => {
     ['bluesová stupnice', 'mollová pentatonika s přidanou zmenšenou kvintou'],
     ['chromatická stupnice', 'všech dvanáct půltónů po řadě'],
     ['mody s omezenou transpozicí', 'Messiaenovy stupnice, které se po několika transpozicích opakují'],
-  ], 'Přiřaď název stupnice k popisu.');
+  ], 'Přiřaďte název stupnice k popisu.');
 
   /* --- akordy: značky --- */
   const ZN = [
@@ -162,7 +162,7 @@ const NR = (() => {
   ];
   const tones = (r, ivs) => ivs.map(iv => b(T.up(r, iv))).join(' – ');
   Q.znacky = {
-    id: 'ak-znacky-tony', title: 'Akordové značky a tóny', desc: 'Z akordové značky urči tóny akordu, nebo k tónům najdi značku.',
+    id: 'ak-znacky-tony', title: 'Akordové značky a tóny', desc: 'Z akordové značky určete tóny akordu, nebo k tónům najděte značku.',
     options: [{ key: 'dir', label: 'Směr', values: [['mix', 'náhodně'], ['t', 'značka → tóny'], ['z', 'tóny → značka']] }],
     gen: o => {
       const dir = o.dir === 'mix' ? pick(['t', 'z']) : o.dir;
@@ -185,7 +185,7 @@ const NR = (() => {
     ['arpeggio', 'svislá vlnovka před akordem: tóny se zahrají postupně zdola'],
     ['glissando', 'čára mezi dvěma notami: klouzavý přechod přes všechny výšky'],
     ['tremolo', 'přeškrtnutá nožička: rychlé opakování tónu nebo střídání dvou tónů'],
-  ], 'Přiřaď ozdobu nebo značku k popisu.');
+  ], 'Přiřaďte ozdobu nebo značku k popisu.');
 
   /* --- oddíly --- */
   const S = {};

@@ -184,7 +184,7 @@ const D8R = (() => {
   /* ---------- Cvičení ---------- */
   const NAS = [...new Set(REP.map(r => r[0]))];
   Q.rep = {
-    id: 'n8r-repertoar', title: 'Repertoár: pro jaký nástroj', desc: 'Ke skladbě přiřaď nástroj nebo soubor, pro který je známá.',
+    id: 'n8r-repertoar', title: 'Repertoár: pro jaký nástroj', desc: 'Ke skladbě přiřaďte nástroj nebo soubor, pro který je známá.',
     gen: () => { const r = pick(REP); return { html: `${r[1]}: <b>${r[2]}</b>. Pro jaký nástroj nebo soubor?`, choices: makeChoices(r[0], NAS, 4), answer: r[0], explain: `${r[0]} – ${r[3]}` }; }
   };
   Q.pece = qa('n8r-pece', 'Péče a údržba nástrojů', [
@@ -215,7 +215,7 @@ const D8R = (() => {
     ['Které nástroje jsou v orchestru nejsilnější?', 'trubky a trombony', ['flétny', 'violy', 'harfy']],
     ['Co je u hoboje obtížné?', 'hrát potichu nejhlubší tóny', ['hrát legato', 'hrát ve střední poloze', 'ladit']],
     ['Jak zní fagot ve vysoké poloze?', 'tence a napjatě', ['nejplněji', 'jako tuba', 'jako flétna v hloubce']],
-    ['Na co se díváš jako první při rozboru partitury?', 'na obsazení', ['na dynamiku v posledním taktu', 'na tempo poslední věty', 'na název vydavatele']],
+    ['Na co se díváte jako první při rozboru partitury?', 'na obsazení', ['na dynamiku v posledním taktu', 'na tempo poslední věty', 'na název vydavatele']],
     ['Co ovlivňuje, zda bude nástroj slyšet?', 'poloha v rozsahu a dynamika ostatních', ['jen počet not', 'jen tempo', 'barva papíru partitury']],
   ]);
 

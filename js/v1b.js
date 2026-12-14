@@ -4,12 +4,12 @@ VY.add('ton', {
   notopis: [`
 Noty se píšou podle pravidel, aby se daly rychle přečíst. Nožička jde od prostřední linky ven: nízké noty ji mají nahoru, vysoké dolů. Krátké noty se spojují *trámcem* tak, aby bylo vidět, kde začíná každá doba.
 
-Když jsou na jedné osnově dva hlasy, horní má nožičky nahoru a spodní dolů. Hned poznáš, která nota patří komu.`, `
+Když jsou na jedné osnově dva hlasy, horní má nožičky nahoru a spodní dolů. Hned poznáte, která nota patří komu.`, `
 Notopis (notační praxe) se řídí čitelností. Směr nožičky určuje poloha vůči 3. lince, ve skupině s trámcem nota od ní nejvzdálenější; při dvou hlasech na osnově rozhoduje hlas, ne poloha. Trámce a pomlky musí zachovat viditelnost dob (v 4/4 se nespojuje přes polovinu taktu). Na začátku každé řádky stojí klíč a předznamenání, taktové označení jen na začátku a při změně. Osnovy jednoho nástroje spojuje *akoláda*, skupiny nástrojů a sbor *hranatá závorka*. Moderní standard shrnuje E. Gould: Behind Bars (2011).`],
   ladeni: [`
 Aby spolu nástroje ladily, dohodli se hudebníci na jednom tónu: *komorní a* (a¹) kmitá 440krát za sekundu, tedy 440 Hz. O oktávu výš je to dvakrát víc (880 Hz), o oktávu níž polovina (220 Hz).
 
-Klavír je naladěný tak, že všech dvanáct půltónů v oktávě je stejně velkých. Tomu se říká *rovnoměrně temperované ladění*. Díky němu se dá hrát ve všech tóninách, ale intervaly nejsou úplně čisté. Porovnej v ukázce temperovanou a čistou velkou tercii: čistá zní klidněji.`, `
+Klavír je naladěný tak, že všech dvanáct půltónů v oktávě je stejně velkých. Tomu se říká *rovnoměrně temperované ladění*. Díky němu se dá hrát ve všech tóninách, ale intervaly nejsou úplně čisté. Porovnejte v ukázce temperovanou a čistou velkou tercii: čistá zní klidněji.`, `
 Ladicí tón a¹ = 440 Hz je mezinárodní norma (ISO 16); orchestry ladí často 442–443 Hz, barokní praxe 415 Hz. Kmitočty dalších tónů v *rovnoměrně temperovaném ladění* jsou f = 440 · 2^((n − 69) / 12) pro MIDI číslo n.
 
 Čisté (přirozené) ladění vychází z poměrů alikvotní řady: oktáva 2 : 1, kvinta 3 : 2, kvarta 4 : 3, velká tercie 5 : 4, malá tercie 6 : 5. Intervaly se měří v *centech*: temperovaný půltón má 100 centů, oktáva 1200. Dvanáct čistých kvint přesahuje sedm oktáv o *pythagorejské koma* (asi 23,5 centu), proto čisté ladění nelze použít ve všech tóninách. Temperované ladění rozkládá tuto odchylku rovnoměrně: kvinta je o 2 centy užší, velká tercie o 14 centů širší než čistá. Historicky se užívala i středotónová a nerovnoměrná ladění (Werckmeister), v nichž měly tóniny odlišný charakter.`],
@@ -44,7 +44,7 @@ VY.add('intervaly', {
   velikosti: [`
 Každý interval má určitý počet půltónů. Malá tercie má tři, velká čtyři, čistá kvinta sedm, oktáva dvanáct.
 
-Některé intervaly znějí na klavíru stejně, i když se jmenují jinak: zvětšená kvarta a zmenšená kvinta mají obě šest půltónů. Jméno ti řekne, jak je interval zapsaný, počet půltónů, jak zní.`, `
+Některé intervaly znějí na klavíru stejně, i když se jmenují jinak: zvětšená kvarta a zmenšená kvinta mají obě šest půltónů. Jméno vám řekne, jak je interval zapsaný, počet půltónů, jak zní.`, `
 Počet půltónů určuje zvukovou velikost intervalu, název jeho zápis. Intervaly se stejným počtem půltónů a různým zápisem jsou *enharmonicky shodné* (zv4 = zm5 = 6 půltónů, tzv. *tritón*). Při obratu se počet půltónů doplňuje do 12 (m3 = 3 → v6 = 9). Tabulka ukazuje ke každému počtu obvyklý název a nejčastější enharmonický ekvivalent.`],
   vestupnici: [`
 V durové stupnici je jediný tritón, mezi IV. a VII. stupněm (v C dur f–h). Právě on táhne dominantu do tóniky.
@@ -59,7 +59,7 @@ Stupně stupnice mají kromě čísla i jméno. *Tonika* je I., *dominanta* V. a
 Medianta (III.) leží uprostřed mezi tonikou a dominantou, submedianta (VI.) uprostřed mezi tonikou a subdominantou dole.`, `
 Názvy stupňů vycházejí z polohy vůči tónice: *dominanta* (V.) kvintu nad ní, *subdominanta* (IV.) kvintu pod ní, *medianta* (III.) a *submedianta* (VI.) uprostřed mezi tónikou a dominantou nahoru, resp. subdominantou dolů. *Supertonika* je II. stupeň. VII. stupeň o půltón pod tónikou je *citlivý tón*; v přirozené moll, kde je o celý tón níž, se nazývá *subtonika*. Stejné názvy se užívají pro akordy na těchto stupních.`],
   dalsi: [`
-Vedle dur, moll a modů existují stupnice, které zní exoticky. *Cikánská moll* má dvě zvětšené sekundy a zní jako z maďarské lidové hudby. *Zmenšená* stupnice střídá celý tón a půltón a má osm tónů. Pusť si je u notových ukázek.`, `
+Vedle dur, moll a modů existují stupnice, které zní exoticky. *Cikánská moll* má dvě zvětšené sekundy a zní jako z maďarské lidové hudby. *Zmenšená* stupnice střídá celý tón a půltón a má osm tónů. Pusťte si je u notových ukázek.`, `
 Tabulka uvádí stupnice, které se v ŠVP probírají vedle církevních modů a pentatoniky. *Cikánská moll* (harmonická moll se zvýšeným IV. stupněm) a *dvojitá harmonická* stupnice mají dvě zvětšené sekundy. *Durová harmonická* vysvětluje mollovou subdominantu v dur. *Zmenšená (oktatonická)* stupnice střídá celý tón a půltón; existují jen tři různé transpozice a Messiaen ji uvádí jako 2. modus s omezenou transpozicí. *Akustická* stupnice odpovídá alikvotní řadě (zvýšená kvarta, malá septima) a je 4. modem melodické moll.`],
 });
 VY.add('akordy', {

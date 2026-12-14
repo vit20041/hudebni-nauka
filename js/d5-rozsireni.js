@@ -46,7 +46,7 @@ const IR = (() => {
       ]),
       row(PlayBtn('3 : 2', () => poly(3, 2)), PlayBtn('4 : 3', () => poly(4, 3)))),
     Sec('flexibilita', 'Udržet tempo a vlastní hlas', P_('x'),
-      h('ul', {}, h('li', {}, 'Doby počítej v duchu nebo nohou, i když hraješ jen pomlku.'), h('li', {}, 'U kánonu si nejdřív svůj hlas zazpívej sám, potom s nahrávkou.'), h('li', {}, 'Zapisuješ jednu linku z vícehlasu: sleduj její barvu a polohu, ostatní hlasy ber jako doprovod.'))),
+      h('ul', {}, h('li', {}, 'Doby počítejte v duchu nebo nohou, i když hrajete jen pomlku.'), h('li', {}, 'U kánonu si nejdřív svůj hlas zazpívejte sám, potom s nahrávkou.'), h('li', {}, 'Zapisujete jednu linku z vícehlasu: sledujte její barvu a polohu, ostatní hlasy berte jako doprovod.'))),
   ];
   Q.nepr = {
     id: 's-ryt-nepr', title: 'Dělení doby sluchem', desc: 'Metronom ťuká doby, dřívko je dělí. Kolik not připadá na jednu dobu?',
@@ -58,7 +58,7 @@ const IR = (() => {
     }
   };
   Q.poly = {
-    id: 's-polyrytmus', title: 'Polyrytmus sluchem', desc: 'Vysoký a hluboký hlas hrají současně různé dělení. Urči poměr horní : spodní.',
+    id: 's-polyrytmus', title: 'Polyrytmus sluchem', desc: 'Vysoký a hluboký hlas hrají současně různé dělení. Určete poměr horní : spodní.',
     gen: () => {
       const L = [[3, 2], [2, 3], [4, 3], [3, 4]], x = pick(L), nm = y => `${y[0]} : ${y[1]}`;
       return { html: 'Jaký poměr zazněl (horní : spodní)?', play: () => poly(x[0], x[1]), choices: L.map(nm), answer: nm(x), explain: `horní hlas ${x[0]} údery, spodní ${x[1]} za stejnou dobu` };
@@ -102,20 +102,20 @@ const IR = (() => {
       ]),
       row(PlayBtn('dórská', () => mod(62, [0, 2, 3, 5, 7, 9, 10])), PlayBtn('frygická', () => mod(64, [0, 1, 3, 5, 7, 8, 10])), PlayBtn('lydická', () => mod(65, [0, 2, 4, 6, 7, 9, 11])), PlayBtn('mixolydická', () => mod(67, [0, 2, 4, 5, 7, 9, 10])), PlayBtn('celotónová', () => mod(60, [0, 2, 4, 6, 8, 10])))),
     Sec('dvojhlas', 'Dvojhlas: pohyb hlasů', P_('x'),
-      Tbl(['Pohyb', 'Co slyšíš', 'Na co dát pozor'], [
+      Tbl(['Pohyb', 'Co slyšíte', 'Na co dát pozor'], [
         ['rovný', 'hlasy jdou stejným směrem o stejný interval', 'v tercii a sextě zní jako jedna barva'],
-        ['souběžný', 'stejným směrem, interval se mění', 'sleduj, který hlas skáče'],
+        ['souběžný', 'stejným směrem, interval se mění', 'sledujte, který hlas skáče'],
         ['protipohyb', 'hlasy se rozcházejí nebo sbíhají', 'nejsnáz se zapisuje, hlasy se nepletou'],
-        ['boční', 'jeden hlas drží tón, druhý se pohybuje', 'držený tón je opora, od něj počítej intervaly'],
+        ['boční', 'jeden hlas drží tón, druhý se pohybuje', 'držený tón je opora, od něj počítejte intervaly'],
       ]),
       row(PlayBtn('rovný v tercii', () => { Snd.melody([64, 65, 67, 65, 64], 0.5, 0.48); Snd.melody([60, 62, 64, 62, 60], 0.5, 0.48); }), PlayBtn('protipohyb', () => { Snd.melody([67, 69, 71, 72], 0.5, 0.48); Snd.melody([60, 57, 55, 48], 0.5, 0.48); }))),
     Sec('chyby', 'Časté chyby v diktátu', P_('x'),
       Tbl(['Chyba', 'Co pomůže'], [
-        ['celá melodie posunutá o stupeň', 'ověř první tón proti tónice, zazpívej si kadenci'],
-        ['záměna tercie a kvarty, sexty a septimy', 'zazpívej si všechny tóny mezi nimi'],
-        ['chybná oktáva po velkém skoku', 'poslední tón porovnej s prvním'],
-        ['zapomenutá posuvka u chromatického tónu', 'zjisti, ke kterému tónu chromatický tón vede'],
-        ['takt nesedí', 'sečti hodnoty v každém taktu, hledej chybějící pomlku nebo tečku'],
+        ['celá melodie posunutá o stupeň', 'ověřte první tón proti tónice, zazpívejte si kadenci'],
+        ['záměna tercie a kvarty, sexty a septimy', 'zazpívejte si všechny tóny mezi nimi'],
+        ['chybná oktáva po velkém skoku', 'poslední tón porovnejte s prvním'],
+        ['zapomenutá posuvka u chromatického tónu', 'zjistěte, ke kterému tónu chromatický tón vede'],
+        ['takt nesedí', 'sečtěte hodnoty v každém taktu, hledejte chybějící pomlku nebo tečku'],
       ])),
   ];
   Q.stupen = {
@@ -171,7 +171,7 @@ const IR = (() => {
         PlayBtn('C – C(#5) – C6 – C7', () => [[67], [68], [69], [70]].forEach((x, i) => Snd.chord([48, 60, 64, ...x], i * 0.9, 0.85))),
         PlayBtn('line cliché', () => [69, 68, 67, 66].forEach((x, i) => Snd.chord([45, 60, 64, x], i * 0.9, 0.85))))),
     Sec('jazz-sluch', 'Jazzové postupy sluchem', P_('x'),
-      Tbl(['Postup', 'Bas', 'Jak ho poznáš'], [
+      Tbl(['Postup', 'Bas', 'Jak ho poznáte'], [
         ['II – V – I', 'kvarta nahoru, kvarta nahoru', 'mollový septakord, dominanta, tónika'],
         ['subV – I', 'půltón dolů', 'dominanta s chromaticky klesajícím basem'],
         ['řetěz dominant', 'stále kvarta nahoru', 'samé dominantní septakordy'],
@@ -209,7 +209,7 @@ const IR = (() => {
         ['mollový s velkou septimou', 'mollový + velká', 'tmavý a zároveň ostrý'],
         ['zvětšený velký (maj7(#5))', 'zvětšený + velká', 'jasný, ale nejistý'],
       ]),
-      Box('tip', '<p>Nejdřív poznej spodní kvintakord (dur, moll, zmenšený), potom septimu: velká septima je půltón pod oktávou a tře se se základním tónem, malá septima je celý tón pod oktávou.</p>')),
+      Box('tip', '<p>Nejdřív poznejte spodní kvintakord (dur, moll, zmenšený), potom septimu: velká septima je půltón pod oktávou a tře se se základním tónem, malá septima je celý tón pod oktávou.</p>')),
     Sec('obrat-bas', 'Obrat podle basu', P_('x'),
       Tbl(['V basu je', 'Kvintakord', 'Septakord'], [
         ['základní tón', 'základní tvar', 'základní tvar'],
@@ -243,28 +243,28 @@ const IR = (() => {
       ]),
       Box('def', '<p><b>Cent</b> je setina temperovaného půltónu. Oktáva má 1200 centů.</p>')),
     Sec('kanon', 'Zpěv kánonu', P_('x'),
-      h('ul', {}, h('li', {}, 'Svůj hlas se nauč zpaměti, dřív než začneš zpívat s ostatními.'), h('li', {}, 'Poslouchej, s kým tvůj hlas tvoří souzvuk, ne kdo zpívá stejně jako ty.'), h('li', {}, 'Počítej takty: nástup druhého hlasu je pevně daný.')),
+      h('ul', {}, h('li', {}, 'Svůj hlas se naučte zpaměti, dřív než začnete zpívat s ostatními.'), h('li', {}, 'Poslouchejte, s kým váš hlas tvoří souzvuk, ne kdo zpívá stejně jako vy.'), h('li', {}, 'Počítejte takty: nástup druhého hlasu je pevně daný.')),
       row(PlayBtn('kánon: jeden hlas', () => Snd.melody([60, 64, 67, 64, 67, 67, 72, 72, 76, 74, 72, 67, 72, 72, 72, 72], 0.4, 0.38)),
         PlayBtn('kánon: dva hlasy', () => { const m = [60, 64, 67, 64, 67, 67, 72, 72, 76, 74, 72, 67, 72, 72, 72, 72]; Snd.melody(m, 0.4, 0.38); Snd.melody(m.map(x => x - 12), 0.4, 0.38, 1.6); }))),
     Sec('vnitrni', 'Vnitřní sluch a pamětné tóny', P_('x'),
       Tbl(['Opora', 'Jak ji použít'], [
-        ['ladicí tón a¹ = 440 Hz', 'zapamatuj si ho z ladění nástroje a odvozuj od něj'],
-        ['nejnižší a nejvyšší tón vlastního hlasu', 'víš, kde jsi v rozsahu'],
+        ['ladicí tón a¹ = 440 Hz', 'zapamatujte si ho z ladění nástroje a odvozujte od něj'],
+        ['nejnižší a nejvyšší tón vlastního hlasu', 'víte, kde jste v rozsahu'],
         ['prázdné struny nebo známý tón nástroje', 'spojení s hmatem pomáhá paměti'],
         ['zpěv v duchu', 'tón nejdřív představit, teprve potom zazpívat'],
       ])),
     Sec('soudoba', 'Intonace soudobé hudby', P_('x'),
       Tbl(['Interval', 'Opora pro zpěv'], [
-        ['malá sekunda', 'zpívej jako citlivý tón k cíli'],
+        ['malá sekunda', 'zpívejte jako citlivý tón k cíli'],
         ['tritón', 'leží mezi čistou kvartou a čistou kvintou'],
-        ['velká septima', 'půltón pod oktávou: představ si oktávu a vrať se'],
+        ['velká septima', 'půltón pod oktávou: představte si oktávu a vraťte se'],
         ['malá septima', 'celý tón pod oktávou, nebo dvě kvarty nad sebou'],
         ['malá nona', 'půltón nad oktávou'],
         ['zmenšená oktáva', 'enharmonicky velká septima, zpívá se stejně'],
       ]),
       row(PlayBtn('tritón mezi č4 a č5', () => Snd.melody([60, 65, 60, 66, 60, 67], 0.5, 0.48)), PlayBtn('v7 jako oktáva bez půltónu', () => Snd.melody([60, 72, 71], 0.7, 0.68)))),
     Sec('synteza', 'Zpěv s vlastním rytmickým doprovodem', P_('x'),
-      h('ol', {}, h('li', {}, 'Nacvič doprovod (tleskání, ťukání) samostatně, až jde bez přemýšlení.'), h('li', {}, 'Melodii vyslov v rytmu na slabiky bez výšky tónu.'), h('li', {}, 'Melodii zazpívej bez doprovodu.'), h('li', {}, 'Spoj obojí pomalu, potom zrychluj.'))),
+      h('ol', {}, h('li', {}, 'Nacvičte doprovod (tleskání, ťukání) samostatně, až jde bez přemýšlení.'), h('li', {}, 'Melodii vyslovte v rytmu na slabiky bez výšky tónu.'), h('li', {}, 'Melodii zazpívejte bez doprovodu.'), h('li', {}, 'Spojte obojí pomalu, potom zrychlujte.'))),
   ];
   Q.intPojmy = qa('s-int-pojmy', 'Intonace a ladění', [
     ['Kolik centů má temperovaný půltón?', '100', ['50', '12', '200']],
@@ -273,7 +273,7 @@ const IR = (() => {
     ['Jaký poměr frekvencí má čistá velká tercie?', '5 : 4', ['6 : 5', '3 : 2', '9 : 8']],
     ['Je čistá velká tercie vyšší, nebo nižší než temperovaná?', 'nižší asi o 14 centů', ['vyšší asi o 14 centů', 'stejná', 'nižší asi o 2 centy']],
     ['Je čistá kvinta vyšší, nebo nižší než temperovaná?', 'vyšší asi o 2 centy', ['nižší asi o 2 centy', 'vyšší asi o 14 centů', 'stejná']],
-    ['Jak se zpívá tritón, když nemáš oporu v tónině?', 'mezi čistou kvartou a čistou kvintou', ['jako dvě malé tercie nad sebou od oktávy', 'jako velká sexta bez půltónu', 'jako dvě kvinty']],
+    ['Jak se zpívá tritón, když nemáte oporu v tónině?', 'mezi čistou kvartou a čistou kvintou', ['jako dvě malé tercie nad sebou od oktávy', 'jako velká sexta bez půltónu', 'jako dvě kvinty']],
     ['Jak si představit velkou septimu?', 'půltón pod oktávou', ['celý tón pod oktávou', 'půltón nad sextou', 'dvě kvinty nad sebou']],
     ['Jaký je ladicí tón a¹?', '440 Hz', ['432 Hz', '220 Hz', '880 Hz']],
   ]);
@@ -291,7 +291,7 @@ const IR = (() => {
   const IVS = ['', 'm2', 'v2', 'm3', 'v3', 'č4', 'tritón', 'č5'];
   const obratJm = (k, i) => { const [adj, gen, iv] = AKK[k]; if (iv.length === 3) return `${adj} ${OBR3[i]}`; return i ? `${OBR4[i]} (obrat ${gen})` : adj; };
   Q.obratZpev = {
-    id: 's-obrat-zpev', title: 'Zazpívej akord a jeho obraty', mode: 'sing', desc: 'Vyber druhy akordů a obraty, které chceš cvičit (lze víc najednou). Zazní jeden tón akordu, zazpívej celý akord rozloženě od nejnižšího tónu nahoru. Oktáva nezáleží.',
+    id: 's-obrat-zpev', title: 'Zazpívejte akord a jeho obraty', mode: 'sing', desc: 'Vyberte druhy akordů a obraty, které chcete cvičit (lze víc najednou). Zazní jeden tón akordu, zazpívejte celý akord rozloženě od nejnižšího tónu nahoru. Oktáva nezáleží.',
     options: [
       { key: 'ak', label: 'Kvintakordy a septakordy', multi: true, def: ['dur', 'mi'], values: [['dur', 'durový'], ['mi', 'mollový'], ['zm', 'zmenšený'], ['zv', 'zvětšený'], ['d7', 'dominantní sept.'], ['v7', 'velký sept.'], ['mm7', 'malý mollový sept.'], ['hd', 'malý zmenšený sept.'], ['zm7', 'zmenšený sept.'], ['vm7', 'velký mollový sept.']] },
       { key: 'ob', label: 'Tvar a obraty', multi: true, def: [0, 1, 2], values: [[0, 'základní tvar'], [1, '1. obrat (sextakord, kvintsextakord)'], [2, '2. obrat (kvartsextakord, terckvartakord)'], [3, '3. obrat (sekundakord)']] },
@@ -307,10 +307,10 @@ const IR = (() => {
       const z = o.z === 'b' ? 0 : o.z === 'r' ? 1 + rnd(n - 1) : rnd(n);
       const jm = obratJm(k, i);
       return {
-        html: `Zazpívej <b>${jm}</b>. Zazní ${z ? `jeho <b>${cl[z]}</b> (${PORADI[z]})` : `nejnižší tón (${cl[0]})`}.`,
+        html: `Zazpívejte <b>${jm}</b>. Zazní ${z ? `jeho <b>${cl[z]}</b> (${PORADI[z]})` : `nejnižší tón (${cl[0]})`}.`,
         play: () => Snd.note(ms[z], 0, 1.5),
-        sing: { notes: ms, labels: cl, hint: 'Zpívej od nejnižšího tónu nahoru, každý tón chvíli podrž. Oktáva nezáleží.' },
-        expect: { notes: ms, seq: true, pc: true, range: [45, 84], hint: 'Zahraj tóny akordu postupně od nejnižšího.' },
+        sing: { notes: ms, labels: cl, hint: 'Zpívejte od nejnižšího tónu nahoru, každý tón chvíli podržte. Oktáva nezáleží.' },
+        expect: { notes: ms, seq: true, pc: true, range: [45, 84], hint: 'Zahrajte tóny akordu postupně od nejnižšího.' },
         solutionPlay: () => { Snd.melody(ms, 0.5, 0.48); Snd.chord(ms, n * 0.5 + 0.2, 1.5); },
         explain: `${jm}: ${cl.join(' – ')}, intervaly zdola ${rel.slice(1).map((r, j) => IVS[r - rel[j]]).join(' + ')}`,
       };
@@ -319,7 +319,7 @@ const IR = (() => {
 
   /* ---------- Řetěz obratů nahoru a dolů ---------- */
   Q.retez = {
-    id: 's-retez-akordu', title: 'Řetěz akordů nahoru a dolů', desc: 'Zazní tón. Zazpívej od něj zadaný akord nahoru, z jeho horního tónu další dolů a tak dál. Každý akord začíná posledním zazpívaným tónem. Oktáva nezáleží.',
+    id: 's-retez-akordu', title: 'Řetěz akordů nahoru a dolů', desc: 'Zazní tón. Zazpívejte od něj zadaný akord nahoru, z jeho horního tónu další dolů a tak dál. Každý akord začíná posledním zazpívaným tónem. Oktáva nezáleží.',
     options: [
       Q.obratZpev.options[0], Q.obratZpev.options[1],
       { key: 'sm', label: 'Směr', values: [['s', 'střídavě nahoru a dolů'], ['n', 'náhodně']] },
@@ -346,7 +346,7 @@ const IR = (() => {
       }
       const zadani = (r, j) => `${j + 1}. ${r.jm} ${r.up ? '↑ nahoru' : '↓ dolů'}`;
       const q = {
-        html: `Zazní tón. Zazpívej řetěz ${o.n} akordů${o.zd === 'p' ? ', další akord se ukáže po zazpívání předchozího' : ''}.`,
+        html: `Zazní tón. Zazpívejte řetěz ${o.n} akordů${o.zd === 'p' ? ', další akord se ukáže po zazpívání předchozího' : ''}.`,
         play: () => Snd.note(start, 0, 1.5),
         solutionPlay: () => { let t = 0; R.forEach(r => { Snd.melody(r.ms, 0.42, 0.4, t); t += r.ms.length * 0.42 + 0.35; }); },
         explain: '',
@@ -359,7 +359,7 @@ const IR = (() => {
           const btnTon = h('button', { class: 'btn ghost', onclick: () => { Snd.stopAll(); Snd.note(R[ci].ms[0], 0, 1.2); } }, 'Zahrát počáteční tón');
           const btnHint = h('button', { class: 'btn ghost', onclick: () => { bad.add(ci); Snd.stopAll(); Snd.melody(R[ci].ms, 0.45, 0.43); draw(); } }, 'Nápověda: zahrát akord');
           const btnSkip = h('button', { class: 'btn ghost', onclick: () => { bad.add(ci); Snd.stopAll(); Snd.melody(R[ci].ms, 0.45, 0.43); nextChord(); } }, 'Nevím, přeskočit');
-          host.append(h('p', { class: 'hint' }, 'Zpívej tóny po jednom a každý chvíli podrž. Nápověda a přeskočení se počítají jako chyba.'),
+          host.append(h('p', { class: 'hint' }, 'Zpívejte tóny po jednom a každý chvíli podržte. Nápověda a přeskočení se počítají jako chyba.'),
             row(stBtn), list, tuner, row(btnTon, btnHint, btnSkip));
           function draw() {
             list.innerHTML = '';
@@ -418,7 +418,7 @@ const IR = (() => {
   const REFC = [1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7];
   const stLab = (pc, SC) => { const d = SC.indexOf(pc); if (d >= 0) return { l: `${d + 1}`, alt: false }; const x = REFC[pc], up = pc > SC[x - 1]; return { l: `${up ? '♯' : '♭'}${x}`, alt: true, w: `${up ? 'zvýšený' : 'snížený'} ${x}. stupeň` }; };
   Q.stupenZpev = {
-    id: 's-stupen-zpev', title: 'Zazpívej stupeň po kadenci', mode: 'sing', desc: 'Zazní kadence tóniny. Zazpívej zadaný stupeň nebo řadu stupňů. Oktáva nezáleží.',
+    id: 's-stupen-zpev', title: 'Zazpívejte stupeň po kadenci', mode: 'sing', desc: 'Zazní kadence tóniny. Zazpívejte zadaný stupeň nebo řadu stupňů. Oktáva nezáleží.',
     options: [
       { key: 'k', label: 'Tónina', values: [['dur', 'dur'], ['aio', 'moll přirozená'], ['har', 'moll harmonická'], ['mel', 'moll melodická'], ['dor', 'dórská'], ['fry', 'frygická'], ['lyd', 'lydická'], ['mix', 'mixolydická'], ['nah', 'náhodně']] },
       { key: 'u', label: 'Úkol', values: [[1, 'jeden stupeň'], [4, 'řada 4 tónů'], [6, 'řada 6 tónů']] },
@@ -459,11 +459,11 @@ const IR = (() => {
       const sc = [...SC, 12].map(r => t + r);
       const txt = lab.map(x => x.l).join(' – ');
       return {
-        html: `Tónina <b>${jm}</b>, zazní kadence. Zazpívej ${o.u === 1 ? `<b>${lab[0].l}. stupeň</b>` : `stupně <b>${txt}</b>`}.`,
+        html: `Tónina <b>${jm}</b>, zazní kadence. Zazpívejte ${o.u === 1 ? `<b>${lab[0].l}. stupeň</b>` : `stupně <b>${txt}</b>`}.`,
         play: kad,
         node: row(PlayBtn('kadence', kad), PlayBtn('stupnice', () => Snd.melody(sc, 0.35, 0.33)), PlayBtn('tónika', () => Snd.note(t, 0, 1.2))),
-        sing: { notes: ms, labels: lab.map(x => x.l), hint: 'Zpívej stupně po jednom, každý chvíli podrž. Oktáva nezáleží.' },
-        expect: { notes: ms, seq: true, pc: true, range: [48, 84], hint: o.u === 1 ? 'Zahraj stupeň na klaviatuře.' : 'Zahraj stupně postupně.' },
+        sing: { notes: ms, labels: lab.map(x => x.l), hint: 'Zpívejte stupně po jednom, každý chvíli podržte. Oktáva nezáleží.' },
+        expect: { notes: ms, seq: true, pc: true, range: [48, 84], hint: o.u === 1 ? 'Zahrajte stupeň na klaviatuře.' : 'Zahrajte stupně postupně.' },
         solutionPlay: () => { kad(); Snd.melody(ms, 0.6, 0.55, KAD.length * 0.8 + 0.3); },
         explain: [txt, ...lab.filter(x => x.alt).map(x => `${x.l} = ${x.w}`)].join('; '),
       };

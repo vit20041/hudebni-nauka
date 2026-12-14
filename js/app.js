@@ -28,7 +28,7 @@ const App = (() => {
   const nav = $('#nav');
 
   /* obsah: hledání nahoře, předměty jako rozbalovací seznam (otevřený je jeden), nástroje dole */
-  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['testy', '✎', 'Testy', 'Testy – sestav si vlastní'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
+  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['testy', '✎', 'Testy', 'Testy – sestavte si vlastní'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const curId = () => location.hash.replace(/^#\/?/, '').split('/')[0] || '';
   let navBody = null, navQ = null, openPart = 0; // openPart: 1… = otevřený díl, 0 = vše sbalené
@@ -167,9 +167,9 @@ const App = (() => {
     if (c && !ALL_QUIZZES[qid]) c.render(h('div'));
     const def = ALL_QUIZZES[qid];
     const art = h('article', { class: 'chap' });
-    if (!def) { art.append(h('p', {}, 'Cvičení nebylo nalezeno. Zkontroluj odkaz.')); main.append(art); return; }
+    if (!def) { art.append(h('p', {}, 'Cvičení nebylo nalezeno. Zkontrolujte odkaz.')); main.append(art); return; }
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, c ? c.title : 'Cvičení'),
-      h('p', { class: 'lead' }, 'Ke cvičení se zpěvem potřebuješ mikrofon. Nejlépe funguje se sluchátky, aby mikrofon nezachytil zvuk z reproduktoru.')));
+      h('p', { class: 'lead' }, 'Ke cvičení se zpěvem potřebujete mikrofon. Nejlépe funguje se sluchátky, aby mikrofon nezachytil zvuk z reproduktoru.')));
     Quiz.mount(art, def);
     scrollTo(0, 0);
     main.append(art);
@@ -178,9 +178,9 @@ const App = (() => {
   function renderHome() {
     const art = h('article', { class: 'chap home' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Interaktivní učebnice'), h('h1', {}, 'Hudební nauka a harmonie'),
-      h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáš výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
-    art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestav si test z libovolných kapitol i vlastních otázek, procvičuj nebo si dej zkoušku a pošli ho spolužákům odkazem.')));
-    art.append(h('button', { class: 'hcard homeas', type: 'button', onclick: () => Asistent.open() }, h('b', {}, '? Asistent'), h('span', { class: 'hs' }, 'Poradí s ovládáním, provede tě stránkou krok za krokem, sestaví plán cvičení a najde, co hledáš.')));
+      h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáte výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
+    art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestavte si test z libovolných kapitol i vlastních otázek, procvičujte nebo si dejte zkoušku a pošlete ho spolužákům odkazem.')));
+    art.append(h('button', { class: 'hcard homeas', type: 'button', onclick: () => Asistent.open() }, h('b', {}, '? Asistent'), h('span', { class: 'hs' }, 'Poradí s ovládáním, provede vás stránkou krok za krokem, sestaví plán cvičení a najde, co hledáte.')));
     PARTS.forEach((pt, pi) => {
       const grid = h('div', { class: 'hgrid' });
       Chapters.filter(c => c.part === pi + 1).forEach(c => {
@@ -197,7 +197,7 @@ const App = (() => {
       h('ul', {},
         h('li', { html: '<b>Myš / dotyk</b> – klaviatura se objeví u každého cvičení, které ji používá; volná hra je v <a href="#/lab">Laboratoři</a>.' }),
         h('li', { html: '<b>Klávesnice počítače</b> – řada <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> jsou bílé klávesy od c¹, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd> <kbd>U</kbd> černé; <kbd>Q</kbd>/<kbd>X</kbd> posune o oktávu.' }),
-        h('li', { html: '<b>MIDI klávesy</b> – zapni v <a href="#/nastaveni">Nastavení</a> (Chrome nebo Edge).' }),
+        h('li', { html: '<b>MIDI klávesy</b> – zapněte v <a href="#/nastaveni">Nastavení</a> (Chrome nebo Edge).' }),
         h('li', { html: '<b>Mikrofon</b> – u cvičení se zpěvem; stránka rozpozná výšku jednoho zpívaného tónu.' }))));
     art.append(h('a', { class: 'hcard htest', href: '#/novinky' }, h('b', {}, '★ Novinky a úpravy'), h('span', { class: 'hs' }, `Co se na stránce změnilo, s datem. Poslední úprava ${Novinky.posledni()}.`)));
     const nv = Navstevy.link(); if (nv) art.append(nv);
@@ -208,8 +208,8 @@ const App = (() => {
   function renderLab() {
     const art = h('article', { class: 'chap labpage' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Laboratoř – co hraju?'),
-      h('p', { class: 'lead', html: 'Hraj na klaviaturu, MIDI klávesy nebo klávesnici počítače. Držené tóny se zapíší do osnovy a stránka pojmenuje interval nebo akord včetně obratu. Pravopis tónů je u akordů zjednodušený (enharmonicky může vyjít jinak, než by se psalo v tónině).' })));
-    const out = h('div', { class: 'labout' }, h('div', { class: 'lname' }, 'Zahraj tón nebo souzvuk'), h('div', { class: 'lsub' }, ' '));
+      h('p', { class: 'lead', html: 'Hrajte na klaviaturu, MIDI klávesy nebo klávesnici počítače. Držené tóny se zapíší do osnovy a stránka pojmenuje interval nebo akord včetně obratu. Pravopis tónů je u akordů zjednodušený (enharmonicky může vyjít jinak, než by se psalo v tónině).' })));
+    const out = h('div', { class: 'labout' }, h('div', { class: 'lname' }, 'Zahrajte tón nebo souzvuk'), h('div', { class: 'lsub' }, ' '));
     const sw = h('div', { class: 'qstaff lab' });
     const pw = h('div', { class: 'qpiano big' });
     let latch = store.get('latch', false), latched = [];
@@ -227,7 +227,7 @@ const App = (() => {
       if (ps.length) items.push({ t: 'n', d: 'w', ps: [...tr.map(p => ({ ...p, st: 0 })), ...bs.map(p => ({ ...p, st: 1 }))] });
       sw.append(Staff.draw({ staves: [{ clef: 'g' }, { clef: 'f' }], items, minWidth: 220, fit: true }));
       const id = T.identify(list);
-      out.querySelector('.lname').textContent = id ? id.text : 'Zahraj tón nebo souzvuk';
+      out.querySelector('.lname').textContent = id ? id.text : 'Zahrajte tón nebo souzvuk';
       out.querySelector('.lsub').textContent = id ? (id.sub || (list.length ? list.map(m => T.name(T.spellMidi(m))).join(' · ') : ' ')) : ' ';
     }
     show([]);
@@ -241,7 +241,7 @@ const App = (() => {
   function renderProgress() {
     const art = h('article', { class: 'chap' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Můj pokrok'),
-      h('p', { class: 'lead', html: 'Cvičení je <b>zvládnuté</b>, když z posledních 20 a více pokusů máš alespoň 90 % správně. Pokrok se ukládá jen v tomto prohlížeči.' })));
+      h('p', { class: 'lead', html: 'Cvičení je <b>zvládnuté</b>, když z posledních 20 a více pokusů máte alespoň 90 % správně. Pokrok se ukládá jen v tomto prohlížeči.' })));
     Chapters.forEach(c => {
       if (!c.quizzes || !c.quizzes.length) return;
       // kapitolu je potřeba jednou vykreslit, aby se zaregistrovaly definice cvičení
@@ -261,7 +261,7 @@ const App = (() => {
     const art = h('article', { class: 'chap' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Vstupy a nastavení')));
     const midiSt = h('span', { class: 'pill' }, midiText());
-    function midiText() { return { off: 'vypnuto', on: 'připojeno: ' + Midi.names.join(', '), none: 'povoleno, ale žádné zařízení', denied: 'přístup odmítnut', unsupported: 'prohlížeč MIDI nepodporuje (použij Chrome nebo Edge)' }[Midi.status]; }
+    function midiText() { return { off: 'vypnuto', on: 'připojeno: ' + Midi.names.join(', '), none: 'povoleno, ale žádné zařízení', denied: 'přístup odmítnut', unsupported: 'prohlížeč MIDI nepodporuje (použijte Chrome nebo Edge)' }[Midi.status]; }
     const offM = Bus.on('midi', () => { midiSt.textContent = midiText(); });
     const vol = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: Snd.volume, oninput: e => Snd.setVolume(+e.target.value) });
     const snd = h('span', { class: 'pill' }, Snd.loaded ? 'vzorky klavíru načteny' : 'načte se po prvním tónu');
@@ -282,9 +282,9 @@ const App = (() => {
       } else micB.textContent = 'Mikrofon nepovolen';
     } }, Mic.running ? 'Vypnout mikrofon' : '🎤 Zapnout mikrofon');
     art.append(
-      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza. Na telefonu se stahuje úspornější sada, a to jen tehdy, když je klavír potřeba. Kapela hraje na nahraný kontrabas (v rocku na baskytaru) a nahranou bicí soupravu; když se nahrávky nenačtou, zastoupí je klavír a syntéza. Když na iPhonu není nic slyšet, vypni tichý režim (přepínač na boku).'),
+      Sec('zvuk', 'Zvuk', P_('Klavír používá nahrávky Salamander Grand Piano (Alexander Holm, licence CC-BY 3.0), které se stahují při prvním zahrání. Bez připojení hraje jednoduchá syntéza. Na telefonu se stahuje úspornější sada, a to jen tehdy, když je klavír potřeba. Kapela hraje na nahraný kontrabas (v rocku na baskytaru) a nahranou bicí soupravu; když se nahrávky nenačtou, zastoupí je klavír a syntéza. Když na iPhonu není nic slyšet, vypněte tichý režim (přepínač na boku).'),
         h('div', { class: 'srow' }, h('label', {}, 'Hlasitost'), vol, snd), h('div', { class: 'srow' }, PlayBtn('Zkušební akord', () => Snd.chord([60, 64, 67, 72])))),
-      Sec('midi', 'MIDI klávesy', P_('Připoj MIDI klávesy USB kabelem a povol přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
+      Sec('midi', 'MIDI klávesy', P_('Připojte MIDI klávesy USB kabelem a povolte přístup. Funguje v Chrome a Edge; Firefox vyžaduje doplněk, Safari MIDI nepodporuje. Tóny z MIDI se počítají ve všech cvičeních s klaviaturou.'),
         h('div', { class: 'srow' }, h('button', { class: 'btn', onclick: () => Midi.start() }, 'Povolit MIDI'), midiSt)),
       Sec('znaceni', 'Značení harmonie', P_('Jak popisovat akordy pod osnovou v Harmonii.'),
         h('div', { class: 'srow' }, h('select', { onchange: e => store.set('hlab', e.target.value) }, ...[['skola', 'školní značky (přeškrtnuté S, TD, ST, D; v moll °T, °S; K⁶₄)'], ['fn', 'Riemannovy značky (Sp, Dp, Tp; v moll t, s; D⁶₄)'], ['deg', 'stupně (I, ii⁶, V⁷, vi, vii°…)'], ['both', 'školní značky i stupně']].map(([v, l]) => h('option', { value: v, selected: H.style() === v }, l)))),
@@ -305,7 +305,7 @@ const App = (() => {
   function renderEar() {
     const art = h('article', { class: 'chap' });
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Sluchová výchova'),
-      h('p', { class: 'lead', html: 'Všechna poslechová cvičení na jednom místě. Stránka zahraje ukázku a ty určuješ, co slyšíš. Odpovídat můžeš výběrem, nebo zahraním na klaviaturu.' })));
+      h('p', { class: 'lead', html: 'Všechna poslechová cvičení na jednom místě. Stránka zahraje ukázku a vy určujete, co slyšíte. Odpovídat můžete výběrem, nebo zahraním na klaviaturu.' })));
     const body = h('div', { class: 'cbody' });
     EarSets.forEach(([title, defs]) => { body.append(Sec('e-' + defs[0].id, title, ...defs.map(d => Ex({ ...d, id: d.id })))); });
     art.append(body);

@@ -50,7 +50,7 @@ const HR = (() => {
   /* druh pohybu dvou hlasů */
   const POH = ['přímý', 'paralelní', 'protipohyb', 'boční'];
   Q.pohyb = {
-    id: 'h-pohyb', title: 'Urči druh pohybu', desc: 'Dva hlasy jsou zvýrazněné. Jak se k sobě pohybují?',
+    id: 'h-pohyb', title: 'Určete druh pohybu', desc: 'Dva hlasy jsou zvýrazněné. Jak se k sobě pohybují?',
     gen: () => {
       for (let k = 0; k < 300; k++) {
         const K = H.key(pick(keyPool('dur', 3)), 'dur');
@@ -74,7 +74,7 @@ const HR = (() => {
   };
   /* zdvojený tón */
   Q.zdvoj = {
-    id: 'h-zdvoj', title: 'Který tón je zdvojený?', desc: 'Urči, který tón akordu zní ve dvou hlasech.',
+    id: 'h-zdvoj', title: 'Který tón je zdvojený?', desc: 'Určete, který tón akordu zní ve dvou hlasech.',
     options: [{ key: 'tv', label: 'Akordy', values: [['zak', 'kvintakordy v základním tvaru'], ['obr', 'i obraty']] }],
     gen: o => {
       for (let k = 0; k < 300; k++) {
@@ -93,7 +93,7 @@ const HR = (() => {
   };
   /* které hlavní funkce obsahují tón */
   Q.tonFn = {
-    id: 'h-ton-fn', title: 'Které funkce obsahují tón?', desc: 'Než podložíš melodii akordem, musíš vědět, ve kterých hlavních funkcích tón je.',
+    id: 'h-ton-fn', title: 'Které funkce obsahují tón?', desc: 'Než podložíte melodii akordem, musíte vědět, ve kterých hlavních funkcích tón je.',
     options: [{ key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }],
     gen: o => {
       const mode = o.mode === 'mix' ? pick(['dur', 'moll']) : (o.mode || 'dur');
@@ -108,7 +108,7 @@ const HR = (() => {
   /* druh závěru */
   const ZAV = [['autentický', ['S', 'D', 'T']], ['plagální', ['D', 'T', 'S', 'T']], ['poloviční', ['T', 'S', 'D']], ['klamný', ['S', 'D', 'Tp']]];
   Q.zaver = {
-    id: 'h-zaver', title: 'Urči druh závěru', desc: 'Poslechni si krátký průběh a urči, jakým závěrem končí.',
+    id: 'h-zaver', title: 'Určete druh závěru', desc: 'Poslechněte si krátký průběh a určete, jakým závěrem končí.',
     options: [{ key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }],
     gen: o => {
       const mode = o.mode === 'mix' ? pick(['dur', 'moll']) : (o.mode || 'dur');
@@ -166,7 +166,7 @@ const HR = (() => {
       Tbl(['Případ', 'Hodnocení'], [
         ['paralelní čisté kvinty, oktávy a primy (i mezi středními hlasy)', '<span class="e">chyba</span>'],
         ['protipohybem z kvinty do kvinty nebo z oktávy do oktávy (antiparalely)', '<span class="e">chyba</span> ve cvičeních'],
-        ['skryté kvinty a oktávy mezi sopránem a basem, soprán jde skokem', '<span class="w">upozornění</span>, ve cvičeních se jim vyhni'],
+        ['skryté kvinty a oktávy mezi sopránem a basem, soprán jde skokem', '<span class="w">upozornění</span>, ve cvičeních se jim vyhněte'],
         ['skryté kvinty a oktávy, soprán jde krokem (zvlášť D → T, S → T)', 'dovoleno'],
         ['skryté paralely mezi středními hlasy', 'dovoleno'],
         ['zmenšená kvinta → čistá kvinta', 'jen ve středních hlasech, jinak nevhodné'],
@@ -184,7 +184,7 @@ const HR = (() => {
         ['neapolský sextakord', 'tercie (tón v basu)', 'snížený základní tón'],
         ['akordy s alterovaným tónem', 'jiný než alterovaný tón', 'alterovaný tón'],
       ]),
-      Box('tip', '<p>Obecné pravidlo: <b>nezdvojuj tón, který má předepsaný směr</b> (citlivý tón, septimu, alterovaný tón). Oba hlasy by musely jít stejně a vznikly by paralelní oktávy.</p>')),
+      Box('tip', '<p>Obecné pravidlo: <b>nezdvojujte tón, který má předepsaný směr</b> (citlivý tón, septimu, alterovaný tón). Oba hlasy by musely jít stejně a vznikly by paralelní oktávy.</p>')),
   ];
   S['h-funkce'] = () => {
     const KD = H.key(0, 'dur');
@@ -196,7 +196,7 @@ const HR = (() => {
         Box('tip', '<p>I. a V. stupeň mají na výběr ze dvou funkcí, ostatní jen z jedné. Tóny II. a VII. stupně vedou k dominantě, IV. a VI. k subdominantě.</p>')),
       Sec('okruh', 'Funkční okruh: proč T – S – D – T',
         HX.demo(['T', 'S', 'D', 'T'], 0, 'dur', 'Funkční okruh: klid – odklon – napětí – návrat', { spoj: 'prisny' }),
-        HX.demo(['T', 'D', 'S', 'T'], 0, 'dur', 'Retrogrese D → S: zní neukončeně, ve cvičeních se jí vyhni', {})),
+        HX.demo(['T', 'D', 'S', 'T'], 0, 'dur', 'Retrogrese D → S: zní neukončeně, ve cvičeních se jí vyhněte', {})),
       Sec('zavery', 'Závěry ve stavbě hudební věty',
         Tbl(['Závěr', 'Podmínky', 'Kde stojí'], [
           ['autentický dokonalý', 'D – T v základních tvarech, v sopránu tónika, T na těžké době', 'konec věty a skladby'],

@@ -119,7 +119,7 @@ Začátek swingové éry bývá spojován s rokem 1935, kdy měl v Los Angeles m
 
 Za počátek swingové éry se bere úspěch orchestru *Bennyho Goodmana* v Palomar Ballroom v Los Angeles v srpnu 1935. Koncert v *Carnegie Hall* 16. ledna 1938 uvedl swing do koncertní síně.`],
   o1: [`
-Swingových hvězd je hodně, ale tyhle si zapamatuj:
+Swingových hvězd je hodně, ale tyhle si zapamatujte:
 - *Duke Ellington*: skladatel, který psal přesně na míru svým hráčům,
 - *Count Basie*: úsporná hra na klavír a silný swing,
 - *Benny Goodman*: klarinet, „král swingu“,
@@ -170,7 +170,7 @@ Bebop vznikl na *jam sessions* v Harlemu (*Minton's Playhouse*, Monroe's) a na 5
 
 Osobnosti: *Dizzy Gillespie* (A Night in Tunisia; s kubánským Chano *Pozem* Manteca, tedy afrokubánský jazz), *Thelonious Monk* ('Round Midnight, Blue Monk), *Bud Powell* (klavír), Fats *Navarro*, J. J. *Johnson* a Oscar *Pettiford*.`],
   o3: [`
-*Charlie Parker*, zvaný *Bird*, hrál na altsaxofon tak rychle a nápaditě, že ovlivnil celou další generaci. Základem zůstává *blues*. Zkus *Now's the Time* nebo *Blues for Alice*. Žil krátce a závislost ho zničila; newyorský klub *Birdland* nese jeho přezdívku.`, `
+*Charlie Parker*, zvaný *Bird*, hrál na altsaxofon tak rychle a nápaditě, že ovlivnil celou další generaci. Základem zůstává *blues*. Zkuste *Now's the Time* nebo *Blues for Alice*. Žil krátce a závislost ho zničila; newyorský klub *Birdland* nese jeho přezdívku.`, `
 Charlie Parker byl altsaxofonista z Kansas City s přezdívkou *Bird*. Přinesl novátorství v rytmu i harmonii a vycházel z bluesového základu. Skladby: Ko-Ko (1945), Yardbird Suite, Ornithology, *Now's the Time*, Billie's Bounce, *Blues for Alice* a Confirmation; natáčel také se smyčci. Jeho jméno nese klub *Birdland*. Podlehl závislosti a zemřel předčasně.`],
   o4: [`
 *Miles Davis* svůj styl stále měnil. Začal v Parkerově kapele, pak vymyslel klidný *cool*, roku 1959 natočil *Kind of Blue*, jednu z nejslavnějších jazzových desek, a po deseti letech sáhl po elektrických nástrojích a pomohl vzniku *jazzrocku*. Na rozšířené styly reagoval vždy novým směrem.`, `

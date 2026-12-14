@@ -160,7 +160,7 @@ const DHR = (() => {
       const lab = arr => arr.map(x => L[s.indexOf(x)]).join(' → ');
       const ans = lab(ord);
       const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(p => lab(p.map(i => s[i])));
-      return { html: 'Seřaď díla od nejstaršího:<br>' + s.map((x, i) => `<b>${L[i]}</b>: ${x[0]}`).join('<br>'), choices: makeChoices(ans, perms, 4), answer: ans, explain: ord.map(x => `${x[0]} (${yr(x)})`).join(' → ') };
+      return { html: 'Seřaďte díla od nejstaršího:<br>' + s.map((x, i) => `<b>${L[i]}</b>: ${x[0]}`).join('<br>'), choices: makeChoices(ans, perms, 4), answer: ans, explain: ord.map(x => `${x[0]} (${yr(x)})`).join(' → ') };
     }
   };
   const c = Chapters.find(x => x.id === 'dh-1');

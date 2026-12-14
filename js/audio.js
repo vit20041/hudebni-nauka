@@ -80,7 +80,7 @@ const Snd = (() => {
     for (const k of buffers.keys()) { const d = Math.abs(k - m); if (d < bd) { bd = d; best = k; } }
     return bd <= 4 ? best : null;
   }
-  /* zahraj tón: m = MIDI, t = začátek (s od teď), dur = délka (s) */
+  /* zahrajte tón: m = MIDI, t = začátek (s od teď), dur = délka (s) */
   function note(m, t = 0, dur = 1.2, vel = 0.8) {
     ensure(); if (!loading) loading = loadSamples();
     const when = ctx.currentTime + t + 0.01;

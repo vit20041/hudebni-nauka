@@ -19,20 +19,20 @@
   ]);
   const ORD = ['jazyk nahoru a dozadu', 'měkké patro dolů a dopředu', 'jazyk s patrem dopředu', 'měkké patro nahoru a dozadu', 'jazyk zpět'];
   const Q3 = { id: 'n8-dech-cirkul', title: 'Cirkulační dech: pořadí kroků', gen: () => { const i = rnd(4); return { html: `Co následuje po kroku <b>${ORD[i]}</b>?`, choices: makeChoices(ORD[i + 1], ORD.filter((_, k) => k !== i), 4), answer: ORD[i + 1], explain: `Pořadí: ${ORD.join(' → ')}.` }; } };
-  const Q4 = { id: 'n8-dech-vypocet', title: 'Jak dlouho vystačí dech?', desc: 'Doba = použitelný objem děleno průtok.', gen: () => { const V = pick([2, 3, 4, 5]), f = pick([4, 6, 8, 10, 12, 15, 20, 30]), t = Math.round(V / f * 60); const w = [...new Set([t * 2, Math.round(t / 2), t + 15, Math.max(2, t - 10), t * 3])].filter(x => x !== t && x > 0); return { html: `Máš <b>${V} l</b> vzduchu a průtok <b>${f} l za minutu</b>. Jak dlouho tón vydrží?`, choices: makeChoices(`${t} s`, w.map(x => `${x} s`), 4), answer: `${t} s`, explain: `${V} : ${f} × 60 = ${t} s` }; } };
+  const Q4 = { id: 'n8-dech-vypocet', title: 'Jak dlouho vystačí dech?', desc: 'Doba = použitelný objem děleno průtok.', gen: () => { const V = pick([2, 3, 4, 5]), f = pick([4, 6, 8, 10, 12, 15, 20, 30]), t = Math.round(V / f * 60); const w = [...new Set([t * 2, Math.round(t / 2), t + 15, Math.max(2, t - 10), t * 3])].filter(x => x !== t && x > 0); return { html: `Máte <b>${V} l</b> vzduchu a průtok <b>${f} l za minutu</b>. Jak dlouho tón vydrží?`, choices: makeChoices(`${t} s`, w.map(x => `${x} s`), 4), answer: `${t} s`, explain: `${V} : ${f} × 60 = ${t} s` }; } };
   const QS = [Q1, Q2, Q3, Q4];
   const num = x => String(x).replace('.', ',');
   const ROW = DECH.NA.map(n => [n[0], `${n[1]}–${n[2]} cm (${num(Math.round(n[1] * .98) / 10)}–${num(Math.round(n[2] * .98) / 10)} kPa)`, n[3] ? `${num(n[3])}–${num(n[4])} l/min` : 'nedoloženo', ({ řeč: 'Zhang 2016: typicky 8 cm', zpěv: 'orientačně; s výškou a hlasitostí roste', 'příčná flétna': 'přehled UNSW; průtok z objemu 4 l a doby do 20 s', klarinet: 'Fuks a Sundberg 1996', altsaxofon: 'Fuks a Sundberg 1996', hoboj: 'tlak Fuks a Sundberg; průtok A. Jacobs', fagot: 'Fuks a Sundberg 1996', trubka: 'Fletcher a Tarnopolsky 1999; nejvyšší hodnota 25 kPa', tuba: 'tlak i průtok A. Jacobs (jeden hráč)' })[n[0]]]);
 
   const render = b => b.append(
-    Sec('jak', 'Jak se dýchá', P_(' '), Box('tip', `<p>Vyzkoušej: ${sim('dech-trup', 'hrudník, bránice a břicho')}.</p>`)),
+    Sec('jak', 'Jak se dýchá', P_(' '), Box('tip', `<p>Vyzkoušejte: ${sim('dech-trup', 'hrudník, bránice a břicho')}.</p>`)),
     Sec('objemy', 'Kolik vzduchu', P_(' '), Tbl(['Pojem', 'Význam', 'Přibližně'], [['dechový objem', 'jeden klidný nádech', '0,5 l'], ['vitální kapacita', 'největší možný výdech po největším nádechu', '3–5 l'], ['zbytkový objem', 'zůstane v plicích vždycky', '1–1,2 l'], ['celková kapacita', 'vitální kapacita a zbytkový objem', 'asi 6 l'], ['klidová poloha', 'stav po klidném výdechu, svaly nepracují', 'asi třetina vitální kapacity']])),
-    Sec('opora', 'Opora a tlak', P_(' '), Box('tip', `<p>Vyzkoušej: ${sim('dech-tlak', 'pružnost, svaly a tlak')}. Zvol nástroj a nech přehrát frázi.</p>`)),
+    Sec('opora', 'Opora a tlak', P_(' '), Box('tip', `<p>Vyzkoušejte: ${sim('dech-tlak', 'pružnost, svaly a tlak')}. Zvolte nástroj a nechte přehrát frázi.</p>`)),
     Sec('nastroje', 'Zpěv a nástroje: tlak a průtok', P_(' '), Fig(DECH.presFig(), 'Tlak pod hlasivkami (řeč, zpěv) a v ústech (nástroje). Stupnice je logaritmická: každé stejné zvětšení znamená stejný násobek.'), Tbl(['', 'Tlak', 'Průtok', 'Zdroj'], ROW), P_('<span class="mut">Měření jsou na malém počtu hráčů, většinou na dvou až třech od nástroje, a u jednotlivců se liší. Pro lesní roh, trombon a další nástroje jsme spolehlivá čísla nenašli.</span>')),
     Sec('nadech', 'Nádech', P_(' ')),
     Sec('fraze', 'Vedení dechu ve frázi', P_(' ')),
-    Sec('nasazeni', 'Nasazení, jazyk a vibrato', P_(' '), Box('tip', `<p>Vyzkoušej: ${sim('dech-nasazeni', 'dech a jazyk')}.</p>`)),
-    Sec('cirkulace', 'Cirkulační dech', P_(' '), Box('tip', `<p>Vyzkoušej: ${sim('dech-cirkul', 'cirkulační dech krok za krokem')}.</p>`)),
+    Sec('nasazeni', 'Nasazení, jazyk a vibrato', P_(' '), Box('tip', `<p>Vyzkoušejte: ${sim('dech-nasazeni', 'dech a jazyk')}.</p>`)),
+    Sec('cirkulace', 'Cirkulační dech', P_(' '), Box('tip', `<p>Vyzkoušejte: ${sim('dech-cirkul', 'cirkulační dech krok za krokem')}.</p>`)),
     Sec('cviky', 'Cviky', P_(' '), DECH.trainer(), DECH.longTone()),
     Sec('psani', 'Na co myslet při psaní', P_(' ')),
     Sec('bezpecnost', 'Bezpečně', P_(' '), Box('pozor', '<p>Závrať, mžitky nebo mravenčení znamenají přestat. Bolest, dušnost nebo opakované motání hlavy patří lékaři. Kapitola lékaře ani učitele nenahrazuje.</p>')),

@@ -43,7 +43,7 @@ const Navstevy = (() => {
         ? h('div', {}, P_('Návštěvy po dnech, nejčtenější kapitoly, odkud lidé přicházejí, země a zařízení. Přehled je na GoatCounteru a vidí ho jen správce po přihlášení.'),
           h('a', { class: 'btn primary', href: web(), target: '_blank', rel: 'noopener noreferrer', style: 'display:inline-block;text-decoration:none' }, 'Otevřít statistiku ↗'))
         : P_('Měření zatím není zapnuté.')),
-      Sec('vlastni', 'Vlastní návštěvy', P_('Aby se ti do čísel nepletly tvoje návštěvy, zaškrtni to v každém prohlížeči a zařízení, odkud web otevíráš.'),
+      Sec('vlastni', 'Vlastní návštěvy', P_('Aby se vám do čísel nepletly vaše návštěvy, zaškrtněte to v každém prohlížeči a zařízení, odkud web otevíráte.'),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: skipped(), onchange: e => setSkip(e.target.checked) }), 'Nepočítat návštěvy z tohoto prohlížeče')),
       Sec('co', 'Co se měří', P_('Která kapitola se otevřela, z jakého webu návštěvník přišel, jaký má prohlížeč, systém a šířku obrazovky a přibližné místo odhadnuté z IP adresy. Samotná IP adresa se neukládá. Neměří se odpovědi ve cvičeních, testy, pokrok ani zvuk z mikrofonu a do prohlížeče se kvůli měření neukládají cookies.')));
     art.append(body);

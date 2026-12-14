@@ -8,14 +8,14 @@ Dějiny hudby se dají vyprávět i podle toho, *kolik hlasů znělo a jak spolu
 - potom *jedna melodie a pod ní akordy* (17. až začátek 20. století),
 - nakonec *zvuk sám* jako hlavní věc (20. století).
 
-Většina hudby, kterou znáš, patří do třetí skupiny.`, `
+Většina hudby, kterou znáte, patří do třetí skupiny.`, `
 Dějiny lze třídit podle *hudební faktury*, tedy podle toho, jak je skladba vystavěna z hlasů. Takto se rozlišují čtyři slohy.
 - *Monodický* sloh trvá od starověku do 12. století. Je jednohlasý a patří do něj chorál i světská lyrika.
 - *Polymelodický* sloh (12.–16. století) staví na vícehlasu samostatných melodií a vrcholí renesanční vokální polyfonií.
 - *Harmonicko-melodický* sloh (17. až začátek 20. století) podkládá melodii harmonickým doprovodem v dur-mollové tonalitě. Nejprve se opírá o generálbas, později o funkční harmonii.
 - *Sónický* sloh (20. století) klade důraz na zvuk a barvu, rozkládá tonalitu a hledá nové zdroje zvuku.`],
   o1: [`
-Dějiny hudby se dělí na epochy. Nejdůležitější letopočty si zapamatuj: baroko *1600–1750*, klasicismus *1750–1820*, romantismus *19. století*. Hranice jsou jen orientační; všechno se měnilo pozvolna a v každé zemi jindy.`, `
+Dějiny hudby se dělí na epochy. Nejdůležitější letopočty si zapamatujte: baroko *1600–1750*, klasicismus *1750–1820*, romantismus *19. století*. Hranice jsou jen orientační; všechno se měnilo pozvolna a v každé zemi jindy.`, `
 Tabulka řadí epochy za sebe a ke každé přidává přibližné vymezení a hlavní znaky. Letopočty jsou dohodou historiků, která pomáhá orientaci: slohy se překrývají a v jednotlivých zemích nastupují v různou dobu. K nám například baroko přichází se zpožděním.`],
   o2: [`
 *Artificiální* hudba je ta „vážná“: někdo ji vymyslel, zapsal a hraje se podle not. *Nonartificiální* je všechno ostatní: lidová, jazz, rock, pop. Žádná není lepší a navzájem si půjčují. Příkladem spojení obojího je Gershwin.`, `

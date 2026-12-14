@@ -60,7 +60,7 @@ const CV = (() => {
     slozene: ['m9', 'v9', 'm10', 'v10', 'č11', 'zv11', 'č12', 'm13', 'v13', 'č15'],
   };
   const ivUrci = {
-    id: 'cv-iv-zapis', title: 'Urči interval ze zápisu', desc: 'Dva tóny v osnově, melodicky nebo harmonicky.',
+    id: 'cv-iv-zapis', title: 'Určete interval ze zápisu', desc: 'Dva tóny v osnově, melodicky nebo harmonicky.',
     options: [{ key: 'set', label: 'Intervaly', values: [['zakl', 'čisté, malé a velké'], ['alt', 'i zvětšené a zmenšené'], ['slozene', 'složené (nona až kvintdecima)']] }],
     gen: o => {
       let p, q, iv;
@@ -76,16 +76,16 @@ const CV = (() => {
     },
   };
   const ivDolu = {
-    id: 'cv-iv-dolu', title: 'Postav interval nahoru i dolů', desc: 'Vyber tón, nebo ho zapiš do osnovy.',
+    id: 'cv-iv-dolu', title: 'Postavte interval nahoru i dolů', desc: 'Vyberte tón, nebo ho zapište do osnovy.',
     options: [{ key: 'dir', label: 'Směr', values: [['mix', 'náhodně'], ['1', 'nahoru'], ['-1', 'dolů']] }, { key: 'set', label: 'Intervaly', values: [['zakl', 'čisté, malé a velké'], ['alt', 'i zvětšené a zmenšené']] }],
     gen: o => {
       let p, q, iv, dir;
       do { dir = o.dir === 'mix' ? pick([1, -1]) : +o.dir; iv = pick(SET[o.set].filter(x => x !== 'č8')); p = T.P(rnd(7), pick([-1, 0, 0, 1]), dir > 0 ? 4 : 5); q = dir > 0 ? T.up(p, iv) : T.down(p, iv); } while (!q || Math.abs(q.alt) > 1);
       const ch = [q, ...shuffle(nearTones(q)).slice(0, 3)];
       return {
-        html: `Postav <b>${T.ivAcc(iv)}</b> ${dir > 0 ? 'nahoru' : 'dolů'} od tónu <b>${T.name(p)}</b>.`,
+        html: `Postavte <b>${T.ivAcc(iv)}</b> ${dir > 0 ? 'nahoru' : 'dolů'} od tónu <b>${T.name(p)}</b>.`,
         choices: shuffle(ch.map(x => ({ label: T.name(x), value: T.name(x) }))), answer: T.name(q),
-        write: { target: [q], items: [{ t: 'n', d: 'w', ps: [p] }], hint: `Zapiš jen hledaný tón (${dir > 0 ? 'nad' : 'pod'} zadaný). Posuvku vyber předem.` },
+        write: { target: [q], items: [{ t: 'n', d: 'w', ps: [p] }], hint: `Zapište jen hledaný tón (${dir > 0 ? 'nad' : 'pod'} zadaný). Posuvku vyberte předem.` },
         play: () => Snd.melody([T.midi(p), T.midi(q)], 0.7),
         explain: `${T.name(p)} → ${T.name(q)} (${pt(Math.abs(T.midi(q) - T.midi(p)))})`,
       };
@@ -155,7 +155,7 @@ const CV = (() => {
   };
   const SC_SET = { dm: ['dur', 'aiol', 'harm', 'mel'], mody: ['dur', 'dor', 'fryg', 'lyd', 'mix', 'aiol', 'lokr'], vse: ['dur', 'aiol', 'harm', 'mel', 'dor', 'fryg', 'lyd', 'mix', 'lokr', 'pent', 'pentm', 'blues', 'celo'] };
   const stupZapis = {
-    id: 'cv-stup-zapis', title: 'Poznej stupnici ze zápisu', desc: 'Stupnice je napsaná bez předznamenání, s posuvkami u not.',
+    id: 'cv-stup-zapis', title: 'Poznejte stupnici ze zápisu', desc: 'Stupnice je napsaná bez předznamenání, s posuvkami u not.',
     options: [{ key: 'set', label: 'Stupnice', values: [['dm', 'dur a tři moll'], ['mody', 'církevní mody'], ['vse', 'všechny včetně pentatoniky, blues, celotónové']] }],
     gen: o => {
       let t, kind, sc;
@@ -174,7 +174,7 @@ const CV = (() => {
   const invN = (k, i) => (T.CHORDS[k].iv.length === 3 ? T.INV3 : T.INV4)[i];
   const lab = (r, k, i) => `${Nm(r)} – ${T.CHORDS[k].n}, ${invN(k, i)}`;
   const akUrci = {
-    id: 'cv-ak-urci', title: 'Urči akord a jeho obrat', desc: 'Základní tón, druh a obrat kvintakordu nebo septakordu.',
+    id: 'cv-ak-urci', title: 'Určete akord a jeho obrat', desc: 'Základní tón, druh a obrat kvintakordu nebo septakordu.',
     options: [{ key: 'set', label: 'Akordy', values: [['3', 'kvintakordy'], ['7', 'septakordy'], ['37', 'obojí']] }, { key: 'how', label: 'Zadání', values: [['staff', 'v osnově'], ['txt', 'názvy tónů'], ['mix', 'náhodně']] }],
     gen: o => {
       const kinds = o.set === '3' ? K3 : o.set === '7' ? K7 : [...K3, ...K7];
@@ -205,7 +205,7 @@ const CV = (() => {
     },
   };
   const akPostav = {
-    id: 'cv-ak-postav', title: 'Postav akord od tónu', desc: 'Vyber správné tóny, nebo akord zahraj či zapiš.',
+    id: 'cv-ak-postav', title: 'Postavte akord od tónu', desc: 'Vyberte správné tóny, nebo akord zahrajte či zapište.',
     options: [{ key: 'set', label: 'Akordy', values: [['3', 'kvintakordy'], ['7', 'septakordy']] }],
     gen: o => {
       const kinds = o.set === '3' ? K3 : K7;
@@ -214,9 +214,9 @@ const CV = (() => {
       const txt = x => x.map(nm).join(' – ');
       const wr = kinds.filter(x => x !== k).map(x => CV.chord(r, x)).filter(x => x.every(Boolean)).map(txt);
       return {
-        html: `Postav <b>${T.CHORDS[k].n}</b> od tónu <b>${T.name(r)}</b> (základní tvar).`,
+        html: `Postavte <b>${T.CHORDS[k].n}</b> od tónu <b>${T.name(r)}</b> (základní tvar).`,
         choices: makeChoices(txt(ps), wr, 4), answer: txt(ps),
-        expect: { notes: ps.map(T.midi), pc: true }, write: { target: ps, chord: true, hint: 'Zapiš všechny tóny akordu nad sebe. Posuvku vyber předem.' },
+        expect: { notes: ps.map(T.midi), pc: true }, write: { target: ps, chord: true, hint: 'Zapište všechny tóny akordu nad sebe. Posuvku vyberte předem.' },
         play: () => Snd.chord(ps.map(T.midi)), explain: txt(ps),
       };
     },
@@ -303,7 +303,7 @@ const CV = (() => {
       const wr = new Set([T.name(given), ...other.map(x => nmOk(dir === 'zni' ? (d > 0 ? T.up(w, x) : T.down(w, x)) : (d > 0 ? T.down(s, x) : T.up(s, x)))), nmOk(dir === 'zni' ? (d > 0 ? T.down(w, iv) : T.up(w, iv)) : (d > 0 ? T.up(s, iv) : T.down(s, iv)))]);
       wr.delete(T.name(ans)); wr.delete(undefined); wr.delete(null);
       return {
-        html: dir === 'zni' ? `<b>${ins}</b>: zapsané <b>${T.name(w)}</b> – jaký tón skutečně zazní?` : `<b>${ins}</b>: má znít <b>${T.name(s)}</b> – jaký tón zapíšeš?`,
+        html: dir === 'zni' ? `<b>${ins}</b>: zapsané <b>${T.name(w)}</b> – jaký tón skutečně zazní?` : `<b>${ins}</b>: má znít <b>${T.name(s)}</b> – jaký tón zapíšete?`,
         choices: shuffle([T.name(ans), ...shuffle([...wr]).slice(0, 3)]), answer: T.name(ans),
         explain: `${ins} zní o ${T.ivName(iv)} ${d > 0 ? 'výš' : 'níž'}, než se píše: zápis ${T.name(w)} → zní ${T.name(s)}`,
       };

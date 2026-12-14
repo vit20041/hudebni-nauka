@@ -7,7 +7,7 @@ Cool jazz má klidnější výraz, lehký tón bez vibrata a střední tempa. Pr
 
 Představitelé: *Lennie Tristano* a Lee *Konitz*, na západním pobřeží (West Coast) *Gerry Mulligan* (kvartet bez klavíru) a *Chet Baker*, Stan *Getz*, Dave *Brubeck* (liché takty) s Paulem *Desmondem* a *Modern Jazz Quartet* (John *Lewis*). *Třetí proud* (Gunther Schuller) spojuje jazz a vážnou hudbu.`],
   o1: [`
-Na východním pobřeží se naopak vrací výraz afroamerické hudby: *blues, gospel, silný rytmus* a melodie, které se dají zapamatovat. Tomu se říká *hard bop*. Uslyšíš ho u *Arta Blakeyho* (Moanin') nebo *Horace Silvera*; když v kapele zazní Hammondovy varhany *Jimmyho Smithe*, je to už *soul jazz*.`, `
+Na východním pobřeží se naopak vrací výraz afroamerické hudby: *blues, gospel, silný rytmus* a melodie, které se dají zapamatovat. Tomu se říká *hard bop*. Uslyšíte ho u *Arta Blakeyho* (Moanin') nebo *Horace Silvera*; když v kapele zazní Hammondovy varhany *Jimmyho Smithe*, je to už *soul jazz*.`, `
 Hard bop vzniká na východním pobřeží. Vrací se k blues a gospelu, má silný rytmus a výrazná témata. Z něho vychází i soul jazz.
 
 Představitelé: *Art Blakey & The Jazz Messengers* (Moanin', 1958), *Horace Silver* (Song for My Father), *Clifford Brown* a Max Roach, Sonny *Rollins* (St. Thomas, Saxophone Colossus), Cannonball *Adderley*, Lee *Morgan*, Wes *Montgomery* a Jimmy *Smith* (Hammondovy varhany). S tímto proudem je spojena firma *Blue Note*.`],
@@ -99,7 +99,7 @@ V San Franciscu byli *hippies*, drogy a světelné show, v New Yorku temná *The
 
 Muzikál: *Hair* (1967, Galt *MacDermot*), Cabaret (1966) a rocková opera Tommy (The Who, 1969). V jazzu se uplatnil free jazz a Coltraneův spirituální A Love Supreme (1965).`],
   o2: [`
-Anglie vzala americké blues a rokenrol a poslala ho zpátky v novém podání: *britská invaze*. *The Beatles* začali písničkami o lásce a za pár let skládali celé album jako jeden celek (*Sgt. Pepper's*). Proti nim stáli drsnější *Rolling Stones*. Dále si pamatuj *The Who*, *The Kinks* a *The Animals*.`, `
+Anglie vzala americké blues a rokenrol a poslala ho zpátky v novém podání: *britská invaze*. *The Beatles* začali písničkami o lásce a za pár let skládali celé album jako jeden celek (*Sgt. Pepper's*). Proti nim stáli drsnější *Rolling Stones*. Dále si pamatujte *The Who*, *The Kinks* a *The Animals*.`, `
 Základem je skiffle (Lonnie *Donegan*), rock'n'roll a rhythm and blues. *The Beatles* (Liverpool) tvořili John *Lennon*, Paul *McCartney*, George *Harrison* a Ringo *Starr*, producentem byl George *Martin*. Prošli od beatu k experimentu: Rubber Soul (1965), Revolver (1966), *Sgt. Pepper's Lonely Hearts Club Band* (1967, koncepční album), The Beatles („Bílé album“, 1968) a Abbey Road (1969); rozpadli se roku 1970.
 
 *The Rolling Stones* (Londýn; Mick *Jagger*, Keith *Richards*, Brian *Jones*) natočili Satisfaction (1965). Dále působili *The Who* (My Generation), *The Kinks* a *The Animals*.`],

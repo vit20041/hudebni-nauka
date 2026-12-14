@@ -3,9 +3,9 @@
 Statický web (index.html + js/*.js + css/style.css), GitHub Pages z větve main. ~2,4 MB JS: **nikdy nečíst celé soubory**, hledat Grep a číst jen výřezy (offset/limit). Velké: svp-data.js, d8-nastroje.js, d7-data1/2.js.
 
 ## Pravidla od Víta
-- Česky, přirozeně; Základ = tykat, bez žertů a obrazných rčení. Připomínky testerům = vykat.
+- Česky, přirozeně; všude VYKAT (paní učitelka nechce tykání; od v=58 převedeno celé), bez žertů a obrazných rčení.
 - Mobil 320/375 px. Zvuk nikdy nehrát sám.
-- Verze: všech ~96 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=57 → příště 58). Při nasazení přidat záznam s datem na začátek js/novinky.js (stránka #/novinky).
+- Verze: všech ~96 výskytů `?v=N` v index.html zvýšit o 1 při každém nasazení (teď v=58 → příště 59). Při nasazení přidat záznam s datem na začátek js/novinky.js (stránka #/novinky).
 - Commit jen vlastní soubory (ne `git add -A`); v téže složce bývá souběžná session. Push = nasazení → před pushem se zeptat.
 - Neověřitelná fakta neměnit, jen vypsat Vítovi.
 - Terminologie: flétny „dřevěné ústní“; trubka/roh/tuba „ladicí cuk“, „snižec“ jen trombon; harmonie „spoj“ (ne spojení), poloha „terciová“; přísný spoj = společný tón leží, ostatní krokem; volný = neváže/skoky; melodický = bez společného tónu proti basu.

@@ -33,7 +33,7 @@ const HU = (() => {
   }
   /* cvičení: doškálný kvintakord → značka */
   const znacky = {
-    id: 'h-znacky', title: 'Označ doškálný kvintakord', desc: 'Urči značku akordu v dané tónině.',
+    id: 'h-znacky', title: 'Označte doškálný kvintakord', desc: 'Určete značku akordu v dané tónině.',
     options: [{ key: 'w', label: 'Značka', values: [['fn', 'funkční'], ['deg', 'stupeň'], ['sym', 'akordová']] }, { key: 's', label: 'Stupnice', values: [['dur', 'dur'], ['aiol', 'aiolská moll'], ['harm', 'harmonická moll']] }],
     gen: o => {
       const t = triads(pick([-4, -3, -2, -1, 0, 1, 2, 3, 4]), o.s), i = rnd(7), r = t.rows[i];
@@ -42,7 +42,7 @@ const HU = (() => {
   };
   /* ---------- rozbor celé věty ---------- */
   const veta = (id, title, level = 9) => ({
-    id, title, desc: 'Urči funkci a obrat všech akordů. Počítá se, jen když jsou správně všechny.',
+    id, title, desc: 'Určete funkci a obrat všech akordů. Počítá se, jen když jsou správně všechny.',
     options: [{ key: 'm', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }, { key: 'n', label: 'Počet akordů', values: [[5, '5'], [7, '7'], [9, '9']], def: 7 }],
     gen: o => {
       const tk = H.task({ level, n: o.n, mode: o.m, accs: [-4, -3, -2, -1, 0, 1, 2, 3, 4] });
@@ -50,7 +50,7 @@ const HU = (() => {
       const ban = tk.K.mode === 'dur' ? ['IIm6'] : ['Sp', 'Sp6', 'Dp'];
       const pool = [...new Set([...H.LEVEL[level].filter(t => !ban.includes(t)).map(t => H.label(H.spec(t, tk.K))), ...labs])];
       const q = {
-        html: `<b>${tk.K.name}</b>: rozeber celou větu.`, explain: labs.join(' – '),
+        html: `<b>${tk.K.name}</b>: rozeberte celou větu.`, explain: labs.join(' – '),
         play: () => Satb.play(tk.sol), solutionPlay: () => Satb.play(tk.sol),
         custom: (host, finish) => {
           const w = h('div', { class: 'qstaff' }); let done = false;
@@ -106,8 +106,8 @@ Chapters.push({
         h('li', { html: 'Názvy funkcí jsou v dur i moll stejné. Kolečko ukazuje <b>mollovou</b> funkci: °T, °S, °D.' }),
         h('li', { html: 'U dvojitých značek patří kolečko vlevo k první a vpravo ke druhé funkci. VI. stupeň moll (°S̸T̸°) leží mezi mollovou subdominantou a mollovou tónikou.' }),
         h('li', { html: 'V <b>harmonické</b> moll je dominanta durová, proto se D a D̸ píšou bez kolečka. Citlivý tón v ní má náhodnou posuvku.' })),
-      Box('def', '<p class="rie">Výklad koleček u dvojitých značek a v harmonické moll je odvozený ze školního diagramu pro aiolskou moll. Riemannovy značky (Sp, Dp, Tp, t, s) zapneš v <a href="#/nastaveni">Nastavení</a>.</p>'),
-      Box('pozor', '<p>Rozlišuj <b>basový tón</b> (nejníže znějící) a <b>základní tón</b> (prima akordu, určuje jeho funkci). V akordu e – g – c je basový tón e, ale základní tón c.</p>')));
+      Box('def', '<p class="rie">Výklad koleček u dvojitých značek a v harmonické moll je odvozený ze školního diagramu pro aiolskou moll. Riemannovy značky (Sp, Dp, Tp, t, s) zapnete v <a href="#/nastaveni">Nastavení</a>.</p>'),
+      Box('pozor', '<p>Rozlišujte <b>basový tón</b> (nejníže znějící) a <b>základní tón</b> (prima akordu, určuje jeho funkci). V akordu e – g – c je basový tón e, ale základní tón c.</p>')));
     b.append(Sec('cviceni', 'Cvičení', Ex(HU.znacky),
       Ex(JX.terms('h-uvod-pojmy', 'Pojmy', [['základní tón', 'prima akordu, určuje jeho funkci'], ['basový tón', 'nejníže znějící tón'], ['doškálný akord', 'akord jen z tónů dané stupnice'], ['neúplná subdominanta', 'kvintakord II. stupně'], ['tónikodominanta', 'kvintakord III. stupně'], ['subtónika', 'kvintakord VI. stupně'], ['neúplná dominanta', 'kvintakord VII. stupně'], ['klastr', 'souzvuk sousedních tónů']])),
       Ex(JX.qa('h-uvod-qa', 'Vývoj a druhy harmonie', [['Ve kterém období vznikl generálbas?', 'v baroku', ['v gotice', 've vrcholném romantismu', 've 20. století']], ['Co je pro romantickou harmonii typické?', 'postupná chromatizace', ['jednohlas', 'dodekafonie', 'organum']], ['Základní akord jazzové harmonie?', 'septakord', ['power akord', 'kvintakord bez tercie', 'klastr']], ['S kým se spojuje dodekafonie?', 'Arnold Schönberg', ['Georg Friedrich Haas', 'Claude Debussy', 'Scott Joplin']], ['S kým se spojuje spektralismus?', 'Georg Friedrich Haas', ['Johann Sebastian Bach', 'Arnold Schönberg', 'Charlie Parker']], ['Jak vznikaly souzvuky v rané polyfonii?', 'setkáním samostatných melodií', ['vrstvením kvart', 'podle akordových značek', 'z číslovaného basu']], ['Co v římských číslicích znamená malé písmo?', 'mollový akord', ['obrat', 'durový akord', 'septakord']]]))));

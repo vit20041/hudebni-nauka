@@ -15,7 +15,7 @@ const F3 = (() => {
     let cur = null;
     const gen = () => {
       cur = makeParts(); tl.innerHTML = '';
-      if (!cur) { out.textContent = 'Nepodařilo se sestavit, zkus to znovu.'; return; }
+      if (!cur) { out.textContent = 'Nepodařilo se sestavit, zkuste to znovu.'; return; }
       const line = FG.timeline(cur.parts); tl.append(line); tl._line = line;
       out.innerHTML = cur.text || '';
     };
@@ -38,10 +38,10 @@ const F3 = (() => {
   function qa(id, title, list) {
     return { id, title, gen: () => { const [q, a, wrong] = pick(list); return { html: q, choices: shuffle([a, ...wrong]), answer: a, explain: a }; } };
   }
-  /* cvičení: poznej formu poslechem */
+  /* cvičení: poznejte formu poslechem */
   function formQuiz(id, title, forms, desc) {
     return {
-      id, title, desc: desc || 'Poslechni si krátkou skladbu a urči její formu. Rozdělení na díly se ukáže až po odpovědi.',
+      id, title, desc: desc || 'Poslechněte si krátkou skladbu a určete její formu. Rozdělení na díly se ukáže až po odpovědi.',
       gen: () => {
         const f = pick(forms); const p = FG.piece(f);
         const line = FG.timeline(p.parts, true);
@@ -83,7 +83,7 @@ Chapters.push({
       };
       const btns = Object.entries(FG.TRANS).map(([k, t]) => h('button', { class: 'chip', onclick: () => { tr = k; res = t.f(m); draw(); } }, t.n.split(' (')[0]));
       draw();
-      return Wid('Práce s motivem – vyber obměnu', h('div', { class: 'wctl' }, ...btns, PlayBtn('Přehrát', () => { FG.stop(); const e = FG.playMotif(m); FG.playMotif(res, 100, e + 0.4); }), h('button', { class: 'btn sm', onclick: () => { m = FG.motif(); res = FG.TRANS[tr].f(m); draw(); } }, 'Nový motiv')), sw, out);
+      return Wid('Práce s motivem – vyberte obměnu', h('div', { class: 'wctl' }, ...btns, PlayBtn('Přehrát', () => { FG.stop(); const e = FG.playMotif(m); FG.playMotif(res, 100, e + 0.4); }), h('button', { class: 'btn sm', onclick: () => { m = FG.motif(); res = FG.TRANS[tr].f(m); draw(); } }, 'Nový motiv')), sw, out);
     })();
     b.append(Sec('motiv', 'Motiv a jeho zpracování',
       P_('<b>Motiv</b> je nejmenší výrazná hudební myšlenka, obvykle o rozsahu jednoho až dvou taktů, někdy jen několika dob. Má charakteristický rytmus a melodický obrys. Skladatelé motiv málokdy jen opakují. Častěji ho <b>zpracovávají</b>:'),
@@ -117,7 +117,7 @@ Chapters.push({
         ['dvojperioda (16 taktů)', 'dvě periody spojené jako větší předvětí a závětí'],
       ]),
       per,
-      P_('Hotovou melodickou periodu najdeš v kapitole <a href="#/formy">Hudební formy, nástroje a hlasy</a> (Všeobecná hudební nauka).'),
+      P_('Hotovou melodickou periodu najdete v kapitole <a href="#/formy">Hudební formy, nástroje a hlasy</a> (Všeobecná hudební nauka).'),
       F3.listen([['Beethoven', 'Symfonie č. 5 c moll op. 67, 1. věta', 'celá věta vyrůstá z jediného čtyřtónového motivu'], ['Mozart', 'Sonáta A dur KV 331, 1. věta – téma', 'pravidelná osmitaktová perioda']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
@@ -139,7 +139,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'f-zaver', title: 'Polovičný, nebo celý závěr?', desc: 'Poslechni si větu a urči, jak končí: otevřeně na dominantě, nebo uzavřeně na tónice.',
+        id: 'f-zaver', title: 'Polovičný, nebo celý závěr?', desc: 'Poslechněte si větu a určete, jak končí: otevřeně na dominantě, nebo uzavřeně na tónice.',
         gen: () => {
           for (let k = 0; k < 30; k++) {
             const K = H.key(pick([-2, -1, 0, 1, 2]), pick(['dur', 'dur', 'moll']));
@@ -175,7 +175,7 @@ Chapters.push({
       F3.player('Vygenerované skladby v malých písňových formách', () => { const f = pick(['ab', 'aba', 'aab']); const p = FG.piece(f); return p && { ...p, text: `${FG.FORMS[f].n}, ${p.K.name}` }; }),
       F3.listen([['Dvořák', 'Humoreska Ges dur op. 101 č. 7', 'třídílná forma s kontrastním středním dílem v moll'], ['Schumann', 'Album pro mládež op. 68 – Veselý rolník', 'drobná písňová forma']])));
     b.append(Sec('cviceni', 'Cvičení',
-      Ex(F3.formQuiz('f-forma1', 'Poznej malou písňovou formu', ['ab', 'aba', 'aab'])),
+      Ex(F3.formQuiz('f-forma1', 'Poznejte malou písňovou formu', ['ab', 'aba', 'aab'])),
       Ex(F3.qa('f-schema1', 'Schéma a název formy', [
         ['Jak se nazývá forma <b>a – b – a</b>?', 'malá písňová třídílná', ['malá písňová dvoudílná', 'barová forma', 'rondo']],
         ['Jak se nazývá forma <b>a – b</b>?', 'malá písňová dvoudílná', ['malá písňová třídílná', 'barová forma', 'variace']],
@@ -231,7 +231,7 @@ Chapters.push({
       F3.listen([['Mozart', 'Sonáta A dur KV 331, 1. věta', 'téma s šesti variacemi'], ['Haydn', 'Symfonie č. 94 G dur „S úderem kotlů“, 2. věta', 'figurační variace'], ['Pachelbel', 'Kánon D dur', 'variace nad ostinátním basem'], ['Bach', 'Partita d moll BWV 1004 – Chaconne', 'ostinátní variace'], ['Brahms', 'Variace na Haydnovo téma op. 56', 'charakterové variace']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'f-var', title: 'Jak je téma proměněno?', desc: 'Zazní téma a po něm jedna variace. Urči hlavní proměnu.',
+        id: 'f-var', title: 'Jak je téma proměněno?', desc: 'Zazní téma a po něm jedna variace. Určete hlavní proměnu.',
         gen: () => {
           for (let k = 0; k < 30; k++) {
             const K = H.key(pick([-2, -1, 0, 1, 2]), 'dur');
@@ -268,7 +268,7 @@ Chapters.push({
       F3.player('Vygenerované rondo', () => { const p = FG.piece('rondo'); return p && { ...p, cd: 0.7, text: `Malé rondo v ${p.K.name.replace(' dur', ' dur')}: refrén A se vrací v hlavní tónině, epizody B a C kontrastují.` }; }),
       F3.listen([['Beethoven', 'Pro Elišku WoO 59', 'rondo A – B – A – C – A'], ['Mozart', 'Sonáta A dur KV 331, 3. věta (Rondo alla turca)', ''], ['Beethoven', 'Sonáta c moll op. 13 „Patetická“, 3. věta', 'sonátové rondo']])));
     b.append(Sec('cviceni', 'Cvičení',
-      Ex(F3.formQuiz('f-forma2', 'Poznej formu – rondo, variace, písňové formy', ['ab', 'aba', 'rondo', 'vari'])),
+      Ex(F3.formQuiz('f-forma2', 'Poznejte formu – rondo, variace, písňové formy', ['ab', 'aba', 'rondo', 'vari'])),
       Ex(F3.qa('f-rondo-q', 'Rondo – otázky', [
         ['Jak se nazývá opakující se hlavní díl ronda?', 'refrén (ritornel)', ['epizoda', 'kóda', 'trio']],
         ['Jaké je schéma malého ronda?', 'A – B – A – C – A', ['A – B – A', 'A – A₁ – A₂', 'a – a – b']],
@@ -292,7 +292,7 @@ Chapters.push({
         ['Repríza', 'rep', [['hlavní téma', m === 'dur' ? 'T' : 't', 'návrat hlavního tématu v hlavní tónině'], ['převedení', '', 'upravené tak, aby nemodulovalo'], ['vedlejší téma', m === 'dur' ? 'T' : 't (T)', 'vedlejší téma nyní v hlavní tónině, v moll v tónice nebo stejnojmenné dur'], ['závěrečná skupina', m === 'dur' ? 'T' : 't', 'v hlavní tónině']]],
         ['Kóda', 'koda', [['kóda', m === 'dur' ? 'T' : 't', 'nepovinný závěr, potvrzuje tóninu, někdy obsahuje další provedení']]],
       ];
-      const box = h('div', { class: 'smap' }); const out = h('div', { class: 'wout' }, 'Klikni na úsek.');
+      const box = h('div', { class: 'smap' }); const out = h('div', { class: 'wout' }, 'Klikněte na úsek.');
       const draw = () => {
         box.innerHTML = '';
         PARTS(mode).forEach(([n, cls, subs]) => {
@@ -303,7 +303,7 @@ Chapters.push({
         });
       };
       draw();
-      const sel = h('select', { onchange: e => { mode = e.target.value; draw(); out.textContent = 'Klikni na úsek.'; } }, h('option', { value: 'dur' }, 'skladba v dur'), h('option', { value: 'moll' }, 'skladba v moll'));
+      const sel = h('select', { onchange: e => { mode = e.target.value; draw(); out.textContent = 'Klikněte na úsek.'; } }, h('option', { value: 'dur' }, 'skladba v dur'), h('option', { value: 'moll' }, 'skladba v moll'));
       return Wid('Mapa sonátové formy s tóninovým plánem', h('div', { class: 'wctl' }, h('label', {}, 'Tónina skladby', sel)), box, out);
     })();
     b.append(Sec('stavba', 'Stavba sonátové formy',
@@ -465,7 +465,7 @@ Chapters.push({
       F3.listen([['Dvořák', 'Symfonie č. 9 e moll op. 95 „Z Nového světa“', ''], ['Dvořák', 'Smyčcový kvartet F dur op. 96 „Americký“', ''], ['Mozart', 'Koncert pro klavír a orchestr č. 21 C dur KV 467', '']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'f-tanec', title: 'Poznej tanec podle rytmu', options: [{ key: 'show', label: 'Zadání', values: [[1, 'zápis i poslech'], [0, 'jen poslech']] }],
+        id: 'f-tanec', title: 'Poznejte tanec podle rytmu', options: [{ key: 'show', label: 'Zadání', values: [[1, 'zápis i poslech'], [0, 'jen poslech']] }],
         gen: o => {
           const k = pick(Object.keys(DANCES)); const D = DANCES[k];
           return {
@@ -503,7 +503,7 @@ Chapters.push({
       ]),
       F3.listen([['Händel', 'Mesiáš HWV 56', 'oratorium'], ['Bach', 'Matoušovy pašije BWV 244', ''], ['Mozart', 'Requiem d moll KV 626', ''], ['Dvořák', 'Rusalka – Měsíčku na nebi hlubokém', 'árie'], ['Smetana', 'Prodaná nevěsta', 'opera']])));
     b.append(Sec('cviceni', 'Cvičení',
-      Ex(F3.formQuiz('f-pisen', 'Strofická, nebo prokomponovaná píseň?', ['strof', 'prok', 'aba'], 'Poslechni si „píseň“ (tři sloky) a urči, jak je stavěná.')),
+      Ex(F3.formQuiz('f-pisen', 'Strofická, nebo prokomponovaná píseň?', ['strof', 'prok', 'aba'], 'Poslechněte si „píseň“ (tři sloky) a určete, jak je stavěná.')),
       Ex(F3.qa('f-mse', 'Části mše', [
         ['Která část ordinaria mše je <b>první</b>?', 'Kyrie', ['Gloria', 'Credo', 'Agnus Dei']],
         ['Která část následuje po <b>Kyrie</b>?', 'Gloria', ['Credo', 'Sanctus', 'Agnus Dei']],
@@ -563,7 +563,7 @@ Chapters.push({
       F3.listen([['Schönberg', 'Suita pro klavír op. 25', 'dodekafonická skladba'], ['Ravel', 'Bolero', 'ostinato a gradace'], ['Janáček', 'Sinfonietta', ''], ['Reich', 'Music for 18 Musicians', 'minimalismus']])));
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'f-rada', title: 'Tvary dvanáctitónové řady', desc: 'Nahoře je základní tvar řady, dole jeho odvozený tvar (od stejného nebo posledního tónu). Urči, který.',
+        id: 'f-rada', title: 'Tvary dvanáctitónové řady', desc: 'Nahoře je základní tvar řady, dole jeho odvozený tvar (od stejného nebo posledního tónu). Určete, který.',
         gen: () => {
           const r = ROW.make(); const k = pick(['R', 'I', 'RI']); const x = ROW.forms[k].f(r);
           return {
@@ -577,4 +577,4 @@ Chapters.push({
       Ex(F3.terms('f-pojmy10', 'Pojmy', [['symfonická báseň', 'jednovětá orchestrální programní skladba'], ['nokturno', 'snivá „noční“ klavírní skladba'], ['leitmotiv', 'příznačný motiv osoby nebo myšlenky'], ['dodekafonie', 'skladba z řady dvanácti tónů'], ['minimalismus', 'opakování a pozvolná proměna krátkých vzorců'], ['aleatorika', 'prvek náhody ve skladbě'], ['neoklasicismus', 'návrat ke klasickým formám v moderním jazyce']]))));
   }
 });
-App.EarSets.push(['Hudební formy', [F3.formQuiz('f-forma2', 'Poznej formu – rondo, variace, písňové formy', ['ab', 'aba', 'rondo', 'vari'])]]);
+App.EarSets.push(['Hudební formy', [F3.formQuiz('f-forma2', 'Poznejte formu – rondo, variace, písňové formy', ['ab', 'aba', 'rondo', 'vari'])]]);

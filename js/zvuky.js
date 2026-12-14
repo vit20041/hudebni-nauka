@@ -118,7 +118,7 @@ const NZ = (() => {
     if (status) status.textContent = 'načítám zvuk…';
     const bufs = await Promise.all(S.map(s => load(smp, s[0])));
     if (my !== token) { if (status) status.textContent = ''; return false; } // mezitím zastaveno
-    if (bufs.some(b => !b)) { if (status) status.textContent = 'Zvuk se nepodařilo načíst. Zkontroluj připojení k internetu a zkus to znovu.'; return false; }
+    if (bufs.some(b => !b)) { if (status) status.textContent = 'Zvuk se nepodařilo načíst. Zkontrolujte připojení k internetu a zkuste to znovu.'; return false; }
     if (status) status.textContent = '';
     const c = Snd.ctx, b = bus(), t0 = c.currentTime + 0.05;
     const chord = notes.length > 1 && notes[0][1] === notes[1][1];

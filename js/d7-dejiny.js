@@ -65,7 +65,7 @@ const D7 = (() => {
     const btnT = h('button', { class: 'btn', onclick: () => { if (iv) { stop(); btnT.textContent = 'Pokračovat'; return; } iv = setInterval(() => { if (!box.isConnected) return stop(); t++; clock.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }, 1000); btnT.textContent = 'Zastavit'; } }, 'Spustit měření');
     const go = () => { stop(); t = 0; clock.textContent = '0:00'; btnT.textContent = 'Spustit měření'; T0 = pick(DH); res.innerHTML = `<b>${T0.n}. ${T0.t}</b> <span class="mut">– ${T0.s}</span>`; det.innerHTML = ''; };
     const show = h('button', { class: 'btn ghost', onclick: () => { if (!T0) return; det.innerHTML = outline(T0); det.append(h('p', {}, h('a', { href: '#/dh-' + T0.n }, 'Otevřít celé téma'))); } }, 'Ukázat osnovu');
-    box.append(h('div', { class: 'row2' }, h('button', { class: 'btn primary', onclick: go }, 'Vylosovat téma'), btnT, clock, show), res, det, P_('Zkus nejdřív bez pomoci mluvit podle vlastní osnovy, pak si ji porovnej. Délku přípravy a zkoušení si ověř u školy.'));
+    box.append(h('div', { class: 'row2' }, h('button', { class: 'btn primary', onclick: go }, 'Vylosovat téma'), btnT, clock, show), res, det, P_('Zkuste nejdřív bez pomoci mluvit podle vlastní osnovy, pak si ji porovnejte. Délku přípravy a zkoušení si ověřte u školy.'));
     return box;
   }
   return { SRC_DH, SRC_HT, chapter, works, solo, timeline, draw20, outline, strip };
@@ -75,16 +75,16 @@ Chapters.push({
   id: 'dh-prehled', part: 7, n: 1, title: 'Jak se učit dějiny hudby', short: 'přehled maturitních témat, losování, časová osa', lead: 'Dějiny hudby jsou maturitní předmět. Tato část pokrývá všech dvacet zveřejněných témat: artificiální hudbu i jazz a populární hudbu.',
   quizzes: ['dh-poradi', 'dh-rada', 'dh-rok', 'dh-stoleti', 'dh-vse', 'dh-dilo', 'dh-pojem-tema', 'dh-pojmy', 'dh-kontrola'],
   render(b) {
-    b.append(Sec('temata', 'Dvacet témat', P_(`Podle zveřejněného seznamu <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Maturitní témata – Dějiny hudby 2027</a> (Konzervatoř Jaroslava Ježka). <b>Seznam si vždy ověř pro svůj rok.</b> Škola témata čísluje střídavě: lichá jsou artificiální hudba, sudá jazz a populární hudba. Tady jsou seřazena <b>chronologicky</b> podle začátku probírané látky, číslo maturitního tématu je v posledním sloupci.`),
+    b.append(Sec('temata', 'Dvacet témat', P_(`Podle zveřejněného seznamu <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Maturitní témata – Dějiny hudby 2027</a> (Konzervatoř Jaroslava Ježka). <b>Seznam si vždy ověřte pro svůj rok.</b> Škola témata čísluje střídavě: lichá jsou artificiální hudba, sudá jazz a populární hudba. Tady jsou seřazena <b>chronologicky</b> podle začátku probírané látky, číslo maturitního tématu je v posledním sloupci.`),
       Tbl(['Období', 'Téma', 'Obsah', 'Maturitní č.'], DH.map(d => [DH_OBD[d.n], `<a href="#/dh-${d.n}">${d.t}</a>`, d.s + (d.kind === 'k' ? '' : ' <span class="mut">(jazz a populární hudba)</span>'), d.n]))));
-    b.append(Box('pozor', '<p>Texty jsou vlastní shrnutí, ne školní materiál. V listopadu 2026 byla data života osobností porovnána s Wikidaty a díla, premiéry, vydání a události s Wikipedií, českou scénu zčásti i s dalšími zdroji. Výklad slohů a hodnocení významu ověřené po větách nejsou. Data starých mistrů jsou přibližná. Najdeš-li chybu nebo se liší výklad tvého učitele, platí učitel.</p>'));
-    b.append(Sec('losovani', 'Vylosuj si téma', D7.draw20()));
+    b.append(Box('pozor', '<p>Texty jsou vlastní shrnutí, ne školní materiál. V listopadu 2026 byla data života osobností porovnána s Wikidaty a díla, premiéry, vydání a události s Wikipedií, českou scénu zčásti i s dalšími zdroji. Výklad slohů a hodnocení významu ověřené po větách nejsou. Data starých mistrů jsou přibližná. Najdete-li chybu nebo se liší výklad vašeho učitele, platí učitel.</p>'));
+    b.append(Sec('losovani', 'Vylosujte si téma', D7.draw20()));
     b.append(Sec('osa', 'Časová osa', D7.timeline()));
     const all0 = DH.flatMap(d => D7.works(d.who).map(([w, a]) => [w, a, d])), all = all0.filter(x => all0.filter(y => y[0] === x[0]).length === 1);
     const live = D7.solo.map(p => { const m = /^(\d{4})–(\d{4})$/.exec(p.y); return m && { ...p, a: +m[1], z: +m[2] }; }).filter(Boolean).filter((p, i, L) => L.findIndex(q => q.n === p.n) === i);
     const terms0 = DH.flatMap(d => d.terms.map(t => [...t, d])), terms1 = terms0.filter(t => terms0.filter(u => u[0] === t[0]).length === 1 && terms0.filter(u => u[1] === t[1]).length === 1);
     b.append(Sec('cviceni', 'Cvičení ze všech témat',
-      Ex({ id: 'dh-rada', title: 'Seřaď podle narození', gen: () => { let s; do s = shuffle(D7.solo).slice(0, 3).sort((x, y) => x.b - y.b); while (s[1].b - s[0].b < 12 || s[2].b - s[1].b < 12 || new Set(s.map(x => x.n)).size < 3); const f = o => o.map(i => s[i].n).join(' → '), a = f([0, 1, 2]); return { html: 'Které pořadí je od nejstaršího po nejmladšího?', choices: shuffle([a, ...shuffle([[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]).slice(0, 3).map(f)]), answer: a, explain: s.map(x => `${x.n} (${x.y})`).join(', ') }; } }),
+      Ex({ id: 'dh-rada', title: 'Seřaďte podle narození', gen: () => { let s; do s = shuffle(D7.solo).slice(0, 3).sort((x, y) => x.b - y.b); while (s[1].b - s[0].b < 12 || s[2].b - s[1].b < 12 || new Set(s.map(x => x.n)).size < 3); const f = o => o.map(i => s[i].n).join(' → '), a = f([0, 1, 2]); return { html: 'Které pořadí je od nejstaršího po nejmladšího?', choices: shuffle([a, ...shuffle([[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]).slice(0, 3).map(f)]), answer: a, explain: s.map(x => `${x.n} (${x.y})`).join(', ') }; } }),
       Ex({ id: 'dh-rok', title: 'Kdo už (nebo ještě) nežil?', gen: () => { let y, al, de; do { y = 1600 + 10 * rnd(40); al = live.filter(p => p.a < y - 2 && p.z > y + 2); de = live.filter(p => (p.z < y - 5 && p.z > y - 120) || (p.a > y + 5 && p.a < y + 120)); } while (al.length < 3 || !de.length); const x = pick(de); return { html: `Kdo v roce <b>${y}</b> nežil?`, choices: shuffle([x.n, ...shuffle(al).slice(0, 3).map(p => p.n)]), answer: x.n, explain: `${x.n} (${x.y})` }; } }),
       Ex({ id: 'dh-pojem-tema', title: 'Pojem a téma', gen: () => { const [p, v, d] = pick(terms1); return { html: `Ke kterému tématu patří pojem <b>${p}</b>?`, choices: makeChoices(d.t, DH.filter(x => Math.abs(DH.indexOf(x) - DH.indexOf(d)) > 2).map(x => x.t), 4), answer: d.t, explain: `${p} – ${v} (téma ${d.n})` }; } }),
       Ex(JX.terms('dh-pojmy', 'Pojmy ze všech témat', terms1.map(t => [t[0], t[1]]))),
@@ -97,13 +97,13 @@ Chapters.push({
 });
 DH.forEach((d, i) => D7.chapter(d, i + 2));
 
-/* maturitní témata z Hudební teorie: kde látku najdeš */
+/* maturitní témata z Hudební teorie: kde látku najdete */
 Chapters.push({
   id: 'ht-maturita', part: 7, n: DH.length + 2, title: 'Maturita z hudební teorie', short: 'mapa 20 témat na kapitoly učebnice', lead: 'Druhý maturitní předmět: ke každému tématu kapitoly, kde se látka procvičuje.',
   quizzes: [],
   render(b) {
     const L = (...x) => x.map(([id, t]) => `<a href="#/${id}">${t}</a>`).join(', ');
-    b.append(Sec('mapa', 'Mapa témat', P_(`Podle seznamu <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Maturitní témata – Hudební teorie 2027</a>. Skladba u tématu je k rozboru: obstarej si noty, v učebnici je jen látka.`),
+    b.append(Sec('mapa', 'Mapa témat', P_(`Podle seznamu <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Maturitní témata – Hudební teorie 2027</a>. Skladba u tématu je k rozboru: obstarejte si noty, v učebnici je jen látka.`),
       Tbl(['Č.', 'Téma', 'Skladba', 'Kde'], [
         [1, 'Diatonická funkční harmonie dur a moll', 'E. Garner – Misty', L(['j-diatonika', 'diatonika'], ['j-znacky', 'značky'])],
         [2, 'Dominanta, alterace, mimotonální dominanty, tritónová substituce', 'A. C. Jobim – The Girl from Ipanema', L(['j-dominanta', 'dominanta'], ['j-251', 'mimotonální funkce'])],

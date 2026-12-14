@@ -154,7 +154,7 @@ const HLAS = (() => {
       const play1 = () => { if (!au.b.classList.contains('on')) z.textContent = ''; };
       upd();
       const L = [...sl.keys()].map(i => R[i]);
-      return Wid(s.title, P_('Samohláska vzniká tvarem prostoru nad hlasivkami. Vyber samohlásku, nebo táhni za jazyk, rty a hrtan přímo v obrázku.'), chips, st.el, out, ...L, tg, h('div', { class: 'wctl' }, noteSel('Tón', 36, 72, m, x => { m = x; au.ch(); }), pb, au.b, z), st.legend, h('h3', {}, 'Kde v samohláskovém prostoru jsi'), fc, h('h3', {}, 'Průřez dýchací cesty'), ac,
+      return Wid(s.title, P_('Samohláska vzniká tvarem prostoru nad hlasivkami. Vyberte samohlásku, nebo táhněte za jazyk, rty a hrtan přímo v obrázku.'), chips, st.el, out, ...L, tg, h('div', { class: 'wctl' }, noteSel('Tón', 36, 72, m, x => { m = x; au.ch(); }), pb, au.b, z), st.legend, h('h3', {}, 'Kde v samohláskovém prostoru jste'), fc, h('h3', {}, 'Průřez dýchací cesty'), ac,
         note('Doložené: cílové formanty českých samohlásek (muži, Skarnitzl a Volín 2012) a obvyklá délka traktu 15–20 cm (University of New South Wales). Spočítané: rezonance, ze 40 krátkých trubic se ztrátami a vyzařováním. Odhad: tvar dýchací cesty; je dopočítaný tak, aby rezonance vyšly na české hodnoty, a šířka v řezu je z plochy převedená přibližně (plocha = 1,6 × šířka na 1,5). Tvar se u jednotlivých lidí liší. Obličej, obratle a chrupavky jsou schéma v měřítku. Hrtan je v tomhle řezu předozadně široký, ze stran je úzký, proto má v grafu malý průřez. Zvuk je syntetický.'));
     } });
 
@@ -308,7 +308,7 @@ const HLAS = (() => {
       const mc = MER.chipset(Object.values(HM).map(x => x[0]), i => Object.keys(HM)[i] === o.on, i => { const k = Object.keys(HM)[i]; o.on = o.on === k ? null : k; upd(); });
       const upd = () => { st.set(hrPic(o)); mc.draw(); out.innerHTML = `${o.on ? `<b>${HM[o.on][0][0].toUpperCase() + HM[o.on][0].slice(1)}</b>. ${HM[o.on][1]} ` : ''}Délka hlasivky asi ${cm(L())} mm. Úhel desek štítné chrupavky průměrně ${o.z ? 103 : 88}°.${pose === 1 ? ' Při šepotu zůstává vzadu mezi chrupavkami mezera, vzduch šumí a hlasivky nekmitají.' : ''}`; };
       upd();
-      return Wid(s.title, P_('Jedny svaly hlasivky rozevírají a svírají, jiné je natahují a zesilují. Klepni na chrupavky shora nebo táhni za štítnou chrupavku zboku.'), zc, pc, st.el, out, rC, rA, h('p', { class: 'mut' }, 'Zvýraznit sval:'), mc, st.legend,
+      return Wid(s.title, P_('Jedny svaly hlasivky rozevírají a svírají, jiné je natahují a zesilují. Klepněte na chrupavky shora nebo táhněte za štítnou chrupavku zboku.'), zc, pc, st.el, out, rC, rA, h('p', { class: 'mut' }, 'Zvýraznit sval:'), mc, st.legend,
         note('Doložené: funkce svalů (Zhang 2016) a jejich nervy: všechny vnitřní svaly řídí zvratný nerv, jen prstencoštítný sval vnější větev horního hrtanového nervu (StatPearls); délky hlasivek 17–21 mm a 11–15 mm (Zhang 2016); úhel desek 88° ± 15 u mužů a 103° ± 15 u žen (radiologická studie, PubMed 34175169). Jiná studie na preparátech naměřila úhly o něco menší. Odhad: tvary a velikosti chrupavek, naklopení o 11° a to, že celé uvedené rozpětí délek odpovídá napínání jedné hlasivky; uvedená čísla jsou rozdíly mezi lidmi.'));
     } });
 
@@ -333,7 +333,7 @@ const HLAS = (() => {
     wid() {
       const s = REG['hlas-dech'], st = stage(s), out = wout(); let v = .9, ps = 10, run = 0, t0 = 0, raf = 0;
       const rV = range('Vzduch v plicích (% vitální kapacity)', 0, 100, 90, 1, x => { stop(); v = x / 100; upd(); }), rP = range('Tlak pod hlasivkami (cm vodního sloupce)', 0, 30, ps, 1, x => { ps = x; upd(); });
-      const upd = () => { st.set(dePic(v, ps)); const m = ps - REC(v); out.innerHTML = `Pružnost plic a hrudníku dává ${Math.round(REC(v))} cm, chceš ${ps} cm. ` + (Math.abs(m) < 1.5 ? '<b>Svaly nemusí skoro nic</b>, stačí pružnost.' : m < 0 ? `<b>Nádechové svaly brzdí</b> (o ${Math.round(-m)} cm): bez nich by vzduch vyšel příliš rychle. Tomu se ve zpěvu říká opora.` : `<b>Výdechové svaly přidávají</b> ${Math.round(m)} cm.`); };
+      const upd = () => { st.set(dePic(v, ps)); const m = ps - REC(v); out.innerHTML = `Pružnost plic a hrudníku dává ${Math.round(REC(v))} cm, chcete ${ps} cm. ` + (Math.abs(m) < 1.5 ? '<b>Svaly nemusí skoro nic</b>, stačí pružnost.' : m < 0 ? `<b>Nádechové svaly brzdí</b> (o ${Math.round(-m)} cm): bez nich by vzduch vyšel příliš rychle. Tomu se ve zpěvu říká opora.` : `<b>Výdechové svaly přidávají</b> ${Math.round(m)} cm.`); };
       const stop = () => { run = 0; cancelAnimationFrame(raf); pb.textContent = 'ukázat zpívanou frázi'; };
       const tick = n => { if (!run || !st.el.isConnected) return; const u = (n - t0) / 9000, w = u < .12 ? .2 + .75 * u / .12 : .95 - .85 * (u - .12) / .88; v = Math.max(.1, w); rV.querySelector('input').value = v * 100; upd(); if (u >= 1) return stop(); raf = requestAnimationFrame(tick); };
       const pb = h('button', { class: 'btn sm', type: 'button', onclick: () => { if (run) return stop(); run = 1; t0 = performance.now(); pb.textContent = 'zastavit'; raf = requestAnimationFrame(tick); } }, 'ukázat zpívanou frázi');
@@ -345,19 +345,19 @@ const HLAS = (() => {
   /* ---------- rozsahy a měření ---------- */
   const OB = [['soprán', 60, 84, 60, 79], ['mezzosoprán', 57, 81], ['alt', 53, 77, 55, 74], ['kontratenor', 52, 76], ['tenor', 48, 72, 48, 67], ['baryton', 43, 67], ['bas', 40, 64, 41, 62]];
   function rangeFig(mine) {
-    const a = 36, b = 88, W = 440, X = m => 112 + (m - a) / (b - a) * 320, rows = mine ? [...OB, ['tvůj rozsah', ...mine]] : OB;
+    const a = 36, b = 88, W = 440, X = m => 112 + (m - a) / (b - a) * 320, rows = mine ? [...OB, ['váš rozsah', ...mine]] : OB;
     return h('div', { class: 'simbox', html: `<svg class="sim" viewBox="0 0 ${W} ${40 + rows.length * 34}" role="img" aria-label="Rozsahy hlasových oborů">${[36, 48, 60, 72, 84].map(m => `<path class="line thin dash" opacity=".45" d="M${X(m)} 20V${30 + rows.length * 34}"/><text class="sm" x="${X(m)}" y="14" text-anchor="middle">${mName(m)}</text>`).join('')}${rows.map(([n, l, hi, cl, ch], i) => `<text class="sm" x="0" y="${46 + i * 34}">${n}</text><rect class="${i >= OB.length ? 'hl-e4' : 'hl-e1'}" x="${r1(X(l))}" y="${30 + i * 34}" width="${r1(X(hi) - X(l))}" height="22" rx="5"/>${cl ? `<rect class="hl-e2" x="${r1(X(cl))}" y="${38 + i * 34}" width="${r1(X(ch) - X(cl))}" height="6" rx="4"/>` : ''}<text class="sm" x="${r1(X(l) - 4)}" y="${45 + i * 34}" text-anchor="end">${mName(l)}</text><text class="sm" x="${r1(X(hi) + 4)}" y="${45 + i * 34}">${mName(hi)}</text>`).join('')}</svg>` });
   }
   function rangeTool() {
-    const fig = h('div', {}, rangeFig()), st = h('p', { 'aria-live': 'polite' }, 'Zapni mikrofon a zpívej pohodlně po stupních dolů a pak nahoru. Započítá se tón, který držíš aspoň půl vteřiny.'), tn = h('b', { class: 'lname' }, '–'); let lo = null, hi = null, last = null, since = 0, off = null;
-    const show = () => { const near = lo == null ? null : OB.map(o => [o[0], Math.abs(o[1] - lo) + Math.abs(o[2] - hi)]).sort((a, b) => a[1] - b[1])[0]; st.innerHTML = lo == null ? 'Čekám na první držený tón.' : `Zachyceno <b>${mName(lo)} – ${mName(hi)}</b> (${hi - lo} půltónů). ${hi - lo >= 12 ? `Podle rozsahu je nejblíž <b>${near[0]}</b>, ale obor se podle samotného rozsahu určit nedá.` : 'Zpívej dál, rozsah je zatím malý.'}`; fig.innerHTML = ''; fig.append(rangeFig(lo == null ? null : [lo, hi])); };
+    const fig = h('div', {}, rangeFig()), st = h('p', { 'aria-live': 'polite' }, 'Zapněte mikrofon a zpívejte pohodlně po stupních dolů a pak nahoru. Započítá se tón, který držíte aspoň půl vteřiny.'), tn = h('b', { class: 'lname' }, '–'); let lo = null, hi = null, last = null, since = 0, off = null;
+    const show = () => { const near = lo == null ? null : OB.map(o => [o[0], Math.abs(o[1] - lo) + Math.abs(o[2] - hi)]).sort((a, b) => a[1] - b[1])[0]; st.innerHTML = lo == null ? 'Čekám na první držený tón.' : `Zachyceno <b>${mName(lo)} – ${mName(hi)}</b> (${hi - lo} půltónů). ${hi - lo >= 12 ? `Podle rozsahu je nejblíž <b>${near[0]}</b>, ale obor se podle samotného rozsahu určit nedá.` : 'Zpívejte dál, rozsah je zatím malý.'}`; fig.innerHTML = ''; fig.append(rangeFig(lo == null ? null : [lo, hi])); };
     const b = h('button', { class: 'btn', type: 'button', onclick: async () => {
       if (off) { off(); off = null; Mic.stop(); b.textContent = '🎤 Měřit znovu'; tn.textContent = '–'; return; }
-      if (!await Mic.start()) { st.textContent = 'Mikrofon nejde spustit. Povol ho v prohlížeči.'; return; }
+      if (!await Mic.start()) { st.textContent = 'Mikrofon nejde spustit. Povolte ho v prohlížeči.'; return; }
       lo = hi = last = null; b.textContent = 'Ukončit měření'; show();
       off = Mic.on(r => { if (!b.isConnected) { if (off) { off(); off = null; Mic.stop(); } return; } if (!r) { tn.textContent = '–'; last = null; return; } tn.textContent = mName(r.note); const now = performance.now(); if (r.note !== last) { last = r.note; since = now; return; } if (now - since > 500 && r.note >= 33 && r.note <= 96) { const a = lo, c = hi; lo = lo == null ? r.note : Math.min(lo, r.note); hi = hi == null ? r.note : Math.max(hi, r.note); if (a !== lo || c !== hi) show(); } });
     } }, '🎤 Změřit můj rozsah');
-    return Wid('Rozsahy a tvůj hlas', h('p', { class: 'mut' }, 'Široký pruh je orientační sólový rozsah, úzký pruh rozsah ve čtyřhlasé sazbě z Harmonie.'), fig, h('div', { class: 'row2' }, b, tn), st, note('Měření nevydává žádný zvuk a nic nenahrává. Nesnaž se o krajní tóny za každou cenu, při nepohodlí přestaň. Mikrofon může u hlubokých tónů chybovat o oktávu.'));
+    return Wid('Rozsahy a váš hlas', h('p', { class: 'mut' }, 'Široký pruh je orientační sólový rozsah, úzký pruh rozsah ve čtyřhlasé sazbě z Harmonie.'), fig, h('div', { class: 'row2' }, b, tn), st, note('Měření nevydává žádný zvuk a nic nenahrává. Nesnažte se o krajní tóny za každou cenu, při nepohodlí přestaňte. Mikrofon může u hlubokých tónů chybovat o oktávu.'));
   }
   return { V, CZ, tract, base, sing, amps, peaks, area, H, M, OB, rangeFig, rangeTool, mName, hzNote };
 })();

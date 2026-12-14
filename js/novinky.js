@@ -2,12 +2,18 @@
 'use strict';
 const Novinky = (() => {
   const N = [
+    ['2026-12-14', [
+      'Celá učebnice teď vyká (výklady, zadání cvičení, testy, asistent).',
+      'Rytmus – čtení, paměť a dvojhlas: popis toho, co zazní před ťukáním, řádek s fázemi (předehra, poslech, ťukání) a volba předehry 1 nebo 2 takty, tlačítko Poslechnout předehru.',
+      'Rytmus: časová osnova, po které jede čára podle dob; předehra je v ní šedý takt s čísly dob a každý ťuk se hned zapíše jako nota (zelená včas, oranžová mírně vedle, červená vedle, čárkovaně chybějící).',
+      'Cvičení: správně zodpovězený příklad se během cvičení nevrací, dokud nepřijdou ostatní; chybný přijde znovu po 3 až 5 dalších; stejný příklad nikdy dvakrát za sebou.',
+    ]],
     ['2026-12-07', [
       'Každé cvičení jde otevřít samostatně bez menu na adrese #/cviceni/<id cvičení>, třeba pro sdílení se spolužáky.',
       'Intonace: nové cvičení Řetěz akordů nahoru a dolů – zazní tón, zpívá se akord nahoru, z jeho horního tónu další dolů a tak dál (4 až 10 akordů, střídavě nebo náhodně, zadání postupně nebo celé předem, na konci počet správných).',
-      'Intonace: nové cvičení Zazpívej stupeň po kadenci (dur, moll, mody, jeden stupeň nebo řada, i alterované stupně).',
+      'Intonace: nové cvičení Zazpívejte stupeň po kadenci (dur, moll, mody, jeden stupeň nebo řada, i alterované stupně).',
       'Nová stránka Novinky s přehledem úprav.',
-      'Intonace: nové cvičení Zazpívej akord a jeho obraty – druhy akordů (durový, mollový, zmenšený, zvětšený kvintakord, septakordy) i obraty si vybereš tlačítky, víc najednou; zazní nejnižší nebo jiný tón akordu.',
+      'Intonace: nové cvičení Zazpívejte akord a jeho obraty – druhy akordů (durový, mollový, zmenšený, zvětšený kvintakord, septakordy) i obraty si vyberete tlačítky, víc najednou; zazní nejnižší nebo jiný tón akordu.',
     ]],
     ['2026-12-05', [
       'Odstraněn předmět Sborový zpěv.',

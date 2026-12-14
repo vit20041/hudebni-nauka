@@ -15,7 +15,7 @@ const HX2 = (() => {
     const gen = () => {
       const m = H.modTask({ mode: sel.value });
       host.innerHTML = '';
-      if (!m) { out.textContent = 'Nepodařilo se sestavit, zkus znovu.'; return; }
+      if (!m) { out.textContent = 'Nepodařilo se sestavit, zkuste znovu.'; return; }
       const colors = m.sol.map((_, c) => c === m.pivotAt ? ['var(--accent)', 'var(--accent)', 'var(--accent)', 'var(--accent)'] : null);
       const w = h('div', { class: 'qstaff' }); w.append(Satb.draw(m.sol, { K: m.K, specs: m.specs, colors, scale: 1.25 }));
       host.append(w);
@@ -39,7 +39,7 @@ const HX2 = (() => {
 
 /* sdílené cvičení (kapitola i stránka Sluchová výchova) */
 const MOD_KAM = {
-  id: 'h-modul-kam', title: 'Kam se modulovalo?', desc: 'Poslechni si modulaci (výchozí tónina je zadaná) a urči cílovou tóninu.',
+  id: 'h-modul-kam', title: 'Kam se modulovalo?', desc: 'Poslechněte si modulaci (výchozí tónina je zadaná) a určete cílovou tóninu.',
   gen: () => {
     const m = H.modTask({});
     const rels = H.REL[m.K.mode].map(([, d, md]) => T.keyByAcc(m.K.acc + d, md)).filter(Boolean).map(k => k.name);
@@ -96,7 +96,7 @@ Chapters.push({
       id: 'h-modul', title: 'Harmonizace basu s modulací', level: 5,
       options: [{ key: 'mode', label: 'Výchozí tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }],
       task: o => H.modTask({ mode: o.mode }),
-      html: tk => `Modulace <b>${tk.K.name}</b> → <b>${tk.K2.name}</b> (${tk.rel}): zadaný bas, doplň soprán, alt a tenor.`,
+      html: tk => `Modulace <b>${tk.K.name}</b> → <b>${tk.K2.name}</b> (${tk.rel}): zadaný bas, doplňte soprán, alt a tenor.`,
     };
     b.append(Sec('cviceni', 'Cvičení',
       Ex(Satb.quiz({ id: 'h-bas5', title: 'Harmonizace basu s vedlejšími dominantami', level: 5, given: 'B', dur: true })),
@@ -154,7 +154,7 @@ Chapters.push({
       Ex(Satb.quiz({ id: 'h-bas6', title: 'Harmonizace basu s alterovanými akordy', level: 6, given: 'B' })),
       Ex(Satb.quiz({ id: 'h-bas8', title: 'Harmonizace basu – zvětšené sextakordy, D⁹ a alterovaná dominanta', level: 8, given: 'B' })),
       Ex({
-        id: 'h-alt-urci', title: 'Urči alterovaný akord', desc: 'Podívej se na akord (a poslechni si ho) a urči, o jaký alterovaný akord jde.',
+        id: 'h-alt-urci', title: 'Určete alterovaný akord', desc: 'Podívejte se na akord (a poslechněte si ho) a určete, o jaký alterovaný akord jde.',
         gen: () => {
           for (let k = 0; k < 40; k++) {
             const type = pick(TYPES);

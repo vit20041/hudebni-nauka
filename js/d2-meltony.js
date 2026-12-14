@@ -71,7 +71,7 @@ const MT2 = (() => {
       Box('def', '<p>Rozdělení na pravidelné a nepravidelné podle doby je odvozené ze školních příkladů. Ukázky jsou bez taktového označení: první nota je těžká doba, pokud za ní není taktová čára, jinak těžká doba následuje po čáře.</p>'));
   }
   const quiz = {
-    id: 'h-mel-druh', title: 'Urči druh melodického tónu podrobně', desc: 'Sleduj příchod, odchod a taktovou čáru (za ní je těžká doba).',
+    id: 'h-mel-druh', title: 'Určete druh melodického tónu podrobně', desc: 'Sledujte příchod, odchod a taktovou čáru (za ní je těžká doba).',
     gen: () => {
       const k = pick(Object.keys(NAME)); const [, src] = pick(D.flatMap(([, l]) => l).filter(x => x[2] === k));
       const acc = pick([0, 2, -1]);

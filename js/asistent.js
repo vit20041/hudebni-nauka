@@ -37,7 +37,7 @@ const Asistent = (() => {
   /* ---------- akce ---------- */
   const DO = {
     stop: () => { if (typeof FG !== 'undefined') FG.stop(); Snd.stopAll(); say('Zvuk je zastavený.'); },
-    midi: async () => { await Midi.start(); say({ on: 'MIDI je připojené: ' + Midi.names.join(', ') + '.', none: 'MIDI je povolené, ale není připojené žádné zařízení.', denied: 'Prohlížeč přístup k MIDI odmítl. Povolíš ho v nastavení webu vlevo od adresy.', unsupported: 'Tento prohlížeč MIDI nepodporuje. Použij Chrome nebo Edge.' }[Midi.status] || 'MIDI je vypnuté.'); },
+    midi: async () => { await Midi.start(); say({ on: 'MIDI je připojené: ' + Midi.names.join(', ') + '.', none: 'MIDI je povolené, ale není připojené žádné zařízení.', denied: 'Prohlížeč přístup k MIDI odmítl. Povolíte ho v nastavení webu vlevo od adresy.', unsupported: 'Tento prohlížeč MIDI nepodporuje. Použijte Chrome nebo Edge.' }[Midi.status] || 'MIDI je vypnuté.'); },
     vzhled: () => { $('#theme').click(); say('Vzhled je přepnutý.'); },
     vyklad: () => { const i = store.get('vyklad', 'zaklad') === 'zaklad' ? 1 : 0; store.set('vyklad', ['zaklad', 'hloubka'][i]); $$('.vy').forEach(v => v.draw(i)); say('Výklad je přepnutý na ' + ['Základ', 'Do hloubky'][i] + '.'); },
     kb: () => { KeyMap.enabled = !KeyMap.enabled; say('Hraní z klávesnice počítače je ' + (KeyMap.enabled ? 'zapnuté.' : 'vypnuté.')); },
@@ -61,7 +61,7 @@ const Asistent = (() => {
   const TABS = [['tady', 'Tady'], ['kroky', 'Rychle'], ['navody', 'Návody'], ['rady', 'Rady']];
   const say = t => { if (live) { live.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { live.textContent = ''; }, 5000); } };
   function build() {
-    inp = h('input', { type: 'search', class: 'nsearch', placeholder: 'Zeptej se nebo něco najdi', 'aria-label': 'Zeptej se nebo něco najdi', autocomplete: 'off' });
+    inp = h('input', { type: 'search', class: 'nsearch', placeholder: 'Zeptejte se nebo něco najděte', 'aria-label': 'Zeptejte se nebo něco najděte', autocomplete: 'off' });
     inp.addEventListener('focus', indexStart);
     inp.addEventListener('input', () => { indexStart(); clearTimeout(inp.t); inp.t = setTimeout(draw, 140); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); draw(); const f = $('.asl, .asg .btn', body); if (f) f.focus(); } else if (e.key === 'Escape' && inp.value) { e.stopPropagation(); e.preventDefault(); inp.value = ''; draw(); } });
@@ -100,7 +100,7 @@ const Asistent = (() => {
     if (c) {
       out.push(H3(c.title));
       const qs = c.quizzes || [], done = qs.filter(q => Stats.mastered(q));
-      if ($('.vysw')) out.push(Card('Výklad', `Teď čteš úroveň <b>${store.get('vyklad', 'zaklad') === 'zaklad' ? 'Základ' : 'Do hloubky'}</b>.`, [B('Přepnout', 'do:vyklad'), show('Ukázat', '.vysw', 'Základ a Do hloubky', 'Takhle přepneš úroveň u každého oddílu. Volba platí pro celou učebnici.')]));
+      if ($('.vysw')) out.push(Card('Výklad', `Teď čtete úroveň <b>${store.get('vyklad', 'zaklad') === 'zaklad' ? 'Základ' : 'Do hloubky'}</b>.`, [B('Přepnout', 'do:vyklad'), show('Ukázat', '.vysw', 'Základ a Do hloubky', 'Takhle přepnete úroveň u každého oddílu. Volba platí pro celou učebnici.')]));
       if (qs.length) {
         reg(c);
         const nx = qs.find(q => !Stats.mastered(q));
@@ -109,25 +109,25 @@ const Asistent = (() => {
           h('div', { class: 'row2' }, nx ? B('Další nezvládnuté', qGo(nx), 'btn sm primary') : null, B('Test z kapitoly', 'do:testkap'), B('Jak cvičit', 'tour:cviceni'))));
       }
       const sims = $$('#main [id^="sim-"]');
-      if (sims.length) out.push(h('div', { class: 'asg' }, h('b', {}, 'Simulace'), h('p', {}, 'Klepej a táhni na červeně tečkovaných místech, zvuk pustí ▶.'), ...sims.map(w => A(($('.wt', w) || w).textContent, `#/${c.id}/${w.id}`)), h('div', { class: 'row2' }, B('Jak se ovládají', 'tour:simulace'))));
+      if (sims.length) out.push(h('div', { class: 'asg' }, h('b', {}, 'Simulace'), h('p', {}, 'Klepejte a táhněte na červeně tečkovaných místech, zvuk pustí ▶.'), ...sims.map(w => A(($('.wt', w) || w).textContent, `#/${c.id}/${w.id}`)), h('div', { class: 'row2' }, B('Jak se ovládají', 'tour:simulace'))));
       const kap = $$('#main button').find(b => /Hrát s kapelou/.test(b.textContent));
-      if (kap) out.push(Card('Kapela', 'Na této stránce je doprovod ke hraní.', [show('Ukázat', () => $$('#main button').find(b => /Hrát s kapelou/.test(b.textContent)), 'Hrát s kapelou', 'Nastav postup a tempo a klepni sem. Stejným tlačítkem doprovod zastavíš.')]));
-      if ($$('#main button').some(b => b.textContent.trim() === 'Vzorové řešení')) out.push(Card('Editor sazby', 'Zapiš hlasy a nech si je zkontrolovat.', [B('Jak na to', 'tour:ctyrhlas')]));
-      if (c.dil === 7) out.push(Card('Dějiny', 'Nejdřív zkus o tématu mluvit zpaměti, pak porovnej s osnovou odpovědi.', [B('Průvodce', 'tour:dejiny'), B('Vylosovat téma', '#/dh-prehled/losovani')]));
+      if (kap) out.push(Card('Kapela', 'Na této stránce je doprovod ke hraní.', [show('Ukázat', () => $$('#main button').find(b => /Hrát s kapelou/.test(b.textContent)), 'Hrát s kapelou', 'Nastavte postup a tempo a klepněte sem. Stejným tlačítkem doprovod zastavíte.')]));
+      if ($$('#main button').some(b => b.textContent.trim() === 'Vzorové řešení')) out.push(Card('Editor sazby', 'Zapište hlasy a nechte si je zkontrolovat.', [B('Jak na to', 'tour:ctyrhlas')]));
+      if (c.dil === 7) out.push(Card('Dějiny', 'Nejdřív zkuste o tématu mluvit zpaměti, pak porovnejte s osnovou odpovědi.', [B('Průvodce', 'tour:dejiny'), B('Vylosovat téma', '#/dh-prehled/losovani')]));
       const nextC = Chapters[Chapters.indexOf(c) + 1];
       if (nextC) out.push(h('div', { class: 'asg' }, h('b', {}, 'Další kapitola'), A(nextC.title, '#/' + nextC.id, nextC.short)));
-    } else if (id === 'lab') out.push(H3('Laboratoř'), Card('Co hraju', 'Zahraj tóny a stránka pojmenuje interval nebo akord. Myší zapni „Podržet tóny po puštění“.', [B('Průvodce hraním', 'tour:klavesy'), B('Povolit MIDI', 'do:midi')]));
-    else if (id === 'testy') out.push(H3('Testy'), Card('Vlastní test', 'Vyber látku, nastav počet otázek a spusť. Hotový test se dá poslat odkazem.', [B('Projít krok za krokem', 'tour:test'), B('Test ze slabých míst', 'do:testslab')].filter(b => !/slab/.test(b.textContent) || weak().length)), Card('Procvičování, nebo zkouška', 'V procvičování vidíš řešení hned, ve zkoušce až na konci spolu s orientační známkou.'));
-    else if (id === 'sluch') out.push(H3('Sluchová výchova'), Card('Jak na to', 'Pusť ukázku, zazpívej si ji a teprve pak odpověz. Pustit si ji můžeš vícekrát.', [B('Průvodce', 'tour:sluch'), B('Sluchový test (10 otázek)', 'do:testsluch')]));
+    } else if (id === 'lab') out.push(H3('Laboratoř'), Card('Co hraju', 'Zahrajte tóny a stránka pojmenuje interval nebo akord. Myší zapněte „Podržet tóny po puštění“.', [B('Průvodce hraním', 'tour:klavesy'), B('Povolit MIDI', 'do:midi')]));
+    else if (id === 'testy') out.push(H3('Testy'), Card('Vlastní test', 'Vyberte látku, nastavte počet otázek a spusťte. Hotový test se dá poslat odkazem.', [B('Projít krok za krokem', 'tour:test'), B('Test ze slabých míst', 'do:testslab')].filter(b => !/slab/.test(b.textContent) || weak().length)), Card('Procvičování, nebo zkouška', 'V procvičování vidíte řešení hned, ve zkoušce až na konci spolu s orientační známkou.'));
+    else if (id === 'sluch') out.push(H3('Sluchová výchova'), Card('Jak na to', 'Pusťte ukázku, zazpívejte si ji a teprve pak odpovězte. Pustit si ji můžete vícekrát.', [B('Průvodce', 'tour:sluch'), B('Sluchový test (10 otázek)', 'do:testsluch')]));
     else if (id === 'pokrok') out.push(H3('Můj pokrok'), Card('Zvládnuto', 'Aspoň 20 posledních pokusů a z nich nejméně 90 % správně. Pokrok je jen v tomto prohlížeči.', [B('Vysvětlit tabulky', 'tour:pokrok'), B('Plán na dnešek', 'do:plan')]));
-    else if (id === 'nastaveni') out.push(H3('Nastavení'), Card('Vstupy', 'Tady zapneš MIDI a mikrofon, nastavíš hlasitost a značení harmonie.', [B('Hraní', 'tour:klavesy'), B('Zpěv', 'tour:zpev')]));
+    else if (id === 'nastaveni') out.push(H3('Nastavení'), Card('Vstupy', 'Tady zapnete MIDI a mikrofon, nastavíte hlasitost a značení harmonie.', [B('Hraní', 'tour:klavesy'), B('Zpěv', 'tour:zpev')]));
     else {
-      out.push(H3(lc ? 'Pokračuj' : 'Začni tady'));
+      out.push(H3(lc ? 'Pokračujte' : 'Začněte tady'));
       if (lc) out.push(h('div', { class: 'asg' }, A(lc.title, '#/' + lc.id + (last.sec ? '/' + last.sec : ''), 'tady se naposledy četlo')));
       out.push(Card('První kroky', 'Krátká prohlídka stránky, zabere asi minutu.', [B('Spustit prohlídku', 'tour:zacatek', 'btn sm primary')]));
       out.push(Card('Kde začít', 'Menu je rozdělené podle předmětů ŠVP. Základy jsou ve Všeobecné hudební nauce, jazz v Žánrové harmonii, všechno k maturitě v záložce Maturita.', [B('Tón a zápis', '#/ton'), B('Přijímačky', 'tour:prijimacky'), B('Dějiny', 'tour:dejiny')]));
     }
-    out.push(h('p', { class: 'mut asnote' }, 'Nevíš si s něčím rady? Napiš to nahoru do políčka, třeba „nic neslyším“ nebo „co je tritón“.'));
+    out.push(h('p', { class: 'mut asnote' }, 'Nevíte si s něčím rady? Napište to nahoru do políčka, třeba „nic neslyším“ nebo „co je tritón“.'));
     return out;
   }
 
@@ -135,7 +135,7 @@ const Asistent = (() => {
   function steps() {
     const last = store.get('as:last', null), lc = last && chap(last.id), w = weak()[0], o = old()[0], c = chap(cur()), L = [];
     if (lc && lc.id !== cur()) L.push(['Pokračovat ve čtení', lc.title, '#/' + lc.id + (last.sec ? '/' + last.sec : '')]);
-    if (c && c.quizzes && c.quizzes.length) { const nx = c.quizzes.find(q => !Stats.mastered(q)); if (nx) L.push(['Další cvičení v této kapitole', qTitle(nx), qGo(nx)]); L.push(['Test z této kapitoly', '10 otázek, jen připraví, spustíš ho ty', 'do:testkap']); }
+    if (c && c.quizzes && c.quizzes.length) { const nx = c.quizzes.find(q => !Stats.mastered(q)); if (nx) L.push(['Další cvičení v této kapitole', qTitle(nx), qGo(nx)]); L.push(['Test z této kapitoly', '10 otázek, jen připraví, spustíte ho vy', 'do:testkap']); }
     if (w) L.push(['Nejslabší cvičení', `${qTitle(w.id)}, ${w.p} %`, qGo(w.id)], ['Test ze slabých míst', '15 otázek', 'do:testslab']);
     if (o) L.push(['Nejdéle bez procvičení', qTitle(o.id), qGo(o.id)]);
     L.push(['Náhodné cvičení', tried().filter(s => !s.m).length >= 3 ? 'z rozpracovaných' : 'z celé učebnice', 'do:nahodne'], ['Sluchový test', '10 otázek ze všech poslechových cvičení', 'do:testsluch'], ['Vylosovat maturitní téma', 'dějiny hudby', '#/dh-prehled/losovani'],
@@ -149,7 +149,7 @@ const Asistent = (() => {
   /* --- návody --- */
   function vNavody() {
     const done = store.get('as:done', {});
-    return [H3('Krok za krokem'), h('p', { class: 'mut asnote' }, 'Průvodce tě provede přímo stránkou a zvýrazní, o čem je řeč. Stránku můžeš přitom normálně používat.'),
+    return [H3('Krok za krokem'), h('p', { class: 'mut asnote' }, 'Průvodce vás provede přímo stránkou a zvýrazní, o čem je řeč. Stránku můžete přitom normálně používat.'),
       h('div', { class: 'asg' }, ...TOURS.map(t => h('button', { class: 'asl', type: 'button', onclick: () => tour(t.id) }, h('b', {}, t.t + (done[t.id] ? ' ✓' : '')), h('span', { class: 'mut' }, `${t.d} · ${num(t.s.length, 'krok', 'kroky', 'kroků')}`)))),
       H3('Časté otázky'), ...G.map(guideEl)];
   }
@@ -174,10 +174,10 @@ const Asistent = (() => {
     const out = [];
     if (today) {
       const rows = p.L.map(([q, n0]) => { const k = Math.max(0, Stats.get(q).n - n0); return A((k >= 10 ? '✓ ' : '') + qTitle(q), qGo(q), `${Math.min(k, 10)} z 10 · ${qOwner(q).title}`); });
-      out.push(H3('Dnešní plán'), h('div', { class: 'asg' }, ...(rows.length ? rows : [h('p', {}, 'V tomto výběru není co doporučit, vyber jiné zaměření.')])));
+      out.push(H3('Dnešní plán'), h('div', { class: 'asg' }, ...(rows.length ? rows : [h('p', {}, 'V tomto výběru není co doporučit, vyberte jiné zaměření.')])));
     }
     out.push(form, H3('Jak se učit'), ...TIPS.map(([t, x]) => Card(t, x)));
-    out.push(h('p', { class: 'mut asnote' }, 'Asistent není umělá inteligence. Hledá v této učebnici a řídí se tvým pokrokem, všechno zůstává v prohlížeči.'));
+    out.push(h('p', { class: 'mut asnote' }, 'Asistent není umělá inteligence. Hledá v této učebnici a řídí se vaším pokrokem, všechno zůstává v prohlížeči.'));
     return out;
   }
 
@@ -210,7 +210,7 @@ const Asistent = (() => {
   }
   function results(q) {
     const T = terms(q), out = [], def = /^s*(co|kdo) (je|jsou|byl|znamen)/i.test(q);
-    if (!T.length) return [h('p', { class: 'mut asnote' }, 'Napiš aspoň jedno významové slovo, třeba „mollová stupnice“.')];
+    if (!T.length) return [h('p', { class: 'mut asnote' }, 'Napište aspoň jedno významové slovo, třeba „mollová stupnice“.')];
     // vzácnější slovo má větší váhu
     const N = Math.max(1, IDX.length), W = T.map(t => Math.log(1 + N / (1 + IDX.filter(d => hasT(d.n, t) || d.ps.some(p => hasT(p.n, t))).length)) + 0.2), W1 = T.map(() => 1);
     const g = G.map(x => ({ x, s: score(T, norm(x.t + ' ' + x.k), W1) })).filter(r => r.s >= 0.6).sort((a, b) => b.s - a.s).slice(0, 3);
@@ -232,7 +232,7 @@ const Asistent = (() => {
     if (sm.length) out.push(H3('Simulace'), h('div', { class: 'asg' }, ...sm.map(r => A(r.s.title, `#/${r.s.ch}/sim-${r.s.id}`))));
     const ready = iPos >= Chapters.length;
     if (!ready) { out.push(h('p', { class: 'mut asnote' }, `Prohledávám učebnici, hotovo ${Math.round(100 * Math.max(0, iPos) / Chapters.length)} %.`)); clearTimeout(results.t); results.t = setTimeout(() => { if (isOpen && inp.value.trim() && !panel.contains(document.activeElement && document.activeElement.closest && document.activeElement.closest('.asbody'))) draw(); }, 700); }
-    else if (!out.length) out.push(h('p', {}, 'V učebnici ani v návodech se k tomu nic nenašlo. Zkus jiné slovo nebo jen jeho základ.'), h('div', { class: 'row2' }, h('button', { class: 'btn sm', type: 'button', onclick: () => tab('navody') }, 'Všechny návody')));
+    else if (!out.length) out.push(h('p', {}, 'V učebnici ani v návodech se k tomu nic nenašlo. Zkuste jiné slovo nebo jen jeho základ.'), h('div', { class: 'row2' }, h('button', { class: 'btn sm', type: 'button', onclick: () => tab('navody') }, 'Všechny návody')));
     return out;
   }
 
@@ -297,7 +297,7 @@ const Asistent = (() => {
       const y0 = Math.max(2, r.top - 5), y1 = Math.min(innerHeight - 2, r.bottom + 5), x0 = Math.max(2, r.left - 5), x1 = Math.min(document.documentElement.clientWidth - 2, r.right + 5);
       st.left = x0 + 'px'; st.top = y0 + 'px'; st.width = Math.max(8, x1 - x0) + 'px'; st.height = Math.max(8, y1 - y0) + 'px';
     } else R.ring.hidden = true;
-    if (s.ok && !R.okd) { let ok = false; try { ok = s.ok(); } catch { ok = false; } if (ok) { R.okd = true; R.okEl.textContent = '✓ Hotovo, pokračuj.'; } }
+    if (s.ok && !R.okd) { let ok = false; try { ok = s.ok(); } catch { ok = false; } if (ok) { R.okd = true; R.okEl.textContent = '✓ Hotovo, pokračujte.'; } }
   }
 
   /* ---------- spuštění ---------- */

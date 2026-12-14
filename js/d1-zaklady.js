@@ -22,7 +22,7 @@ Chapters.push({
       // tóny alikvotní řady na C (7. a 11. alikvot jsou nižší než temperované b¹ / fis²)
       const ps = [T.P(0, 0, 2), T.P(0, 0, 3), T.P(4, 0, 3), T.P(0, 0, 4), T.P(2, 0, 4), T.P(4, 0, 4), T.P(6, -1, 4), T.P(0, 0, 5), T.P(1, 0, 5), T.P(2, 0, 5)];
       const f0 = T.freq(T.midi(base));
-      const out = h('div', { class: 'wout' }, 'Klikni na číslo alikvotu.');
+      const out = h('div', { class: 'wout' }, 'Klikněte na číslo alikvotu.');
       const svgw = h('div', { class: 'qstaff' });
       const draw = hl => {
         svgw.innerHTML = '';
@@ -59,7 +59,7 @@ Chapters.push({
     /* --- osnova --- */
     const explorer = (() => {
       let clef = 'g';
-      const out = h('div', { class: 'wout' }, 'Najeď myší nebo prstem do osnovy a klikni.');
+      const out = h('div', { class: 'wout' }, 'Najeďte myší nebo prstem do osnovy a klikněte.');
       const sw = h('div', { class: 'qstaff' });
       const pw = h('div', { class: 'qpiano' });
       let pi = null;
@@ -82,7 +82,7 @@ Chapters.push({
           }
         }));
       };
-      const sel = h('select', { onchange: e => { clef = e.target.value; draw(null); out.textContent = 'Klikni do osnovy.'; } }, ...Object.entries(CLEF_NAME).map(([k, v]) => h('option', { value: k }, v + ' klíč')));
+      const sel = h('select', { onchange: e => { clef = e.target.value; draw(null); out.textContent = 'Klikněte do osnovy.'; } }, ...Object.entries(CLEF_NAME).map(([k, v]) => h('option', { value: k }, v + ' klíč')));
       draw(null); pr();
       return Wid('Průzkumník osnovy', h('div', { class: 'wctl' }, h('label', {}, 'Klíč', sel)), sw, out, pw);
     })();
@@ -122,7 +122,7 @@ Chapters.push({
       Tbl(['Oktáva', 'Tóny', 'Poznámka'], octRows),
       P_('Tóny velké, kontra a subkontra oktávy píšeme <b>velkým písmenem</b> (C, C₁, C₂), tóny malé oktávy malým písmenem (c) a čárkované oktávy malým písmenem s číslem nahoře (c¹, c², …). Hranice oktávy je vždy mezi h a c.'),
       Box('pozor', '<p>V angličtině a v MIDI se používá jiné číslování: c¹ = C4, a¹ = A4. Česky ale „C4“ znamená tón c⁴ čtyřčárkované oktávy, tedy o tři oktávy výš!</p>'),
-      Fig(pw, 'Celá klaviatura (A₂ – c⁵) s vyznačenými tóny c. Klikni a poslouchej.')));
+      Fig(pw, 'Celá klaviatura (A₂ – c⁵) s vyznačenými tóny c. Klikněte a poslouchejte.')));
     Piano.create(pw, { from: 21, to: 108, h: 90 });
 
     /* --- cvičení --- */
@@ -147,18 +147,18 @@ Chapters.push({
     };
     const rngOpt = { key: 'r', label: 'Rozsah', values: [['in', 'v osnově'], ['ext', 's pomocnými linkami']] };
     b.append(Sec('cviceni', 'Cvičení',
-      P_('Odpovídat můžeš výběrem názvu, zahráním na klaviaturu nebo MIDI (oktáva musí sedět), nebo zpěvem (oktáva nezáleží). Způsob přepneš tlačítky nad zadáním.'),
+      P_('Odpovídat můžete výběrem názvu, zahráním na klaviaturu nebo MIDI (oktáva musí sedět), nebo zpěvem (oktáva nezáleží). Způsob přepnete tlačítky nad zadáním.'),
       Ex({ id: 'cteni-g', title: 'Čtení not – houslový klíč', options: [rngOpt], gen: o => readGen('g', o.r) }),
       Ex({ id: 'cteni-f', title: 'Čtení not – basový klíč', options: [rngOpt], gen: o => readGen('f', o.r) }),
       Ex({ id: 'cteni-c', title: 'Čtení not – altový a tenorový klíč', options: [rngOpt], gen: o => readGen('c', o.r) }),
       Ex({
-        id: 'zapis-ton', title: 'Zápis tónu do osnovy', desc: 'Klikni na správné místo v osnově.',
+        id: 'zapis-ton', title: 'Zápis tónu do osnovy', desc: 'Klikněte na správné místo v osnově.',
         options: [{ key: 'clef', label: 'Klíč', values: [['g', 'houslový'], ['f', 'basový'], ['mix', 'střídavě']] }],
         gen: o => {
           const clef = o.clef === 'mix' ? pick(['g', 'f']) : o.clef;
           const p = posToPitch(clef, -4 + rnd(17));
           return {
-            html: `Zapiš tón <b>${nameH(p)}</b> do ${CLEF_NAME[clef].replace('ý', 'ého')} klíče.`,
+            html: `Zapište tón <b>${nameH(p)}</b> do ${CLEF_NAME[clef].replace('ý', 'ého')} klíče.`,
             write: { clef, target: [p], items: [{ t: 'sp', w: 6 }] },
             explain: `${nameH(p)} – ${T.octName(p.oct)} oktáva`,
             solutionStaff: { staves: [{ clef }], items: [{ t: 'n', d: 'w', ps: [p] }], minWidth: 160 },
@@ -166,7 +166,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'oktavy', title: 'Ve které oktávě?', desc: 'Urči, do které oktávy tón patří.',
+        id: 'oktavy', title: 'Ve které oktávě?', desc: 'Určete, do které oktávy tón patří.',
         gen: () => {
           const clef = pick(['g', 'f']);
           const p = posToPitch(clef, -5 + rnd(19));
@@ -257,7 +257,7 @@ const RH = (() => {
 
 Chapters.push({
   id: 'rytmus', part: 1, n: 2, title: 'Rytmus a takt', short: 'hodnoty not, tečka, takty, trioly, synkopa',
-  lead: 'Délky not a pomlk, takt a taktové označení, nepravidelné rytmické skupiny. Rytmy si můžeš pustit i vyťukat.',
+  lead: 'Délky not a pomlk, takt a taktové označení, nepravidelné rytmické skupiny. Rytmy si můžete pustit i vyťukat.',
   quizzes: ['rt-hodnoty', 'rt-doplnit', 'rt-diktat', 'rt-tap'],
   render(b) {
     /* --- hodnoty --- */
@@ -374,7 +374,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'rt-doplnit', title: 'Doplň takt', desc: 'Jakou jedinou hodnotou noty doplníš neúplný takt?',
+        id: 'rt-doplnit', title: 'Doplňte takt', desc: 'Jakou jedinou hodnotou noty doplníte neúplný takt?',
         gen: () => {
           const tsList = [[2, 4, 8], [3, 4, 12], [4, 4, 16], [3, 8, 6], [6, 8, 12]];
           const [n, d, tot] = pick(tsList);
@@ -394,7 +394,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'rt-diktat', title: 'Rytmický diktát', desc: 'Po jednom taktu počítání zazní rytmus. Vyber, který zápis mu odpovídá.',
+        id: 'rt-diktat', title: 'Rytmický diktát', desc: 'Po jednom taktu počítání zazní rytmus. Vyberte, který zápis mu odpovídá.',
         options: [lvOpt, tsOpt, { key: 'bpm', label: 'Tempo', values: [[60, '60'], [76, '76'], [92, '92'], [108, '108']], def: 76 }],
         gen: o => {
           const g = RH.gen(o.ts, o.lv);
@@ -411,17 +411,17 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'rt-tap', title: 'Vyťukej rytmus', desc: 'Po stisknutí Start zazní jeden takt počítání, pak ťukej rytmus mezerníkem, kliknutím do pole nebo libovolnou klávesou MIDI. Metronom hraje dál.',
+        id: 'rt-tap', title: 'Vyťukejte rytmus', desc: 'Po stisknutí Start zazní jeden takt počítání, pak ťukejte rytmus mezerníkem, kliknutím do pole nebo libovolnou klávesou MIDI. Metronom hraje dál.',
         options: [lvOpt, tsOpt, { key: 'bpm', label: 'Tempo', values: [[60, '60'], [72, '72'], [88, '88'], [100, '100']], def: 72 }],
         gen: o => {
           const g = RH.gen(o.ts, o.lv);
           const r = RH.items(g);
           return {
-            html: 'Vyťukej tento rytmus:',
+            html: 'Vyťukejte tento rytmus:',
             node: (() => { const w = h('div', { class: 'qstaff' }); w.append(RH.draw(g, o.ts)); return w; })(),
             solutionPlay: () => RH.play(g, o.ts, o.bpm, { metro: true }),
             custom: (host, finish, onClean) => {
-              const zone = h('div', { class: 'tapzone', tabindex: 0 }, 'Stiskni Start');
+              const zone = h('div', { class: 'tapzone', tabindex: 0 }, 'Stiskněte Start');
               const res = h('div', { class: 'tapres' });
               let taps = null, t0 = 0, endT = 0, timer = 0;
               const sp = 60 / o.bpm / 4 * 1000;
@@ -430,7 +430,7 @@ Chapters.push({
                 const p = RH.play(g, o.ts, o.bpm, { metro: true, silent: true });
                 const lat = ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000;
                 t0 = performance.now() + p.start * 1000 + lat; endT = t0 + o.ts * 4 * sp;
-                taps = []; res.innerHTML = ''; zone.textContent = 'Počítej… a ťukej';
+                taps = []; res.innerHTML = ''; zone.textContent = 'Počítejte… a ťukejte';
                 start.disabled = true;
                 timer = setTimeout(evaluate, endT - performance.now() + 500);
               } }, 'Start');
@@ -499,7 +499,7 @@ Chapters.push({
 
     /* enharmonie – průzkumník */
     const enh = (() => {
-      const out = h('div', { class: 'wout' }, 'Klikni na klávesu.');
+      const out = h('div', { class: 'wout' }, 'Klikněte na klávesu.');
       const sw = h('div', { class: 'qstaff' });
       const pw = h('div', { class: 'qpiano' });
       Piano.create(pw, { from: 60, to: 83 });
@@ -533,7 +533,7 @@ Chapters.push({
     const altPool = () => { const s = rnd(7); let a = pick([-2, -1, -1, 1, 1, 2]); return T.P(s, a, 4 + (s < 2 ? 1 : 0)); };
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'pos-nazev', title: 'Pojmenuj tón s posuvkou',
+        id: 'pos-nazev', title: 'Pojmenujte tón s posuvkou',
         gen: () => {
           const p = altPool();
           const correct = T.name(p);
@@ -547,14 +547,14 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'pos-zapis', title: 'Zapiš tón s posuvkou', desc: 'Nejprve zvol posuvku, potom klikni do osnovy.',
+        id: 'pos-zapis', title: 'Zapište tón s posuvkou', desc: 'Nejprve zvolte posuvku, potom klikněte do osnovy.',
         gen: () => {
           const p = altPool();
-          return { html: `Zapiš tón <b>${nameH(p)}</b>.`, write: { clef: 'g', target: [p], items: [{ t: 'sp', w: 6 }] }, explain: nameH(p), solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps: [p] }], minWidth: 160 } };
+          return { html: `Zapište tón <b>${nameH(p)}</b>.`, write: { clef: 'g', target: [p], items: [{ t: 'sp', w: 6 }] }, explain: nameH(p), solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps: [p] }], minWidth: 160 } };
         }
       }),
       Ex({
-        id: 'pos-enh', title: 'Enharmonická záměna', desc: 'Vyber tón, který zní stejně.',
+        id: 'pos-enh', title: 'Enharmonická záměna', desc: 'Vyberte tón, který zní stejně.',
         gen: () => {
           let p, eqs;
           do {

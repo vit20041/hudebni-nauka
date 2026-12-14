@@ -2,15 +2,15 @@
 'use strict';
 VY.add('ton', {
   vlastnosti: [`
-Když něco kmitá pravidelně, slyšíš *tón* a dokážeš ho zazpívat. Když kmitá nepravidelně (bouchnutí dveří, šustění papíru), slyšíš *hluk*.
+Když něco kmitá pravidelně, slyšíte *tón* a dokážete ho zazpívat. Když kmitá nepravidelně (bouchnutí dveří, šustění papíru), slyšíte *hluk*.
 
 O každém tónu se dají říct čtyři věci:
 - *výška*: jak rychle kmitá. Rychleji znamená výš.
 - *délka*: jak dlouho zní.
 - *síla*: jak moc se kmitající věc rozkmitala.
-- *barva*: podle ní poznáš housle od klarinetu, i když hrají totéž.
+- *barva*: podle ní poznáte housle od klarinetu, i když hrají totéž.
 
-Za barvu může to, že v jednom tónu zní potichu ještě spousta vyšších tónů. Říká se jim *alikvotní*. Pusť si jejich řadu v ukázce a uslyšíš v ní i durový akord.`, `
+Za barvu může to, že v jednom tónu zní potichu ještě spousta vyšších tónů. Říká se jim *alikvotní*. Pusťte si jejich řadu v ukázce a uslyšíte v ní i durový akord.`, `
 *Tón* je zvuk s periodickým průběhem, takže mu lze přiřadit výšku; *hluk* periodický není. Vlastnosti tónu odpovídají fyzikálním veličinám:
 - *výška* závisí na kmitočtu (frekvenci). Ladicím tónem je *komorní a* (a¹ = 440 Hz). Oktáva je poměr kmitočtů 2 : 1.
 - *délka* (trvání) se zapisuje rytmickými hodnotami.
@@ -28,7 +28,7 @@ Nota má *hlavičku* a většinou i *nožičku*. Nožička míří tam, kde je v
 
 Nota se skládá z *hlavičky* a podle hodnoty z *nožičky* a *praporce* nebo *trámce*. Noty pod 3. linkou mají nožičku nahoru a po pravé straně hlavičky, noty od 3. linky výš dolů a po levé straně. Posuvky, tečky a artikulační značky se vztahují vždy k hlavičce.`],
   klice: [`
-Samotných pět linek ještě neříká, jak se který tón jmenuje. To prozradí *klíč* na začátku: ukáže na jednu linku a řekne její jméno. Ostatní si dopočítáš.
+Samotných pět linek ještě neříká, jak se který tón jmenuje. To prozradí *klíč* na začátku: ukáže na jednu linku a řekne její jméno. Ostatní si dopočítáte.
 
 Houslový klíč ukazuje na g¹ (2. linka), basový na f (4. linka). Různé klíče existují proto, aby noty nemusely mít hodně pomocných linek: hluboké nástroje čtou v basovém, vysoké v houslovém.
 
@@ -42,7 +42,7 @@ Volba klíče omezuje počet pomocných linek v rozsahu daného hlasu nebo nást
   oktavy: [`
 Základních tónů je jen sedm: c, d, e, f, g, a, h. Pak se jména opakují, jen v jiné výšce. Každému takovému opakování říkáme *oktáva* a každá má jméno.
 
-Zápis ti rovnou napoví, kde jsi: *velká písmena* jsou hluboko (C), *malá* výš (c) a čísla nahoře znamenají čárky (c¹, c², c³). Uprostřed klavíru je c¹.
+Zápis vám rovnou napoví, kde jste: *velká písmena* jsou hluboko (C), *malá* výš (c) a čísla nahoře znamenají čárky (c¹, c², c³). Uprostřed klavíru je c¹.
 
 Nová oktáva začíná vždycky u tónu *c*.`, `
 Řada sedmi *kmenových tónů* c d e f g a h se opakuje v oktávách. Hranice oktávy je vždy mezi h a c; tón h tedy patří ještě k nižší oktávě.
@@ -64,14 +64,14 @@ Hodnoty od osminové mají *praporce*; ve skupinách je nahrazují *trámce*, kt
   tecka: [`
 *Tečka* za notou ji prodlouží o polovinu. Půlová má dvě doby, s tečkou tři. *Druhá tečka* přidá ještě polovinu toho, co přidala první.
 
-Když má tón znít přes taktovou čáru, napíšou se dvě stejné noty a spojí se obloučkem. To je *ligatura*: zahraješ jen první a držíš po dobu obou.
+Když má tón znít přes taktovou čáru, napíšou se dvě stejné noty a spojí se obloučkem. To je *ligatura*: zahrajete jen první a držíte po dobu obou.
 
-Pozor, stejný oblouček mezi *různými* tóny znamená něco jiného: hraj vázaně (*legato*).`, `
+Pozor, stejný oblouček mezi *různými* tóny znamená něco jiného: hrajte vázaně (*legato*).`, `
 *Tečka* prodlužuje hodnotu noty nebo pomlky o polovinu (koeficient 1½), *dvojtečka* o tři čtvrtiny (1¾): čtvrťová se dvěma tečkami = čtvrťová + osminová + šestnáctinová.
 
 *Ligatura* spojuje noty *téže výšky* v jeden tón se součtem hodnot. Je nutná přes taktovou čáru a tam, kde délku nelze zapsat jedinou notou (například pět osmin), a používá se i uvnitř taktu, aby zůstaly vidět doby. Oblouk mezi notami různé výšky je *legato*, případně označuje frázi.`],
   takt: [`
-Poslechni si pochod: *prá*-vá, *le*-vá. Některé doby jsou těžké, jiné lehké, a pravidelně se střídají. Jeden takový celek je *takt* a v notách ho odděluje svislá čára.
+Poslechněte si pochod: *prá*-vá, *le*-vá. Některé doby jsou těžké, jiné lehké, a pravidelně se střídají. Jeden takový celek je *takt* a v notách ho odděluje svislá čára.
 
 Na začátku jsou dvě čísla nad sebou. *Horní* říká, kolik dob takt má, *dolní*, která nota trvá jednu dobu. 3/4 jsou tedy tři čtvrťové doby.
 
@@ -83,14 +83,14 @@ Písnička může začít i kouskem taktu, třeba jedinou notou před první tě
 
 *Předtaktí* je neúplný takt na začátku; bývá o něj zkrácený poslední takt. Rozdíl mezi 3/4 a 6/8 není v součtu hodnot, ale v členění: 3 × 2 osminy proti 2 × 3 osminám.`],
   skupiny: [`
-*Triola* umístí tři stejné noty tam, kde by normálně byly dvě. Zkus říkat „ja-ho-da“ na jeden krok.
+*Triola* umístí tři stejné noty tam, kde by normálně byly dvě. Zkuste říkat „ja-ho-da“ na jeden krok.
 
-*Synkopa* je přízvuk tam, kde ho nečekáš: nota začne na lehkou dobu a přetáhne se přes těžkou. Vzniká tím rytmické napětí, typické pro jazz a rock.
+*Synkopa* je přízvuk tam, kde ho nečekáte: nota začne na lehkou dobu a přetáhne se přes těžkou. Vzniká tím rytmické napětí, typické pro jazz a rock.
 
 *Tempo* je rychlost. Značka ♩ = 80 znamená osmdesát čtvrťových dob za minutu.`, `
 *Triola* jsou tři noty v čase dvou stejných hodnot; osminová triola vyplní čtvrťovou dobu. *Duola* jsou naopak dvě noty v čase tří (v taktech s trojdobým dělením), *kvintola* pět v čase čtyř.
 
-*Synkopa* je přesun přízvuku na lehkou dobu nebo její lehkou část; nota trvá přes následující těžkou dobu a její přízvuk potlačí. Typický tvar je osminová – čtvrťová – osminová. Odlišuj ji od *kontratempa*, kde na těžké době stojí pomlka.
+*Synkopa* je přesun přízvuku na lehkou dobu nebo její lehkou část; nota trvá přes následující těžkou dobu a její přízvuk potlačí. Typický tvar je osminová – čtvrťová – osminová. Odlišujte ji od *kontratempa*, kde na těžké době stojí pomlka.
 
 *Tempo* se udává slovně (italsky) nebo metronomicky: ♩ = 80 je 80 čtvrťových dob za minutu.`],
 });
@@ -100,7 +100,7 @@ Na klavíru je mezi většinou bílých kláves ještě jedna černá. Jen mezi 
 
 Jak se k černým klávesám dostat? *Křížek* ♯ posune tón o půltón nahoru (c → cis), *béčko* ♭ o půltón dolů (d → des). *Odrážka* ♮ to zase zruší.
 
-Pamatuj si tři výjimky: e → *es*, a → *as*, h → *b*.`, `
+Pamatujte si tři výjimky: e → *es*, a → *as*, h → *b*.`, `
 Sousední kmenové tóny dělí celý tón, jen e–f a h–c půltón. *Posuvky* mění výšku kmenového tónu:
 - *křížek* ♯ zvyšuje o půltón, přípona *-is* (cis, fis),
 - *béčko* ♭ snižuje o půltón, přípona *-es* (des, ges) s výjimkami es, as a b,
@@ -110,16 +110,16 @@ Sousední kmenové tóny dělí celý tón, jen e–f a h–c půltón. *Posuvky
 
 Posuvky v předznamenání platí pro celou osnovu ve všech oktávách, náhodné jen do konce taktu a ve své oktávě.`],
   enharmonie: [`
-Jedna klávesa může mít víc jmen. Černá mezi c a d je *cis* i *des*: záleží na tom, jestli k ní jdeš zdola, nebo shora. Znějí stejně, jen se jinak jmenují.
+Jedna klávesa může mít víc jmen. Černá mezi c a d je *cis* i *des*: záleží na tom, jestli k ní jdete zdola, nebo shora. Znějí stejně, jen se jinak jmenují.
 
-Které jméno je správné? Ve stupnici se má každé písmeno objevit právě jednou. V D dur už g máš, a proto píšeš *fis*, ne ges.`, `
+Které jméno je správné? Ve stupnici se má každé písmeno objevit právě jednou. V D dur už g máte, a proto píšete *fis*, ne ges.`, `
 V *rovnoměrně temperovaném ladění* je oktáva rozdělena na 12 stejných půltónů a tóny různého jména mohou splynout: cis = des, e = fes = disis, h = ces = aisis. Jsou *enharmonicky shodné* a záměna jejich zápisu se nazývá *enharmonická záměna*.
 
 Správný zápis určuje souvislost: tónina (každý kmenový tón právě jednou), stavba akordu po terciích a směr rozvodu. Skutečná enharmonická záměna mění význam, například zmenšený septakord se po přejmenování tónu vykládá v jiné tónině; toho využívá modulace.`],
   pultony: [`
-Půltón je půltón, ale zapsat se dá dvěma způsoby. Když zůstane stejné písmeno (*c–cis*), je *chromatický*: jako bys tentýž tón jen přibarvil. Když se písmeno změní (*c–des*), je *diatonický*: jdeš k sousedovi.
+Půltón je půltón, ale zapsat se dá dvěma způsoby. Když zůstane stejné písmeno (*c–cis*), je *chromatický*: jako byste tentýž tón jen přibarvili. Když se písmeno změní (*c–des*), je *diatonický*: jdete k sousedovi.
 
-Na klavíru mezi nimi rozdíl neuslyšíš, v notách ano.`, `
+Na klavíru mezi nimi rozdíl neuslyšíte, v notách ano.`, `
 - *Chromatický půltón* je mezi tóny se stejným kmenovým názvem: c–cis, e–es, h–b. Intervalově je to zvětšená prima.
 - *Diatonický půltón* je mezi sousedními kmenovými tóny: c–des, e–f, h–c. Intervalově je to malá sekunda.
 
@@ -127,9 +127,9 @@ V temperovaném ladění jsou shodné, v zápisu a funkci se liší: chromatick�
 });
 VY.add('intervaly', {
   pojem: [`
-*Interval* je vzdálenost dvou tónů. Pojmenuješ ho ve dvou krocích.
+*Interval* je vzdálenost dvou tónů. Pojmenujete ho ve dvou krocích.
 
-*Velikost*: spočítej písmena od spodního tónu k hornímu a počítej oba krajní. Od c do e jsou c, d, e, tedy tři, a to je *tercie*. Názvy jdou po řadě: prima, sekunda, tercie, kvarta, kvinta, sexta, septima, oktáva.
+*Velikost*: spočítejte písmena od spodního tónu k hornímu a počítejte oba krajní. Od c do e jsou c, d, e, tedy tři, a to je *tercie*. Názvy jdou po řadě: prima, sekunda, tercie, kvarta, kvinta, sexta, septima, oktáva.
 
 *Druh*: stejně velké intervaly se můžou lišit o půltón. C–e je *velká* tercie, c–es *malá*. Prima, kvarta, kvinta a oktáva velké ani malé nebývají, říká se jim *čisté*.
 
@@ -143,18 +143,18 @@ Tóny po sobě dají interval *melodický*, tóny najednou *harmonický*.`, `
 Velikost závisí jen na zápisu, ne na zvuku: c–dis je zvětšená sekunda, c–es malá tercie, i když znějí stejně.`],
   urcovani: [`
 Postup, který funguje vždycky:
-- Spočítej písmena a zjisti velikost. Posuvek si zatím nevšímej.
-- Představ si durovou stupnici od spodního tónu. Pokud v ní horní tón je, je interval *velký* nebo *čistý*.
+- Spočítejte písmena a zjistěte velikost. Posuvek si zatím nevšímejte.
+- Představte si durovou stupnici od spodního tónu. Pokud v ní horní tón je, je interval *velký* nebo *čistý*.
 - Pokud je horní tón o půltón níž, je z velkého *malý* (z čistého zmenšený). Pokud je o půltón výš, je *zvětšený*.
 
-Příklad: e–c². E dur má cis, ale ty máš c, o půltón níž. Takže malá sexta.`, `
+Příklad: e–c². E dur má cis, ale vy máte c, o půltón níž. Takže malá sexta.`, `
 - *Velikost*: počet kmenových tónů bez ohledu na posuvky; e–c² = e f g a h c = 6, sexta.
 - *Druh*: v durové stupnici od spodního tónu tvoří všechny stupně s tónikou velké nebo čisté intervaly. Horní tón se s ní porovná.
 - *Posuvky*: o půltón níž se velký mění na malý a čistý na zmenšený, o půltón výš vzniká zvětšený. E dur obsahuje cis², takže e¹–c² je malá sexta.
 
 Je-li spodní tón takový, že od něj durová stupnice není běžná (například dis), určí se interval bez posuvky a ta se potom započítá: zvýšení spodního tónu interval zmenšuje, snížení zvětšuje. Při stavbě se postupuje stejně: nejdřív kmenový tón, pak posuvka.`],
   obraty: [`
-Vezmi spodní tón a dej ho o oktávu výš. Z tercie c–e je najednou sexta e–c. To je *obrat*.
+Vezměte spodní tón a dejte ho o oktávu výš. Z tercie c–e je najednou sexta e–c. To je *obrat*.
 
 Platí jednoduchá pravidla: čísla dají dohromady *devět* (3 + 6, 2 + 7, 4 + 5), z velkého je malý a naopak, z čistého zůstane čistý. Díky tomu se velké intervaly dají určovat přes malé.
 
@@ -165,7 +165,7 @@ Intervaly větší než oktáva jsou vlastně „oktáva a něco“: nona je okt
   konsonance: [`
 Některé dvojice tónů spolu souzní klidně, jiné třou a chtějí pokračovat. Klidným se říká *konsonance* (oktáva, kvinta, tercie, sexta), neklidným *disonance* (sekunda, septima, tritón).
 
-Disonance není chyba. Je to napětí, které hudbu žene dopředu. Pusť si ukázky a všimni si, po kterých čekáš pokračování.`, `
+Disonance není chyba. Je to napětí, které hudbu žene dopředu. Pusťte si ukázky a všimněte si, po kterých čekáte pokračování.`, `
 *Konsonance* působí jako souzvuk v klidu, *disonance* jako napětí, které se v tradiční harmonii rozvádí. Dělení je v tabulce: dokonalé konsonance (prima, oktáva, kvinta), nedokonalé (tercie a sexty), disonance (sekundy, septimy, tritón a další zvětšené a zmenšené intervaly).
 
 Zvláštní postavení má *čistá kvarta*: mezi vyššími hlasy je konsonantní, proti basu se v klasické sazbě posuzuje jako disonance. Akustickým podkladem je jednoduchost poměru kmitočtů, samo hodnocení se však historicky měnilo: tercie byly ve středověku dlouho nedokonalé a v závěrech nežádoucí.`],
@@ -176,7 +176,7 @@ VY.add('stupnice', {
 
 U *durové* stupnice jsou dva schody nízké: mezi *3. a 4.* a mezi *7. a 8.* stupněm je jen půltón. Všude jinde je celý tón. Na bílých klávesách od c do c to vyjde samo.
 
-Když začneš jinde, musíš si půltóny na správná místa posunout křížky nebo béčky.`, `
+Když začnete jinde, musíte si půltóny na správná místa posunout křížky nebo béčky.`, `
 *Stupnice* je řada tónů uspořádaná podle výšky od tóniky k její oktávě; *diatonická* obsahuje každý kmenový tón právě jednou. Stupně se označují I–VII.
 
 *Durová stupnice* má půltóny mezi III.–IV. a VII.–VIII. stupněm, kroky 1 – 1 – ½ – 1 – 1 – 1 – ½. Tvoří ji dva shodné *tetrachordy* (1 – 1 – ½) oddělené celým tónem. Charakteristické jsou velká tercie nad tónikou a citlivý tón na VII. stupni. Horní tetrachord je zároveň dolním tetrachordem tóniny o kvintu výš, odtud kvintová příbuznost.`],
@@ -196,7 +196,7 @@ Aby se křížky a béčka nemusely psát u každé noty, napíšou se jednou na
 
 Jak poznat tóninu:
 - *křížky*: tónika dur je o půltón nad posledním křížkem,
-- *béčka*: tónika dur je předposlední béčko (a F dur s jedním béčkem si zapamatuj),
+- *béčka*: tónika dur je předposlední béčko (a F dur s jedním béčkem si zapamatujte),
 - každá durová má *paralelní* mollovou o malou tercii níž se stejným předznamenáním (C dur – a moll).
 
 Všechny tóniny se dají poskládat do *kvintového kruhu*: po směru hodin přibývá křížek, proti směru béčko. Sousedé si jsou nejpodobnější.`, `
@@ -207,10 +207,10 @@ Všechny tóniny se dají poskládat do *kvintového kruhu*: po směru hodin př
 
 Na dolní straně kruhu se tóniny enharmonicky překrývají: H = Ces, Fis = Ges, Cis = Des. Tóniny vzdálené o jeden krok sdílejí šest ze sedmi tónů (příbuznost 1. stupně), proto se mezi nimi moduluje nejsnáz.`],
   mody: [`
-Zahraj bílé klávesy od d místo od c. Tóny jsou stejné, ale domov je jinde a celé to zní jinak. Tak vznikají *mody*. Každý má jeden tón, podle kterého ho poznáš; je v tabulce.
+Zahrajte bílé klávesy od d místo od c. Tóny jsou stejné, ale domov je jinde a celé to zní jinak. Tak vznikají *mody*. Každý má jeden tón, podle kterého ho poznáte; je v tabulce.
 
 Kromě nich existují stupnice úplně jiné:
-- *pentatonika*: jen pět tónů a žádný půltón (hraj samé černé klávesy),
+- *pentatonika*: jen pět tónů a žádný půltón (hrajte samé černé klávesy),
 - *celotónová*: samé celé tóny, bez půltónu a bez čisté kvinty,
 - *chromatická*: všech dvanáct kláves po řadě.`, `
 *Církevní (modální) stupnice* vznikají z téže řady diatonických tónů posunem základního tónu. Charakterizuje je odchylka od dur nebo moll: dórská (velká sexta v moll), frygická (malá sekunda), lydická (zvětšená kvarta v dur), mixolydická (malá septima v dur); iónská odpovídá dur, aiolská přirozené moll, lokrická má zmenšenou kvintu.
@@ -220,7 +220,7 @@ Kromě nich existují stupnice úplně jiné:
 });
 VY.add('akordy', {
   kvintakordy: [`
-*Akord* jsou aspoň tři různé tóny najednou. Nejjednodušší je *kvintakord*: vezmi tón, jeden vynech, vezmi další, jeden vynech, vezmi další. Třeba c–e–g.
+*Akord* jsou aspoň tři různé tóny najednou. Nejjednodušší je *kvintakord*: vezměte tón, jeden vynechte, vezměte další, jeden vynechte, vezměte další. Třeba c–e–g.
 
 Rozhoduje, jak velké jsou ty dvě tercie na sobě:
 - velká + malá = *durový* (veselý, pevný),
@@ -235,7 +235,7 @@ Rozhoduje, jak velké jsou ty dvě tercie na sobě:
 
 Durový a mollový jsou *konsonantní*, protože obsahují jen konsonance. Zmenšený a zvětšený jsou *disonantní* kvůli své kvintě a vyžadují rozvedení. Zvětšený dělí oktávu na tři stejné díly, takže jsou enharmonicky jen čtyři různé.`],
   obraty: [`
-Akord zůstane stejný, i když jeho tóny přeházíš. Důležité je jen to, *který je nejníž*.
+Akord zůstane stejný, i když jeho tóny přeházíte. Důležité je jen to, *který je nejníž*.
 - dole základní tón: *kvintakord* (c–e–g), nejpevnější,
 - dole tercie: *sextakord* (e–g–c), lehčí,
 - dole kvinta: *kvartsextakord* (g–c–e), neklidný, jako by čekal na pokračování.`, `
@@ -248,12 +248,12 @@ Názvy a číslice vycházejí z intervalů od basu, stejně jako v generálbasu
   stupne: [`
 Na každém stupni stupnice se dá postavit akord jen z jejích tónů. V dur vyjdou tři durové, tři mollové a jeden zmenšený.
 
-Nejdůležitější jsou tři: na *I.* stupni *tónika* (doma), na *IV.* *subdominanta* (odcházíme) a na *V.* *dominanta* (chceme se vrátit). S těmi třemi doprovodíš většinu lidových písní.`, `
+Nejdůležitější jsou tři: na *I.* stupni *tónika* (doma), na *IV.* *subdominanta* (odcházíme) a na *V.* *dominanta* (chceme se vrátit). S těmi třemi doprovodíte většinu lidových písní.`, `
 Kvintakordy z tónů durové stupnice: I, IV, V durové, II, III, VI mollové, VII zmenšený. Hlavními funkcemi jsou *tónika* (T, I), *subdominanta* (S, IV) a *dominanta* (D, V); dohromady obsahují všechny tóny tóniny.
 
 V moll se pro harmonii vychází z harmonické stupnice: zvýšený VII. stupeň dává durovou dominantu s citlivým tónem. Na jejích stupních vznikají I a IV mollový, V a VI durový, II a VII zmenšený a III zvětšený kvintakord. Na hlavních funkcích stojí funkční harmonie (díl II).`],
   septakordy: [`
-Přidej na kvintakord ještě jednu tercii a máš čtyři tóny, *septakord*. Zní bohatěji a obvykle chce někam pokračovat.
+Přidejte na kvintakord ještě jednu tercii a máte čtyři tóny, *septakord*. Zní bohatěji a obvykle chce někam pokračovat.
 
 Nejdůležitější je *dominantní septakord* na V. stupni (v C dur g–h–d–f). Zřetelně směřuje do tóniky.
 
@@ -276,17 +276,17 @@ Postupné zesílení je *crescendo*, zeslabení *decrescendo*. Kreslí se taky j
   prednes: [`
 *Přednesová označení* říkají, jak má hudba působit: *cantabile* zpěvně, *dolce* sladce, *con fuoco* s ohněm. K nim se přidávají malá slovíčka: *poco* trochu, *molto* hodně, *più* víc, *meno* méně, *sempre* pořád.
 
-Malé značky u not říkají, jak tón zahrát: *tečka* krátce, *čárka* podržet, *>* s důrazem. *Koruna* znamená: tady se zastav.`, `
+Malé značky u not říkají, jak tón zahrát: *tečka* krátce, *čárka* podržet, *>* s důrazem. *Koruna* znamená: tady se zastavte.`, `
 *Přednesová označení* upřesňují výraz, nejčastěji italsky, od 19. století i v dalších jazycích. Kombinují se s příslovci poco, molto, più, meno, sempre a dalšími (slovníček).
 
 *Artikulace* je způsob nasazení a ukončení tónu: staccato (tečka), tenuto (vodorovná čárka), akcent (>), marcato (^), legato (oblouk). Značky se píší k hlavičce. *Koruna (fermata)* prodlužuje notu nebo pomlku nad rámec metra, délku určuje hráč podle slohu.`],
   zkratky: [`
 Proč psát totéž dvakrát? Noty mají zkratky:
-- *repetice* (dvojitá čára s tečkami): zopakuj,
-- *volty*: poprvé zahraj konec s jedničkou, podruhé s dvojkou,
+- *repetice* (dvojitá čára s tečkami): zopakujte,
+- *volty*: poprvé zahrajte konec s jedničkou, podruhé s dvojkou,
 - *D.C.*: zpátky na začátek, *D.S.*: zpátky ke značce 𝄋,
-- *al Fine*: až ke slovu Fine, *al Coda*: u značky ⊕ přeskoč na kódu,
-- *8va*: hraj o oktávu výš, *simile*: pokračuj stejně.`, `
+- *al Fine*: až ke slovu Fine, *al Coda*: u značky ⊕ přeskočte na kódu,
+- *8va*: hrajte o oktávu výš, *simile*: pokračujte stejně.`, `
 - *Repetice* |: … :| opakuje úsek; chybí-li levá značka, opakuje se od začátku.
 - *Volty* 1. a 2. jsou různá zakončení při prvním a druhém průchodu.
 - *D.C. (da capo)*: od začátku; *D.C. al Fine*: od začátku po Fine.

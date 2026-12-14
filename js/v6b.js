@@ -13,19 +13,19 @@ Středověká teorie rozlišuje osm modů ve čtyřech dvojicích podle finály 
   rytmus: [`
 Ve vokální polyfonii se rytmus řídí dechem a slovy. Melodie začíná klidně dlouhými notami, pak se rozběhne a ke konci zase zpomalí. Krátké noty jdou jen po krocích a po nich se neskáče.
 
-Důležitá slabika slova patří na *těžkou dobu* nebo na *delší notu*, stejně jako když slovo vyslovíš s důrazem.`, `
+Důležitá slabika slova patří na *těžkou dobu* nebo na *delší notu*, stejně jako když slovo vyslovíte s důrazem.`, `
 Rytmus palestrinovského slohu vychází z menzurální notace; v moderní transkripci jsou základními hodnotami celá a půlová nota (semibrevis, minima), čtvrťové (semiminimy) se užívají krokem a v krátkých skupinách, osminové jen jako dvojice v ozdobných figurách. Pohyb se rozbíhá a zklidňuje, kratší hodnota nemá předcházet delší přes taktovou čáru bez ligatury a velký skok přichází z delší hodnoty.
 
 *Přízvučnost* znamená soulad metra a textu: přízvučná slabika připadá na těžkou dobu nebo delší hodnotu, melisma obvykle na přízvučnou slabiku, poslední slabika na poslední tón. Rozlišuje se *sylabický* zpěv (slabika – tón) a *melismatický* (více tónů na slabiku).`],
 });
 VY.add('k-11', {
   zavery: [`
-Konec fráze se ve staré hudbě dělá vždycky podobně. Každý hlas má svůj typický krok do závěrečného tónu: soprán jde o půltón nahoru (*cantizans*), tenor o krok dolů (*tenorizans*) a bas skočí z kvinty (*bassizans*). Pusť si ukázku: přesně tak končí renesanční moteta.
+Konec fráze se ve staré hudbě dělá vždycky podobně. Každý hlas má svůj typický krok do závěrečného tónu: soprán jde o půltón nahoru (*cantizans*), tenor o krok dolů (*tenorizans*) a bas skočí z kvinty (*bassizans*). Pusťte si ukázku: přesně tak končí renesanční moteta.
 
 Ve frygickém modu je to naopak: o půltón dolů jde spodní hlas.`, `
 *Klauzule* jsou ustálené závěrečné kroky hlasů. Dvojhlasou kostru tvoří *cantizans* (VII → I, citlivý tón zvýšený posuvkou) a *tenorizans* (II → I), které se pohybují protipohybem ze sexty do oktávy (pod CF z tercie do primy). Ve vícehlasu přistupuje *bassizans* (V → I), z něhož vznikne harmonický krok dominanta – tónika, a *altizans*. *Frygický závěr* obrací poměr: tenorizans klesá půltónem (f → e), cantizans stoupá celým tónem (d → e); ve vícehlasu v něm bas nemůže jít kvintou, proto se frygický závěr v tonální hudbě uplatňuje jako polovičný závěr v moll (IV⁶ → V).`],
   vicehlas: [`
-Ve trojhlase a čtyřhlase se snažíš, aby v každém souzvuku zněl celý akord: základní tón, tercie a kvinta. Paralelní kvinty a oktávy se nesmějí objevit mezi žádnými dvěma hlasy. Nejvíc se hlídají krajní hlasy, soprán a bas.`, `
+Ve trojhlase a čtyřhlase se snažíte, aby v každém souzvuku zněl celý akord: základní tón, tercie a kvinta. Paralelní kvinty a oktávy se nesmějí objevit mezi žádnými dvěma hlasy. Nejvíc se hlídají krajní hlasy, soprán a bas.`, `
 Ve vícehlasé sazbě 1 : 1 se usiluje o úplný kvintakord (nebo sextakord), kvartsextakord se nepoužívá. Zdvojuje se nejlépe základní tón, citlivý tón nikdy. Kvarta mezi horními hlasy je konsonance, proti basu disonance. Paralelní dokonalé konsonance jsou chybou mezi kteroukoli dvojicí hlasů, skryté paralely se posuzují přísně mezi krajními hlasy. Volnější zacházení se zdvojením a neúplným souzvukem je přípustné tam, kde by jinak trpělo melodické vedení; v závěru často chybí tercie nebo zní pikardská.`],
 });
 VY.add('k-21', {
@@ -38,12 +38,12 @@ VY.add('k-syn', {
 Ne každý průtah zní dobře. V horním hlase jsou nejlepší *7–6* a *4–3*, ve spodním *2–3*. Průtahy, které se rozvádějí do oktávy nebo primy (*2–1*, *7–8*), zní prázdně a nepoužívají se.`, `
 Hodnota průtahu závisí na intervalu rozvodu: rozvod do nedokonalé konsonance (6, 3, 10) je nejlepší, do dokonalé (8, 5) méně vhodný, do primy nebo oktávy po přímém pohybu nevhodný. Horní hlas: 7–6 a 4–3 dobré, 9–8 řidší, 2–1 nevhodný. Spodní hlas: 2–3 a 4–5 dobré, 9–10 jako 2–3, 7–8 nevhodný. Řetězec průtahů 7–6 je typickou barokní i renesanční sekvencí.`],
   kvetnaty: [`
-V *květnatém* kontrapunktu smícháš všechno, co už umíš: dlouhé noty, půlové, čtvrťové i průtahy. Melodie má být pestrá a zpěvná. Hlídej, aby se nikdy nepohybovala ve stejném rytmu jako cantus firmus.`, `
+V *květnatém* kontrapunktu smícháte všechno, co už umíte: dlouhé noty, půlové, čtvrťové i průtahy. Melodie má být pestrá a zpěvná. Hlídejte, aby se nikdy nepohybovala ve stejném rytmu jako cantus firmus.`, `
 *Smíšený (květnatý, floridus)* kontrapunkt je syntézou předchozích druhů a blíží se skutečné vokální polyfonii. Rytmus střídá hodnoty od celé po čtvrťovou, osminy jen v ozdobných dvojicích na lehké části doby, ligatury přinášejí průtahy i konsonantní synkopy. Platí zásady melodiky (vrchol, vyrovnávání skoků) a rytmizace (rozběh, zklidnění, žádná kratší hodnota před delší přes čáru). Závěr bývá ozdobený průtahem a anticipací.`],
 });
 VY.add('k-imitace', {
   kanon: [`
-*Kánon* znáš z písniček typu Bratře Kubo: všichni zpívají totéž, jen každý začne později. Skladatelé ale používali i složitější kánony. Druhý hlas může zpívat od jiného tónu, obráceně, pomaleji, nebo dokonce pozpátku.`, `
+*Kánon* znáte z písniček typu Bratře Kubo: všichni zpívají totéž, jen každý začne později. Skladatelé ale používali i složitější kánony. Druhý hlas může zpívat od jiného tónu, obráceně, pomaleji, nebo dokonce pozpátku.`, `
 Kánon je nejpřísnější forma imitace a provází polyfonii od středověku (rondellus, caccia) po 20. století. Nizozemští mistři 15. století rozvinuli *menzurální kánon*, v němž hlasy čtou tutéž melodii v různých menzurách (Ockeghem), a *záhadný kánon*, zapsaný jedním hlasem s hádankou. Bach shrnul kánonické techniky v Goldbergových variacích a Hudební obětině, kde jsou kánony račí, zrcadlové, augmentační i modulující.`],
   vokformy: [`
 Nejdůležitější formy renesanční polyfonie jsou *moteto* (duchovní skladba, kde každá věta textu dostane vlastní imitaci), *mše* a světský *madrigal*. Ve mších si skladatelé často vypůjčili cizí melodii a postavili na ní celou skladbu.`, `
@@ -60,6 +60,6 @@ Triová sonáta je hlavní komorní formou baroka: dva rovnocenné vrchní hlasy
 *Passacaglia* a *ciacona* stojí na krátkém úseku basu nebo harmonie, který se pořád opakuje. Nad ním skladatel píše stále nové variace.`, `
 *Passacaglia* a *ciacona* (chaconne) jsou variace nad *ostinátním basem* nebo harmonickým modelem, obvykle v trojdobém taktu a často na sestupném tetrachordu. Rozlišení obou pojmů v praxi kolísá; častěji se uvádí, že passacaglia staví na basovém tématu a ciacona na harmonickém sledu. Anglická obdoba je *ground*. Forma prochází od baroka (Purcell, Biber, Bach) po romantismus (Brahms) a 20. století (Britten, Šostakovič).`],
   rozbor: [`
-Při rozboru fugy postupuj od tématu: kde začíná a končí, jak na něj odpovídá druhý hlas, v jakém pořadí nastupují hlasy. Pak hledej mezivěty a další nástupy tématu a všímej si, v jakých tóninách zazní. Tabulka je postup krok za krokem.`, `
+Při rozboru fugy postupujte od tématu: kde začíná a končí, jak na něj odpovídá druhý hlas, v jakém pořadí nastupují hlasy. Pak hledejte mezivěty a další nástupy tématu a všímejte si, v jakých tóninách zazní. Tabulka je postup krok za krokem.`, `
 Rozbor fugy sleduje téma a jeho tóninové prostředí: vymezení tématu (hlava, tělo, závěr), druh odpovědi, stavbu expozice (pořadí hlasů, kontrasubjekt, přebytečný nástup), motivický původ mezivět, tóninový plán dalších nástupů a závěrečné prostředky (stretto, prodleva, kóda). Maturitní Fuga C dur BWV 846 je výjimečná téměř úplnou absencí mezivět a hustotou strett.`],
 });

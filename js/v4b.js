@@ -2,9 +2,9 @@
 'use strict';
 VY.add('j-znacky', {
   varianty: [`
-Stejný akord se v různých zpěvnících a partech zapisuje různě. Velký septakord najdeš jako *Cmaj7*, *CΔ7* nebo *Cj7*, malý mollový jako *Cmi7*, *Cm7* nebo *C-7*.
+Stejný akord se v různých zpěvnících a partech zapisuje různě. Velký septakord najdete jako *Cmaj7*, *CΔ7* nebo *Cj7*, malý mollový jako *Cmi7*, *Cm7* nebo *C-7*.
 
-Nauč se poznat všechny běžné zápisy, ale sám piš jednotně a srozumitelně. Na této stránce se používá zápis, který si zvolíš v nastavení.`, `
+Naučte se poznat všechny běžné zápisy, ale sám piš jednotně a srozumitelně. Na této stránce se používá zápis, který si zvolíte v nastavení.`, `
 Jednotný systém zápisu neexistuje; americká praxe (Real Book) užívá Δ, -, ø a °, evropské školy spíš maj7, mi7 a m7(b5), v německé oblasti se objevuje j7. Doporučuje se: alterace a tenze v závorce v pořadí od nejnižší (C7(b9 #11)), polozmenšený raději jako mi7(b5) než ø, protože ø v rukopisu splývá s °. Značka *add9* (bez septimy) se liší od *9* (se septimou) a *sus2* (bez tercie); značka *C2* je v pop music nejednoznačná.`],
   hybridy: [`
 Lomený akord má za lomítkem tón v basu. Když je ten tón součástí akordu, jde jen o *obrat* (C/E). Když do akordu nepatří, vznikne *hybrid*: nový zvuk, který by se jinak zapisoval složitě. Například Bb/C zní jako C9sus4.
@@ -28,12 +28,12 @@ VY.add('j-diatonika', {
   zavery: [`
 Závěr uzavírá frázi. *Autentický* vede z dominanty do tóniky, *plagální* ze subdominanty do tóniky. *Klamný* závěr skončí místo tóniky na jiném akordu, nejčastěji na VI. stupni.
 
-V jazzu se závěry obměňují. Dominantu můžeš nahradit tritónovou substitucí, subdominantu mollovou subdominantou nebo akordem bVII7.`, `
+V jazzu se závěry obměňují. Dominantu můžete nahradit tritónovou substitucí, subdominantu mollovou subdominantou nebo akordem bVII7.`, `
 Autentický závěr se rozšiřuje na II–V–I a obohacuje substitucemi (subV7, IImi7–subV7), alterací dominanty nebo výpůjčkou dominantního jádra z moll (IImi7(b5)–V7(b9)). Plagální závěr má varianty IVmi6–I, IVmi7–bVII7–I (backdoor) a bIImaj7–I. Klamný závěr V–VI se v jazzu rozšiřuje o V–bVI, V–IIImi7 či V–subV7/II. Půlzávěr na dominantě se v jazzových formách objevuje na konci prvního A dílu, kde turnaround vede zpět na začátek.`],
   rozbor: [`
-Při rozboru postupuj od celku k detailu. Nejdřív zjisti formu a tóninu, potom každý akord označ římskou číslicí. Pak hledej dominanty a dvojice II–V a zjisti, kam vedou.
+Při rozboru postupujte od celku k detailu. Nejdřív zjistěte formu a tóninu, potom každý akord označte římskou číslicí. Pak hledejte dominanty a dvojice II–V a zjistěte, kam vedou.
 
-Nakonec ke každému akordu urči stupnici podle jeho funkce a podívej se, jaké tóny k němu má melodie.`, `
+Nakonec ke každému akordu určete stupnici podle jeho funkce a podívejte se, jaké tóny k němu má melodie.`, `
 Rozbor standardu se zapisuje nad značky: římská číslice vůči tónině nebo dočasnému centru, závorky nebo šipky pro II–V a jejich cíle (šipka pro dominantní rozvod, přerušovaná pro subV), označení výpůjček. Pro každý akord se určí akordická stupnice podle funkce a zkontroluje se s melodií: tón melodie musí být akordickým tónem nebo tenzí, jinak je třeba stupnici změnit. Rozbor vede i k vlastní reharmonizaci a k výběru materiálu pro improvizaci.`],
 });
 VY.add('j-dominanta', {
@@ -50,12 +50,12 @@ Sus akord spojuje IImi7 a V7 v jeden zvuk (Gmi7/C ≈ C9sus4 ≈ Bb/C); proto se
 });
 VY.add('j-251', {
   retezy: [`
-Dominanty se dají řadit za sebe. Každá se rozvede do další dominanty o kvintu níž, až poslední dojde do tóniky: E7 – A7 – D7 – G7 – C. Takový řetěz najdeš například v bridgi rhythm changes.
+Dominanty se dají řadit za sebe. Každá se rozvede do další dominanty o kvintu níž, až poslední dojde do tóniky: E7 – A7 – D7 – G7 – C. Takový řetěz najdete například v bridgi rhythm changes.
 
-Před každou dominantu můžeš přidat její II, nebo každou druhou nahradit tritónovou substitucí. Pak bas klesá po půltónech.`, `
+Před každou dominantu můžete přidat její II, nebo každou druhou nahradit tritónovou substitucí. Pak bas klesá po půltónech.`, `
 Řetěz postupných dominant opouští tóninu: každý akord je dominantou následujícího, takže funkce se posouvá a tonální centrum se ustálí až na konci. Varianty: řetěz II–V (IImi7–V7 o celý tón níž), střídání V7 a subV7 (chromaticky klesající bas, vodicí tóny se posouvají po půltónech), řetěz samotných II–V bez rozvodu. Turnaround I–VI–II–V a jeho substituce (například I–bIII7–II–bII7) zakončují chorus a vedou zpět na začátek formy.`],
   modulace: [`
-V jazzu se často mění tónina, a to i uvnitř krátkých forem. Nejběžnější cesta je II–V nové tóniny: stačí dva akordy a jsi v nové tónině.
+V jazzu se často mění tónina, a to i uvnitř krátkých forem. Nejběžnější cesta je II–V nové tóniny: stačí dva akordy a jste v nové tónině.
 
 Ve skladbě All the Things You Are se tónina mění několikrát a v Giant Steps se tóniny střídají po velkých terciích.`, `
 Jazzová modulace bývá krátká a nepřipravená: místo společného akordu se použije II–V cílové tóniny. Rozlišují se tonální centra (dočasné tóniky v rámci jedné skladby, například Ab – C – Eb – G – E – Ab v All the Things You Are) a skutečná modulace s ustálením nové tóniny. Modulace společným akordem (pivot) je běžná v klasické harmonii, v jazzu ji umožňuje mnohoznačnost mollových septakordů (Ami7 je VI v C i II v G). V pop music je častá přímá modulace o půltón nebo celý tón výš v posledním refrénu. Symetrické dělení oktávy (Coltrane changes) představuje modulaci jako stavební princip.`],
@@ -67,9 +67,9 @@ VY.add('j-vypujcky', {
 *Pedál* je naopak držený tón v basu, nad kterým se akordy mění. Akordy nad pedálem se zapisují lomeně.`, `
 Line cliché vzniká z chromatického hlasu uvnitř akordu: v moll obvykle klesá od základního tónu (1 – 7 – b7 – 6), v dur stoupá od kvinty (5 – #5 – 6 – b7). Značky Ami – Ami(maj7) – Ami7 – Ami6 pak popisují vedení hlasu, ne funkci. Pedál (tónický, dominantní) drží bas pod měnícími se funkcemi; vznikají hybridy a lomené akordy. Dominantní pedál před reprízou nebo závěrem zvyšuje napětí, tónický pedál bývá v intru a kódě.`],
   postup: [`
-Při reharmonizaci začni od melodie. Najdi dlouhé a důležité tóny a pro každý vyber akord, se kterým dobře zní: tón melodie má být akordickým tónem nebo tenzí.
+Při reharmonizaci začněte od melodie. Najděte dlouhé a důležité tóny a pro každý vyberte akord, se kterým dobře zní: tón melodie má být akordickým tónem nebo tenzí.
 
-Konce frází zachovej, nebo je změň záměrně. Nakonec zkontroluj bas a vedení hlasů a celou úpravu si zahraj.`, `
+Konce frází zachovejte, nebo je změň záměrně. Nakonec zkontrolujte bas a vedení hlasů a celou úpravu si zahrajte.`, `
 Reharmonizace vychází z analýzy: určí se cílové tóny melodie a jejich možné vztahy k akordům (tón e lze harmonizovat jako 3 v Cmaj7, 9 v Dmi9, 5 v Ami7, 13 v G13, #11 v Bb7(#11) atd.). Volí se podle funkce (zástupci, výpůjčky, substituce), podle basu (chromatický, krokový, pedál) nebo podle struktury (konstantní struktura, planing). Hustota změn se přizpůsobuje tempu a charakteru. Vodicí tóny (3 a 7) mají navazovat krokem; kontrolní otázka: nese melodie stále svůj význam a zní závěry frází jako závěry?`],
 });
 VY.add('j-blues', {
@@ -100,17 +100,17 @@ VY.add('j-voicing', {
   spread: [`
 *Spread voicing* je rozložení akordu do široké polohy. Levá ruka hraje základní tón a septimu (nebo tercii), pravá ruka zbylé tóny a tenze.
 
-Dole drž větší vzdálenosti mezi tóny, nahoře mohou být tóny blíž u sebe. Tak akord zní čistě.`, `
+Dole držte větší vzdálenosti mezi tóny, nahoře mohou být tóny blíž u sebe. Tak akord zní čistě.`, `
 Spread voicing (rozložená, široká harmonie) staví nad basem s velkým intervalem (1–7, 1–10, 1–5) horní strukturu z akordických tónů a tenzí, obvykle v kvartách a terciích. Hluboko se drží jen široké intervaly; tercie a sekundy patří do střední a vyšší polohy. V big bandu a u smyčců se tak rozkládá akord přes několik oktáv; při harmonizaci melodie je nejvyšším tónem melodie a ostatní hlasy se volí z akordické stupnice.`],
   techniky: [`
 Každý druh voicingu má svá pravidla. *Double lead* zdvojí melodii o oktávu níž a mezi oba hlasy vloží tóny akordu. *Kvartový* voicing staví tóny po kvartách. *Klastr* skládá tóny těsně vedle sebe, po sekundách.
 
-Ve všech případech vybíráš tóny z akordické stupnice, aby nevznikl tón avoid.`, `
+Ve všech případech vybíráte tóny z akordické stupnice, aby nevznikl tón avoid.`, `
 Double lead (zdvojení melodie v oktávě) se užívá hlavně v saxofonové sekci; mezi hlasy se vyhýbá malé noně (kromě b9 nad základem dominanty), tóny avoid melodie se harmonizují approach technikou. Kvartové voicingy vycházejí z kvart akordické stupnice pod melodií; tercie se připouští tam, kde čistá kvarta není ve stupnici. Klastry jsou nejúčinnější ve střední poloze a s tóny akordické stupnice bez avoidů. Trojzvuky ve vrchní struktuře a spread voicings doplňují repertoár; volba závisí na obsazení, poloze melodie a stylu.`],
 });
 VY.add('j-improvizace', {
   bebop: [`
-Bebopová stupnice má osm tónů: k běžné stupnici se přidá jeden chromatický průchod. Když hraješ v osminách od akordického tónu, padají pak na doby akordické tóny.
+Bebopová stupnice má osm tónů: k běžné stupnici se přidá jeden chromatický průchod. Když hrajete v osminách od akordického tónu, padají pak na doby akordické tóny.
 
 Nejčastější je dominantní bebopová stupnice: mixolydická s přidanou velkou septimou.`, `
 Bebopové stupnice přidávají k sedmitónové stupnici chromatický průchod tak, že v osminovém pohybu od akordického tónu dolů zaznívají na doby tóny septakordu (dominantní: mixolydická + 7; durová: jónská + #5; dórská: dórská + v3). Nejde o pevné pravidlo, ale o model: při změně směru nebo začátku na jiném tónu se průchody přesouvají. Bebopová linka kombinuje stupnici s rozloženými akordy, obkroužením a chromatickými přístupy.`],

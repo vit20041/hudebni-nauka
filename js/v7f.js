@@ -4,7 +4,7 @@
   const V = {
     1: {
       'Řecká hudební teorie': [`
-Řekové o hudbě hodně přemýšleli. *Pythagoras* zjistil, že když zkrátíš strunu na polovinu, zazní oktáva, a na dvě třetiny kvinta. Hudba pro něj byla matematika.
+Řekové o hudbě hodně přemýšleli. *Pythagoras* zjistil, že když zkrátíte strunu na polovinu, zazní oktáva, a na dvě třetiny kvinta. Hudba pro něj byla matematika.
 
 Řekové také věřili, že hudba *vychovává*: jiná stupnice dělá člověka statečným, jiná změkčilým. Tomu říkali *étos*. Dochovala se jen hrstka skladeb, nejúplnější je *Seikilova píseň* vytesaná na náhrobku.`, `
 Řecká teorie stojí na dvou proudech: pythagorejském (intervaly jako číselné poměry, ověřované na *monochordu*) a aristoxenském (výchozím měřítkem je sluch). Základní stavební jednotkou je sestupný *tetrachord* ve třech rodech (diatonický, chromatický, enharmonický); spojením tetrachordů vznikají soustavy a *tonoi*. Jejich názvy (dórský, frygický, lydický…) převzala středověká teorie pro církevní mody, které ale označují jiné řady. Nauka o *étosu* (Platón: Ústava, Aristotelés: Politika) přiřazuje stupnicím výchovný účinek. Z praxe se dochovaly zlomky, Delfské hymny a Seikilova píseň.`],
@@ -34,7 +34,7 @@ Italský *madrigal* 16. století se vyvíjí od homofonních začátků (Arcadel
     },
     7: {
       'Barokní tance v suitě': [`
-Barokní *suita* je řada tanců ve stejné tónině. Pevné jsou čtyři: rozvážná *allemande*, běžící *courante*, pomalá a vážná *sarabanda* a rychlá skočná *gigue*. Mezi ně se vkládají další, třeba menuet nebo gavotta. Podle tabulky si je poznáš podle taktu a rytmu.`, `
+Barokní *suita* je řada tanců ve stejné tónině. Pevné jsou čtyři: rozvážná *allemande*, běžící *courante*, pomalá a vážná *sarabanda* a rychlá skočná *gigue*. Mezi ně se vkládají další, třeba menuet nebo gavotta. Podle tabulky si je poznáte podle taktu a rytmu.`, `
 Ustálený sled allemande – courante – sarabanda – gigue se spojuje s Frobergerem; volitelné tance (menuet, gavotta, bourrée, passepied, loure, polonaise) se vkládají před gigue. Každý tanec má charakteristický takt, tempo a rytmický model: sarabanda klade důraz na 2. dobu, gavotta začíná v polovině taktu, bourrée čtvrťovým předtaktím, courante pracuje s hemiolou. Suity se jmenují také partita, ouverture (s francouzskou předehrou) nebo ordre (Couperin); většina vět má reprízovou dvoudílnou formu.`],
       'Nástroje a hudební teorie baroka': [`
 V baroku vznikly housle, na které se hraje dodnes (Stradivari). Basovou linku hrálo violoncello s cembalem nebo varhanami. Trubka neměla ventily, a tak trubači hráli melodie ve velmi vysoké poloze.

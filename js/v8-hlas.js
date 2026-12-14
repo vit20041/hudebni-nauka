@@ -24,7 +24,7 @@ Plíce a hrudník se chovají jako pružina. Po největším nádechu tlačí pr
 
 Tlak řídí hlavně hlasitost, dvojnásobek přidá přibližně 9 dB. S výškou tónu musí růst: hlasivky jsou napjatější. Zvýšení tlaku samo o sobě tón mírně zvýší (udává se kolem 4 Hz na 1 cm vodního sloupce), proto se při zesílení musí napětí hlasivek opravit.
 
-Pokyn „zpívej z bránice“ je obrazný. Bránice je nádechový sval a přesný pohyb v ní není cítit. Při zpěvu se řídí to, co cítit lze: rozšíření žeber, břišní stěna, pomalost výdechu. Školy se v doporučených postupech liší a výzkum ukazuje, že zkušení zpěváci a zpěvačky dýchají různě.`],
+Pokyn „zpívejte z bránice“ je obrazný. Bránice je nádechový sval a přesný pohyb v ní není cítit. Při zpěvu se řídí to, co cítit lze: rozšíření žeber, břišní stěna, pomalost výdechu. Školy se v doporučených postupech liší a výzkum ukazuje, že zkušení zpěváci a zpěvačky dýchají různě.`],
   hrtan: [`
 *Hrtan* je trubice z chrupavek na horním konci průdušnice. Největší je *štítná chrupavka*, pod ní leží *prstencová*, vzadu nahoře sedí dvě *hlasivkové*. Nad vchodem je *příklopka*.
 
@@ -54,7 +54,7 @@ Mechanismy 1 a 2 se v rozsahu široce překrývají. Při klouzání přes celý
   samohlasky: [`
 Prostor od hlasivek ke rtům je dlouhý asi 15–20 cm. Některé kmitočty zesiluje; těm se říká *formanty*. První dva stačí k poznání samohlásky.
 
-- *První formant* stoupá, když otevřeš ústa. Nejvyšší je u a, nejnižší u í a ú.
+- *První formant* stoupá, když otevřete ústa. Nejvyšší je u a, nejnižší u í a ú.
 - *Druhý formant* stoupá, když jde jazyk dopředu. Nejvyšší je u í, nejnižší u ú.
 
 Vysunuté a zaokrouhlené rty snižují oba.`, `
@@ -71,7 +71,7 @@ Při *pěveckém formantu* se k sobě přiblíží třetí, čtvrtá a pátá re
 
 *Ladění rezonance*: první rezonance samohlásek leží asi mezi 300 a 1000 Hz. Zpívá-li soprán výš, než kde samohláska první rezonanci má, základní tón by nezesílila. Sopranistky ji proto zvyšují (otevřená ústa, spuštěná čelist) a drží ji na základním tónu přibližně od a¹ do c³. Výš lze ladit druhou rezonanci.
 
-Ladit lze i vyšší harmonické: při beltingu se popisuje první rezonance na druhé harmonické. Simulace tuto možnost nenastavuje sama, ale můžeš ji najít vhodnou výškou tónu.
+Ladit lze i vyšší harmonické: při beltingu se popisuje první rezonance na druhé harmonické. Simulace tuto možnost nenastavuje sama, ale můžete ji najít vhodnou výškou tónu.
 
 *Vibrato* kolísá asi 5–7krát za sekundu, rozkmit se udává kolem 6–8 %, tedy zhruba půltón až o něco víc mezi krajními polohami. V jazzu a popu se často přidá až v závěru drženého tónu.`],
   obory: [`
@@ -86,7 +86,7 @@ Dětské hlasy mají rozsah zhruba sopránu a altu. Pravý *kontraalt* je vzácn
   zpusoby: [`
 Stejným ústrojím se dá zpívat velmi různě. Rozdíl dělá sevření hlasivek, převaha hrudního nebo hlavového mechanismu, tvar úst a práce s mikrofonem.
 
-Mikrofon dovolil zpívat tiše a blízko řeči. Bez něj by jazzový a popový zpěv, jak ho znáš, přes kapelu slyšet nebyl.`, `
+Mikrofon dovolil zpívat tiše a blízko řeči. Bez něj by jazzový a popový zpěv, jak ho znáte, přes kapelu slyšet nebyl.`, `
 *Belting* se obvykle popisuje jako zpěv s převahou mechanismu 1 nebo jemu podobným tvořením ve vyšší poloze, s větším tlakem, dlouhou zavřenou fází a otevřenou samohláskou. Výklad se mezi metodami liší.
 
 *Mikrofon* mění techniku: u směrových mikrofonů přibližováním sílí hloubky (proximity efekt), souhlásky p a b způsobují nárazy vzduchu a vzdálenost se stává součástí dynamiky.
@@ -95,14 +95,14 @@ Mikrofon dovolil zpívat tiše a blízko řeči. Bez něj by jazzový a popový 
 
 *Scat* je improvizace. Plánuje se stejně jako nástrojové sólo: akordické tóny, rytmus, motiv. Slabiky volí artikulaci, například „da“ proti „ba“.`],
   psani: [`
-Než začneš, *zjisti rozsah konkrétního hlasu*. Melodii drž většinou v pohodlné poloze a krajní tóny použij jen na vrcholu.
+Než začnete, *zjistěte rozsah konkrétního hlasu*. Melodii držte většinou v pohodlné poloze a krajní tóny použijte jen na vrcholu.
 
-- Dej místa na nádech, nejlépe podle textu.
+- Dejte místa na nádech, nejlépe podle textu.
 - Skok na těžko dosažitelný tón připrav tónem z předchozího akordu.
-- Vysoké držené tóny piš na otevřenou samohlásku, ne na í nebo ú.
+- Vysoké držené tóny pište na otevřenou samohlásku, ne na í nebo ú.
 - Slovní přízvuk patří na hudebně těžkou dobu.
-- Hluboké tóny se v kapele ztratí, nech kolem nich místo.`, `
-Pro *sólový hlas s kapelou* rozhoduje tónina. Vyzkoušej nejvyšší i nejnižší frázi a vyber tóninu podle tessitury, ne podle jednoho tónu. Doprovod nech řidší v poloze hlasu (u většiny hlasů od malého g do c²) a doplňuj mezi frázemi.
+- Hluboké tóny se v kapele ztratí, nechte kolem nich místo.`, `
+Pro *sólový hlas s kapelou* rozhoduje tónina. Vyzkoušejte nejvyšší i nejnižší frázi a vyberte tóninu podle tessitury, ne podle jednoho tónu. Doprovod nechte řidší v poloze hlasu (u většiny hlasů od malého g do c²) a doplňujte mezi frázemi.
 
 Pro *sbor a vokální skupinu* platí zásady čtyřhlasu, jen s větší volností: pohodlné rozsahy, plynulé vedení hlasů, opatrně s dlouhými chromatickými postupy a disonancemi nasazenými bez přípravy. Ve close harmony (jazzové kvartety a kvintety) leží hlasy do oktávy a vedou melodii blokově. Unisono mužů a žen zní v oktávě.
 
@@ -110,16 +110,16 @@ Text ovlivní zvuk: souhlásky přeruší tón, *l, m, n, v* ho drží. Na tóne
 
 Pod noty se píše text po slabikách, dělí se spojovníkem; protažená poslední slabika se značí čarou, víc tónů na slabiku obloučkem.`],
   pece: [`
-- Před zpěvem se rozezpívej, začni ve střední poloze a potichu.
-- Pij průběžně, vodu měj po ruce.
-- Přes hluk nekřič, použij mikrofon.
-- Při nachlazení a chrapotu hlas šetři.
+- Před zpěvem se rozezpívejte, začněte ve střední poloze a potichu.
+- Pij průběžně, vodu mějte po ruce.
+- Přes hluk nekřičte, použijte mikrofon.
+- Při nachlazení a chrapotu hlas šetřete.
 - Dopřej si přestávky a spánek.`, `
 Hlasivky se při zpěvu dotýkají mnohokrát za sekundu, na a¹ 440krát. Dlouhé hlasité používání, zvlášť se silným sevřením, může tkáň přetížit. Častým projevem přetížení je otok nebo hlasivkové uzlíky.
 
 Voda se k hlasivkám při pití přímo nedostane, vedla by do průdušnice. Pitím se zvlhčuje celé tělo a hustota hlenu, proto pomáhá průběžně a ne až těsně před zpěvem. Vnější vlhkost dodá vlhký vzduch nebo inhalace páry.
 
-Časté odkašlávání naráží hlasivky na sebe, místo něj zkus polknout nebo se napít. Šepot se silným sevřením nemusí být úlevou. Cigaretový kouř sliznici dráždí a kouření je hlavní rizikový faktor rakoviny hrtanu.
+Časté odkašlávání naráží hlasivky na sebe, místo něj zkuste polknout nebo se napít. Šepot se silným sevřením nemusí být úlevou. Cigaretový kouř sliznici dráždí a kouření je hlavní rizikový faktor rakoviny hrtanu.
 
 Na rozdíl od klávesy se správný pohyb v hrtanu nedá vidět ani nahmatat. Proto pomáhá učitel, nahrávka a cvičení po malých krocích.`],
 });

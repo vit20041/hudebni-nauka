@@ -18,6 +18,36 @@ const Quiz = (() => {
   let active = null;
   const MODE_LABEL = { choice: 'Výběr', piano: 'Klaviatura / MIDI', sing: 'Zpěv', write: 'Zápis do osnovy' };
 
+  /* opakování: během jednoho cvičení (do obnovení stránky) se správně zodpovězený příklad nevrací,
+     chybný přijde znovu po 3–5 dalších, a nikdy nepřijde stejný příklad dvakrát za sebou */
+  const REP = {};
+  const sig = q => { try { return JSON.stringify([q.html || '', q.answer ?? '', q.expect || '', q.staff || '', q.choices ? q.choices.map(c => typeof c === 'object' ? c.value : c).sort() : '']); } catch { return String(q.html); } };
+  function pickQ(def, opts) {
+    const R = REP[def.id] || (REP[def.id] = { ok: new Set(), bad: [], last: null, n: 0 });
+    R.n++;
+    const due = R.bad.findIndex(b => b.at <= R.n && b.sig !== R.last);
+    if (due >= 0) {
+      const b = R.bad.splice(due, 1)[0];
+      if (!b.q.custom) return b.q; // stejný příklad znovu
+      for (let k = 0, t = performance.now(); k < 40 && performance.now() - t < 80; k++) { const q = def.gen(opts); if (sig(q) === b.sig) return q; }
+    }
+    const pend = new Set(R.bad.map(b => b.sig)); let q = null, hitOk = 0, tries = 0;
+    for (const t = performance.now(); tries < 30 && performance.now() - t < 80; tries++) {
+      q = def.gen(opts); const s = sig(q);
+      if (s === R.last || pend.has(s)) continue;
+      if (R.ok.has(s)) { hitOk++; continue; }
+      return q;
+    }
+    if (hitOk) { R.ok.clear(); for (let k = 0; k < 15; k++) { q = def.gen(opts); const s = sig(q); if (s !== R.last && !pend.has(s)) return q; } } // vše už bylo správně: nové kolo
+    for (let k = 0; k < 10 && q && sig(q) === R.last; k++) q = def.gen(opts);
+    return q;
+  }
+  function noteQ(def, q, ok) {
+    const R = REP[def.id]; if (!R) return; const s = sig(q);
+    R.bad = R.bad.filter(b => b.sig !== s);
+    if (ok) R.ok.add(s); else R.bad.push({ sig: s, q, at: R.n + 3 + Math.floor(Math.random() * 3) });
+  }
+
   function mount(host, def) {
     const X = def.exam || null; // běh testu: { silent, done(ok, odpověď), next(), last() }
     if (!X) ALL_QUIZZES[def.id] = def;
@@ -73,7 +103,7 @@ const Quiz = (() => {
       if (!box.classList.contains('live')) return;
       clean(); done = false; given = pendOk = null;
       if (typeof FG !== 'undefined') FG.stop(); else Snd.stopAll(); // nový příklad: nic nehraje, dokud uživatel neklikne
-      q = def.gen(opts);
+      q = X ? def.gen(opts) : pickQ(def, opts); if (!X) REP[def.id].last = sig(q);
       prompt.innerHTML = ''; input.innerHTML = ''; fb.innerHTML = ''; fb.className = 'qfb'; ctrl.innerHTML = '';
       if (q.html) prompt.append(h('div', { class: 'qtext', html: q.html }));
       if (q.staff) { const w = h('div', { class: 'qstaff' }); w.append(Staff.draw({ scale: 1.5, ...q.staff })); prompt.append(w); }
@@ -126,7 +156,7 @@ const Quiz = (() => {
       const show = h('div', { class: 'qgot' });
       const range = E.range || def.range || [48, 84];
       const pw = h('div', { class: 'qpiano' });
-      input.append(h('p', { class: 'hint' }, E.hint || (need === 1 ? 'Zahraj tón na klaviatuře, MIDI klávesách nebo na klávesnici počítače (A–K).' : E.seq ? `Zahraj postupně ${need} tónů.` : `Zahraj ${need} tóny (najednou nebo postupně).`)), show, pw);
+      input.append(h('p', { class: 'hint' }, E.hint || (need === 1 ? 'Zahrajte tón na klaviatuře, MIDI klávesách nebo na klávesnici počítače (A–K).' : E.seq ? `Zahrajte postupně ${need} tónů.` : `Zahrajte ${need} tóny (najednou nebo postupně).`)), show, pw);
       const pi = Piano.create(pw, { from: range[0], to: range[1] });
       cleanup.push(() => pi.destroy());
       const reset = h('button', { class: 'btn ghost sm', onclick: () => { got.length = 0; upd(); } }, 'Smazat');
@@ -194,7 +224,7 @@ const Quiz = (() => {
         else ok = placed.every((p, i) => T.eq(p, W.target[i]));
         finish(ok, false, placed);
       };
-      input.append(h('p', { class: 'hint', html: W.hint || 'Klikni do osnovy. Posuvku vyber předem tlačítkem.' }), altRow, host2, pad,
+      input.append(h('p', { class: 'hint', html: W.hint || 'Klikněte do osnovy. Posuvku vyberte předem tlačítkem.' }), altRow, host2, pad,
         h('button', { class: 'btn ghost sm', onclick: () => { if (done) return; if (pend) pend = null; else placed.pop(); redraw(); } }, 'Zpět'));
       redraw();
     }
@@ -205,7 +235,7 @@ const Quiz = (() => {
       const stBtn = h('button', { class: 'btn', onclick: async () => { const ok = await Mic.start(); stBtn.textContent = ok ? 'Mikrofon běží' : 'Mikrofon nepovolen'; stBtn.disabled = ok; } }, Mic.running ? 'Mikrofon běží' : '🎤 Zapnout mikrofon');
       if (Mic.running) stBtn.disabled = true;
       const toneBtn = h('button', { class: 'btn ghost', onclick: () => Snd.note(Sg.notes[idx], 0, 1.2) }, 'Zahrát tón, který mám zpívat');
-      input.append(h('p', { class: 'hint', html: Sg.hint || 'Zazpívej (nebo zahraj na nástroj) požadovaný tón a chvíli ho drž. Oktáva nezáleží.' }), h('div', { class: 'row2' }, stBtn, toneBtn), tuner);
+      input.append(h('p', { class: 'hint', html: Sg.hint || 'Zazpívejte (nebo zahrajte na nástroj) požadovaný tón a chvíli ho držte. Oktáva nezáleží.' }), h('div', { class: 'row2' }, stBtn, toneBtn), tuner);
       const prog = () => { tuner.querySelector('.tprog').innerHTML = Sg.notes.map((m, i) => `<span class="${i < idx ? 'ok' : i === idx ? 'cur' : ''}">${Sg.labels ? Sg.labels[i] : T.name(T.spellMidi(m), { oct: false })}</span>`).join(''); };
       prog();
       const off = Mic.on(r => {
@@ -231,7 +261,7 @@ const Quiz = (() => {
     function finish(ok, gaveUp = false) {
       if (done) return; done = true;
       if (X) { if (q.onDone) q.onDone(ok); X.done(ok && !gaveUp, gaveUp ? null : given); if (X.silent) return; }
-      else { Stats.add(def.id, ok && !gaveUp); score(); }
+      else { Stats.add(def.id, ok && !gaveUp); score(); noteQ(def, q, ok && !gaveUp); }
       fb.className = 'qfb ' + (gaveUp ? 'show' : ok ? 'good' : 'bad');
       fb.innerHTML = `<b>${gaveUp ? 'Řešení' : ok ? 'Správně' : 'Špatně'}</b>${q.explain ? ' · ' + dslash(q.explain) : ''}`;
       if (q.after) q.after(fb);

@@ -137,7 +137,7 @@ const PRED = (() => {
         T.length ? h('ul', {}, ...(s.mz === 'ht' ? T.map(t => h('li', { html: `<b>${t[0]}.</b> ${t[1]} <span class="mut">– ${t[2]}</span>` })) : T.map(d => h('li', { html: `<b>${d.n}.</b> <a href="#/dh-${d.n}">${d.t}</a> <span class="mut">– ${d.s}</span>` })))) : null));
     }
     if (O.length) {
-      const sec = Sec('rocniky', 'Učivo po ročnících', P_('Tematické celky v pořadí, v jakém je uvádí ŠVP. U celku je odkaz na kapitolu učebnice, kde látku najdeš; pod „Žák…“ jsou výsledky vzdělávání, které škola požaduje.'));
+      const sec = Sec('rocniky', 'Učivo po ročnících', P_('Tematické celky v pořadí, v jakém je uvádí ŠVP. U celku je odkaz na kapitolu učebnice, kde látku najdete; pod „Žák…“ jsou výsledky vzdělávání, které škola požaduje.'));
       const body = h('div');
       const show = i => { body.innerHTML = ''; body.append(rocBlock(s, O[i])); if (tabs) $$('.chip', tabs).forEach((x, j) => x.classList.toggle('on', j === i)); };
       const def = Math.max(0, O.findIndex(o => /Hra na nástroj/.test(o.zam)));
@@ -175,12 +175,12 @@ const PRED = (() => {
     b.append(Sec('priprava', 'Příprava', h('div', { class: 'hgrid' },
       card2('ht-maturita', 'Hudební teorie – 20 témat', 'ke každému tématu skladba, předmět a kapitoly s látkou'),
       card2('dh-prehled', 'Dějiny hudby – 20 témat', 'chronologicky, losování s měřením času, časová osa, cvičení'),
-      card2('testy', 'Testy', 'sestav si zkoušku z libovolných kapitol a pošli ji spolužákům'))));
+      card2('testy', 'Testy', 'sestavte si zkoušku z libovolných kapitol a pošlete ji spolužákům'))));
     b.append(Sec('predmety', 'Co do které zkoušky patří', Tbl(['Předmět', 'Ročník (hra na nástroj)', 'Zkouška'], S.filter(s => s.svp).map(s => {
       const o = osnovy(s), v = o.find(x => /Hra na nástroj/.test(x.zam)) || o[0];
       return [subjLink(s.k), v ? rocText(v.dotace) : '–', s.mz ? MZ_NAME[s.mz] : '<span class="mut">–</span>'];
     }))));
-    b.append(Box('pozor', `<p>Seznamy témat jsou podle zveřejněných dokumentů školy pro rok 2027: <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Hudební teorie</a>, <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Dějiny hudby</a>. Délku přípravy a průběh zkoušky si ověř u školy, platí její aktuální pokyny.</p>`));
+    b.append(Box('pozor', `<p>Seznamy témat jsou podle zveřejněných dokumentů školy pro rok 2027: <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Hudební teorie</a>, <a href="${D7.SRC_DH}" target="_blank" rel="noopener">Dějiny hudby</a>. Délku přípravy a průběh zkoušky si ověřte u školy, platí její aktuální pokyny.</p>`));
   }
 
   /* --- Maturita z hudební teorie: témata s podrobnostmi --- */
@@ -204,8 +204,8 @@ const PRED = (() => {
   const qSkladba = () => ({ id: 'ht-skladba', title: 'Skladba a téma', gen: () => { const [n, t, sk] = pick(HT); return { html: `Ke kterému tématu patří skladba <b>${sk}</b>?`, choices: makeChoices(t, HT.map(x => x[1]), 4), answer: t, explain: `Téma ${n}: ${t}` }; } });
   const qPojem = () => { const P = HT.flatMap(([n, t]) => ((HTV_(n) || {}).pojmy || []).map(p => [p[0], p[1], n, t])); return { id: 'ht-pojmy', title: 'Pojem a význam', gen: () => { const [a, c, n] = pick(P); return { html: `Co znamená <b>${a}</b>?`, choices: makeChoices(c, P.map(x => x[1]), 4), answer: c, explain: `${a}: ${c} (téma ${n})` }; } }; };
   function htMaturita(b) {
-    b.append(Box('pozor', '<p>Výklad je vlastní shrnutí podle běžných učebnic harmonie a jazzové harmonie, ne školní materiál. Rozbory skladeb uvádějí obecně známé údaje a návod, na co se v notách dívat; akordy jazzových standardů se v různých vydáních liší. Platí noty a výklad tvého učitele.</p>'));
-    b.append(Sec('mapa', 'Dvacet témat', P_(`Podle seznamu <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Maturitní témata – Hudební teorie 2027</a>. Podle ŠVP zahrnují učivo předmětů ${['hn', 'har', 'zh', 'cp', 'hf'].map(subjLink).join(', ')}. Skladba u tématu je k rozboru: obstarej si noty, v učebnici je jen látka.`),
+    b.append(Box('pozor', '<p>Výklad je vlastní shrnutí podle běžných učebnic harmonie a jazzové harmonie, ne školní materiál. Rozbory skladeb uvádějí obecně známé údaje a návod, na co se v notách dívat; akordy jazzových standardů se v různých vydáních liší. Platí noty a výklad vašeho učitele.</p>'));
+    b.append(Sec('mapa', 'Dvacet témat', P_(`Podle seznamu <a href="${D7.SRC_HT}" target="_blank" rel="noopener">Maturitní témata – Hudební teorie 2027</a>. Podle ŠVP zahrnují učivo předmětů ${['hn', 'har', 'zh', 'cp', 'hf'].map(subjLink).join(', ')}. Skladba u tématu je k rozboru: obstarejte si noty, v učebnici je jen látka.`),
       Tbl(['Č.', 'Téma', 'Skladba', 'Předmět'], HT.map(([n, t, sk, k]) => [n, `<a href="#/ht-maturita/t${n}">${t}</a>`, sk, k.map(x => `<a href="#/p-${x}">${S[idx(x) - 1].n}</a>`).join(', ')]))));
     const sec = Sec('temata', 'Témata podrobně');
     HT.forEach(([n, t, sk, k]) => {

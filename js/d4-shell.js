@@ -50,7 +50,7 @@ const SH = (() => {
     let pi = 0, t = T.P(0, 0, 4), start = 'auto', res, ch; const sw = h('div', { class: 'qstaff' }), out = h('div', { class: 'wout' });
     const upd = () => {
       ch = chords(PR[pi][1], t); res = realize(ch, start === 'auto' ? null : x => x.f === start); sw.innerHTML = '';
-      if (!ok(res)) { out.textContent = 'V této tónině vychází dvojité posuvky, zvol jinou.'; res = null; return; }
+      if (!ok(res)) { out.textContent = 'V této tónině vychází dvojité posuvky, zvolte jinou.'; res = null; return; }
       sw.append(Staff.draw({ staves: STAVES, fit: true, minWidth: 420, scale: 1.3, spacing: 6.5, items: ch.map((c, i) => item(c, res[i])) }));
       out.textContent = 'Horní dva hlasy: ' + res.map(v => `${J.n(v.lo)}–${J.n(v.hi)}`).join(', ');
     };
@@ -59,16 +59,16 @@ const SH = (() => {
     return Sec('shell', 'Shell voicings: postup',
       P_('<b>Shell voicing</b> (skořápka) má tři hlasy: základní tón v basu a nad ním <b>tercii</b> a <b>septimu</b>. Má dvě podoby: <b>1–3–7</b> (septima nahoře) a <b>1–7–3</b> (tercie nahoře jako decima). Při postupu basu o kvartu nebo kvintu se podoby střídají.'),
       h('ol', {},
-        h('li', { html: '<b>Bas:</b> napiš základní tóny. Bas smí skákat, v klesající sekvenci střídá směr nahoru a dolů.' }),
-        h('li', { html: '<b>První akord:</b> zvol soprán (decimu, nebo septimu) a doplň zbývající tón doprostřed.' }),
+        h('li', { html: '<b>Bas:</b> napište základní tóny. Bas smí skákat, v klesající sekvenci střídá směr nahoru a dolů.' }),
+        h('li', { html: '<b>První akord:</b> zvolte soprán (decimu, nebo septimu) a doplňte zbývající tón doprostřed.' }),
         h('li', { html: '<b>Další akordy:</b> společný tón zůstane ležet, druhý hlas jde nejkratší cestou. Septima klesá do tercie, tercie se stává septimou.' }),
         h('li', { html: '<b>Rozsah:</b> soprán nejvýš <b>h¹</b>; dole nejníž <b>A – c – g</b> pro 1–3–7 a <b>E – d – g</b> pro 1–7–3.' }),
-        h('li', { html: '<b>Na hranici rozsahu</b> změň podobu, nebo přesuň všechny hlasy. Nejlépe na konci fráze, obvykle po čtyřech taktech.' }),
-        h('li', { html: '<b>Akord bez septimy</b> (X6): místo septimy napiš sextu.' })),
+        h('li', { html: '<b>Na hranici rozsahu</b> změň podobu, nebo přesuňte všechny hlasy. Nejlépe na konci fráze, obvykle po čtyřech taktech.' }),
+        h('li', { html: '<b>Akord bez septimy</b> (X6): místo septimy napište sextu.' })),
       Wid('Realizace značek', h('div', { class: 'wctl' }, S('Postup', PR.map(([n], i) => [i, n]), v => { pi = +v; }), S('Tónina', J.ROOTS.map(([s, a]) => [`${s},${a}`, J.n(T.P(s, a, 4))]), v => { const [s, a] = v.split(',').map(Number); t = T.P(s, a, 4); }), S('Začít', [['auto', 'podle rozsahu'], ['1–3–7', '1–3–7'], ['1–7–3', '1–7–3']], v => { start = v; }), PlayBtn('Přehrát', () => res && play(res))), sw, out),
       Box('tip', '<p>V jazzovém zápisu je B české h. Hranice „h¹“ je tedy tón B v jednočárkované oktávě.</p>'));
   }
-  /* cvičení: pokračuj v řadě */
+  /* cvičení: pokračujte v řadě */
   const pair = () => {
     for (;;) {
       const t = J.tonic(), full = chords(pick(PR.filter(p => p[1].length >= 4))[1], t), r = realize(full, null);
@@ -79,21 +79,21 @@ const SH = (() => {
     }
   };
   const dal = {
-    id: 'j-shell-dal', title: 'Pokračuj v shell voicingu', desc: 'Je zadaný celý první akord a bas druhého. Doplň jeho dva horní tóny nejkratším pohybem.',
+    id: 'j-shell-dal', title: 'Pokračujte v shell voicingu', desc: 'Je zadaný celý první akord a bas druhého. Doplňte jeho dva horní tóny nejkratším pohybem.',
     gen: () => {
       const { a, c, x, y } = pair();
       const its = [item(a, x, { lab: J.sym(a.root, a.q) }), item(c, y, { bass: true, lab: J.sym(c.root, c.q) })];
       return {
         html: `<b>${J.sym(a.root, a.q)} → ${J.sym(c.root, c.q)}</b>`,
-        write: { staves: STAVES, items: its, target: [y.lo, y.hi], chord: true, hint: 'Zapiš dva horní tóny druhého akordu (v libovolném pořadí). Posuvku vyber předem.' },
-        expect: { notes: [M(y.lo), M(y.hi)], range: [40, 76], hint: 'Zahraj dva horní tóny druhého akordu (bas už zní).' },
+        write: { staves: STAVES, items: its, target: [y.lo, y.hi], chord: true, hint: 'Zapište dva horní tóny druhého akordu (v libovolném pořadí). Posuvku vyberte předem.' },
+        expect: { notes: [M(y.lo), M(y.hi)], range: [40, 76], hint: 'Zahrajte dva horní tóny druhého akordu (bas už zní).' },
         solutionStaff: { staves: STAVES, items: [item(a, x), item(c, y)], spacing: 8 }, solutionPlay: () => play([x, y]),
         explain: `${J.n(y.lo)} (${c.q === '6' || c.q === 'mi6' ? y.r[0].replace('7', '6') : y.r[0]}) a ${J.n(y.hi)} (${c.q === '6' || c.q === 'mi6' ? y.r[1].replace('7', '6') : y.r[1]})`,
       };
     },
   };
   const podoba = {
-    id: 'j-shell-tvar', title: 'Která podoba to je?', desc: 'Urči akord i rozložení.',
+    id: 'j-shell-tvar', title: 'Která podoba to je?', desc: 'Určete akord i rozložení.',
     gen: () => {
       let r, q, v; do { r = J.root(3); q = pick(['maj7', '7', 'mi7', '6']); v = pick(forms(r, q)); } while (!v || !ok([v]));
       const six = q === '6', nm = (k, f) => `${J.sym(r, k)}: ${k === '6' ? f.replace('7', '6') : f}`;

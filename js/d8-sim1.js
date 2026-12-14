@@ -17,7 +17,7 @@ const SIM = (() => {
   function stage(s) {
     if (s.views) return MER.duo(s);
     const el = h('div', { class: 'simbox', html: svgStr(s, '', marks(s.parts, s.W)) }), body = el.querySelector('.sb');
-    const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Klepni na číslo a dozvíš se, co která část dělá.');
+    const info = h('p', { class: 'simi', 'aria-live': 'polite' }, 'Klepněte na číslo a dozvíte se, co která část dělá.');
     const chips = h('div', { class: 'simp' }, ...s.parts.map((p, i) => h('button', { class: 'chip', type: 'button', onclick: () => show(i) }, `${i + 1} ${p[2]}`)));
     const ms = [...el.querySelectorAll('.mk')];
     const show = i => { ms.forEach((m, j) => m.classList.toggle('on', i === j)); [...chips.children].forEach((c, j) => c.classList.toggle('on', i === j)); info.innerHTML = `<b>${s.parts[i][2]}</b>: ${s.parts[i][3]}`; };
@@ -90,7 +90,7 @@ const SIM = (() => {
       };
       ton.append(h('option', { value: '' }, 'najít hmat…')); for (let m = 54; m <= 84; m++) ton.append(h('option', { value: m }, T.name(NI.sp(m))));
       upd();
-      return Wid(s.title, P_('Klepni na píst. Sleduj, kudy jde vzduch: v klidu prochází pístem rovně, po stisknutí ho píst pošle oklikou přes cuk.'), bt, st.el, out, h('div', { class: 'wctl' }, h('label', {}, 'Rty naladí ', sel), h('label', {}, 'Zapsaný tón ', ton), play('trumpet', () => w() - 2, zs), zs), st.legend,
+      return Wid(s.title, P_('Klepněte na píst. Sledujte, kudy jde vzduch: v klidu prochází pístem rovně, po stisknutí ho píst pošle oklikou přes cuk.'), bt, st.el, out, h('div', { class: 'wctl' }, h('label', {}, 'Rty naladí ', sel), h('label', {}, 'Zapsaný tón ', ton), play('trumpet', () => w() - 2, zs), zs), st.legend,
         note('Pohled z boku, ventily jsou v řezu. Ústní trubice vede ve skutečnosti vedle ventilů a průchody v pístu jsou natočené do různých stran, takže se do něj vejdou blíž k sobě a zdvih je kratší než tady. Pořadí, kterým vzduch ventily prochází (3, 2, 1), a poměr délek odpovídají běžné trubce in B.'));
     },
   });
@@ -239,7 +239,7 @@ const SIM = (() => {
       out.innerHTML = `<b>${nm(m)}</b>. ${x.n === 1 ? (m < 41 ? 'Hluboké tóny: prsty drží všechno zakryté a klapky levého palce přidávají basový díl a hlavici.' : 'Kmitá základní tón v části trubice, kde je vidět vlna.') : x.n === 2 ? (m < 57 ? 'Přefouknuto do oktávy. Levý ukazovák kryje otvor jen zčásti.' : 'Přefouknuto do oktávy stejným hmatem; klapka piano je puštěná.') : 'Vidlicový hmat: otevřené otvory uprostřed pomáhají vyšším harmonickým. Zakrytá část se tu nedá jednoduše vyznačit, proto v trubici vlna není.'}`; };
     upd();
     return Wid(s.title, h('div', { class: 'wctl' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón níž', onclick: () => { own = null; i = Math.max(0, i - 1); upd(); } }, '◀'), sel, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'O tón výš', onclick: () => { own = null; i = Math.min(M.length - 1, i + 1); upd(); } }, '▶'), play("bassoon", () => own ? null : M[i], zs), zs), h('div', { class: 'simh' }, sw, st.el), out,
-      note('Klepnutím na kolečko si složíš vlastní hmat. Německý (Heckelův) systém, celý běžný rozsah B₁ až b¹. Hmaty jsou porovnané se základní tabulkou The Woodwind Fingering Guide; u mnoha tónů existují další a hráč je volí podle nástroje a strojku. Poměry dílů odpovídají nástroji vysokému asi 134 cm s trubicí dlouhou asi 254 cm; šířka dílů je kvůli čitelnosti o něco větší. Vlna je nakreslená jen v té části, která kmitá, tedy kam až je trubice zakrytá; jde o schéma, skutečné otvory vedou dřevem šikmo. Klapky, které tady chybí, základní hmaty nepotřebují.'));
+      note('Klepnutím na kolečko si složíte vlastní hmat. Německý (Heckelův) systém, celý běžný rozsah B₁ až b¹. Hmaty jsou porovnané se základní tabulkou The Woodwind Fingering Guide; u mnoha tónů existují další a hráč je volí podle nástroje a strojku. Poměry dílů odpovídají nástroji vysokému asi 134 cm s trubicí dlouhou asi 254 cm; šířka dílů je kvůli čitelnosti o něco větší. Vlna je nakreslená jen v té části, která kmitá, tedy kam až je trubice zakrytá; jde o schéma, skutečné otvory vedou dřevem šikmo. Klapky, které tady chybí, základní hmaty nepotřebují.'));
   } });
 
   /* ---------- z čeho se skládají ---------- */

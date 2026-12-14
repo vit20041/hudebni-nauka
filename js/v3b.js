@@ -2,13 +2,13 @@
 'use strict';
 VY.add('f-stavba', {
   slozky: [`
-Když skladbu rozebíráš, poslouchej postupně jednotlivé *složky*: melodii, harmonii, rytmus, tempo, sílu, barvu nástrojů a to, jak jsou hlasy uspořádané. Forma vzniká tím, že se tyto složky opakují, mění, nebo vracejí.`, `
+Když skladbu rozebíráte, poslouchejte postupně jednotlivé *složky*: melodii, harmonii, rytmus, tempo, sílu, barvu nástrojů a to, jak jsou hlasy uspořádané. Forma vzniká tím, že se tyto složky opakují, mění, nebo vracejí.`, `
 Hudební dílo se analyzuje podle složek (parametrů), které ŠVP dělí podle výšky (melodika, harmonie, polyfonie), času (rytmus, metrum, tempo, agogika), intenzity (dynamika), kvality (barva) a tvaru (forma). Formu vytváří vztah úseků v těchto složkách: *opakování* (stejný materiál), *obměna* (podobný), *kontrast* (nový) a *návrat*. Při rozboru je proto potřeba všímat si, které složky se mezi díly mění: střední díl třídílné formy se od krajních často liší tóninou a fakturou, i když melodie zůstává příbuzná.`],
   faktura: [`
 *Faktura* je způsob, jak jsou hlasy poskládané. Buď je jeden hlas sám (*monodie*), nebo jeden vede melodii a ostatní ho doprovázejí (*homofonie*), nebo je více samostatných melodií najednou (*polyfonie*). Když hraje víc lidí tutéž melodii a každý ji trochu jinak ozdobí, je to *heterofonie*.`, `
 *Faktura* (sazba) popisuje uspořádání hlasů. *Monodie* je jednohlas bez doprovodu (chorál, lidová píseň). *Heterofonie* vzniká současným provedením téže melodie s individuálními obměnami (lidová a mimoevropská hudba). *Polyfonie* spojuje rytmicky a melodicky samostatné hlasy (imitace, kánon, fuga). *Homofonie* má hlavní hlas s doprovodem, nebo akordickou sazbu se společným rytmem (chorálová, homorytmická sazba). Klasická hudba faktury střídá: homofonní téma bývá v provedení zpracováno polyfonně (fugato).`],
   nepravidelna: [`
-Pravidelná perioda má 8 taktů, ale skladatelé to často poruší: něco zopakují, vloží navíc, nebo konec jedné věty zároveň začne další. Takové místo poznáš tak, že počítání po čtyřech taktech přestane sedět.
+Pravidelná perioda má 8 taktů, ale skladatelé to často poruší: něco zopakují, vloží navíc, nebo konec jedné věty zároveň začne další. Takové místo poznáte tak, že počítání po čtyřech taktech přestane sedět.
 
 Častá je i *tematická věta*: dva takty motiv, dva takty jeho opakování a pak čtyři takty, které ho rozvinou (2 + 2 + 4).`, `
 Pravidelná (kvadratická) stavba se narušuje *rozšířením* (opakováním fráze, sekvencí, vsuvkou, prodloužením kadence), *zkrácením* a *překrytím* (elizí), kdy závěrečný takt jedné věty je prvním taktem následující. Vedle periody je druhým základním typem tématu *tematická věta* (2 + 2 + 4): úvodní dvoutaktí, jeho opakování nebo sekvence a rozvíjející úsek se zkracováním motivů, zakončený kadencí. Typická je pro hlavní témata Beethovenových sonát. Při rozboru se nepravidelnosti určují vzhledem k předpokládanému pravidelnému modelu.`],
@@ -32,12 +32,12 @@ VY.add('f-variace', {
 Variační cyklus začíná *tématem*, které musí jít snadno zapamatovat. Pak přicházejí variace a postupně se rozhýbávají: noty se zkracují, melodie se přestěhuje do basu, jedna variace bývá v moll, jedna pomalá. Na konci je rychlé finále nebo dokonce fuga.`, `
 Klasický variační cyklus graduje: první variace se drží tématu (ornamentace melodie, figurace doprovodu), další zrychlují pohyb diminucí hodnot, přesouvají melodii do jiného hlasu a mění fakturu. Kontrast přináší variace ve stejnojmenném tónorodu (*minore*, *maggiore*) a pomalá ozdobná variace (Adagio) před závěrem. Finále bývá rychlé, často v jiném metru, s rozšířenou kódou; romantické cykly končí fugou (Brahms, Händelovy variace). *Charakterové variace* 19. století mění výraz natolik, že téma zůstává jen v obrysu harmonie nebo motivu.`],
   priklady: [`
-V tabulce jsou slavné variace. Zkus si některé pustit a sledovat, co zůstává stejné: melodie, nebo jen harmonie a bas?`, `
+V tabulce jsou slavné variace. Zkuste si některé pustit a sledovat, co zůstává stejné: melodie, nebo jen harmonie a bas?`, `
 Výběr ukazuje hlavní typy: ostinátní variace (Bachova Chaconne, Beethovenových 32 variací c moll), variace na společný bas s kánony (Goldbergovy variace), ornamentální klasické variace (Mozart), dvojité variace střídající dvě témata (Haydn, Symfonie č. 103), charakterové cykly 19. století (Diabelliho variace, Elgar) a orchestrální a koncertantní variace (Dvořák, Rachmaninov).`],
 });
 VY.add('f-rondo', {
   rondeau: [`
-Starší francouzské *rondeau* je jednoduché: hlavní myšlenka (*refrén*) se vrací pořád stejně a mezi tím zazní pokaždé jiná epizoda (*kuplet*). Najdeš ho hlavně v cembalových skladbách Couperina.`, `
+Starší francouzské *rondeau* je jednoduché: hlavní myšlenka (*refrén*) se vrací pořád stejně a mezi tím zazní pokaždé jiná epizoda (*kuplet*). Najdete ho hlavně v cembalových skladbách Couperina.`, `
 *Rondeau* francouzského baroka (Couperin, Rameau) střídá neměnný *refrén* v hlavní tónině s *kuplety*, které přinášejí nový materiál nebo obměnu refrénu a pohybují se v příbuzných tóninách. Počet kupletů není pevný. Klasické rondo převzalo princip návratu, ale epizody rozvinulo, ustálilo jejich počet a tóninový plán a spojilo je převedeními.`],
   tonplan: [`
 V rondu se hlavní téma vrací vždycky v *hlavní tónině*. Epizody jsou jinde: první obvykle v dominantě, druhá třeba v subdominantě nebo v moll. V sonátovém rondu se první epizoda nakonec vrátí taky, ale v hlavní tónině, jako v repríze sonáty.`, `

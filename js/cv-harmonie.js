@@ -72,7 +72,7 @@
   const FIG = [['5', [3, 5], 'kvintakord'], ['6', [3, 6], 'sextakord'], ['6/4', [4, 6], 'kvartsextakord'], ['7', [3, 5, 7], 'septakord'], ['6/5', [3, 5, 6], 'kvintsextakord'], ['4/3', [3, 4, 6], 'terckvartakord'], ['2', [2, 4, 6], 'sekundakord']];
   const figTxt = f => ({ '6/4': '⁶₄', '6/5': '⁶₅', '4/3': '⁴₃' }[f] || f);
   const gb = {
-    id: 'cv-h-generalbas', title: 'Generálbas: tóny nad basem', desc: 'Doplň tóny podle číslování nad diatonickým basem (moll harmonická).',
+    id: 'cv-h-generalbas', title: 'Generálbas: tóny nad basem', desc: 'Doplňte tóny podle číslování nad diatonickým basem (moll harmonická).',
     gen: () => {
       const k = pick(KS.filter(x => Math.abs(x.acc) <= 4)), e = ext(k), d = rnd(7), f = pick(FIG);
       const up = f[1].map(n => e[d + n - 1]);
@@ -81,7 +81,7 @@
     },
   };
   const gbOznac = {
-    id: 'cv-h-cislovani', title: 'Generálbas: jaké číslování?', desc: 'Podle tónu v basu urči obrat a číslování akordu.',
+    id: 'cv-h-cislovani', title: 'Generálbas: jaké číslování?', desc: 'Podle tónu v basu určete obrat a číslování akordu.',
     gen: () => {
       const k = pick(KS.filter(x => Math.abs(x.acc) <= 4)), e = ext(k), d = pick([0, 3, 4]);
       const s7 = d === 4 && Math.random() < 0.6;
@@ -132,7 +132,7 @@
   chapter({
     id: 'cv-har', part: 2, k: 'har', title: 'Cvičebnice harmonie', short: 'stupně, funkce, D⁷, vedlejší dominanty, generálbas, alterace, pojmy',
     lead: 'Rychlá cvičení k harmonii bez psaní celé sazby: akordy na stupních všech tónin, rozvody, číslování, alterované akordy a pojmy.',
-    tip: 'Čtyřhlasou sazbu s kontrolou vedení hlasů najdeš v kapitolách harmonie.',
+    tip: 'Čtyřhlasou sazbu s kontrolou vedení hlasů najdete v kapitolách harmonie.',
     sets: [
       ['stupne', 'Stupně a funkce', [stupne, ktereTon, pribuz]],
       ['dominanta', 'Dominanta a vedlejší dominanty', [d7roz, vedlD]],

@@ -200,11 +200,11 @@ const D5 = (() => {
     const chk = h('button', { class: 'btn primary', type: 'button', onclick: () => {
       if (done) return; const r = compare(x, ev, o); colors = r.colors; msg.innerHTML = '';
       if (r.ok) { done = true; render(); msg.append(h('div', { class: 'okmsg' }, 'Bez chyby ✓')); if (o.onDone) o.onDone(true); return; }
-      render(); msg.append(h('div', {}, `Správně ${r.good} z ${r.n} not (${r.rh} rytmicky${o.rhythm ? '' : `, ${r.pi} výškou`}). Červené oprav a zkontroluj znovu.`)); if (r.miss) msg.append(h('div', { class: 'hint' }, `V zápisu ${r.miss} not chybí nebo jsou na jiném místě.`));
+      render(); msg.append(h('div', {}, `Správně ${r.good} z ${r.n} not (${r.rh} rytmicky${o.rhythm ? '' : `, ${r.pi} výškou`}). Červené opravte a zkontrolujte znovu.`)); if (r.miss) msg.append(h('div', { class: 'hint' }, `V zápisu ${r.miss} not chybí nebo jsou na jiném místě.`));
     } }, 'Zkontrolovat');
     const off = Bus.on('on', ({ m: mm, src }) => { if (done || focus !== host || !host.isConnected || src === 'click') return; if (o.rhythm) { ins(T.P(6, 0, 4)); return; } const same = []; for (let s = 0; s < 7; s++) for (let a = -1; a <= 1; a++) for (let oc = 1; oc < 8; oc++) { const p = T.P(s, a, oc); if (T.midi(p) === mm) same.push(p); } same.sort((p, q) => Math.abs(p.alt - T.keyAlt(x.key || 0, p.step)) - Math.abs(q.alt - T.keyAlt(x.key || 0, q.step)) || Math.abs(p.alt) - Math.abs(q.alt)); if (same[0]) ins(same[0]); });
     focus = host; host.addEventListener('pointerdown', () => { focus = host; });
-    host.append(h('p', { class: 'hint' }, o.rhythm ? 'Vyber délku a vkládej noty a pomlky (nebo hraj libovolnou klávesu MIDI).' : 'Vyber délku a klikni do osnovy na výšku. Kurzor ◀ ▶ umožní vkládat i doprostřed, ▲ ▼ posune notu před kurzorem.'), uRow, aRow, sw2, pad, h('div', { class: 'row2' }, chk, prog, B('▶ Přehrát můj zápis', () => play({ ...x, ev, low: null }, o.bpm || 80, { count: false }))), msg);
+    host.append(h('p', { class: 'hint' }, o.rhythm ? 'Vyberte délku a vkládejte noty a pomlky (nebo hrajte libovolnou klávesu MIDI).' : 'Vyberte délku a klikněte do osnovy na výšku. Kurzor ◀ ▶ umožní vkládat i doprostřed, ▲ ▼ posune notu před kurzorem.'), uRow, aRow, sw2, pad, h('div', { class: 'row2' }, chk, prog, B('▶ Přehrát můj zápis', () => play({ ...x, ev, low: null }, o.bpm || 80, { count: false }))), msg);
     sync(); render();
     return { destroy: off, get ev() { return ev; }, set ev(v) { ev = v; cur = v.length; render(); } };
   }
@@ -219,28 +219,92 @@ const D5 = (() => {
   /* ---------- vyťukávání jednoho nebo dvou hlasů ----------
      lines = [ev…]; echo = rytmus zazní a v dalším průchodu ho žák zopakuje */
   function tapper(host, lines, m, bpm, finish, onClean, o = {}) {
-    const sec = 60 / bpm / m.beat, total = sum(lines[0].map(e => e.u)); let taps = null, t0 = 0, timers = [];
-    const zones = lines.map((_, i) => h('div', { class: 'tapzone', tabindex: 0 }, lines.length > 1 ? (i ? 'spodní hlas (←)' : 'horní hlas (→)') : 'Stiskni Start')); const res = h('div', {});
+    const sec = 60 / bpm / m.beat, total = sum(lines[0].map(e => e.u)), step = m.beat === 72 ? 72 : m.d === 8 ? 24 : 48, nb = m.bar / step, pre = o.pre || 1, bars = Math.round(total / m.bar);
+    let taps = null, t0 = 0, timers = [], cur = null;
+    const cnt = (n, a, b, c) => `${n} ${n === 1 ? a : n < 5 ? b : c}`, tw = n => cnt(n, 'takt', 'takty', 'taktů');
+    const unit = m.beat === 72 ? cnt(nb, 'doba', 'doby', 'dob') + ' po čtvrťové s tečkou' : m.d === 8 ? cnt(nb, 'osmina', 'osminy', 'osmin') : cnt(nb, 'doba', 'doby', 'dob');
+    const idle = i => lines.length > 1 ? (i ? 'spodní hlas (←)' : 'horní hlas (→)') : 'Stiskněte Start';
+    const zones = lines.map((_, i) => h('div', { class: 'tapzone', tabindex: 0 }, idle(i))); const res = h('div', {});
+    /* průběh: předehra → (rytmus zazní) → ťukání; svítí aktuální fáze a doba */
+    const PH = [['pre', 'Předehra', `${tw(pre)} metronomu`], ...(o.echo ? [['echo', 'Rytmus zazní', `${tw(bars)}, metronom hraje s ním`]] : []), ['tap', lines.length > 1 ? 'Ťukáte oba hlasy' : 'Ťukáte vy', `${tw(bars)}, metronom hraje dál`]];
+    const chips = PH.map(([, a, b], k) => h('div', { class: 'tapph' }, h('b', {}, `${k + 1}. ${a}`), h('span', {}, b)));
+    /* časová osnova: předehra + takty k ťukání, délka odpovídá času; čára jede po dobách, ťuky se zapisují jako noty */
+    const NB = pre + bars, bpr = m.bar > 200 || innerWidth < 560 ? 1 : 2, VW = innerWidth < 560 ? 380 : 600, LW = VW - 16, BW = LW / bpr, VH = 30 + lines.length * 30, ly = v => 46 + v * 30;
+    const SV = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(SV, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); if (n === 'text' && a.txt) { e.removeAttribute('txt'); e.textContent = a.txt; } return e; };
+    const TG = lines.map(ev => onsets(ev).filter(e => !e.r).map(e => e.t));
+    const TOL = TG.map(ex => { const g = ex.slice(1).map((x, k) => (x - ex[k]) * sec * 1000); return Math.min(120, 0.45 * Math.min(...g, 1000)); });
+    const rows = [], lane = h('div', { class: 'tlanes' });
+    for (let r = 0; r * bpr < NB; r++) {
+      const svg = el('svg', { viewBox: `0 0 ${VW} ${VH}`, class: 'tlane', role: 'img', 'aria-label': 'Časová osnova' }); const nIn = Math.min(bpr, NB - r * bpr);
+      for (let j = 0; j < nIn; j++) {
+        const L = r * bpr + j, x0 = 8 + j * BW;
+        if (L < pre) el('rect', { x: x0, y: 4, width: BW, height: VH - 8, class: 'pre', rx: 4 }, svg);
+        el('text', { x: x0 + 4, y: 14, class: 'lab', txt: L < pre ? 'předehra' : `takt ${L - pre + 1}` }, svg);
+        for (let c = 0; c < m.bar; c += step) { const x = x0 + c / m.bar * BW; el('text', { x: x + 2, y: 28, class: c ? 'bn' : 'bn b1', txt: String(c / step + 1) }, svg); el('line', { x1: x, x2: x, y1: 32, y2: VH - 6, class: 'tick' }, svg); }
+        el('line', { x1: x0 + BW, x2: x0 + BW, y1: 32, y2: VH - 6, class: 'bar' }, svg);
+      }
+      lines.forEach((_, v) => el('line', { x1: 8, x2: 8 + nIn * BW, y1: ly(v), y2: ly(v), class: 'stf' }, svg));
+      const notes = el('g', {}, svg), head = el('line', { x1: 0, x2: 0, y1: 4, y2: VH - 4, class: 'head', visibility: 'hidden' }, svg);
+      rows.push({ svg, notes, head }); lane.append(svg);
+    }
+    const at = (L, tick) => ({ r: rows[Math.floor(L / bpr)], x: 8 + (L % bpr) * BW + tick / m.bar * BW });
+    const noteAt = (T, v, cls) => { const L = pre + Math.min(bars - 1, Math.floor(T / m.bar)), p = at(L, T - (L - pre) * m.bar), y = ly(v), g = el('g', { class: 'tn ' + cls }, p.r.notes); el('ellipse', { cx: p.x, cy: y, rx: 6, ry: 4.3, transform: `rotate(-20 ${p.x} ${y})` }, g); el('line', { x1: p.x + 5.5, x2: p.x + 5.5, y1: y - 1, y2: y - 24 }, g); return g; };
+    const ghosts = cls => TG.forEach((ts, v) => ts.forEach(t => noteAt(t, v, cls)));
+    if (!o.echo) ghosts('ghost');
+    let raf = 0;
+    const hideHead = () => { cancelAnimationFrame(raf); rows.forEach(r => r.head.setAttribute('visibility', 'hidden')); };
+    const runHead = (base, upto) => {
+      const preT = pre * m.bar, echoT = o.echo ? total : 0;
+      const f = () => {
+        const tk = (performance.now() - base) / 1000 / sec; let L = -1, tick = 0;
+        if (tk >= 0 && tk < preT) { L = Math.floor(tk / m.bar); tick = tk - L * m.bar; }
+        else if (tk >= preT + echoT && tk < preT + echoT + total && upto) { const T = tk - preT - echoT; L = pre + Math.floor(T / m.bar); tick = T % m.bar; }
+        rows.forEach(r => r.head.setAttribute('visibility', 'hidden'));
+        if (L >= 0) { const p = at(L, tick); p.r.head.setAttribute('x1', p.x); p.r.head.setAttribute('x2', p.x); p.r.head.setAttribute('visibility', 'visible'); }
+        if (tk < preT + (upto ? echoT + total : 0) + 2) raf = requestAnimationFrame(f); else hideHead();
+      };
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(f);
+    };
+    let liveUsed = lines.map(() => new Set());
+    const show = (p, i) => {
+      if (p === 'pre') zones.forEach(z => { z.textContent = String(i + 1); });
+      if (p === cur) return; cur = p;
+      chips.forEach((c, k) => c.classList.toggle('on', PH[k][0] === p));
+      zones.forEach((z, k) => { z.classList.toggle('cnt', p === 'pre'); if (p === 'echo') z.textContent = 'Poslouchejte…'; if (p === 'tap') z.textContent = lines.length > 1 ? idle(k) + ': ťukejte' : 'Ťukejte!'; });
+    };
+    const lag = ctx => ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000;
+    const clicks = (from, len, p, lat) => { for (let c = 0; c < len; c += step) { const i = (c % m.bar) / step; Snd.click(from + c * sec, i === 0); timers.push(setTimeout(() => show(p, i), (from + c * sec) * 1000 + lat)); } };
+    const reset = () => { timers.forEach(clearTimeout); timers = []; Snd.stopAll(); };
+    const demo = h('button', { class: 'btn', type: 'button', onclick: () => {
+      const ctx = Snd.ensure(); reset(); cur = null; const lat = lag(ctx); clicks(0.15, pre * m.bar, 'pre', lat); runHead(performance.now() + 150 + lat, false);
+      timers.push(setTimeout(() => { show(null, -1); zones.forEach((z, k) => { z.textContent = idle(k); }); }, (0.15 + pre * m.bar * sec) * 1000 + lat + 200));
+    } }, '▶ Poslechnout předehru');
     const start = h('button', { class: 'btn primary', type: 'button', onclick: () => {
-      const ctx = Snd.ensure(); Snd.stopAll(); start.disabled = true; let at = 0.15; const step = m.beat === 72 ? 72 : m.d === 8 ? 24 : 48;
-      const clicks = (from, len) => { for (let c = 0; c < len; c += step) { const inb = c % m.bar; Snd.click(from + c * sec, inb === 0); } };
-      clicks(at, m.bar); at += m.bar * sec;
-      if (o.echo) { lines.forEach((ev, i) => onsets(ev).filter(e => !e.r).forEach(e => Snd.note(i ? 57 : 69, at + e.t * sec, e.u * sec * 0.9, 0.7))); clicks(at, total); at += total * sec; }
-      clicks(at, total); const lat = ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000; t0 = performance.now() + at * 1000 + lat; taps = lines.map(() => []); res.innerHTML = '';
-      zones.forEach(z => { z.textContent = o.echo ? 'Poslouchej…' : 'Počítej a ťukej'; }); timers.push(setTimeout(() => zones.forEach((z, i) => { z.textContent = lines.length > 1 ? (i ? 'spodní hlas (←)' : 'horní hlas (→)') : 'Ťukej!'; }), at * 1000 - 150), setTimeout(evalT, (at + total * sec) * 1000 + lat + 400));
+      const ctx = Snd.ensure(); reset(); cur = null; start.disabled = demo.disabled = true; let s0 = 0.15; const lat = lag(ctx);
+      runHead(performance.now() + s0 * 1000 + lat, true);
+      clicks(s0, pre * m.bar, 'pre', lat); s0 += pre * m.bar * sec;
+      if (o.echo) { lines.forEach((ev, i) => onsets(ev).filter(e => !e.r).forEach(e => Snd.note(i ? 57 : 69, s0 + e.t * sec, e.u * sec * 0.9, 0.7))); clicks(s0, total, 'echo', lat); s0 += total * sec; }
+      clicks(s0, total, 'tap', lat); t0 = performance.now() + s0 * 1000 + lat; taps = lines.map(() => []); liveUsed = lines.map(() => new Set()); res.innerHTML = '';
+      timers.push(setTimeout(evalT, (s0 + total * sec) * 1000 + lat + 400));
     } }, 'Start');
-    const tap = i => { if (!taps) return; const t = performance.now() - t0; if (t < -300) return; taps[i].push(t); zones[i].classList.add('hit'); setTimeout(() => zones[i].classList.remove('hit'), 80); };
+    const info = h('p', { class: 'hint' }, `Po stisku Start zazní ${pre === 1 ? 'jeden takt' : 'dva takty'} metronomu na počítání (${unit}, první doba je zdůrazněná vyšším tónem). ` + (o.echo ? 'Potom zazní rytmus i s metronomem a hned po něm, bez přestávky, ho zopakujte.' : lines.length > 1 ? 'Hned po předehře ťukejte oba hlasy, metronom hraje dál.' : 'Hned po předehře začněte ťukat, metronom hraje dál.'));
+    const tap = i => { if (!taps) return; const t = performance.now() - t0; if (t < -300) return; taps[i].push(t);
+      /* zápis ťuku: k nejbližší cílové notě (zelená včas, oranžová mírně vedle), jinak na mřížku šestnáctin (červená) */
+      const T = t / 1000 / sec; if (T < total) { let bj = -1, bd = 1e9; TG[i].forEach((g, j) => { const d = Math.abs(T - g) * sec * 1000; if (!liveUsed[i].has(j) && d < bd) { bd = d; bj = j; } });
+        const cls = bd <= TOL[i] ? 'g' : bd <= TOL[i] * 2 ? 'o' : 'b'; if (cls !== 'b') liveUsed[i].add(bj); noteAt(cls === 'b' ? Math.max(0, Math.round(T / 12) * 12) : TG[i][bj], i, cls); }
+      zones[i].classList.add('hit'); setTimeout(() => zones[i].classList.remove('hit'), 80); };
     function evalT() {
-      let all = true; lines.forEach((ev, i) => {
+      show(null, -1); let all = true; lines.forEach((ev, i) => {
         const ex = onsets(ev).filter(e => !e.r).map(e => e.t * sec * 1000), gaps = ex.slice(1).map((x, k) => x - ex[k]), tol = Math.min(120, 0.45 * Math.min(...gaps, 1000)); const used = new Set(); let good = 0; const row = h('div', { class: 'tapres' });
         ex.forEach(e => { let bi = -1, bd = 1e9; taps[i].forEach((t, k) => { if (!used.has(k) && Math.abs(t - e) < bd) { bd = Math.abs(t - e); bi = k; } }); const ok = bi >= 0 && bd <= tol; if (ok) { used.add(bi); good++; } row.append(h('span', { class: ok ? 'g' : 'b' }, bi < 0 ? 'chybí' : (taps[i][bi] - e > 0 ? '+' : '') + Math.round(taps[i][bi] - e) + ' ms')); });
         const extra = taps[i].length - used.size; if (extra > 0) row.append(h('span', { class: 'b' }, `${extra}× navíc`)); zones[i].textContent = `${good}/${ex.length} úderů (tolerance ±${Math.round(tol)} ms)`; if (good !== ex.length || extra) all = false; res.append(row);
-      }); taps = null; if (o.reveal) res.append(o.reveal()); finish(all);
+      }); hideHead(); TG.forEach((ts, v) => ts.forEach((tt, j) => { if (!liveUsed[v].has(j)) noteAt(tt, v, 'miss'); }));
+      taps = null; if (o.reveal) res.append(o.reveal()); finish(all);
     }
     const key = e => { if (!taps) return; if (lines.length > 1) { if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') { e.preventDefault(); if (!e.repeat) tap(e.code === 'ArrowLeft' ? 1 : 0); } } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) tap(0); } };
     zones.forEach((z, i) => z.addEventListener('pointerdown', e => { e.preventDefault(); tap(i); })); addEventListener('keydown', key); const off = Bus.on('on', ({ m: mm }) => tap(lines.length > 1 && mm < 60 ? 1 : 0));
-    onClean(() => { removeEventListener('keydown', key); off(); timers.forEach(clearTimeout); });
-    host.append(h('div', { class: 'row2' }, start, h('span', { class: 'hint' }, lines.length > 1 ? 'Šipka → horní, ← spodní hlas, nebo klepej do polí. MIDI: od c¹ výš horní.' : 'Mezerník, klepnutí nebo libovolná klávesa.')), h('div', { class: lines.length > 1 ? 'tap2' : '' }, ...zones), res);
+    onClean(() => { removeEventListener('keydown', key); off(); timers.forEach(clearTimeout); cancelAnimationFrame(raf); });
+    host.append(info, h('div', { class: 'tapplan' }, ...chips), lane,h('div', { class: 'row2' }, start, demo, h('span', { class: 'hint' }, lines.length > 1 ? 'Šipka → horní, ← spodní hlas, nebo klepnutí do polí. MIDI: od c¹ výš horní.' : 'Mezerník, klepnutí nebo libovolná klávesa.')), h('div', { class: lines.length > 1 ? 'tap2' : '' }, ...zones), res);
   }
   return { U, UN, MET, met, rhythm, melody, jazzMel, KIND, onsets, items, draw, play, cadence, editor, compare, tapper, sum };
 })();

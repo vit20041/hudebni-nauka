@@ -216,7 +216,7 @@ const Tester = (() => {
       return;
     }
     const { data: sp } = await c.from('spravci').select('user_id').eq('user_id', u.id);
-    if (!sp || !sp.length) { box.innerHTML = ''; box.append(Box('pozor', `<p>Účet ${esc(u.email)} není mezi správci. Přidej ho do tabulky <code>spravci</code> (viz <code>tools/supabase.md</code>).</p>`), h('button', { class: 'btn ghost', onclick: async () => { await c.auth.signOut(); App.route(); } }, 'Odhlásit')); return; }
+    if (!sp || !sp.length) { box.innerHTML = ''; box.append(Box('pozor', `<p>Účet ${esc(u.email)} není mezi správci. Přidejte ho do tabulky <code>spravci</code> (viz <code>tools/supabase.md</code>).</p>`), h('button', { class: 'btn ghost', onclick: async () => { await c.auth.signOut(); App.route(); } }, 'Odhlásit')); return; }
     admin = true;
     const { data, error } = await c.from('pripominky').select('*').order('created_at', { ascending: false }).limit(1000);
     if (error) { box.innerHTML = ''; box.append(Box('pozor', `<p>${esc(error.message)}</p>`)); return; }

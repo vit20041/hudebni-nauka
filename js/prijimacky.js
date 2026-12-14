@@ -489,7 +489,7 @@ const PZ = (() => {
         b.append(Box('tip', `<p>Nejbližší skutečné zkoušce je režim <b>Zápis do osnovy</b> (přepínač nad úlohou). Ve zkušebním testu se tóny akordů píšou melodicky v celých notách, posuvky přímo k notám, v libovolném klíči a oktávě. Zadání převzaté z ${A(SRC.test, 'zkušebního testu KJJ')}.</p>`));
         b.append(Sec('iv', 'Intervaly', Ex(Q_IV)), Sec('ak', 'Akordy a obraty', Ex(Q_AKN), Ex(Q_AKT)), Sec('zn', 'Akordové značky', Ex(Q_ZN)), Sec('st', 'Stupnice a akordy v tónině', Ex(Q_ST), Ex(Q_FCE)),
           Sec('not', 'Notopis', Ex(Q_NOT), Ex(Q_NOTW)), Sec('ryt', 'Rytmus', Ex(Q_RYT)),
-          Sec('testy', 'Náhodný test', P_('Úlohy ze všech cvičení písemné části v náhodném pořadí, výsledek až na konci; odkaz lze poslat dál.'), h('a', { class: 'btn', href: testLink('Přijímačky KJJ – písemná část', ids(PIS), ['vyber', 'zapis', 'ukol']) }, 'Otevřít v Testech')));
+          Sec('testy', 'Náhodný test', P_('Úlohy ze všech cvičení písemné části v náhodném pořadí, výsledek až na konci; odkaz lze poslat dál.'), h('a', { class: 'btn', href: testLink('Přijímačky KJJ – písemná část', ids(PIS), ['vyberte', 'zapis', 'ukol']) }, 'Otevřít v Testech')));
       },
     },
     {
@@ -499,7 +499,7 @@ const PZ = (() => {
         b.append(Sec('int', 'Intonace (max. 7 bodů)', P_('Zpěv národní písně a cappella si připravit předem: jednu lidovou píseň zpaměti, čistě a v pohodlné tónině.'), Ex(Q_ZT), Ex(Q_SIV), Ex(Q_ZS), Ex(Q_SAK), Ex(Q_POC)),
           Sec('ryt', 'Rytmus (max. 6 bodů)', Ex(Q_RMEL), ...ext(typeof S_ECHO !== 'undefined' ? S_ECHO : undefined, typeof S_CTI !== 'undefined' ? S_CTI : undefined), P_(`Další rytmická cvičení: ${chapLink('s-rytmus')}, ${chapLink('rytmus')}.`)),
           Sec('nauka', 'Hudební nauka (max. 7 bodů)', Ex(Q_NAU), Ex(Q_TERM), Ex(Q_PREH)),
-          Sec('testy', 'Náhodný test', h('a', { class: 'btn', href: testLink('Přijímačky KJJ – ústní část', ids(UST), ['vyber', 'zpev', 'ukol']) }, 'Otevřít v Testech')));
+          Sec('testy', 'Náhodný test', h('a', { class: 'btn', href: testLink('Přijímačky KJJ – ústní část', ids(UST), ['vyberte', 'zpev', 'ukol']) }, 'Otevřít v Testech')));
       },
     },
     { id: 'pz-test', part: 1, subj: 'pz', n: 0, title: 'Cvičný písemný test podle vzoru', short: '34 úloh se stejným složením jako test školy', lead: 'Písemná část nanečisto: složení podle zkušebního testu zveřejněného Konzervatoří Jaroslava Ježka.', quizzes: [], render: b => b.append(Sec('t', 'Test', exam())) },

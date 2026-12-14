@@ -7,7 +7,7 @@ const randRoot = () => { let r; do { r = T.P(rnd(7), pick([-1, 0, 0, 0, 1]), 4);
 
 const AK_Q = {
   sluch: {
-    id: 'ak-sluch', title: 'Poznej akord sluchem', desc: 'Odpověz výběrem, nebo akord zahraj (stačí správné tóny v libovolné oktávě).',
+    id: 'ak-sluch', title: 'Poznejte akord sluchem', desc: 'Odpovězte výběrem, nebo akord zahrajte (stačí správné tóny v libovolné oktávě).',
     options: [{ key: 'set', label: 'Akordy', values: [['dm', 'dur a moll'], ['tri', 'všechny kvintakordy'], ['sept', 'septakordy'], ['all', 'kvintakordy i septakordy']] }, { key: 'how', label: 'Zahrát', values: [['h', 'současně'], ['a', 'rozloženě'], ['ha', 'rozloženě a pak současně']] }, { key: 'inv', label: 'Obraty', values: [[0, 'jen základní tvar'], [1, 'i obraty']] }],
     gen: o => {
       const set = { dm: ['dur', 'moll'], tri: TRI, sept: ['v7', 'd7', 'm7', 'hz7', 'zm7'], all: [...TRI, 'v7', 'd7', 'm7', 'hz7', 'zm7'] }[o.set];
@@ -39,7 +39,7 @@ Chapters.push({
       function upd() {
         const ps = T.chord(root, kind, inv);
         sw.innerHTML = '';
-        if (!chordOK(ps)) { out.textContent = 'Tento akord by potřeboval trojité posuvky – zvol jiný základní tón.'; return; }
+        if (!chordOK(ps)) { out.textContent = 'Tento akord by potřeboval trojité posuvky – zvolte jiný základní tón.'; return; }
         sw.append(Staff.draw({ staves: [{ clef: 'g' }], fit: true, minWidth: 380, scale: 1.5, items: [{ t: 'n', d: 'w', ps }, { t: 'sp', w: 2 }, ...ps.map(p => ({ t: 'n', d: 'q', ps: [p], lab: T.name(p, { oct: false }) }))] }));
         const ivs = ps.slice(1).map((p, i) => T.interval(ps[i], p).abbr);
         const fromBass = ps.slice(1).map(p => T.interval(ps[0], p).abbr);
@@ -121,7 +121,7 @@ Chapters.push({
     /* --- cvičení --- */
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'ak-druh', title: 'Urči druh kvintakordu', options: [{ key: 'inv', label: 'Tvar', values: [[0, 'základní tvar'], [1, 'i obraty']] }],
+        id: 'ak-druh', title: 'Určete druh kvintakordu', options: [{ key: 'inv', label: 'Tvar', values: [[0, 'základní tvar'], [1, 'i obraty']] }],
         gen: o => {
           let ps, k; do { k = pick(TRI); ps = T.chord(randRoot(), k, o.inv ? rnd(3) : 0); } while (!chordOK(ps) || ps.some(p => Math.abs(p.alt) > 1 && k !== 'zm'));
           return { html: 'Jaký je to kvintakord?', staff: { staves: [{ clef: 'g' }], items: [{ t: 'sp', w: 1 }, { t: 'n', d: 'w', ps }], minWidth: 200 }, choices: TRI.map(x => ({ label: T.CHORDS[x].n, value: x })), answer: k, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: `${ps.map(p => T.name(p, { oct: false })).join(' – ')}: ${T.CHORDS[k].n}` };
@@ -137,25 +137,25 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'ak-stavba', title: 'Postav kvintakord', desc: 'Zapiš akord v základním tvaru v těsné poloze nad daným tónem.',
+        id: 'ak-stavba', title: 'Postavte kvintakord', desc: 'Zapište akord v základním tvaru v těsné poloze nad daným tónem.',
         options: [{ key: 's', label: 'Druhy', values: [['dm', 'dur a moll'], ['all', 'všechny čtyři']] }],
         gen: o => {
           let r, k, ps; do { r = randRoot(); k = pick(o.s === 'dm' ? ['dur', 'moll'] : TRI); ps = T.chord(r, k); } while (!chordOK(ps) || ps.some(p => Math.abs(p.alt) > 1 && k !== 'zm'));
-          return { html: `Postav <b>${T.CHORDS[k].n}</b> od tónu <b>${nameH(r)}</b>.`, write: { clef: 'g', chord: true, target: ps, items: [], hint: 'Klikni postupně tři tóny (první může být základní tón).' }, expect: { notes: ps.map(T.midi), pc: true, range: [52, 84] }, solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps }], minWidth: 140 }, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: ps.map(p => T.name(p, { oct: false })).join(' – ') };
+          return { html: `Postavte <b>${T.CHORDS[k].n}</b> od tónu <b>${nameH(r)}</b>.`, write: { clef: 'g', chord: true, target: ps, items: [], hint: 'Klikněte postupně tři tóny (první může být základní tón).' }, expect: { notes: ps.map(T.midi), pc: true, range: [52, 84] }, solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps }], minWidth: 140 }, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: ps.map(p => T.name(p, { oct: false })).join(' – ') };
         }
       }),
       Ex({
-        id: 'ak-hraj', title: 'Zahraj akord', desc: 'Zahraj akord na klaviatuře nebo MIDI klávesách (oktáva ani obrat nerozhoduje).',
+        id: 'ak-hraj', title: 'Zahrajte akord', desc: 'Zahrajte akord na klaviatuře nebo MIDI klávesách (oktáva ani obrat nerozhoduje).',
         options: [{ key: 's', label: 'Akordy', values: [['dm', 'durové a mollové kvintakordy'], ['tri', 'všechny kvintakordy'], ['d7', 'dominantní septakordy']] }],
         gen: o => {
           let r, k, ps; do { r = randRoot(); k = o.s === 'd7' ? 'd7' : pick(o.s === 'dm' ? ['dur', 'moll'] : TRI); ps = T.chord(r, k); } while (!chordOK(ps) || ps.some(p => Math.abs(p.alt) > 1));
           const nm = k === 'dur' ? T.cap(T.base(r.step, r.alt)) + ' dur' : k === 'moll' ? T.base(r.step, r.alt) + ' moll' : `${T.base(r.step, r.alt)} – ${T.CHORDS[k].n}`;
-          return { html: `Zahraj <b>${nm}</b>${k === 'dur' || k === 'moll' ? ' kvintakord' : ''}.`, expect: { notes: ps.map(T.midi), pc: true, range: [48, 84] }, solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps }], minWidth: 140 }, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: ps.map(p => T.name(p, { oct: false })).join(' – ') };
+          return { html: `Zahrajte <b>${nm}</b>${k === 'dur' || k === 'moll' ? ' kvintakord' : ''}.`, expect: { notes: ps.map(T.midi), pc: true, range: [48, 84] }, solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps }], minWidth: 140 }, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: ps.map(p => T.name(p, { oct: false })).join(' – ') };
         }
       }),
       Ex(AK_Q.sluch),
       Ex({
-        id: 'ak-sept', title: 'Urči druh septakordu',
+        id: 'ak-sept', title: 'Určete druh septakordu',
         gen: () => {
           let ps, k; do { k = pick(['v7', 'd7', 'm7', 'hz7', 'zm7']); ps = T.chord(randRoot(), k); } while (!chordOK(ps) || ps.filter(p => Math.abs(p.alt) > 1).length > 1);
           return { html: 'Jaký je to septakord?', staff: { staves: [{ clef: 'g' }], items: [{ t: 'sp', w: 1 }, { t: 'n', d: 'w', ps }], minWidth: 200 }, choices: ['v7', 'd7', 'm7', 'hz7', 'zm7'].map(x => ({ label: T.CHORDS[x].n, value: x })), answer: k, solutionPlay: () => Snd.chord(ps.map(T.midi)), explain: `${ps.map(p => T.name(p, { oct: false })).join(' – ')}: ${T.CHORDS[k].n}` };

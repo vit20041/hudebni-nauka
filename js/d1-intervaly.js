@@ -8,7 +8,7 @@ const randBase = (acc) => { const s = rnd(7); const a = acc ? pick([-1, 0, 0, 0,
 /* definice cvičení (sdílené se stránkou Sluchová výchova) */
 const IV_Q = {
   sluch: {
-    id: 'iv-sluch', title: 'Poznej interval sluchem', desc: 'Odpověz výběrem, nebo oba tóny zahraj na klaviatuře.',
+    id: 'iv-sluch', title: 'Poznejte interval sluchem', desc: 'Odpovězte výběrem, nebo oba tóny zahrajte na klaviatuře.',
     options: [
       { key: 'how', label: 'Způsob', values: [['up', 'melodicky nahoru'], ['down', 'melodicky dolů'], ['harm', 'harmonicky (současně)'], ['mix', 'náhodně']] },
       { key: 'set', label: 'Intervaly', values: [['zakl', 'všechny do oktávy'], ['lehke', 'v2, v3, č4, č5, č8'], ['mv', 'malé a velké (2, 3, 6, 7)'], ['ct', 'čisté a tritón']] },
@@ -25,7 +25,7 @@ const IV_Q = {
       return {
         html: `Jaký interval zazněl? <span class="mut">(${{ up: 'melodicky nahoru', down: 'melodicky dolů', harm: 'harmonicky' }[how]})</span>`,
         play, choices: set.map(s => ({ label: ivLabel(s), value: s })), answer: iv,
-        expect: { notes: how === 'down' ? [m1, m2] : [m1, m2], seq: how !== 'harm', range: [36, 84], hint: how === 'harm' ? 'Zahraj oba tóny.' : 'Zahraj oba tóny ve správném pořadí.' },
+        expect: { notes: how === 'down' ? [m1, m2] : [m1, m2], seq: how !== 'harm', range: [36, 84], hint: how === 'harm' ? 'Zahrajte oba tóny.' : 'Zahrajte oba tóny ve správném pořadí.' },
         explain: `${ivLabel(iv)} (${semis} ${semis === 1 ? 'půltón' : semis < 5 ? 'půltóny' : 'půltónů'}): ${T.name(T.spellMidi(m1))} – ${T.name(T.spellMidi(m2))}`,
       };
     }
@@ -34,7 +34,7 @@ const IV_Q = {
 
 Chapters.push({
   id: 'intervaly', part: 1, n: 4, title: 'Intervaly', short: 'velikost a druh, obraty, konsonance',
-  lead: 'Interval je vzdálenost dvou tónů. Naučíš se ho určit ze zápisu, postavit nahoru i dolů, obrátit a poznat sluchem.',
+  lead: 'Interval je vzdálenost dvou tónů. Naučíte se ho určit ze zápisu, postavit nahoru i dolů, obrátit a poznat sluchem.',
   quizzes: ['iv-urci', 'iv-stavba', 'iv-sluch', 'iv-zpev', 'iv-obrat', 'iv-kons'],
   render(b) {
     /* --- tabulka --- */
@@ -49,14 +49,14 @@ Chapters.push({
     allFig.append(Staff.draw({ staves: [{ clef: 'g' }], fit: true, items: ['č1', 'm2', 'v2', 'm3', 'v3', 'č4', 'zv4', 'č5', 'm6', 'v6', 'm7', 'v7', 'č8'].map(s => ({ t: 'n', d: 'w', ps: [c1, T.up(c1, s)], lab: s })) }));
     b.append(Sec('pojem', 'Velikost a druh intervalu',
       P_('<b>Interval</b> je výškový vztah dvou tónů. Zazní-li tóny po sobě, je interval <b>melodický</b>, zazní-li současně, je <b>harmonický</b>.'),
-      P_('Interval má <b>velikost</b> (číslo) a <b>druh</b>. <b>Velikost</b> zjistíš tak, že spočítáš kmenové tóny od spodního po horní včetně obou: c–e = c, d, e = 3 = <b>tercie</b>. Názvy jsou latinské: prima (1), sekunda (2), tercie (3), kvarta (4), kvinta (5), sexta (6), septima (7), oktáva (8), nona (9), decima (10)…'),
+      P_('Interval má <b>velikost</b> (číslo) a <b>druh</b>. <b>Velikost</b> zjistíte tak, že spočítáte kmenové tóny od spodního po horní včetně obou: c–e = c, d, e = 3 = <b>tercie</b>. Názvy jsou latinské: prima (1), sekunda (2), tercie (3), kvarta (4), kvinta (5), sexta (6), septima (7), oktáva (8), nona (9), decima (10)…'),
       P_('<b>Druh</b> rozliší intervaly stejné velikosti podle počtu půltónů:'),
       h('ul', {},
         h('li', { html: 'primy, kvarty, kvinty a oktávy jsou <b>čisté (č)</b>,' }),
         h('li', { html: 'sekundy, tercie, sexty a septimy jsou <b>velké (v)</b>, nebo <b>malé (m)</b> (o půltón menší),' }),
         h('li', { html: 'když interval o půltón zvětšíme nad čistý nebo velký, je <b>zvětšený (zv)</b>; když ho o půltón zmenšíme pod čistý nebo malý, je <b>zmenšený (zm)</b>,' }),
         h('li', { html: 'vzácně se vyskytují i dvojzvětšené a dvojzmenšené intervaly.' })),
-      Fig(allFig, 'Intervaly od c¹. Kliknutím na ▶ v tabulce si je pustíš.'), tbl,
+      Fig(allFig, 'Intervaly od c¹. Kliknutím na ▶ v tabulce si je pustíte.'), tbl,
       Box('tip', '<p><b>Tritón</b> je interval tří celých tónů (6 půltónů). Zapisuje se jako zvětšená kvarta (f–h) nebo zmenšená kvinta (h–f¹). Na klavíru znějí oba stejně: jsou <b>enharmonicky stejné</b>. Podobně zní zvětšená sekunda (c–dis) stejně jako malá tercie (c–es).</p>')));
 
     /* --- postup určování a stavitel --- */
@@ -83,14 +83,14 @@ Chapters.push({
         play = () => { Snd.stopAll(); Snd.melody([T.midi(base), T.midi(t)], 0.55); Snd.chord([T.midi(base), T.midi(t)], 1.3, 1.2); };
       }
       upd();
-      return Wid('Stavitel intervalů – klikni do levé části osnovy a změň výchozí tón', h('div', { class: 'wctl' }, h('label', {}, 'Interval', ivSel), h('label', {}, 'Směr', dirSel), h('label', {}, 'Posuvka nového tónu', accBtns), PlayBtn('Přehrát', () => play())), sw, out);
+      return Wid('Stavitel intervalů – klikněte do levé části osnovy a změň výchozí tón', h('div', { class: 'wctl' }, h('label', {}, 'Interval', ivSel), h('label', {}, 'Směr', dirSel), h('label', {}, 'Posuvka nového tónu', accBtns), PlayBtn('Přehrát', () => play())), sw, out);
     })();
     b.append(Sec('urcovani', 'Jak interval určit a postavit',
       h('ol', {},
-        h('li', { html: '<b>Velikost:</b> spočítej kmenové tóny (posuvky zatím nevnímej). <i>e–c²</i>: e f g a h c = 6 → sexta.' }),
-        h('li', { html: '<b>Druh:</b> představ si durovou stupnici od spodního tónu. Všechny její tóny tvoří se základním tónem <b>velké nebo čisté</b> intervaly. Je-li horní tón ve stupnici, je interval velký nebo čistý.' }),
+        h('li', { html: '<b>Velikost:</b> spočítejte kmenové tóny (posuvky zatím nevnímejte). <i>e–c²</i>: e f g a h c = 6 → sexta.' }),
+        h('li', { html: '<b>Druh:</b> představte si durovou stupnici od spodního tónu. Všechny její tóny tvoří se základním tónem <b>velké nebo čisté</b> intervaly. Je-li horní tón ve stupnici, je interval velký nebo čistý.' }),
         h('li', { html: '<b>Posuvky:</b> horní tón o půltón níž než ve stupnici → velký se změní na malý, čistý na zmenšený. O půltón výš → zvětšený. E dur má cis², takže e¹–c² je <b>malá sexta</b>.' })),
-      Box('pozor', '<p>Při stavbě intervalu nejdřív urči <b>kmenový tón</b> podle velikosti a teprve potom posuvku podle druhu. Malá tercie od d je <b>f</b>, ne eis, i když zní stejně. D–eis by byla zvětšená sekunda.</p>'),
+      Box('pozor', '<p>Při stavbě intervalu nejdřív určete <b>kmenový tón</b> podle velikosti a teprve potom posuvku podle druhu. Malá tercie od d je <b>f</b>, ne eis, i když zní stejně. D–eis by byla zvětšená sekunda.</p>'),
       builder));
 
     /* --- obraty, složené, konsonance --- */
@@ -123,7 +123,7 @@ Chapters.push({
 
     /* --- cvičení --- */
     const qUrci = {
-      id: 'iv-urci', title: 'Urči interval ze zápisu',
+      id: 'iv-urci', title: 'Určete interval ze zápisu',
       options: [{ key: 'acc', label: 'Tóny', values: [[0, 'jen kmenové'], [1, 's posuvkami']] }, { key: 'shape', label: 'Zápis', values: [['h', 'harmonicky'], ['m', 'melodicky']] }],
       gen: o => {
         let a, t, s;
@@ -145,13 +145,13 @@ Chapters.push({
       }
     };
     const qStavba = {
-      id: 'iv-stavba', title: 'Postav interval', desc: 'Zapiš horní (nebo dolní) tón do osnovy. Na klaviatuře stačí zahrát správnou klávesu (enharmonicky stejný tón se počítá).',
+      id: 'iv-stavba', title: 'Postavte interval', desc: 'Zapište horní (nebo dolní) tón do osnovy. Na klaviatuře stačí zahrát správnou klávesu (enharmonicky stejný tón se počítá).',
       options: [{ key: 'dir', label: 'Směr', values: [[1, 'nahoru'], [-1, 'dolů'], [0, 'náhodně']] }],
       gen: o => {
         let a, t, s, dir;
         do { dir = o.dir || pick([1, -1]); a = randBase(true); a.oct = dir > 0 ? 4 : 5; s = pick(['m2', 'v2', 'm3', 'v3', 'č4', 'zv4', 'zm5', 'č5', 'm6', 'v6', 'm7', 'v7', 'č8']); t = T.build(a, T.parseIv(s).num, T.parseIv(s).q, dir); } while (!t || Math.abs(t.alt) > 1);
         return {
-          html: `Postav <b>${T.ivAcc(s)}</b> ${dir > 0 ? 'nahoru' : 'dolů'} od tónu <b>${nameH(a)}</b>.`,
+          html: `Postavte <b>${T.ivAcc(s)}</b> ${dir > 0 ? 'nahoru' : 'dolů'} od tónu <b>${nameH(a)}</b>.`,
           write: { clef: 'g', target: [t], items: [{ t: 'n', d: 'w', ps: [a] }, { t: 'sp', w: 4 }] },
           expect: { notes: [T.midi(t)], range: [52, 88] },
           solutionStaff: { staves: [{ clef: 'g' }], items: [{ t: 'n', d: 'w', ps: [a, t] }], minWidth: 160 },
@@ -161,15 +161,15 @@ Chapters.push({
       }
     };
     const qZpev = {
-      id: 'iv-zpev', title: 'Zazpívej interval', desc: 'Zazní výchozí tón. Zazpívej ho a potom požadovaný interval nahoru. Potřebuješ mikrofon.',
+      id: 'iv-zpev', title: 'Zazpívejte interval', desc: 'Zazní výchozí tón. Zazpívejte ho a potom požadovaný interval nahoru. Potřebujete mikrofon.',
       options: [{ key: 'set', label: 'Intervaly', values: [['lehke', 'v2, v3, č4, č5, č8'], ['all', 'všechny do oktávy']] }],
       gen: o => {
         const s = pick(o.set === 'lehke' ? ['v2', 'v3', 'č4', 'č5', 'č8'] : IV_EAR.filter(x => x !== 'zv4'));
         const m1 = 55 + rnd(8); const m2 = m1 + T.midi(T.up(T.P(0, 0, 4), s)) - 60;
         return {
-          html: `Zazpívej <b>${T.ivAcc(s)}</b> nahoru od zahraného tónu.`,
+          html: `Zazpívejte <b>${T.ivAcc(s)}</b> nahoru od zahraného tónu.`,
           play: () => Snd.note(m1, 0, 1.5),
-          sing: { notes: [m1, m2], labels: ['výchozí tón', T.ivName(s)], hint: 'Zazpívej nejdřív výchozí tón, potom cílový. Každý chvíli podrž. Oktáva nezáleží.' },
+          sing: { notes: [m1, m2], labels: ['výchozí tón', T.ivName(s)], hint: 'Zazpívejte nejdřív výchozí tón, potom cílový. Každý chvíli podržte. Oktáva nezáleží.' },
           solutionPlay: () => Snd.melody([m1, m2], 0.8),
           explain: `${T.name(T.spellMidi(m1))} → ${T.name(T.spellMidi(m2))}`,
         };

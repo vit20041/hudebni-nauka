@@ -110,7 +110,7 @@ Chapters.push({
       Ex(termQ('pr-dyn', 'Dynamika', TERMS.dyn)),
       Ex(termQ('pr-pred', 'Přednesová označení', TERMS.pred)),
       Ex({
-        id: 'pr-poradi', title: 'Pořadí taktů', desc: 'Urči, v jakém pořadí se takty zahrají.',
+        id: 'pr-poradi', title: 'Pořadí taktů', desc: 'Určete, v jakém pořadí se takty zahrají.',
         gen: () => {
           const cases = [
             ['A |: B C :| D', 'A B C B C D'], ['|: A B :| C D', 'A B A B C D'], ['|: A B | 1. C :| 2. D', 'A B C A B D'],
@@ -193,7 +193,7 @@ Chapters.push({
         play = () => Snd.note(T.midi(snd));
       };
       upd();
-      return Wid('Transpozice – klikni do houslové osnovy na zapsaný tón', h('div', { class: 'wctl' }, h('label', {}, 'Nástroj', sel), PlayBtn('Přehrát znějící tón', () => play())), sw, out);
+      return Wid('Transpozice – klikněte do houslové osnovy na zapsaný tón', h('div', { class: 'wctl' }, h('label', {}, 'Nástroj', sel), PlayBtn('Přehrát znějící tón', () => play())), sw, out);
     })();
     b.append(Sec('nastroje', 'Nástroje symfonického orchestru',
       P_('Orchestr se dělí na skupiny <b>smyčcových</b>, <b>dřevěných dechových</b>, <b>žesťových</b> a <b>bicích</b> nástrojů, k nimž přistupuje harfa, klavír či celesta. V partituře se píší shora: dřeva, žestě, bicí, (harfa), smyčce.'),

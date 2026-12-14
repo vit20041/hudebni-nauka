@@ -46,13 +46,13 @@ const KR = (() => {
     }
   };
   Q.prutahy = qa('k-prutahy-druhy', 'Průtahy ve dvojhlasu', [
-    ['Jak hodnotíš průtah 7–6 v horním hlase?', 'dobrý, nejčastější', ['zakázaný', 'jen v závěru skladby', 'jen pod cantem firmem'], 'septima se rozvádí krokem dolů do sexty'],
-    ['Jak hodnotíš průtah 4–3 v horním hlase?', 'dobrý', ['zakázaný', 'jen ve frygickém modu', 'jen ve trojhlase']],
-    ['Jak hodnotíš průtah 9–8 v horním hlase?', 'možný, ale méně vhodný (rozvod do oktávy)', ['nejlepší ze všech', 'zakázaný vždy', 'jen pod cantem firmem']],
-    ['Jak hodnotíš průtah 2–1 v horním hlase?', 'nevhodný (rozvod do primy)', ['nejčastější', 'dobrý v závěru', 'povinný v kadenci']],
-    ['Jak hodnotíš průtah 2–3 ve spodním hlase?', 'dobrý, nejčastější pod cantem firmem', ['zakázaný', 'jen nad cantem firmem', 'jen ve 4 : 1']],
-    ['Jak hodnotíš průtah 4–5 ve spodním hlase?', 'dobrý', ['zakázaný', 'jen v trojhlase', 'jen ve frygickém závěru']],
-    ['Jak hodnotíš průtah 7–8 ve spodním hlase?', 'nevhodný (rozvod do oktávy)', ['nejlepší', 'povinný v závěru', 'dobrý vždy']],
+    ['Jak hodnotíte průtah 7–6 v horním hlase?', 'dobrý, nejčastější', ['zakázaný', 'jen v závěru skladby', 'jen pod cantem firmem'], 'septima se rozvádí krokem dolů do sexty'],
+    ['Jak hodnotíte průtah 4–3 v horním hlase?', 'dobrý', ['zakázaný', 'jen ve frygickém modu', 'jen ve trojhlase']],
+    ['Jak hodnotíte průtah 9–8 v horním hlase?', 'možný, ale méně vhodný (rozvod do oktávy)', ['nejlepší ze všech', 'zakázaný vždy', 'jen pod cantem firmem']],
+    ['Jak hodnotíte průtah 2–1 v horním hlase?', 'nevhodný (rozvod do primy)', ['nejčastější', 'dobrý v závěru', 'povinný v kadenci']],
+    ['Jak hodnotíte průtah 2–3 ve spodním hlase?', 'dobrý, nejčastější pod cantem firmem', ['zakázaný', 'jen nad cantem firmem', 'jen ve 4 : 1']],
+    ['Jak hodnotíte průtah 4–5 ve spodním hlase?', 'dobrý', ['zakázaný', 'jen v trojhlase', 'jen ve frygickém závěru']],
+    ['Jak hodnotíte průtah 7–8 ve spodním hlase?', 'nevhodný (rozvod do oktávy)', ['nejlepší', 'povinný v závěru', 'dobrý vždy']],
     ['Kam se rozvádí průtah ve spodním hlase?', 'krokem dolů, interval se zvětší (2–3, 4–5)', ['krokem nahoru', 'skokem o kvartu', 'zůstane ležet']],
   ]);
   Q.figury = terms('k-figury', 'Melodické figury vokálního kontrapunktu', [
@@ -64,7 +64,7 @@ const KR = (() => {
     ['ligatura', 'spojení dvou not stejné výšky přes taktovou čáru'],
     ['klauzule', 'závěrečná formule hlasu (cantizans, tenorizans, bassizans)'],
     ['musica ficta', 'posuvky, které se psaly jen někdy a doplňovali je zpěváci (citlivý tón, b místo h)'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.kanon = terms('k-kanon', 'Druhy kánonu', [
     ['kánon v unisonu', 'risposta začíná od stejného tónu jako proposta'],
     ['kánon v kvintě', 'risposta je o kvintu výš (nebo kvartu níž)'],
@@ -75,7 +75,7 @@ const KR = (() => {
     ['menzurální (proporční) kánon', 'hlasy zpívají tutéž melodii v různých rytmických poměrech'],
     ['záhadný kánon', 'zapsaný jen jeden hlas, nástup a interval se musí uhodnout podle hádanky'],
     ['dvojitý kánon', 'dva kánony současně, čtyři hlasy'],
-  ], 'Přiřaď druh kánonu k popisu.');
+  ], 'Přiřaďte druh kánonu k popisu.');
   Q.vokFormy = terms('k-vok-formy', 'Formy vokální polyfonie', [
     ['moteto', 'vícehlasá duchovní skladba na latinský text, každá fráze textu má vlastní imitační úsek'],
     ['cantus firmus mše', 'všechny části mše stojí na téže převzaté melodii v tenoru'],
@@ -85,7 +85,7 @@ const KR = (() => {
     ['chanson', 'francouzská světská píseň 15. a 16. století'],
     ['imitační úsek', 'část moteta, ve které hlasy postupně nastupují s týmž motivem'],
     ['madrigalismus', 'hudební zobrazení slova (stoupání při slově „nebe“, chromatika při bolesti)'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.instFormy = terms('k-inst-formy', 'Formy instrumentálního kontrapunktu', [
     ['dvouhlasá invence', 'krátká klavírní skladba z jednoho motivu, imitovaného v obou hlasech'],
     ['sinfonie (tříhlasá invence)', 'tříhlasá skladba podobná invenci'],
@@ -96,7 +96,7 @@ const KR = (() => {
     ['ground', 'anglický název opakujícího se basu (Purcell)'],
     ['ricercar', 'imitační instrumentální skladba 16. a 17. století, předchůdce fugy'],
     ['chorální předehra', 'varhanní zpracování protestantského chorálu'],
-  ], 'Přiřaď formu k popisu.');
+  ], 'Přiřaďte formu k popisu.');
   /* --- tonální odpověď --- */
   const DEGN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   Q.tonOdp = {

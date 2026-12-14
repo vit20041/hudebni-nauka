@@ -30,7 +30,7 @@ Chapters.push({
 });
 
 /* ============ IV.10 Groove ============ */
-const J_GROOVE = { id: 'j-groove', title: 'Poznej styl podle bicích', gen: () => { const k = pick(Object.keys(J.GROOVE)), g = J.GROOVE[k]; return { html: 'Který styl hraje?', play: () => Band.groove(k), choices: Object.values(J.GROOVE).map(x => x.n), answer: g.n, explain: `${g.n}: ${g.txt}` }; } };
+const J_GROOVE = { id: 'j-groove', title: 'Poznejte styl podle bicích', gen: () => { const k = pick(Object.keys(J.GROOVE)), g = J.GROOVE[k]; return { html: 'Který styl hraje?', play: () => Band.groove(k), choices: Object.values(J.GROOVE).map(x => x.n), answer: g.n, explain: `${g.n}: ${g.txt}` }; } };
 Chapters.push({
   id: 'j-groove-kap', part: 4, n: 10, title: 'Rytmus, groove a styly', short: 'swing, shuffle, backbeat, bossa, clave, funk, reggae',
   lead: 'Styl se pozná hlavně podle rytmu: dělení dob, přízvuků a souhry basového bubnu se snare.',
@@ -50,11 +50,11 @@ Chapters.push({
 /* ============ IV.11 Improvizace ============ */
 Chapters.push({
   id: 'j-improvizace', part: 4, n: 11, title: 'Improvizace', short: 'doprovod kapely, akordické stupnice, vodicí tóny, bluesová stupnice, motiv',
-  lead: 'Kapela hraje, ty improvizuješ na MIDI, klávesnici nebo nástroji. Stránka ukazuje akordické tóny a stupnici k právě znějícímu akordu.',
+  lead: 'Kapela hraje, vy improvizujete na MIDI, klávesnici nebo nástroji. Stránka ukazuje akordické tóny a stupnici k právě znějícímu akordu.',
   quizzes: ['j-impro-stup', 'j-cil'],
   render(b) {
     /* klaviatura s tóny k aktuálnímu akordu */
-    const pw = h('div', { class: 'qpiano' }), now = h('div', { class: 'wout' }, 'Spusť kapelu. Plně vyznačené jsou akordické tóny, světlejší stupnice.'); let pi = null, mode = 'sc';
+    const pw = h('div', { class: 'qpiano' }), now = h('div', { class: 'wout' }, 'Spusťte kapelu. Plně vyznačené jsou akordické tóny, světlejší stupnice.'); let pi = null, mode = 'sc';
     const SCQ = { maj7: 'ion', 6: 'ion', maj: 'ion', mi7: 'dor', mi6: 'dor', mi: 'aio', mimaj7: 'mel', 7: 'mix', '7b9': 'mixb9b13', '7alt': 'alt', hd: 'lok', dim7: 'dimsc' };
     const show = c => {
       const key = /^subV/.test(c.lab) || /^(bVII7|IV7|bVI7)$/.test(c.lab) ? 'lydb7' : SCQ[c.q] || 'ion'; const lydian = c.lab === 'IVmaj7' || /^b(VI|II)maj7/.test(c.lab) ? 'lyd' : key;
@@ -64,9 +64,9 @@ Chapters.push({
       now.innerHTML = `<b>${c.sym}</b> (${c.lab})${ton ? ` – ${J.SC[ton][0]}` : ' – jen akordické tóny'}`;
     };
     const mSel = h('label', {}, 'Ukazovat', h('select', { onchange: e => { mode = e.target.value; } }, h('option', { value: 'sc' }, 'akordické tóny a stupnici'), h('option', { value: 'blues' }, 'jen akordické tóny')));
-    b.append(Sec('kapela', 'Hraj s kapelou', JX.band('Doprovod', [{ n: 'II–V–I dur', bars: ['IImi7', 'V7', 'Imaj7', 'Imaj7'], bpm: 120 }, { n: 'II–V–I moll', bars: ['IIhd', 'V7b9', 'Imi6', 'Imi6'], bpm: 110 }, { n: 'blues', bars: BLUES.zaklad, bpm: 110 }, { n: 'jazzové blues', bars: BLUES.jazz, bpm: 140 }, { n: 'bossa', bars: ['Imaj7', 'Imaj7', 'IImi7', 'V7', 'IIImi7', 'V7/II', 'IImi7', 'V7'], style: 'bossa', bpm: 130 }, { n: 'modální (dórský)', bars: ['Imi7', 'Imi7', 'Imi7', 'Imi7'], bpm: 130 }, { n: 'pop', bars: ['VImi', 'IV', 'I', 'V'], style: 'rock', bpm: 100 }], { onChord: show, extra: h('div', {}, h('div', { class: 'wctl' }, mSel), now, pw) })));
+    b.append(Sec('kapela', 'Hrajte s kapelou', JX.band('Doprovod', [{ n: 'II–V–I dur', bars: ['IImi7', 'V7', 'Imaj7', 'Imaj7'], bpm: 120 }, { n: 'II–V–I moll', bars: ['IIhd', 'V7b9', 'Imi6', 'Imi6'], bpm: 110 }, { n: 'blues', bars: BLUES.zaklad, bpm: 110 }, { n: 'jazzové blues', bars: BLUES.jazz, bpm: 140 }, { n: 'bossa', bars: ['Imaj7', 'Imaj7', 'IImi7', 'V7', 'IIImi7', 'V7/II', 'IImi7', 'V7'], style: 'bossa', bpm: 130 }, { n: 'modální (dórský)', bars: ['Imi7', 'Imi7', 'Imi7', 'Imi7'], bpm: 130 }, { n: 'pop', bars: ['VImi', 'IV', 'I', 'V'], style: 'rock', bpm: 100 }], { onChord: show, extra: h('div', {}, h('div', { class: 'wctl' }, mSel), now, pw) })));
     pi = Piano.create(pw, { from: 48, to: 84 });
-    b.append(Sec('material', 'Materiál', Tbl(['Nástroj', 'Použití'], [['akordické tóny (arpeggia)', 'jistý základ, hlavně tercie a septima na těžké době'], ['vodicí tóny (3 a 7)', 'spojují akordy krokem, kostra sóla'], ['akordická stupnice', 'podle funkce akordu (kapitola 2)'], ['bluesová stupnice, pentatonika', 'přes celé blues nebo rockovou plochu'], ['bebopová stupnice', 'přidaný průchodný tón, akordické tóny vyjdou na doby'], ['approach tóny, obal (enclosure)', 'cílový tón se obehraje shora a zdola'], ['motiv', 'opakuj, posouvej, obměňuj (viz práce s motivem v Dílu III)']]),
+    b.append(Sec('material', 'Materiál', Tbl(['Nástroj', 'Použití'], [['akordické tóny (arpeggia)', 'jistý základ, hlavně tercie a septima na těžké době'], ['vodicí tóny (3 a 7)', 'spojují akordy krokem, kostra sóla'], ['akordická stupnice', 'podle funkce akordu (kapitola 2)'], ['bluesová stupnice, pentatonika', 'přes celé blues nebo rockovou plochu'], ['bebopová stupnice', 'přidaný průchodný tón, akordické tóny vyjdou na doby'], ['approach tóny, obal (enclosure)', 'cílový tón se obehraje shora a zdola'], ['motiv', 'opakujte, posouvejte, obměňujte (viz práce s motivem v Dílu III)']]),
       h('div', { class: 'row2' }, ...['blues', 'pentm', 'bebop', 'alt'].map(s => PlayBtn(J.SC[s][0], () => { Snd.stopAll(); Snd.melody([...J.SC[s][1].map(iv => 60 + J.semi(iv)), 72], 0.28, 0.26); }))),
       Box('tip', '<p>Postup cvičení: 1. jen základní tóny, 2. tercie a septimy, 3. akordy rozloženě v osminách, 4. stupnice, 5. volně s motivem a pauzami.</p>')));
     b.append(Sec('cviceni', 'Cvičení',
@@ -102,23 +102,23 @@ Chapters.push({
 
 /* ============ IV.13 Příprava na přijímačky KJJ ============ */
 const KJ_POCET = { id: 'kj-pocet', title: 'Kolik tónů zní?', gen: () => { const n = 1 + rnd(4); let ms; do { ms = [...new Set(Array.from({ length: n }, () => 55 + rnd(20)))].sort((a, b) => a - b); } while (ms.length < n || ms.some((m, i) => i && m - ms[i - 1] < 3)); return { html: 'Kolik různých tónů zní současně?', play: () => Snd.chord(ms, 0, 2.4), choices: [1, 2, 3, 4], answer: n, solutionPlay: () => Snd.melody(ms, 0.6), explain: ms.map(m => T.name(T.spellMidi(m))).join(', ') }; } };
-const KJ_TON = { id: 'kj-ton', title: 'Zopakuj zahraný tón', desc: 'Zazní tón v libovolné poloze, zazpívej ho ve své (oktáva nezáleží). Potřebuješ mikrofon.', gen: () => { const m = 43 + rnd(36); return { html: 'Zopakuj tón.', play: () => Snd.note(m, 0, 1.6), sing: { notes: [m], labels: ['tón'] }, explain: T.name(T.spellMidi(m)) }; } };
+const KJ_TON = { id: 'kj-ton', title: 'Zopakujte zahraný tón', desc: 'Zazní tón v libovolné poloze, zazpívejte ho ve své (oktáva nezáleží). Potřebujete mikrofon.', gen: () => { const m = 43 + rnd(36); return { html: 'Zopakujte tón.', play: () => Snd.note(m, 0, 1.6), sing: { notes: [m], labels: ['tón'] }, explain: T.name(T.spellMidi(m)) }; } };
 const KJ_HORNI = {
-  id: 'kj-horni', title: 'Zazpívej tón ze souzvuku', desc: 'Zazní interval nebo kvintakord. Zazpívej požadovaný tón.', options: [{ key: 's', label: 'Souzvuk', values: [['iv', 'interval'], ['tri', 'kvintakord a obraty']] }],
-  gen: o => { const b = 52 + rnd(10); let ms, names; if (o.s === 'iv') { ms = [b, b + pick([3, 4, 5, 7, 8, 9, 12])]; names = ['spodní', 'vrchní']; } else { ms = T.chord(T.spellMidi(b), pick(['dur', 'moll']), rnd(3)).map(T.midi); names = ['spodní', 'prostřední', 'vrchní']; } const i = rnd(ms.length); return { html: `Zazpívej <b>${names[i]}</b> tón.`, play: () => Snd.chord(ms, 0, 2.2), sing: { notes: [ms[i]], labels: [names[i]] }, solutionPlay: () => { Snd.chord(ms, 0, 1.5); Snd.note(ms[i], 1.7, 1.4); }, explain: ms.map(m => T.name(T.spellMidi(m))).join(' – ') }; }
+  id: 'kj-horni', title: 'Zazpívejte tón ze souzvuku', desc: 'Zazní interval nebo kvintakord. Zazpívejte požadovaný tón.', options: [{ key: 's', label: 'Souzvuk', values: [['iv', 'interval'], ['tri', 'kvintakord a obraty']] }],
+  gen: o => { const b = 52 + rnd(10); let ms, names; if (o.s === 'iv') { ms = [b, b + pick([3, 4, 5, 7, 8, 9, 12])]; names = ['spodní', 'vrchní']; } else { ms = T.chord(T.spellMidi(b), pick(['dur', 'moll']), rnd(3)).map(T.midi); names = ['spodní', 'prostřední', 'vrchní']; } const i = rnd(ms.length); return { html: `Zazpívejte <b>${names[i]}</b> tón.`, play: () => Snd.chord(ms, 0, 2.2), sing: { notes: [ms[i]], labels: [names[i]] }, solutionPlay: () => { Snd.chord(ms, 0, 1.5); Snd.note(ms[i], 1.7, 1.4); }, explain: ms.map(m => T.name(T.spellMidi(m))).join(' – ') }; }
 };
 const KJ_RYT = {
-  id: 'kj-rytmus', title: 'Zopakuj rytmus', desc: 'Zazní počítání a jeden takt rytmu. V dalším taktu ho hned zopakuj (mezerník, klepnutí, klávesa).', options: [{ key: 'lv', label: 'Obtížnost', values: [[1, 'lehká'], [2, 'střední'], [3, 'těžká']] }, { key: 'bpm', label: 'Tempo', values: [[60, '60'], [72, '72'], [88, '88']], def: 72 }],
+  id: 'kj-rytmus', title: 'Zopakujte rytmus', desc: 'Zazní počítání a jeden takt rytmu. V dalším taktu ho hned zopakujte (mezerník, klepnutí, klávesa).', options: [{ key: 'lv', label: 'Obtížnost', values: [[1, 'lehká'], [2, 'střední'], [3, 'těžká']] }, { key: 'bpm', label: 'Tempo', values: [[60, '60'], [72, '72'], [88, '88']], def: 72 }],
   gen: o => {
     const g = RH.gen(4, o.lv), r = RH.items(g), sp = 60 / o.bpm / 4 * 1000;
-    const q = { html: 'Poslechni si rytmus a v dalším taktu ho zopakuj.', explain: '', solutionPlay: () => RH.play(g, 4, o.bpm, { metro: true }),
+    const q = { html: 'Poslechněte si rytmus a v dalším taktu ho zopakujte.', explain: '', solutionPlay: () => RH.play(g, 4, o.bpm, { metro: true }),
       custom: (host, finish, onClean) => {
-        const zone = h('div', { class: 'tapzone', tabindex: 0 }, 'Stiskni Start'), res = h('div', { class: 'tapres' }); let taps = null, t0 = 0, timer = 0, tm2 = 0;
+        const zone = h('div', { class: 'tapzone', tabindex: 0 }, 'Stiskněte Start'), res = h('div', { class: 'tapres' }); let taps = null, t0 = 0, timer = 0, tm2 = 0;
         const start = h('button', { class: 'btn primary', onclick: () => {
           const ctx = Snd.ensure(); Snd.stopAll(); const p = RH.play(g, 4, o.bpm, { metro: true }); const bar = 16 * sp / 1000;
           for (let i = 0; i < 4; i++) Snd.click(p.start + bar + i * 4 * sp / 1000, i === 0);
-          const lat = ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000; t0 = performance.now() + (p.start + bar) * 1000 + lat; taps = []; res.innerHTML = ''; start.disabled = true; zone.textContent = 'Poslouchej…';
-          tm2 = setTimeout(() => { zone.textContent = 'Teď ťukej!'; }, (p.start + bar) * 1000 - 120); timer = setTimeout(evalT, (p.start + bar * 2) * 1000 + lat + 400);
+          const lat = ((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000; t0 = performance.now() + (p.start + bar) * 1000 + lat; taps = []; res.innerHTML = ''; start.disabled = true; zone.textContent = 'Poslouchejte…';
+          tm2 = setTimeout(() => { zone.textContent = 'Teď ťukejte!'; }, (p.start + bar) * 1000 - 120); timer = setTimeout(evalT, (p.start + bar * 2) * 1000 + lat + 400);
         } }, 'Start');
         const tap = () => { if (!taps) return; const t = performance.now() - t0; if (t < -sp * 2) return; taps.push(t); zone.classList.add('hit'); setTimeout(() => zone.classList.remove('hit'), 80); };
         const evalT = () => { const ex = r.onsets.map(x => x * sp), gaps = ex.slice(1).map((x, i) => x - ex[i]), tol = Math.min(130, 0.45 * Math.min(...gaps, 4 * sp)); const used = new Set(); let good = 0; ex.forEach(e => { let bi = -1, bd = 1e9; taps.forEach((t, i) => { if (!used.has(i) && Math.abs(t - e) < bd) { bd = Math.abs(t - e); bi = i; } }); const ok = bi >= 0 && bd <= tol; if (ok) { used.add(bi); good++; } res.append(h('span', { class: ok ? 'g' : 'b' }, bi < 0 ? 'chybí' : Math.round(taps[bi] - e) + ' ms')); }); const extra = taps.length - used.size; if (extra > 0) res.append(h('span', { class: 'b' }, `${extra}× navíc`)); zone.textContent = `${good}/${ex.length} úderů`; taps = null; const w = h('div', { class: 'qstaff' }); w.append(RH.draw(g, 4)); res.after(w); finish(good === ex.length && extra === 0); };
@@ -162,11 +162,11 @@ function kjTest() {
 }
 Chapters.push({
   id: 'kjj', part: 4, n: 13, title: 'Přijímačky a osnovy KJJ', short: 'cvičný test, ústní část, co se kde učí',
-  lead: 'Hudebně teoretická část přijímací zkoušky Konzervatoře Jaroslava Ježka a přehled, kde v učebnici najdeš látku jednotlivých předmětů.',
+  lead: 'Hudebně teoretická část přijímací zkoušky Konzervatoře Jaroslava Ježka a přehled, kde v učebnici najdete látku jednotlivých předmětů.',
   quizzes: ['kj-znacky', 'kj-funkce', 'kj-pocet', 'kj-ton', 'kj-horni', 'kj-rytmus'],
   render(b) {
-    b.append(Sec('o', 'Jak zkouška vypadá', P_('Podle zveřejněných kritérií pro školní rok <b>2024/2025</b> má teoretická část <b>40 bodů</b>: písemná 20 a ústní 20 (intonace 7, rytmus 6, hudební nauka 7). K úspěchu je potřeba aspoň 20 bodů. <b>Vždy si ověř aktuální kritéria</b> na <a href="https://www.kjj.cz" target="_blank" rel="noopener">kjj.cz</a>.'),
-      Box('pozor', '<p>Rozdělení bodů v ústní části je v dokumentu zapsané nepřehledně, ber ho orientačně. Otázky zde jsou vlastní, škola své testy nezveřejňuje.</p>')));
+    b.append(Sec('o', 'Jak zkouška vypadá', P_('Podle zveřejněných kritérií pro školní rok <b>2024/2025</b> má teoretická část <b>40 bodů</b>: písemná 20 a ústní 20 (intonace 7, rytmus 6, hudební nauka 7). K úspěchu je potřeba aspoň 20 bodů. <b>Vždy si ověřte aktuální kritéria</b> na <a href="https://www.kjj.cz" target="_blank" rel="noopener">kjj.cz</a>.'),
+      Box('pozor', '<p>Rozdělení bodů v ústní části je v dokumentu zapsané nepřehledně, berte ho orientačně. Otázky zde jsou vlastní, škola své testy nezveřejňuje.</p>')));
     b.append(Sec('test', 'Cvičný písemný test', P_('Dvacet otázek po jednom bodu ze všech šesti okruhů písemné části. Výsledek se ukáže až po odevzdání.'), kjTest()));
     b.append(Sec('ustni', 'Ústní část: intonace a rytmus', Ex(KJ_TON), Ex(KJ_HORNI), Ex(KJ_POCET), Ex(KJ_RYT), P_('Určování intervalů a akordů sluchem: <a href="#/sluch">Sluchová výchova</a>. Čtení rytmu ze zápisu: <a href="#/rytmus">kapitola Rytmus</a>.')));
     b.append(Sec('pis', 'Písemná část po okruzích', Ex(KJ_ZN), Ex(KJ_FCE)));

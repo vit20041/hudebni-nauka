@@ -30,7 +30,7 @@ Pozdní romantismus pracuje s obrovským orchestrem a dovádí tonalitu na hrani
   o4: [`
 Malíř Monet nemaloval přesné obrysy, ale světlo a dojem. *Debussy* a *Ravel* dělali totéž se zvukem. Hudba plyne volně, barvy se přelévají a tónina není jednoznačná. Používají k tomu třeba *celotónovou stupnici* a akordy, které se posouvají celé naráz.
 
-Poslechni si *Předehru k Faunovu odpoledni*, a potom Ravelovo *Bolero*, kde se stále vracejí tytéž melodie a jen se mění nástroje a sílí zvuk.`, `
+Poslechněte si *Předehru k Faunovu odpoledni*, a potom Ravelovo *Bolero*, kde se stále vracejí tytéž melodie a jen se mění nástroje a sílí zvuk.`, `
 Impresionismus vznikl ve Francii a název převzal z malířství (Monet). Místo tematického vývoje pěstuje barvu a náladu. Používá celotónovou stupnici, mody, pentatoniku a paralelní akordy, a tím oslabuje tonalitu.
 
 *Claude Debussy* (1862–1918) napsal Předehru k Faunovu odpoledni (1894), Moře, Nokturna, operu Pelléas a Mélisanda a klavírní preludia a Obrazy.
@@ -48,7 +48,7 @@ Verismus je italská operní obdoba naturalismu. Přináší příběhy ze živo
 });
 VY.add('dh-17', {
   o1: [`
-Expresionisté nehledali líbivost, chtěli vyjádřit *úzkost a napětí*. *Schönberg* proto opustil tóniny úplně. Později vytvořil pravidlo, které dává hudbě bez tóniny řád: seřaď všech *12 tónů* do řady a pracuj jen s ní. Říká se tomu *dodekafonie*.
+Expresionisté nehledali líbivost, chtěli vyjádřit *úzkost a napětí*. *Schönberg* proto opustil tóniny úplně. Později vytvořil pravidlo, které dává hudbě bez tóniny řád: seřaďte všech *12 tónů* do řady a pracujte jen s ní. Říká se tomu *dodekafonie*.
 
 Jeho žáci ji použili každý po svém: *Berg* nejzpěvněji, *Webern* tak úsporně, že některé skladby trvají pár okamžiků.`, `
 Expresionismus vyjadřuje úzkost a vypjaté city. Jeho jádrem je *druhá vídeňská škola*.
@@ -79,7 +79,7 @@ V Sovětském svazu skládat znamenalo skládat pod dohledem. *Prokofjev* napsal
 
 *Dmitrij Šostakovič* (1906–1975) napsal 15 symfonií, mezi nimi č. 5 a č. 7 Leningradskou, 15 kvartetů a operu Lady Macbeth Mcenského újezdu. Čelil tlaku režimu, zvlášť v letech 1936 a 1948.`],
   o5: [`
-Někteří skladatelé hledali novou hudbu tam, kde žila nejstarší: na vesnici. *Bartók* s *Kodályem* sbírali lidové písně a udělali z nich moderní hudbu. V Americe zatím *Gershwin* spojil symfonický orchestr s jazzem. A *Orffova Carmina Burana* používá staré texty vagantů, které už znáš ze středověku.`, `
+Někteří skladatelé hledali novou hudbu tam, kde žila nejstarší: na vesnici. *Bartók* s *Kodályem* sbírali lidové písně a udělali z nich moderní hudbu. V Americe zatím *Gershwin* spojil symfonický orchestr s jazzem. A *Orffova Carmina Burana* používá staré texty vagantů, které už znáte ze středověku.`, `
 - *Maďarsko*: *Béla Bartók* sbíral folklor a napsal Hudbu pro strunné, bicí a celestu, Koncert pro orchestr a klavírní Mikrokosmos. Vedle něho působil Zoltán *Kodály*.
 - *Polsko*: Karol *Szymanowski*.
 - *Anglie*: Benjamin *Britten* (opera Peter Grimes).
@@ -109,7 +109,7 @@ Serialita rozšiřuje řadu na všechny parametry hudby: výšku, délku, dynami
 
 Podnět dal Olivier *Messiaen* skladbou Mode de valeurs; napsal také Kvartet na konec času a ve svém díle využíval ptačí zpěv. K seriálním autorům patří *Pierre Boulez* (Kladivo bez pána), *Karlheinz Stockhausen* (Gesang der Jünglinge, Gruppen), Luigi *Nono* a Luciano *Berio*.`],
   o2: [`
-Opačný nápad: co když necháš něco *na náhodě* nebo na hráči? To je *aleatorika*. Noty mohou vypadat spíš jako obrázek a skladba dopadne pokaždé jinak.
+Opačný nápad: co když necháte něco *na náhodě* nebo na hráči? To je *aleatorika*. Noty mohou vypadat spíš jako obrázek a skladba dopadne pokaždé jinak.
 
 Nejdál šel *John Cage*. Mezi struny klavíru vkládal šrouby a gumy (*preparovaný klavír*) a ve skladbě *4′33″* hráč nezahraje žádný tón; posluchač vnímá zvuky kolem sebe.`, `
 Aleatorika vnáší do hudby náhodu a volbu interpreta. Používá grafické partitury a otevřenou formu.
@@ -119,10 +119,10 @@ Aleatorika vnáší do hudby náhodu a volbu interpreta. Používá grafické pa
 Dvě cesty k jedné věci: v *Paříži* nahrávali skutečné zvuky a skládali je do celku (*konkrétní hudba*). V *Kolíně* je od začátku vyráběli přístroji (*elektronická hudba*). Z toho vyrostly syntezátory a hudba z počítače.`, `
 *Musique concrète* založil v Paříži *Pierre Schaeffer* roku 1948. Pracuje s nahranými zvuky. *Elektronická hudba* z Kolína nad Rýnem vychází ze zvuků syntetických; později k ní přistoupily syntezátory, počítač a live electronics. Iannis *Xenakis* vytvořil hudbu stochastickou.`],
   o4: [`
-Místo melodie *barva*. Orchestr hraje mnoho sousedních tónů naráz, takže slyšíš jednu velkou zvukovou plochu (*klastr*). *Penderecki* tím vyjádřil hrůzu Hirošimy, *Ligeti* tak pracuje ve skladbě *Atmosphères*. *Górecki* naopak našel jednoduchost a smutek v *Symfonii žalostných písní*.`, `
+Místo melodie *barva*. Orchestr hraje mnoho sousedních tónů naráz, takže slyšíte jednu velkou zvukovou plochu (*klastr*). *Penderecki* tím vyjádřil hrůzu Hirošimy, *Ligeti* tak pracuje ve skladbě *Atmosphères*. *Górecki* naopak našel jednoduchost a smutek v *Symfonii žalostných písní*.`, `
 Témbrová hudba staví na barvě a na zvukových plochách, klastrech. Představuje ji *Krzysztof Penderecki* (Tren obětem Hirošimy) a *György Ligeti* (Atmosphères), který vytvořil mikropolyfonii. K polské škole patří i Henryk *Górecki* (Symfonie žalostných písní). *Spektralismus* zastupuje Gérard Grisey.`],
   o5: [`
-Minimalisté v Americe řekli: stačí *málo*. Vezmi krátký vzorek, opakuj ho a velmi pomalu měň. *Reich* nechává dva stejné vzorky postupně se rozcházet, *Glass* z toho postavil i opery.
+Minimalisté v Americe řekli: stačí *málo*. Vezměte krátký vzorek, opakujte ho a velmi pomalu měňte. *Reich* nechává dva stejné vzorky postupně se rozcházet, *Glass* z toho postavil i opery.
 
 V Evropě napsal *Arvo Pärt* tichou hudbu inspirovanou zvukem zvonů. A *Schnittke* míchal v jedné skladbě několik stylů najednou.`, `
 Minimalismus vzniká v USA v 60. letech. Opakuje krátké vzorce a pozvolna je proměňuje. K autorům patří La Monte *Young*, Terry *Riley* (In C), *Steve Reich* (fázový posun, Music for 18 Musicians, Different Trains), *Philip Glass* (Einstein na pláži) a John *Adams*.

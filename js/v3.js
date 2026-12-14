@@ -2,19 +2,19 @@
 'use strict';
 VY.add('f-stavba', {
   motiv: [`
-*Motiv* je nejkratší kousek hudby, který si zapamatuješ. Vzpomeň na začátek Beethovenovy Páté: čtyři tóny a hned víš, co to je.
+*Motiv* je nejkratší kousek hudby, který si zapamatujete. Vzpomeňte na začátek Beethovenovy Páté: čtyři tóny a hned víte, co to je.
 
-Skladatel ho málokdy jen opakuje. Posune ho výš, otočí, roztáhne, zkrátí nebo z něj vezme jen rytmus. Z jednoho nápadu tak vyroste celá skladba. Zkus si to v ukázce.`, `
+Skladatel ho málokdy jen opakuje. Posune ho výš, otočí, roztáhne, zkrátí nebo z něj vezme jen rytmus. Z jednoho nápadu tak vyroste celá skladba. Zkuste si to v ukázce.`, `
 *Motiv* je nejmenší výrazná hudební myšlenka obvykle v rozsahu jednoho až dvou taktů, někdy jen několika dob, s charakteristickým rytmem a melodickým obrysem. Základem stavby není jeho opakování, ale *motivická práce*: opakování, sekvence, inverze, račí postup, augmentace, diminuce, odštěpení a obměna rytmu nebo intervalů. Přehled je v tabulce. Motivická práce spojuje věty i kontrastní témata a od klasicismu je hlavním prostředkem provedení.`],
   perioda: [`
 Motivy se skládají do *frází* a fráze do *vět*, zpravidla po dvou a čtyřech taktech. Dvě věty vedle sebe jsou jako rozhovor: první se *zeptá* a zastaví se napůl cesty, druhá *odpoví* a skončí doma. Dohromady je to *perioda*, obvykle osm taktů.
 
-Zkus si poslechnout, že se po první větě opravdu nedá skončit.`, `
+Zkuste si poslechnout, že se po první větě opravdu nedá skončit.`, `
 *Fráze* má obvykle dva takty, *věta* čtyři. *Perioda* (8 taktů) spojuje dvě souvztažné věty:
 - *předvětí* končí otevřeně, nejčastěji polovičním závěrem na dominantě,
 - *závětí* uzavírá celým autentickým závěrem na tónice.
 
-Druhy period (například souběžná a kontrastní, modulující, dvojitá) uvádí tabulka. Symetrie se rozrušuje rozšířením (vsuvkou, opakováním závěru), zkrácením nebo překrytím konce s novým začátkem. Hotovou melodickou periodu najdeš v kapitole 8 Dílu I.`],
+Druhy period (například souběžná a kontrastní, modulující, dvojitá) uvádí tabulka. Symetrie se rozrušuje rozšířením (vsuvkou, opakováním závěru), zkrácením nebo překrytím konce s novým začátkem. Hotovou melodickou periodu najdete v kapitole 8 Dílu I.`],
 });
 VY.add('f-pisnove', {
   druhy: [`

@@ -142,7 +142,7 @@ const Satb = (() => {
       if (!done && t.onSolved) { done = true; render(); t.onSolved(false, true); }
     }
     focus = host; host.addEventListener('pointerdown', () => { focus = host; });
-    host.append(h('p', { class: 'hint', html: matchMedia('(pointer: coarse)').matches ? 'Polož prst do osnovy, dojeď na tón a zvedni ho. Sloupec určí akord, hlas vybereš tlačítkem. Tón opravíš šipkami ▲▼. Širokou osnovu posuneš tažením do strany.' : 'Klikni do osnovy nebo hraj na MIDI / klávesnici počítače (<kbd>A</kbd>–<kbd>K</kbd>, oktáva <kbd>Q</kbd>/<kbd>X</kbd>). Tón se zapíše do zvýrazněného akordu a hlasu, potom se kurzor posune. Soprán a alt patří do horní osnovy, tenor a bas do dolní.' }), vRow, aRow, sw, pad, h('div', { class: 'row2' }, chk, playB, del, clr, solB), errs);
+    host.append(h('p', { class: 'hint', html: matchMedia('(pointer: coarse)').matches ? 'Položte prst do osnovy, dojeďte na tón a zvedněte ho. Sloupec určí akord, hlas vyberete tlačítkem. Tón opravíte šipkami ▲▼. Širokou osnovu posunete tažením do strany.' : 'Klikněte do osnovy nebo hrajte na MIDI / klávesnici počítače (<kbd>A</kbd>–<kbd>K</kbd>, oktáva <kbd>Q</kbd>/<kbd>X</kbd>). Tón se zapíše do zvýrazněného akordu a hlasu, potom se kurzor posune. Soprán a alt patří do horní osnovy, tenor a bas do dolní.' }), vRow, aRow, sw, pad, h('div', { class: 'row2' }, chk, playB, del, clr, solB), errs);
     function advanceFrom() { if (fx[cur.c][cur.v] || cols[cur.c][cur.v]) advance(); }
     advanceFrom(); render();
     return { destroy: offB, cols };
@@ -159,7 +159,7 @@ const Satb = (() => {
         const vi = which === 'B' ? 3 : 0;
         const fixed = tk.sol.map(v => { const r = [null, null, null, null]; r[vi] = v[vi]; return r; });
         const q = {
-          html: def.html ? def.html(tk, which) : `<b>${tk.K.name}</b> – ${which === 'B' ? 'zadaný bas: doplň soprán, alt a tenor' : 'zadaný soprán: doplň alt, tenor a bas'}. Funkce jsou pod osnovou.${def.spoj === 'prisny' ? ' Spojuj <b>přísně</b>: společný tón nech ležet, ostatní hlasy krokem; akordy bez společného tónu spoj melodicky.' : def.spoj === 'volny' ? ' Použij aspoň jednou <b>volný spoj</b>.' : ''}`,
+          html: def.html ? def.html(tk, which) : `<b>${tk.K.name}</b> – ${which === 'B' ? 'zadaný bas: doplňte soprán, alt a tenor' : 'zadaný soprán: doplňte alt, tenor a bas'}. Funkce jsou pod osnovou.${def.spoj === 'prisny' ? ' Spojujte <b>přísně</b>: společný tón nechte ležet, ostatní hlasy krokem; akordy bez společného tónu spoj melodicky.' : def.spoj === 'volny' ? ' Použijte aspoň jednou <b>volný spoj</b>.' : ''}`,
           explain: '',
           solutionPlay: () => play(tk.sol),
           custom: (host, finish, onClean) => {

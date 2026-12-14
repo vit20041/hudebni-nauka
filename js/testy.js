@@ -1,8 +1,8 @@
 /* Testy: sestavení vlastního testu z libovolných cvičení učebnice a z vlastních otázek, běh, výsledky, sdílení odkazem */
 'use strict';
 const Testy = (() => {
-  const KINDS = [['vyber', 'výběr z možností'], ['hra', 'hraní na klaviaturu'], ['zapis', 'zápis do osnovy'], ['zpev', 'zpěv do mikrofonu'], ['ukol', 'praktické úlohy (čtyřhlas, diktáty, vyťukávání)']];
-  const NEW = () => ({ n: 'Můj test', s: [], c: 20, m: 'p', t: 0, k: ['vyber', 'hra', 'zapis'], e: 1, o: 'u', own: '' });
+  const KINDS = [['vyberte', 'výběr z možností'], ['hra', 'hraní na klaviaturu'], ['zapis', 'zápis do osnovy'], ['zpev', 'zpěv do mikrofonu'], ['ukol', 'praktické úlohy (čtyřhlas, diktáty, vyťukávání)']];
+  const NEW = () => ({ n: 'Můj test', s: [], c: 20, m: 'p', t: 0, k: ['vyberte', 'hra', 'zapis'], e: 1, o: 'u', own: '' });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = (x, w, f, m) => `${x} ${x === 1 ? w : x >= 2 && x <= 4 ? f : m}`;
 
@@ -61,10 +61,10 @@ const Testy = (() => {
   const link = c => location.href.split('#')[0] + '#/testy/' + enc(c);
 
   /* ---------- otázky ---------- */
-  const modesOf = q => q.custom ? ['ukol'] : [q.choices && 'vyber', q.expect && 'hra', q.write && 'zapis', q.sing && 'zpev'].filter(Boolean);
+  const modesOf = q => q.custom ? ['ukol'] : [q.choices && 'vyberte', q.expect && 'hra', q.write && 'zapis', q.sing && 'zpev'].filter(Boolean);
   function limit(q, kinds) { // ponechá jen povolené způsoby odpovědi
     const m = modesOf(q).filter(x => kinds.includes(x)); if (!m.length) return null;
-    if (!q.custom) { if (!m.includes('vyber')) delete q.choices; if (!m.includes('hra')) delete q.expect; if (!m.includes('zapis')) delete q.write; if (!m.includes('zpev')) delete q.sing; }
+    if (!q.custom) { if (!m.includes('vyberte')) delete q.choices; if (!m.includes('hra')) delete q.expect; if (!m.includes('zapis')) delete q.write; if (!m.includes('zpev')) delete q.sing; }
     return q;
   }
   const optsOf = (d, mode) => Object.fromEntries((d.options || []).map(o => [o.key, mode === 'r' ? pick(o.values)[0] : store.get(`qo:${d.id}:${o.key}`, o.def ?? o.values[0][0])]));
@@ -113,13 +113,13 @@ const Testy = (() => {
     const host = h('div', {});
     const end = h('button', { class: 'btn ghost sm', onclick: () => finish() }, 'Ukončit a vyhodnotit');
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, cfg.m === 'z' ? 'Zkouška' : 'Procvičování'), h('h1', {}, cfg.n || 'Test')), h('div', { class: 'tbar2' }, h('div', { class: 'trow' }, cnt, sc, clock, end), h('div', { class: 'tprogress' }, bar)), host);
-    if (!G.has) { host.append(h('p', {}, 'V testu není žádná otázka. Vyber aspoň jedno cvičení nebo přidej vlastní otázku.'), h('button', { class: 'btn', onclick: back }, 'Zpět')); return; }
+    if (!G.has) { host.append(h('p', {}, 'V testu není žádná otázka. Vyberte aspoň jedno cvičení nebo přidejte vlastní otázku.'), h('button', { class: 'btn', onclick: back }, 'Zpět')); return; }
     const def = { id: 'test-run', title: '', gen: () => cur.q };
     const step = () => {
       if (over) return;
       if (res.length >= G.total) return finish();
       cur = G.next();
-      if (!cur) { if (!res.length) { host.innerHTML = ''; host.append(h('p', {}, 'Z vybraných cvičení nejde sestavit otázka s povolenými způsoby odpovědi. Povol jich víc, nebo vyber jiná cvičení.'), h('button', { class: 'btn', onclick: back }, 'Zpět')); over = true; return; } return finish(); }
+      if (!cur) { if (!res.length) { host.innerHTML = ''; host.append(h('p', {}, 'Z vybraných cvičení nejde sestavit otázka s povolenými způsoby odpovědi. Povolte jich víc, nebo vyberte jiná cvičení.'), h('button', { class: 'btn', onclick: back }, 'Zpět')); over = true; return; } return finish(); }
       def.range = cur.def.range; def.title = cur.def.title;
       cnt.textContent = `Otázka ${res.length + 1} z ${G.total}`; bar.style.width = 100 * res.length / G.total + '%';
       if (cfg.m === 'p') sc.textContent = res.length ? `správně ${res.filter(r => r.ok).length} z ${res.length}` : '';
@@ -151,7 +151,7 @@ const Testy = (() => {
     const by = {}; R.res.forEach(r => { const g = by[r.group] = by[r.group] || [0, 0]; g[1]++; if (r.ok) g[0]++; });
     const wrong = R.res.filter(r => !r.ok), wIds = [...new Set(wrong.map(r => r.id).filter(Boolean))];
     art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Výsledek'), h('h1', {}, cfg.n || 'Test')),
-      h('div', { class: 'tres' }, h('b', { class: 'tpct' }, R.p + ' %'), h('div', {}, h('p', {}, `Správně ${R.ok} z ${num(R.n, 'otázky', 'otázek', 'otázek')}.${R.time ? ' Vypršel čas, nezodpovězené otázky se počítají jako chybné.' : R.res.length < R.n ? ' Nezodpovězené otázky se počítají jako chybné.' : ''}`), cfg.m === 'z' ? h('p', { html: `Orientační známka <b>${grade(R.p)}</b> <span class="mut">(90 % a víc = 1, 75 % = 2, 60 % = 3, 45 % = 4; jen pro představu, tvoje škola může mít jinou stupnici)</span>` }) : null, h('p', { class: 'mut' }, `Čas ${Math.floor(R.sec / 60)} min ${R.sec % 60} s`))),
+      h('div', { class: 'tres' }, h('b', { class: 'tpct' }, R.p + ' %'), h('div', {}, h('p', {}, `Správně ${R.ok} z ${num(R.n, 'otázky', 'otázek', 'otázek')}.${R.time ? ' Vypršel čas, nezodpovězené otázky se počítají jako chybné.' : R.res.length < R.n ? ' Nezodpovězené otázky se počítají jako chybné.' : ''}`), cfg.m === 'z' ? h('p', { html: `Orientační známka <b>${grade(R.p)}</b> <span class="mut">(90 % a víc = 1, 75 % = 2, 60 % = 3, 45 % = 4; jen pro představu, vaše škola může mít jinou stupnici)</span>` }) : null, h('p', { class: 'mut' }, `Čas ${Math.floor(R.sec / 60)} min ${R.sec % 60} s`))),
       h('div', { class: 'row2' }, h('button', { class: 'btn primary', onclick: () => run(art, cfg, back) }, 'Nový test stejného složení'),
         wIds.length ? h('button', { class: 'btn', onclick: () => run(art, { ...cfg, n: 'Opakování chyb', s: wIds.map(i => 'q:' + i), own: '', c: Math.max(10, Math.min(30, wrong.length * 3)), m: 'p', t: 0, e: 1 }, back) }, 'Procvičit cvičení, kde byly chyby') : null,
         h('button', { class: 'btn ghost', onclick: back }, 'Zpět k sestavení')));
@@ -159,8 +159,8 @@ const Testy = (() => {
     if (wrong.length) art.append(h('h2', { class: 'hh' }, `Chyby (${wrong.length})`), h('ol', { class: 'tlist' }, ...wrong.map(r => {
       const li = h('li', {}, h('p', { class: 'mut' }, `${r.group} · ${r.title}`), r.html ? h('div', { class: 'qtext', html: r.html }) : null);
       if (r.staff) { const w = h('div', { class: 'qstaff' }); w.append(Staff.draw({ scale: 1.3, ...r.staff })); li.append(w); }
-      if (r.given !== undefined && r.given !== null) li.append(h('p', { html: 'Tvoje odpověď: ' + dslash(r.given) }));
-      li.append(h('p', { html: '<b>Správně:</b> ' + dslash(r.a || r.ex || 'řešení najdeš přímo v cvičení v uvedené kapitole') + (r.a && r.ex && r.ex !== r.a ? ` <span class="mut">(${dslash(r.ex)})</span>` : '') }));
+      if (r.given !== undefined && r.given !== null) li.append(h('p', { html: 'Vaše odpověď: ' + dslash(r.given) }));
+      li.append(h('p', { html: '<b>Správně:</b> ' + dslash(r.a || r.ex || 'řešení najdete přímo v cvičení v uvedené kapitole') + (r.a && r.ex && r.ex !== r.a ? ` <span class="mut">(${dslash(r.ex)})</span>` : '') }));
       return li;
     })));
     else if (R.res.length) art.append(h('p', {}, 'Bez jediné chyby.'));
@@ -186,9 +186,9 @@ const Testy = (() => {
     const start = () => { draft(); run(art, clean(cfg), back); };
     const go = h('button', { class: 'btn primary', onclick: start }, 'Spustit test');
 
-    art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Testy'), h('p', { class: 'lead' }, 'Sestav si test z čehokoliv v učebnici, přidej vlastní otázky a pošli ho odkazem spolužákům.')));
-    if (broken) art.append(Box('pozor', '<p>Odkaz na test je poškozený nebo neúplný. Můžeš si sestavit vlastní.</p>'));
-    if (shared) art.append(h('div', { class: 'box tip' }, h('p', {}, h('b', {}, 'Připravený test: '), cfg.n), h('p', { class: 'mut' }, `${num(cfg.c, 'otázka', 'otázky', 'otázek')}, ${cfg.m === 'z' ? 'zkouška' : 'procvičování'}${cfg.t ? `, ${cfg.t} min` : ''}. Můžeš ho rovnou spustit, nebo si ho níže upravit.`), h('button', { class: 'btn primary', onclick: start }, 'Spustit tento test')));
+    art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Nástroje'), h('h1', {}, 'Testy'), h('p', { class: 'lead' }, 'Sestavte si test z čehokoliv v učebnici, přidejte vlastní otázky a pošlete ho odkazem spolužákům.')));
+    if (broken) art.append(Box('pozor', '<p>Odkaz na test je poškozený nebo neúplný. Můžete si sestavit vlastní.</p>'));
+    if (shared) art.append(h('div', { class: 'box tip' }, h('p', {}, h('b', {}, 'Připravený test: '), cfg.n), h('p', { class: 'mut' }, `${num(cfg.c, 'otázka', 'otázky', 'otázek')}, ${cfg.m === 'z' ? 'zkouška' : 'procvičování'}${cfg.t ? `, ${cfg.t} min` : ''}. Můžete ho rovnou spustit, nebo si ho níže upravit.`), h('button', { class: 'btn primary', onclick: start }, 'Spustit tento test')));
 
     /* rychlé sestavy */
     const set = (sel, n) => { S = ids(sel); cfg.n = n; build(art, (draft(), cfg)); };
@@ -225,14 +225,14 @@ const Testy = (() => {
       tree.append(d);
     });
     const E = earOnly(); if (E.length) { regEar(); tree.append(h('div', { class: 'tpart tpear' }, mkGroup('Další sluchová cvičení', E.map(d => d.id), () => { }, title))); }
-    art.append(Sec('t-obsah', 'Co má v testu být', P_('Zaškrtni celý předmět, kapitoly nebo jednotlivá cvičení (rozbalí se klepnutím na název).'), tree));
+    art.append(Sec('t-obsah', 'Co má v testu být', P_('Zaškrtněte celý předmět, kapitoly nebo jednotlivá cvičení (rozbalí se klepnutím na název).'), tree));
 
     /* vlastní otázky */
     const st = h('p', { class: 'mut', 'aria-live': 'polite' });
     const ownInfo = () => { const p = parseOwn(cfg.own); st.textContent = (p.ok.length ? `Platných otázek: ${p.ok.length}. ` : '') + (p.bad.length ? `Nerozumím řádkům: ${p.bad.join(', ')} (chybí odpovědi, nebo se opakují).` : ''); };
     const ta = h('textarea', { class: 'town', rows: 4, 'aria-label': 'Vlastní otázky', placeholder: 'Kdo napsal Rusalku? | Antonín Dvořák | Bedřich Smetana | Leoš Janáček' }); ta.value = cfg.own;
     ta.addEventListener('input', () => { cfg.own = ta.value; ownInfo(); upd(); });
-    art.append(Sec('t-vlastni', 'Vlastní otázky', P_('Na každý řádek jedna otázka: otázka, správná odpověď a aspoň jedna špatná, oddělené svislou čárou <b>|</b>. Počet odpovědí je na tobě, v testu se zamíchají.'), ta, st));
+    art.append(Sec('t-vlastni', 'Vlastní otázky', P_('Na každý řádek jedna otázka: otázka, správná odpověď a aspoň jedna špatná, oddělené svislou čárou <b>|</b>. Počet odpovědí je na vás, v testu se zamíchají.'), ta, st));
 
     /* nastavení */
     const sel = (lab, key, vals, f = v => v) => h('label', { class: 'qopt' }, h('span', {}, lab), h('select', { 'aria-label': lab, onchange: e => { cfg[key] = f(e.target.value); upd(); } }, ...vals.map(([v, l]) => h('option', { value: v, selected: String(v) === String(cfg[key]) }, l))));
@@ -249,8 +249,8 @@ const Testy = (() => {
     const saved = () => store.get('testy:uloz', []).map(clean).filter(Boolean);
     const share = async c => {
       const u = link(clean(c)); msg.textContent = '';
-      try { await navigator.clipboard.writeText(u); msg.textContent = 'Odkaz je zkopírovaný, pošli ho komukoliv.' + (u.length > 6000 ? ' Je ale hodně dlouhý a některé aplikace ho můžou zkrátit; pomůže míň vlastních otázek.' : ''); }
-      catch { msg.innerHTML = ''; const i = h('input', { type: 'text', class: 'tname', value: u, readonly: true, 'aria-label': 'Odkaz na test' }); msg.append('Odkaz zkopíruj odsud: ', i); i.select(); }
+      try { await navigator.clipboard.writeText(u); msg.textContent = 'Odkaz je zkopírovaný, pošlete ho komukoliv.' + (u.length > 6000 ? ' Je ale hodně dlouhý a některé aplikace ho můžou zkrátit; pomůže míň vlastních otázek.' : ''); }
+      catch { msg.innerHTML = ''; const i = h('input', { type: 'text', class: 'tname', value: u, readonly: true, 'aria-label': 'Odkaz na test' }); msg.append('Odkaz zkopírujte odsud: ', i); i.select(); }
     };
     art.append(h('div', { class: 'tgo' }, sum, h('div', { class: 'row2' }, go,
       h('button', { class: 'btn', onclick: () => { draft(); const L = saved().filter(x => x.n !== cfg.n); L.unshift(clean(cfg)); store.set('testy:uloz', L.slice(0, 40)); msg.textContent = `Test „${cfg.n}“ je uložený v tomto prohlížeči.`; list(); } }, 'Uložit'),

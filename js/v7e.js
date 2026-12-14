@@ -19,7 +19,7 @@ A proč lidé vůbec začali hrát a zpívat? Možná při práci, možná napod
 
 Žádná z nich nevysvětluje vznik hudby úplně.`],
   o6: [`
-Noty, jak je známe, vznikaly víc než tisíc let. Nejdřív to byly jen háčky nad slovy, které připomněly melodii tomu, kdo ji už znal. Potom přibyly *linky*, potom *délky not* a nakonec *taktové čáry*. Tabulku čti shora dolů: každý řádek přidává jednu informaci, kterou předtím zápis neuměl.`, `
+Noty, jak je známe, vznikaly víc než tisíc let. Nejdřív to byly jen háčky nad slovy, které připomněly melodii tomu, kdo ji už znal. Potom přibyly *linky*, potom *délky not* a nakonec *taktové čáry*. Tabulku čtěte shora dolů: každý řádek přidává jednu informaci, kterou předtím zápis neuměl.`, `
 Tabulka sleduje, jak zápis postupně zachycuje další vlastnosti tónu. Neumy bez linek byly jen oporou paměti. Linky a klíče Guidona z Arezza určily výšku, modální a menzurální notace délku. Tisk Ottaviana Petrucciho (1501) umožnil šíření vícehlasu a 17. století přineslo taktové čáry, generálbas a dnešní podobu not. Ve 20. století zápis doplňují grafické a verbální partitury a zápis elektroniky.`],
   o7: [`
 Celá historie hudby v jedné dlouhé větě: nejdřív zpíval jeden hlas, pak dva vedle sebe, pak čtyři rovnocenné, pak jedna melodie s basem, pak melodie s akordy, potom se tónina uvolňovala, až se rozpadla, a nakonec existují vedle sebe všechny způsoby.`, `
@@ -92,7 +92,7 @@ Dobu charakterizuje absolutismus, protireformace, třicetiletá válka (1618–1
 
 Vznikají pojmy *prima pratica* pro polyfonii 16. století a *seconda pratica* pro Monteverdiho postoj, že slovo vládne hudbě.`],
   o6: [`
-Podívej se, z čeho se velké barokní skladby *skládají*. Opera se skládá z čísel: v *recitativu* se děj posune, v *árii* se postava zastaví a prožije cit. *Oratorium* má vypravěče a nehraje se na jevišti, *suita* je sled tanců a *koncert* obvykle tři věty, rychlá, pomalá, rychlá.`, `
+Podívejte se, z čeho se velké barokní skladby *skládají*. Opera se skládá z čísel: v *recitativu* se děj posune, v *árii* se postava zastaví a prožije cit. *Oratorium* má vypravěče a nehraje se na jevišti, *suita* je sled tanců a *koncert* obvykle tři věty, rychlá, pomalá, rychlá.`, `
 - *Opera*: předehra, recitativ (secco, accompagnato), arioso, árie, ansámbl, sbor, balet.
 - *Oratorium* má vypravěče (testo) a nemá jevištní akci. V *pašijích* vystupuje evangelista, Kristus a turba (zástup), přidávají se chorály a árie.
 - *Kantáta* je sled recitativů a árií, u Bacha se sborem a chorálem.
@@ -100,7 +100,7 @@ Podívej se, z čeho se velké barokní skladby *skládají*. Opera se skládá 
 - *Sonáta* je da chiesa (čtyři věty pomalu–rychle) a da camera (tance).
 - *Koncert* je concerto grosso, nebo sólový, obvykle v pořadí rychle–pomalu–rychle.`],
   o7: [`
-Srovnej tři skladatele: *Bach* zůstal v Německu, psal hustou hudbu plnou hlasů. *Händel* cestoval, podnikal v Londýně a psal opery a oratoria. *Vivaldi* byl benátský kněz a houslista, jehož hudba je jasná a přehledná.`, `
+Srovnejte tři skladatele: *Bach* zůstal v Německu, psal hustou hudbu plnou hlasů. *Händel* cestoval, podnikal v Londýně a psal opery a oratoria. *Vivaldi* byl benátský kněz a houslista, jehož hudba je jasná a přehledná.`, `
 Tabulka porovnává život, těžiště tvorby a sazbu. Bachovým středem je duchovní hudba, varhany a hustá polyfonie. Händel píše opery a oratoria, jeho sazba je plošná a sborově účinná. Vivaldi staví na melodii, ritornelu a jasné harmonii.`],
   o8: [`
 Bachovo dílo se snadno zapamatuje podle měst: *Výmar* = varhany, *Köthen* = nástroje (Braniborské koncerty, sóla pro housle a violoncello), *Lipsko* = kostel a velké závěrečné skladby. Čtyři Bachovi synové byli taky skladatelé; nejmladší *Johann Christian* ovlivnil malého Mozarta.`, `
@@ -160,21 +160,21 @@ Orchestr dostal nové barvy: žestě s ventily, basklarinet, harfy a pikolu. Ber
 - *Forma*: rozšíření, cyklická jednota motivů a jednovětost (Lisztova Sonáta h moll).
 - *Orchestr*: ventilové žestě, anglický roh, basklarinet, harfy, pikola a dělené smyčce. Oporou byl Berliozův Traktát o instrumentaci.`],
   o6: [`
-*Schubert* udělal z klavíru v písni druhého vypravěče: v Markétce slyšíš kolovrátek, v Králi duchů uhání kůň. Některé písně mají v každé sloce stejnou hudbu, jiné ji mění a některé ji skládají pořád novou.
+*Schubert* udělal z klavíru v písni druhého vypravěče: v Markétce slyšíte kolovrátek, v Králi duchů uhání kůň. Některé písně mají v každé sloce stejnou hudbu, jiné ji mění a některé ji skládají pořád novou.
 
 *Schumann* rád nechal klavír po zpěvákovi *dozpívat*. A v jeho klavírních cyklech vystupují dvě vymyšlené postavy, Florestan a Eusebius.`, `
 *Schubert* spojil zpěv a klavír v rovnocenné partnery (triolový cval v Králi duchů, kolovrat v Markétce u přeslice). Píseň může být *strofická*, *variovaně strofická* nebo *prokomponovaná*.
 
 *Schumann* dává klavíru dohry, v nichž píseň doznívá. Jeho „písňovým rokem“ je rok 1840 (Láska básníkova, Láska a život ženy). V klavírních cyklech vystupují jeho postavy Florestan a Eusebius.`],
   o7: [`
-*Chopin* psal skoro jen pro klavír, a přitom všechno: od snivých *nokturen* přes *etudy* až po polské tance *mazurku* a *polonézu*. Poznáš ho podle *rubata*, pružného tempa, a podle ozdobené, zpívající melodie.`, `
+*Chopin* psal skoro jen pro klavír, a přitom všechno: od snivých *nokturen* přes *etudy* až po polské tance *mazurku* a *polonézu*. Poznáte ho podle *rubata*, pružného tempa, a podle ozdobené, zpívající melodie.`, `
 Chopin napsal nokturna, 24 preludií ve všech tóninách, dva cykly etud (op. 10 a 25), 4 balady, 4 scherza, valčíky, mazurky a polonézy, v nichž polský tanec povýšil na umění, a 2 klavírní koncerty.
 
 Znaky jeho slohu jsou *rubato*, zpěvná melodie s ozdobami, bohatá harmonie a práce s pedálem.`],
   o8: [`
 Wagner psal nejen hudbu, ale i *texty* oper, a to podle mýtů. Orchestr sám vypráví děj, protože každá postava, věc i myšlenka má svůj *leitmotiv*. Hudba neskončí po árii, plyne dál, odtud *nekonečná melodie*. Největší dílo, *Prsten Nibelungův*, má čtyři večery.
 
-Pamatuj si i horší stránku: Wagner psal antisemitské spisy a nacisté jeho hudbu později zneužili.`, `
+Pamatujte si i horší stránku: Wagner psal antisemitské spisy a nacisté jeho hudbu později zneužili.`, `
 Wagner si psal vlastní libreta, čerpal z mýtu a z orchestru udělal nositele dění. Používá *leitmotivy*, nekonečnou melodii místo uzavřených čísel a hustou chromatiku. *Prsten Nibelungův* tvoří Zlato Rýna, Valkýra, Siegfried a Soumrak bohů. Napsal spisy Umění a revoluce a Opera a drama.
 
 Ovlivnil Brucknera, R. Strausse, Mahlera, Fibicha i mladého Schönberga. K úplnému obrazu patří i jeho antisemitské spisy a pozdější zneužití nacismem.`],
@@ -234,7 +234,7 @@ Na pozvání mecenášky Jeannette *Thurberové* vedl Dvořák Národní konzerv
 
 Vznikly symfonie *Z Nového světa* (1893), Americký kvartet F dur (Spillville), Biblické písně, Violoncellový koncert h moll a Humoresky op. 101.`],
   o8: [`
-Kolem roku 1900 existovaly vedle sebe tři odlišné směry: *pozdní romantismus* je monumentální, *impresionismus* jemný a barevný a *verismus* usiluje o pravdivost. Tabulka ti je srovná i s hlavními jmény.`, `
+Kolem roku 1900 existovaly vedle sebe tři odlišné směry: *pozdní romantismus* je monumentální, *impresionismus* jemný a barevný a *verismus* usiluje o pravdivost. Tabulka vám je srovná i s hlavními jmény.`, `
 Na přelomu století se uplatňují tři hlavní směry. Pozdní romantismus směřuje k velkému orchestru, chromatice a monumentálnosti, impresionismus k barvě, modům, paralelismům a náladě, verismus k realistickému ději a vypjatému zpěvu. Představitele uvádí tabulka.`],
   o9: [`
 Čím Debussy dosahuje neurčitého zvuku? Používá *celotónovou stupnici* a *pentatoniku*, staré církevní mody, akordy, které se nerozvádějí, a hlavně *paralelní posuny*: celý akord putuje nahoru a dolů. Podnětem mu byl i javánský *gamelan* z výstavy roku 1889. Ravel je ostřejší a má rád tanec a jazz.`, `
@@ -252,7 +252,7 @@ VY.add('dh-17', {
 První polovina 20. století byla krutá: válka, revoluce, krize, diktatury. Skladatelé proto utíkali, hlavně do Ameriky. Nacisté moderní hudbu dokonce vystavili jako odstrašující příklad, jako *zvrhlé umění* (1938). Zároveň ale nastoupila nová média: gramofon, rozhlas, film.`, `
 Období určuje první světová válka, revoluce v Rusku, hospodářská krize, nacismus a stalinismus. Umělci emigrují do USA (Schönberg, Stravinskij, Bartók, Hindemith, Martinů). Nová média jsou gramofon, rozhlas a film. Pojem *zvrhlé umění* připomíná výstava Entartete Musik (1938).`],
   o7: [`
-Dodekafonie po krocích: *1.* seřaď všech 12 tónů tak, aby se žádný neopakoval. *2.* Udělej z řady čtyři podoby: původní, převrácenou (co šlo nahoru, jde dolů), pozpátku a převrácenou pozpátku. *3.* Každou můžeš začít na kterémkoli tónu. *4.* Z těchto podob se skládá.`, `
+Dodekafonie po krocích: *1.* seřaďte všech 12 tónů tak, aby se žádný neopakoval. *2.* Udělejte z řady čtyři podoby: původní, převrácenou (co šlo nahoru, jde dolů), pozpátku a převrácenou pozpátku. *3.* Každou můžete začít na kterémkoli tónu. *4.* Z těchto podob se skládá.`, `
 - Řada (série) obsahuje všech dvanáct tónů a žádný se neopakuje dřív, než zazní ostatní.
 - Má čtyři tvary: *základní* (P), *inverzi* (I), *račí* (R) a *račí inverzi* (RI).
 - Každý tvar lze transponovat na 12 stupňů, celkem tedy vzniká 48 tvarů.
@@ -293,7 +293,7 @@ Poválečnou Evropu rozděluje železná opona. Na Západě stát podporuje avan
 *Serialita* chce všechno řídit, *aleatorika* dává prostor náhodě. Zajímavé je, že posluchač to někdy nepozná: oboje může znít stejně náhodně. Proto se od 60. let hledalo něco jiného.`, `
 Tabulka porovnává princip, zápis a představitele. Serialita znamená úplnou kontrolu, aleatorika náhodu a volbu. Paradox je v tom, že obojí může znít podobně náhodně, a proto se od 60. let hledají jiné cesty.`],
   o8: [`
-Minimalistické postupy: přidávat noty po jedné (*additivní proces*), pustit dva stejné vzorky nepatrně jinak rychle (*fázový posun*), libovolně opakovat krátké úseky, nebo nechat znít jeden dlouhý tón. Zkus si: pusť dvě stejné smyčky a jednu nepatrně zpomal.`, `
+Minimalistické postupy: přidávat noty po jedné (*additivní proces*), pustit dva stejné vzorky nepatrně jinak rychle (*fázový posun*), libovolně opakovat krátké úseky, nebo nechat znít jeden dlouhý tón. Zkuste si: pusťte dvě stejné smyčky a jednu nepatrně zpomalte.`, `
 - *Additivní proces*: přidávání a ubírání not (Glass).
 - *Fázový posun*: dvě stejné vrstvy se rozcházejí (Reich: It's Gonna Rain, Piano Phase).
 - *Opakované moduly* s volným počtem opakování (Riley: In C).

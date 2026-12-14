@@ -8,7 +8,7 @@ const FR = (() => {
   const kname = k => k.name;
   const rel = (k, dAcc, mode) => T.KEYS.find(x => x.acc === k.acc + dAcc && x.mode === mode);
   Q.sonTon = {
-    id: 'f-sonata-ton', title: 'Tóninový plán sonátové formy', desc: 'Urči tóninu vedlejšího tématu podle klasického tóninového plánu.',
+    id: 'f-sonata-ton', title: 'Tóninový plán sonátové formy', desc: 'Určete tóninu vedlejšího tématu podle klasického tóninového plánu.',
     gen: () => {
       for (let i = 0; i < 50; i++) {
         const k = pick(T.KEYS.filter(x => Math.abs(x.acc) <= 4));
@@ -28,23 +28,23 @@ const FR = (() => {
     ['heterofonie', 'hlasy hrají tutéž melodii současně, ale každý trochu jinak zdobenou'], ['rozšíření', 'prodloužení věty nad pravidelný počet taktů'], ['vsuvka', 'vložený úsek uvnitř věty, který ji rozšíří'],
     ['překrytí (elize)', 'poslední takt jedné věty je současně prvním taktem další'], ['cezura', 'místo, kde se hudební myšlenka člení (jako čárka nebo tečka)'], ['tematická věta', 'stavba 2 + 2 + 4 takty: motiv, jeho opakování a rozvinutí'],
     ['faktura', 'způsob, jak jsou v sazbě uspořádány hlasy a doprovod'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.sonPojmy = F3.terms('f-pojmy-sonata2', 'Sonátová forma podrobně – pojmy', [
     ['převedení (most)', 'úsek expozice, který moduluje od hlavního k vedlejšímu tématu'], ['závěrečná skupina', 'konec expozice, potvrzuje tóninu vedlejšího tématu'], ['retransice', 'konec provedení, připravuje návrat hlavního tématu, často na dominantě'],
     ['falešná repríza', 'hlavní téma se v provedení objeví v jiné tónině, jako by začínala repríza'], ['kóda', 'dohra po repríze, u Beethovena někdy jako druhé provedení'], ['monotematická sonátová forma', 'vedlejší téma je obměnou hlavního (častá u Haydna)'],
     ['dvojitá expozice', 'v koncertu: témata nejdřív zahraje orchestr, potom sólista'], ['kadence (sólová)', 'volný sólový úsek v koncertu, často před kódou první věty'], ['fugato', 'úsek s fugovými nástupy uvnitř homofonní skladby'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.koncert = F3.terms('f-pojmy-koncert', 'Koncert a cykly – pojmy', [
     ['concerto grosso', 'barokní koncert, ve kterém se střídá skupina sólistů s celým orchestrem'], ['concertino', 'skupina sólistů v concertu grossu'], ['ripieno (tutti)', 'celý orchestr v concertu grossu'],
     ['ritornel', 'orchestrální úsek, který se v barokním koncertu vrací mezi sólovými epizodami'], ['divertimento', 'lehký zábavný cyklus o více větách, často pro menší obsazení'], ['serenáda', 'večerní hudba, cyklus lehčích vět, původně pro venkovní provedení'],
     ['partita', 'barokní název pro suitu (u Bacha i pro sólové housle)'], ['symfonická suita', 'výběr z baletu, opery nebo scénické hudby pro koncertní provedení'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.opera = F3.terms('f-pojmy-opera', 'Opera a duchovní formy – pojmy', [
     ['libreto', 'text opery'], ['předehra (ouvertura)', 'orchestrální úvod opery'], ['recitativ secco', 'recitativ doprovázený jen generálbasem (cembalo, violoncello)'], ['recitativ accompagnato', 'recitativ doprovázený orchestrem'],
     ['árie da capo', 'árie A – B – A, ve které zpěvák při návratu A zdobí'], ['ansámbl', 'současný zpěv několika sólistů (duet, tercet, kvartet)'], ['finále', 'závěr jednání, kde se sejde více postav a děj vrcholí'],
     ['ordinarium', 'neměnné části mše: Kyrie, Gloria, Credo, Sanctus, Agnus Dei'], ['proprium', 'části mše, které se mění podle dne církevního roku'], ['opera buffa', 'italská komická opera 18. století'],
     ['opera seria', 'vážná italská opera na mytologický nebo historický námět'], ['singspiel', 'německá zpěvohra s mluvenými dialogy'], ['hudební drama', 'Wagnerova opera s průběžnou hudbou a příznačnými motivy'],
-  ], 'Přiřaď pojem k popisu.');
+  ], 'Přiřaďte pojem k popisu.');
   Q.rondoPlan = F3.qa('f-rondo-plan', 'Rondo a variace – otázky', [
     ['V jaké tónině bývá první epizoda (B) ronda v dur?', 'v dominantové tónině', ['v subdominantové tónině', 've stejnojmenné moll', 'v hlavní tónině']],
     ['Čím se sonátové rondo liší od velkého ronda?', 'na místě střední epizody je provedení a epizoda B se vrací v hlavní tónině', ['nemá refrén', 'má jen jednu epizodu', 'refrén se vrací v jiné tónině']],
@@ -99,11 +99,11 @@ const FR = (() => {
       L([['Bach', 'Francouzské suity BWV 812–817', 'tance v reprízové dvoudílné formě'], ['Händel', 'Suita d moll HWV 437, Sarabanda', '']])),
     Sec('analyza', 'Jak rozebrat malou formu',
       h('ol', {},
-        h('li', { html: 'Najdi <b>závěry</b> (kadence): kde se hudba zastaví na tónice nebo na dominantě.' }),
-        h('li', { html: 'Spočítej <b>takty</b> mezi závěry a urči věty a periody.' }),
-        h('li', { html: 'Porovnej úseky: <b>opakování</b> (a – a), <b>obměna</b> (a – a′), nebo <b>kontrast</b> (a – b)?' }),
-        h('li', { html: 'Zjisti <b>tóniny</b> dílů (hlavní, dominantová, paralelní).' }),
-        h('li', { html: 'Zapiš <b>schéma</b> s čísly taktů, například a (1–8) – b (9–16) – a (17–24).' })),
+        h('li', { html: 'Najděte <b>závěry</b> (kadence): kde se hudba zastaví na tónice nebo na dominantě.' }),
+        h('li', { html: 'Spočítejte <b>takty</b> mezi závěry a určete věty a periody.' }),
+        h('li', { html: 'Porovnejte úseky: <b>opakování</b> (a – a), <b>obměna</b> (a – a′), nebo <b>kontrast</b> (a – b)?' }),
+        h('li', { html: 'Zjistěte <b>tóniny</b> dílů (hlavní, dominantová, paralelní).' }),
+        h('li', { html: 'Zapište <b>schéma</b> s čísly taktů, například a (1–8) – b (9–16) – a (17–24).' })),
       Tbl(['Skladba', 'Schéma'], [
         ['L. van Beethoven: Óda na radost (melodie)', 'a – a′ – b – a′ (malá třídílná se zopakovaným prvním dílem)'],
         ['W. A. Mozart: „Ah, vous dirai-je, maman“ (téma KV 265)', 'a – b – a']

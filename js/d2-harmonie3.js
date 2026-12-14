@@ -105,7 +105,7 @@ const HX3 = (() => {
   }
   function melodyQuiz(id, title, level, defMode) {
     return {
-      id, title, desc: 'Je zadaný jen soprán. Ke každému tónu vyber funkci. Správných řešení bývá víc, posuzuje se, jestli akord tón obsahuje a jestli je sled funkcí správný.',
+      id, title, desc: 'Je zadaný jen soprán. Ke každému tónu vyberte funkci. Správných řešení bývá víc, posuzuje se, jestli akord tón obsahuje a jestli je sled funkcí správný.',
       options: [{ key: 'what', label: 'Úkol', values: [['f', 'jen funkce'], ['fs', 'funkce i čtyřhlas']], def: defMode || 'f' }, { key: 'lv', label: 'Akordy', values: [[1, 'T, S, D'], [2, '+ obraty a K⁶₄'], [3, '+ D⁷ a obraty'], [4, '+ Sp, Tp']], def: level }, { key: 'n', label: 'Počet tónů', values: [[4, '4'], [6, '6'], [8, '8']], def: 6 }],
       gen: o => {
         const tk = H.task({ level: o.lv, n: o.n, mode: 'dur' });
@@ -113,7 +113,7 @@ const HX3 = (() => {
         const toks = H.LEVEL[o.lv]; const lab = t => H.label(H.spec(t, K));
         const model = tk.toks.map(lab).join(' – ');
         const q = {
-          html: `<b>${K.name}</b>: zharmonizuj melodii.`,
+          html: `<b>${K.name}</b>: zharmonizujte melodii.`,
           explain: `jedno z možných řešení: ${model}`,
           play: () => { Snd.stopAll(); Snd.melody(sop.map(T.midi), 0.7, 0.65); },
           solutionPlay: () => Satb.play(tk.sol),
@@ -125,7 +125,7 @@ const HX3 = (() => {
             sop.forEach((p, i) => grid.append(h('label', {}, h('span', {}, `${i + 1}. ${T.name(p)}`), h('select', { onchange: e => { chosen[i] = e.target.value; msg.innerHTML = ''; draw(); } }, h('option', { value: '' }, '–'), ...toks.map(t => h('option', { value: t }, lab(t)))))));
             const check = () => {
               msg.innerHTML = '';
-              if (chosen.some(c => !c)) { msg.append(h('div', {}, 'Vyber funkci ke všem tónům.')); return; }
+              if (chosen.some(c => !c)) { msg.append(h('div', {}, 'Vyberte funkci ke všem tónům.')); return; }
               const E = [], W2 = []; const specs = chosen.map(t => H.spec(t, K));
               specs.forEach((s, i) => { if (!s.tn.some(t => H.same(t, sop[i]))) E.push([`${i + 1}. tón`, `${T.name(sop[i], { oct: false })} nepatří do akordu ${lab(chosen[i])} (${s.tn.map(t => T.base(t.step, t.alt)).join(', ')})`]); });
               if (chosen[0] !== 'T') E.push(['začátek', 'melodie má začít tónikou v základním tvaru']);
@@ -137,9 +137,9 @@ const HX3 = (() => {
               if (E.length) { msg.append(ul); return; }
               const sol = H.solve(specs, K, sop.map(p => ({ 0: p })));
               msg.append(h('div', { class: 'okmsg' }, 'Funkce jsou zvolené správně ✓'), ul);
-              if (!sol) msg.append(h('p', { class: 'hint' }, 'S tímto sopránem ale nevychází čtyřhlas bez chyby ve vedení hlasů. Zkus někde zaměnit základní tvar za obrat nebo jinou funkci.'));
+              if (!sol) msg.append(h('p', { class: 'hint' }, 'S tímto sopránem ale nevychází čtyřhlas bez chyby ve vedení hlasů. Zkuste někde zaměnit základní tvar za obrat nebo jinou funkci.'));
               if (o.what === 'f' || !sol) {
-                if (sol) { const w = h('div', { class: 'qstaff sol' }); w.append(Satb.draw(sol, { K, specs, scale: 1.2 })); msg.append(h('p', { class: 'hint' }, 'Tvoje harmonizace ve čtyřhlasu:'), w, PlayBtn('Přehrát', () => Satb.play(sol))); q.explain = 'tvoje volba funkcí je správná'; finish(true); }
+                if (sol) { const w = h('div', { class: 'qstaff sol' }); w.append(Satb.draw(sol, { K, specs, scale: 1.2 })); msg.append(h('p', { class: 'hint' }, 'Vaše harmonizace ve čtyřhlasu:'), w, PlayBtn('Přehrát', () => Satb.play(sol))); q.explain = 'vaše volba funkcí je správná'; finish(true); }
                 return;
               }
               grid.querySelectorAll('select').forEach(s => { s.disabled = true; }); chk.disabled = true;
@@ -223,7 +223,7 @@ const HX3 = (() => {
     const host = h('div', {}), out = h('div', { class: 'wout' }); let m = null;
     const gen = () => {
       Snd.stopAll(); m = make(); host.innerHTML = '';
-      if (!m) { out.textContent = 'Nepodařilo se sestavit, zkus to znovu.'; return; }
+      if (!m) { out.textContent = 'Nepodařilo se sestavit, zkuste to znovu.'; return; }
       const w = h('div', { class: 'qstaff' });
       w.append(Satb.draw(m.sol, { K: m.K, specs: m.specs, scale: 1.2, colors: m.sol.map((_, c) => c === m.at || (m.kind && c === m.at - 1) ? Array(4).fill('var(--accent)') : null) }));
       host.append(w); out.innerHTML = `<b>${m.K.name}</b> → <b>${m.K2.name}</b>: ${m.txt}`;
@@ -236,7 +236,7 @@ const HX3 = (() => {
 
 /* ============ II.10 Melodické tóny ============ */
 const MEL_TYP = {
-  id: 'h-mel-typ', title: 'Urči melodický tón', desc: 'Plná červená hlavička je melodický tón. Urči jeho druh podle toho, jak k němu hlas přichází a jak ho opouští.',
+  id: 'h-mel-typ', title: 'Určete melodický tón', desc: 'Plná červená hlavička je melodický tón. Určete jeho druh podle toho, jak k němu hlas přichází a jak ho opouští.',
   gen: () => {
     let m = null; while (!m) m = HX3.melodic(pick(Object.keys(HX3.MT)), { level: 4 });
     return {
@@ -249,7 +249,7 @@ const MEL_TYP = {
 };
 Chapters.push({
   id: 'h-melodicke', part: 2, n: 10, title: 'Melodické tóny', short: 'průchod, střídavý tón, průtah, anticipace, následný tón, prodleva',
-  lead: 'Hlasy nemusí zpívat jen tóny akordů. Melodické (neakordické) tóny je spojují a zdobí. Každý druh poznáš podle toho, jak k němu hlas přichází a jak z něj odchází.',
+  lead: 'Hlasy nemusí zpívat jen tóny akordů. Melodické (neakordické) tóny je spojují a zdobí. Každý druh poznáte podle toho, jak k němu hlas přichází a jak z něj odchází.',
   quizzes: ['h-mel-typ', 'h-mel-druh', 'h-mel-pojmy'],
   render(b) {
     b.append(Sec('prehled', 'Přehled',
@@ -261,7 +261,7 @@ Chapters.push({
         ['<b>následný tón</b>', 'skokem z jiného tónu téhož akordu', 'volně', 'lehká'],
         ['<b>prodleva</b>', 'tón akordu', 'leží (většinou v basu), zatímco se akordy nad ním mění', 'přes víc dob'],
       ]),
-      Box('def', '<p>V ukázkách jsou <b>tóny akordů prázdné hlavičky</b>, melodický tón je <b>plná červená hlavička</b>. Zapsané jsou výšky, ne přesné délky; délky uslyšíš při přehrání.</p>')));
+      Box('def', '<p>V ukázkách jsou <b>tóny akordů prázdné hlavičky</b>, melodický tón je <b>plná červená hlavička</b>. Zapsané jsou výšky, ne přesné délky; délky uslyšíte při přehrání.</p>')));
     b.append(Sec('pruchod', 'Průchod a střídavý tón',
       P_('<b>Průchod</b> vyplní tercii mezi dvěma akordickými tóny. <b>Střídavý tón</b> (svrchní nebo spodní) se od akordického tónu odchýlí o krok a vrátí se.'),
       h('div', { class: 'rgrid' }, HX3.melDemo('pruchod', 'průchod'), HX3.melDemo('stridavy', 'střídavý tón'))));
@@ -302,11 +302,11 @@ Chapters.push({
     const demo = (toks, acc, mode, cap) => { const K = H.key(acc, mode); const specs = toks.map(t => H.spec(t, K)); const sol = H.solve(specs); return HX2.show(K, HX3.withFigs(specs), sol, cap); };
     b.append(Sec('ukazky', 'Ukázky realizace',
       h('div', { class: 'rgrid' }, demo(['T', 'S6', 'K64', 'D7', 'T'], 0, 'dur', 'C dur'), demo(['T', 'S', 'D', 'T'], -1, 'moll', 'd moll: posuvka ♯ zvyšuje tercii dominanty (cis)'), demo(['T', 'S6', 'D65', 'T'], -3, 'moll', 'c moll: citlivý tón h je v basu, píše se přímo u noty')), demo(['T', 'D65', 'T', 'D43', 'T6', 'S', 'D', 'T'], 0, 'dur', 'C dur s obraty D⁷'),
-      Box('tip', '<p>Postup: 1. pod číslicí si představ základní tón akordu, 2. urči, které tóny zní, 3. spoj je s předchozím akordem nejkratší cestou a zkontroluj paralely.</p>')));
+      Box('tip', '<p>Postup: 1. pod číslicí si představte základní tón akordu, 2. určete, které tóny zní, 3. spojte je s předchozím akordem nejkratší cestou a zkontrolujte paralely.</p>')));
     const ks = Object.keys(HX3.FIG);
     b.append(Sec('cviceni', 'Cvičení',
       Ex({
-        id: 'h-gb-cti', title: 'Přečti číslice', desc: 'Které tóny zní nad zadaným basem?',
+        id: 'h-gb-cti', title: 'Přečtěte číslice', desc: 'Které tóny zní nad zadaným basem?',
         gen: () => {
           const acc = pick([-3, -2, -1, 0, 1, 2, 3]), f = pick(ks), d = 16 + rnd(8); const bass = T.fromDia(d, T.keyAlt(acc, d % 7));
           const txt = x => HX3.figChord(acc, bass, x).map(p => T.name(p, { oct: false })).join(' – ');
@@ -320,7 +320,7 @@ Chapters.push({
         }
       }),
       Ex({
-        id: 'h-gb-znacka', title: 'Doplň číslice', desc: 'Jak se akord zapíše v generálbasu?',
+        id: 'h-gb-znacka', title: 'Doplňte číslice', desc: 'Jak se akord zapíše v generálbasu?',
         gen: () => {
           const acc = pick([-3, -2, -1, 0, 1, 2, 3]), f = pick(ks), d = 16 + rnd(7); const bass = T.fromDia(d, T.keyAlt(acc, d % 7));
           const ps = HX3.figChord(acc, bass, f).map((p, i) => i ? { ...p, oct: p.oct + 1 } : p).map((p, i) => ({ ...p, st: i ? 0 : 1 }));
@@ -329,10 +329,10 @@ Chapters.push({
         }
       }),
       Ex(Satb.quiz({
-        id: 'h-gb-real', title: 'Realizuj generálbas', desc: 'Doplň nad číslovaný bas soprán, alt a tenor. Funkce nejsou napsané, akordy čti z číslic.',
+        id: 'h-gb-real', title: 'Realizujte generálbas', desc: 'Doplňte nad číslovaný bas soprán, alt a tenor. Funkce nejsou napsané, akordy čtěte z číslic.',
         options: [{ key: 'lv', label: 'Akordy', values: [[2, 'kvintakordy, 6, 6 4'], [3, '+ 7, 6 5, 4 3, 2'], [5, '+ vedlejší dominanty']] }, { key: 'mode', label: 'Tónina', values: [['dur', 'durová'], ['moll', 'mollová'], ['mix', 'náhodně']] }, { key: 'n', label: 'Počet akordů', values: [[4, '4'], [6, '6'], [8, '8']], def: 6 }],
         task: o => { const tk = H.task({ level: o.lv, n: o.n, mode: o.mode }); return { ...tk, specs: HX3.withFigs(tk.specs) }; },
-        html: tk => `<b>${tk.K.name}</b>: realizuj číslovaný bas.`, given: 'B',
+        html: tk => `<b>${tk.K.name}</b>: realizujte číslovaný bas.`, given: 'B',
       }))));
   }
 });
@@ -341,27 +341,27 @@ function FIGTXT(f) { return f === '5/3' ? 'bez číslic (5, 3)' : f.split('/').j
 /* ============ II.12 Harmonizace melodie ============ */
 Chapters.push({
   id: 'h-melodie', part: 2, n: 12, title: 'Harmonizace melodie', short: 'vlastní volba funkcí k danému sopránu',
-  lead: 'Dosud byly funkce předepsané. Teď je volíš podle sebe: ke každému tónu melodie najdeš akord, který ho obsahuje a logicky navazuje.',
+  lead: 'Dosud byly funkce předepsané. Teď je volíte podle sebe: ke každému tónu melodie najdete akord, který ho obsahuje a logicky navazuje.',
   quizzes: ['h-mel-f', 'h-mel-fs'],
   render(b) {
     const K = H.key(0, 'dur'); const ROWS = K.sc.map((c, i) => [T.base(c.step, c.alt), ...['T', 'S', 'D', 'Sp', 'Tp', 'D7'].map(t => { const r = H.spec(t, K).tn.find(x => H.same(x, c)); return r ? ({ 1: 'základ', 3: 'tercie', 5: 'kvinta', 7: 'septima' }[r.role]) : '–'; })]);
     b.append(Sec('postup', 'Jak postupovat',
       h('ol', {},
-        h('li', { html: '<b>Začátek a konec:</b> začni i skonči T, před koncem urči závěr (D – T, S – T, případně K⁶₄ – D – T).' }),
-        h('li', { html: '<b>Možnosti:</b> ke každému tónu si vypiš akordy, které ho obsahují.' }),
-        h('li', { html: '<b>Sled:</b> vybírej tak, aby harmonie směřovala T → S → D → T. Po dominantě nenásleduje subdominanta.' }),
-        h('li', { html: '<b>Bas:</b> snaž se o plynulý bas v protipohybu k sopránu, použij obraty.' }),
+        h('li', { html: '<b>Začátek a konec:</b> začněte i skončete T, před koncem určete závěr (D – T, S – T, případně K⁶₄ – D – T).' }),
+        h('li', { html: '<b>Možnosti:</b> ke každému tónu si vypište akordy, které ho obsahují.' }),
+        h('li', { html: '<b>Sled:</b> vybírejte tak, aby harmonie směřovala T → S → D → T. Po dominantě nenásleduje subdominanta.' }),
+        h('li', { html: '<b>Bas:</b> snažte se o plynulý bas v protipohybu k sopránu, použijte obraty.' }),
         h('li', { html: '<b>Citlivý tón a septima</b> v melodii musí mít kam jít: h → c, f → e nad D⁷.' })),
       Tbl(['Tón v C dur', 'T', 'S', 'D', 'Sp', 'Tp', 'D⁷'], ROWS),
-      Box('tip', '<p>Melodii c – d – c můžeš podložit T – D⁶ – T: bas c – h – c jde v protipohybu.</p>'),
-      Box('def', '<p>Kontrola posuzuje, jestli akord tón obsahuje, začátek, závěr a sled funkcí. Řešení bývá víc, posuzuje se tvoje volba, ne shoda se vzorem.</p>')));
-    b.append(Sec('cviceni', 'Cvičení', Ex(HX3.melodyQuiz('h-mel-f', 'Vyber funkce k melodii', 1, 'f')), Ex(HX3.melodyQuiz('h-mel-fs', 'Vyber funkce a napiš čtyřhlas', 2, 'fs'))));
+      Box('tip', '<p>Melodii c – d – c můžete podložit T – D⁶ – T: bas c – h – c jde v protipohybu.</p>'),
+      Box('def', '<p>Kontrola posuzuje, jestli akord tón obsahuje, začátek, závěr a sled funkcí. Řešení bývá víc, posuzuje se vaše volba, ne shoda se vzorem.</p>')));
+    b.append(Sec('cviceni', 'Cvičení', Ex(HX3.melodyQuiz('h-mel-f', 'Vyberte funkce k melodii', 1, 'f')), Ex(HX3.melodyQuiz('h-mel-fs', 'Vyberte funkce a napište čtyřhlas', 2, 'fs'))));
   }
 });
 
 /* ============ II.13 Sekvence, chromatická a enharmonická modulace ============ */
 const ENH_KAM = {
-  id: 'h-enh-kam', title: 'Kam vede enharmonická záměna?', desc: 'Výchozí tónina a přepsaný akord jsou vidět, závěr ne. Urči cílovou tóninu.',
+  id: 'h-enh-kam', title: 'Kam vede enharmonická záměna?', desc: 'Výchozí tónina a přepsaný akord jsou vidět, závěr ne. Určete cílovou tóninu.',
   gen: () => {
     let m = null; while (!m) m = HX3.enhMod();
     const cut = m.sol.slice(0, m.at + 1), sp = m.specs.slice(0, m.at + 1).map((s, i) => i === m.at ? { ...s, lab: '= ?', labDeg: '= ?' } : s);
