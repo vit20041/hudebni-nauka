@@ -16,13 +16,16 @@ const MER = (() => {
     const at = d => { let g = S[0]; for (const k of S) if (k.s <= d + 1e-6) g = k; const u = Math.max(-50, Math.min(d - g.s, g.len)); if (g.t === 'l') return [g.x + u * Math.cos(g.a * RAD), g.y + u * Math.sin(g.a * RAD), g.a]; const b = g.a + g.g * u / g.R / RAD; return [g.cx + g.g * g.R * Math.sin(b * RAD), g.cy - g.g * g.R * Math.cos(b * RAD), b]; };
     const pts = (s0, s1, st) => { const o = [], N = Math.max(1, Math.ceil((s1 - s0) / st)); for (let i = 0; i <= N; i++) o.push(s0 + (s1 - s0) * i / N); S.forEach(g => { if (g.s > s0 && g.s < s1) o.push(g.s); }); return o.sort((p, q) => p - q); };
     const P = (d, off = 0) => { const [X, Y, A] = at(d); return r2(U * (X - off * Math.sin(A * RAD))) + ' ' + r2(U * (Y + off * Math.cos(A * RAD))); };
-    return { U, L: s, at, P, segs: S,
+    /* odlesk podél trubice, posunutý od osy o k-násobek poloměru */
+    const hi = (f, k, s0 = 0, s1 = s, st = 5) => 'M' + pts(s0, s1, st).map(d => P(d, f(d) * k)).join('L');
+    return { U, L: s, at, P, segs: S, hi,
       d: (s0 = 0, s1 = s, st = 4) => 'M' + pts(s0, s1, st).map(d => P(d)).join('L'),
       out: (r, s0 = 0, s1 = s, st = 5) => { const f = typeof r === 'function' ? r : () => r, p = pts(s0, s1, st); return 'M' + p.map(d => P(d, f(d))).join('L') + 'L' + p.reverse().map(d => P(d, -f(d))).join('L') + 'Z'; } };
   }
   const tab = T => d => { if (d <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (d <= T[i][0]) { const [a, p] = T[i - 1], [b, q] = T[i]; return p * (q / p) ** ((d - a) / (b - a)); } return T[T.length - 1][1]; };
+  const gloss = (b, f, s0, s1, o) => { const m = b.U * f(((s0 || 0) + (s1 || b.L)) / 2); return `<path class="gls" d="${b.hi(f, -.5, s0, s1, o.st)}" stroke-width="${r2(m * .32)}"/><path class="gls sh" d="${b.hi(f, .68, s0, s1, o.st)}" stroke-width="${r2(m * .5)}"/>`; };
   /* trubice: stěna a vrtání (r = vnitřní poloměr podle vzdálenosti od začátku) */
-  const pipe = (b, r, s0, s1, o = {}) => { const f = typeof r === 'function' ? r : () => r, w = o.w || .8; return `<path class="${o.c || 'metal'} n" d="${b.out(d => f(d) + w, s0, s1, o.st)}"/>` + (o.in === 0 ? '' : `<path class="vr" d="${b.out(f, s0, s1, o.st)}"/>`); };
+  const pipe = (b, r, s0, s1, o = {}) => { const f = typeof r === 'function' ? r : () => r, w = o.w || .8; return `<path data-coil="1" class="${o.c || 'metal'} n" d="${b.out(d => f(d) + w, s0, s1, o.st)}"/>` + (o.in === 0 ? '' : `<path class="vr" d="${b.out(f, s0, s1, o.st)}"/>`) + gloss(b, d => f(d) + w, s0, s1, o); };
   /* volby pro vlnu podle skutečného poloměru vrtání */
   const wsOf = (b, r, n = 40, s1 = b.L) => Array.from({ length: n + 1 }, (_, i) => [r1(b.U * s1 * i / n), r2(b.U * r(s1 * i / n))]);
 

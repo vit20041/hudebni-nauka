@@ -588,7 +588,7 @@ button.arow:hover { background: var(--soft); }
 
 /* simulace nástrojů */
 .simbox { margin: 8px 0; } .simn { max-width: 320px; } .simq { max-width: 520px; }
-svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; overflow: hidden; --metal: color-mix(in srgb, #c9a24a 45%, var(--paper)); --wood: color-mix(in srgb, #b87333 42%, var(--paper)); --black: color-mix(in srgb, #23262b 78%, var(--paper)); }
+svg.sim { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; overflow: hidden; --metal: color-mix(in srgb, #d6a338 68%, var(--paper)); --metal2: color-mix(in srgb, #c3cad0 82%, var(--paper)); --case: color-mix(in srgb, #d6a338 30%, var(--soft)); --wood: color-mix(in srgb, #c07a35 66%, var(--paper)); --wood2: color-mix(in srgb, #7a431a 74%, var(--paper)); --black: color-mix(in srgb, #23262b 88%, var(--paper)); --bone: #f5efe0; --reed: color-mix(in srgb, #dcb65a 82%, var(--paper)); --skin: color-mix(in srgb, #d98c7a 55%, var(--paper)); --felt: color-mix(in srgb, #b3392f 62%, var(--paper)); --mag: color-mix(in srgb, var(--accent2) 50%, var(--paper)); --varn: color-mix(in srgb, #b9591c 74%, var(--paper)); --spru: color-mix(in srgb, #e2ab58 76%, var(--paper)); --copp: color-mix(in srgb, #c4683a 78%, var(--paper)); --hls: color-mix(in srgb, #e3b18f 48%, var(--paper)); --hlm: color-mix(in srgb, #c4574f 56%, var(--paper)); --hlt: color-mix(in srgb, #d98a80 50%, var(--paper)); --hlb: color-mix(in srgb, #e8dcc0 82%, var(--paper)); }
 .sim text { font: 600 15px var(--fb); fill: var(--ink); } .sim text.sm { font-size: 12px; font-weight: 500; } .sim text.b { fill: var(--accent); }
 .sim .t0 { fill: none; stroke: var(--ink); stroke-linecap: butt; } .sim .t0.wd { stroke: color-mix(in srgb, #7a3b16 75%, var(--ink)); } .sim .t0.sl { stroke: var(--accent2); }
 .sim .t1 { fill: none; stroke: var(--metal); } .sim .t1f { fill: var(--soft); }
@@ -866,3 +866,11 @@ body.t3lock { overflow: hidden; }
 .t3tx[hidden] { display: none; }
 .t3tx.oc:not(.mo) { color: #2b1608; text-shadow: none; } .t3tx.oc.on { color: #fff; text-shadow: 0 0 4px #4a1006, 0 0 2px #4a1006; } .t3tx.oc.far { opacity: 0; }
 @media (max-width: 600px) { .t3b { flex-direction: row; } }
+/* 2D nákresy: odlesky trubic a klidnější rámečky */
+.sim .t2 { fill: none; stroke: #fff; opacity: .5; } .sim .gls { fill: none; stroke: #fff; opacity: .42; pointer-events: none; stroke-linejoin: round; } .sim .gls.sh { stroke: #000; opacity: .13; }
+.sim .zf { stroke-width: 1.2; opacity: .3; } .sim .hz { opacity: .32; fill: transparent; }
+.sim .hz:hover, .sim .zf:hover { opacity: .9; }
+.sim .varn, .sim .spru, .sim .copp { stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.sim .rod.n { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; } .sim .rod.in.n { stroke: var(--metal2); stroke-width: 2.8; }
+.sim .ruler text { paint-order: stroke; stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; }
+@media (max-width: 600px) { .sim.simf .sb text.sm { font-size: 14px; } }

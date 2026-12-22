@@ -23,12 +23,18 @@ const SIMW = (() => {
   const el = (t, c, p) => { const e = document.createElementNS(NS, t); e.setAttribute('class', c); p.append(e); return e; };
   const lerp = (tab, x) => { for (let i = 1; i < tab.length; i++) { const [a, p] = tab[i - 1], [b, q] = tab[i]; if (x <= b) return x <= a ? p : p + (q - p) * (x - a) / (b - a); } return tab[tab.length - 1][1]; };
 
+  /* délka a body cesty: lomená čára (M, L) se počítá přímo, je to mnohem rychlejší než měření v prohlížeči */
+  const way = path => {
+    const d = path.getAttribute('d'); if (/[^ML\d\s.,-]/.test(d) || d.lastIndexOf('M') > 0) return { TL: path.getTotalLength(), at: l => path.getPointAtLength(l) };
+    const q = d.match(/-?[\d.]+/g).map(Number), S = [0], n = q.length / 2; for (let i = 1; i < n; i++) S.push(S[i - 1] + Math.hypot(q[2 * i] - q[2 * i - 2], q[2 * i + 1] - q[2 * i - 1]));
+    return { TL: S[n - 1], at: l => { let a = 0, b = n - 1; while (b - a > 1) { const m = (a + b) >> 1; if (S[m] <= l) a = m; else b = m; } const t = Math.max(0, Math.min(1, (l - S[a]) / (S[b] - S[a] || 1))); return { x: q[2 * a] + (q[2 * b] - q[2 * a]) * t, y: q[2 * a + 1] + (q[2 * b + 1] - q[2 * a + 1]) * t }; } };
+  };
   function build(path, extra) {
     const o = Object.assign({ w: 'none', n: 1, h: 5, u: 1, s: 1, R: 60 }, JSON.parse(path.dataset.o), extra), g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'wv');
-    const it = { g, o, f: .35 * o.n ** .8 * o.s }, TL = path.getTotalLength(), L = TL * o.u;
+    const it = { g, o, f: .35 * o.n ** .8 * o.s }, W = way(path), TL = W.TL, L = TL * o.u;
     const N = Math.max(16, Math.min(220, Math.round(L / 5))), P = [], H = [], be = o.be ? [...o.be].sort((a, b) => a[0] - b[0]) : null;
     for (let i = 0; i <= N; i++) {
-      const l = L * i / N, q = path.getPointAtLength(l), a = path.getPointAtLength(Math.max(0, l - 1)), b = path.getPointAtLength(Math.min(TL, l + 1)), m = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const l = L * i / N, q = W.at(l), a = W.at(Math.max(0, l - 1)), b = W.at(Math.min(TL, l + 1)), m = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       P.push([q.x, q.y, -(b.y - a.y) / m, (b.x - a.x) / m]);
       H.push(be && TL - l < be[be.length - 1][0] ? lerp(be, TL - l) : o.ws ? lerp(o.ws, l) : o.h);
     }

@@ -6,7 +6,7 @@ const SIM = (() => {
   const r1 = x => Math.round(x * 10) / 10;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* trubka v řezu: obrys, světlo trubice a podle potřeby proud vzduchu */
-  const tube = (d, w = 18, cls = '') => `<path class="t0 ${cls}" d="${d}" stroke-width="${w}"/><path class="t1" d="${d}" stroke-width="${w - 5}"/>`;
+  const tube = (d, w = 18, cls = '') => `<path class="t0 ${cls}" d="${d}" stroke-width="${w}"/><path class="t1" d="${d}" stroke-width="${w - 5}"/><path class="t2" d="${d}" stroke-width="${r1((w - 5) * .3)}"/>`;
   const air = (d, cls = '') => `<path class="air ${cls}" d="${d}"/>`;
   const snd = SIMW.snd;
   const txt = (x, y, t, a = 'middle', cls = '') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${t}</text>`;
