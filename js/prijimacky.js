@@ -4,7 +4,7 @@
    Kapitoly mají předmět `pz` (záložka Přijímačky v predmety.js). Musí se načíst před predmety.js. */
 'use strict';
 const PZ = (() => {
-  document.head.append(h('style', {}, '.pzrt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pzrtb{min-width:52px;justify-content:center}.pzrtb .smufl{font-family:Bravura;font-size:32px;line-height:1;display:inline-block;height:40px;padding-top:4px}.pzi{border-top:1px solid var(--rule);padding:10px 0}.pzi .wt{font:600 12px Inter,sans-serif;color:var(--accent2)}.pzh{margin-top:26px}'));
+  document.head.append(h('style', {}, '.pzrt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pzrtb{min-width:52px;justify-content:center}.pzrtb .smufl{font-family:Bravura;font-size:32px;line-height:1;display:inline-block;height:40px;padding-top:4px}.pzi{border-top:1px solid var(--rule);padding:10px 0}.pzi .wt{font:600 12px var(--fb);color:var(--accent2)}.pzh{margin-top:26px}'));
   const K = 'https://www.kjj.cz';
   const SRC = {
     rizeni: K + '/new2018/uchazeci/zajemci-o-studium-na-konzervatori/prijimaci-rizeni-do-1-rocniku-oboru-s-talentovou-zkouskou',

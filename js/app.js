@@ -28,7 +28,7 @@ const App = (() => {
   const nav = $('#nav');
 
   /* obsah: hledání nahoře, předměty jako rozbalovací seznam (otevřený je jeden), nástroje dole */
-  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['testy', '✎', 'Testy', 'Testy – sestavte si vlastní'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
+  const TOOLS = [['sluch', '♪', 'Sluch', 'Sluchová výchova'], ['lab', '⌨', 'Laboratoř', 'Laboratoř – co hraju?'], ['3d', '◈', '3D', '3D simulace'], ['testy', '✎', 'Testy', 'Testy – sestavte si vlastní'], ['pokrok', '✓', 'Pokrok', 'Můj pokrok'], ['nastaveni', '⚙', 'Nastavení', 'Vstupy a nastavení']];
   const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const curId = () => location.hash.replace(/^#\/?/, '').split('/')[0] || '';
   let navBody = null, navQ = null, openPart = 0; // openPart: 1… = otevřený díl, 0 = vše sbalené
@@ -105,7 +105,8 @@ const App = (() => {
     document.body.classList.toggle('solo', id === 'cviceni');
     if (id === 'cviceni') { renderSolo(anchor); syncNav(); return; }
     const c = Chapters.find(x => x.id === id);
-    if (c) renderChapter(c);
+    if (c) { store.set('last', c.id); renderChapter(c); }
+    else if (id === '3d') T3.render(main, anchor);
     else if (id === 'lab') renderLab();
     else if (id === 'pokrok') renderProgress();
     else if (id === 'nastaveni') renderSettings();
@@ -117,10 +118,19 @@ const App = (() => {
     else if (id === 'sprava') Tester.renderAdmin(main);
     else renderHome();
     syncNav();
-    if (anchor && id !== 'testy') { const t = document.getElementById(anchor); if (t) { t.scrollIntoView(); let mv = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(n => addEventListener(n, () => { mv = true; }, { once: true, passive: true })); [350, 1000].forEach(ms => setTimeout(() => { if (!mv && t.isConnected) t.scrollIntoView(); }, ms)); } }
+    if (anchor && id !== 'testy' && id !== '3d') { const t = document.getElementById(anchor); if (t) { t.scrollIntoView(); let mv = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(n => addEventListener(n, () => { mv = true; }, { once: true, passive: true })); [350, 1000].forEach(ms => setTimeout(() => { if (!mv && t.isConnected) t.scrollIntoView(); }, ms)); } }
     else main.scrollTop = 0, window.scrollTo(0, 0);
   }
 
+  /* obsah kapitoly zvýrazní oddíl, který je právě na obrazovce */
+  function spy(toc, secs) {
+    const L = [...toc.children], io = new IntersectionObserver(() => {
+      if (!toc.isConnected) { io.disconnect(); return; }
+      let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) k = i; });
+      L.forEach((a, i) => a.classList.toggle('on', i === k));
+    }, { rootMargin: '-34% 0px -65% 0px' });
+    secs.forEach(s => io.observe(s));
+  }
   function renderChapter(c) {
     const idx = Chapters.indexOf(c);
     const art = h('article', { class: 'chap' });
@@ -134,7 +144,7 @@ const App = (() => {
     const secs = $$('section.sec', body);
     if (secs.length > 2) {
       const toc = h('nav', { class: 'ctoc', 'aria-label': 'Obsah kapitoly' }, ...secs.map(s => h('a', { href: `#/${c.id}/${s.id}`, onclick: e => { e.preventDefault(); s.scrollIntoView({ behavior: 'smooth' }); } }, s.querySelector('h2').textContent)));
-      art.insertBefore(toc, body);
+      art.insertBefore(toc, body); spy(toc, secs);
     }
     const pn = h('nav', { class: 'pn' });
     if (idx > 0) pn.append(h('a', { href: '#/' + Chapters[idx - 1].id, class: 'prev' }, h('small', {}, 'předchozí'), Chapters[idx - 1].title));
@@ -175,23 +185,58 @@ const App = (() => {
     main.append(art);
   }
 
+  /* skupiny předmětů na úvodní stránce: [nadpis, klíče předmětů, barva hřbetu] */
+  const HGR = [['Zkoušky', ['mz', 'pz'], 'var(--accent)'], ['Teorie a sluch', ['irsa', 'hn', 'har', 'zh', 'hf', 'cp'], 'var(--brand)'], ['Nástroje, zvuk a management', ['nan', 'aku', 'zzn', 'zhm'], 'var(--brass)'], ['Dějiny', ['dh', 'dpj'], 'var(--good)']];
+  const kapitol = n => `${n} ${n === 1 ? 'kapitola' : n > 1 && n < 5 ? 'kapitoly' : 'kapitol'}`;
+  const done = qs => qs.filter(id => Stats.mastered(id)).length;
+  /* klaviatura v záhlaví: co se zahraje, to se zapíše a pojmenuje */
+  function heroPiano() {
+    const nm = h('div', { class: 'heron', 'aria-live': 'polite' }), sw = h('div', { class: 'heros' }), pw = h('div', { class: 'herop' });
+    const small = matchMedia('(max-width: 640px)').matches, pi = Piano.create(pw, { from: 60, to: small ? 72 : 84, h: small ? 130 : 96 });
+    const show = ms => {
+      const l = [...new Set(ms)].sort((a, b) => a - b); if (!l.length && show.any) return; // poslední souzvuk zůstane zapsaný
+      show.any = !!l.length; const ps = l.map(m => T.spellMidi(m)), id = l.length ? T.identify(l) : null;
+      sw.innerHTML = ''; sw.append(Staff.draw({ staves: [{ clef: 'g' }], items: ps.length ? [{ t: 'n', d: 'w', ps }] : [], minWidth: 170, fit: true }));
+      nm.innerHTML = ''; nm.append(h('b', {}, id ? id.text : 'Zahrajte tón nebo akord'), h('span', {}, id ? (id.sub || ps.map(p => T.name(p)).join(' · ')) : 'Stránka ho zapíše a pojmenuje.'));
+    };
+    show([]);
+    const el = h('div', { class: 'herokb' }, h('div', { class: 'heroout' }, sw, nm), pw), off = Bus.on('held', show);
+    const obs = new MutationObserver(() => { if (!el.isConnected) { off(); pi.destroy(); obs.disconnect(); } }); obs.observe(main, { childList: true });
+    return el;
+  }
+  function subject(pt, pi, col) {
+    const list = Chapters.filter(c => c.part === pi + 1), ov = list.find(c => c.id === 'p-' + pt.k), rest = list.filter(c => c !== ov);
+    const qs = [...new Set(list.flatMap(c => c.quizzes || []))], m = done(qs);
+    const d = h('details', { class: 'subj', style: `--g:${col}` },
+      h('summary', {}, h('span', { class: 'sab' }, pt.n), h('span', { class: 'stt' }, h('b', {}, pt.title), h('span', { class: 'hs' }, pt.sub || '')),
+        h('span', { class: 'sct' }, kapitol(list.length), m ? h('span', {}, `zvládnuto ${m} z ${qs.length} cvičení`) : null),
+        m ? h('span', { class: 'hbar' }, h('i', { style: `width:${100 * m / qs.length}%` })) : null));
+    const ul = h('ol', { class: 'schap' }, ...(ov ? [ov] : []).concat(rest).map(c => {
+      const q = c.quizzes || [], k = done(q);
+      return h('li', {}, h('a', { href: '#/' + c.id }, h('span', { class: 'nn' }, c === ov ? '•' : c.n), h('span', {}, h('b', {}, c === ov ? 'Přehled předmětu' : c.title), c.short && c !== ov ? h('span', { class: 'hs' }, c.short) : null), k ? h('span', { class: 'np' + (k === q.length ? ' full' : '') }, k === q.length ? '✓' : `${k}/${q.length}`) : null));
+    }));
+    d.append(ul); if (pt.soon) d.append(h('p', { class: 'mut ssoon' }, 'Připravuji: ' + pt.soon.join(' · ') + '.'));
+    return d;
+  }
   function renderHome() {
     const art = h('article', { class: 'chap home' });
-    art.append(h('header', { class: 'chead' }, h('div', { class: 'kick' }, 'Interaktivní učebnice'), h('h1', {}, 'Hudební nauka a harmonie'),
-      h('p', { class: 'lead', html: 'Od notové osnovy po čtyřhlasou sazbu. Každá kapitola má výklad s živými ukázkami a cvičení, ve kterých odpovídáte výběrem, hrou na klaviaturu nebo MIDI klávesy, zápisem do osnovy nebo zpěvem do mikrofonu.' })));
-    art.append(h('a', { class: 'hcard htest', href: '#/testy' }, h('b', {}, '✎ Testy'), h('span', { class: 'hs' }, 'Sestavte si test z libovolných kapitol i vlastních otázek, procvičujte nebo si dejte zkoušku a pošlete ho spolužákům odkazem.')));
-    art.append(h('button', { class: 'hcard homeas', type: 'button', onclick: () => Asistent.open() }, h('b', {}, '? Asistent'), h('span', { class: 'hs' }, 'Poradí s ovládáním, provede vás stránkou krok za krokem, sestaví plán cvičení a najde, co hledáte.')));
-    PARTS.forEach((pt, pi) => {
-      const grid = h('div', { class: 'hgrid' });
-      Chapters.filter(c => c.part === pi + 1).forEach(c => {
-      const qs = c.quizzes || []; const m = qs.filter(id => Stats.mastered(id)).length;
-      grid.append(h('a', { class: 'hcard', href: '#/' + c.id }, h('span', { class: 'hn' }, c.n), h('b', {}, c.title), h('span', { class: 'hs' }, c.short || ''),
-        qs.length ? h('span', { class: 'hbar' }, h('i', { style: `width:${100 * m / qs.length}%` })) : null));
-      });
-      art.append(h('h2', { class: 'hh' }, h('a', { href: '#/p-' + pt.k }, pt.title), h('span', { class: 'hab' }, pt.n)));
-      if (grid.children.length) art.append(grid);
-      if (pt.soon) art.append(h('p', { class: 'mut' }, (grid.children.length ? 'Dále připravuji: ' : 'Připravuji: ') + pt.soon.join(' · ') + '.'));
-    });
+    const last = Chapters.find(c => c.id === store.get('last', null)), first = Chapters.find(c => c.id === 'ton');
+    const go = last || first;
+    art.append(h('header', { class: 'chead hero' }, h('div', { class: 'herot' }, h('h1', {}, 'Hudební nauka a harmonie'),
+      h('p', { class: 'lead' }, 'Interaktivní učebnice pro konzervatoř: výklad s ukázkami, cvičení na klaviatuře, do not i hlasem, simulace nástrojů a příprava na maturitu.'),
+      h('div', { class: 'heroa' }, go ? h('a', { class: 'btn primary', href: '#/' + go.id }, last ? 'Pokračovat: ' + (last.id.startsWith('p-') ? PARTS[last.part - 1].title : last.title) : 'Začít první kapitolou') : null, h('a', { class: 'btn', href: '#/3d' }, '3D simulace'))), heroPiano()));
+    const tool = (ic, t, s, o) => h(o.href ? 'a' : 'button', { class: 'tool' + (o.cls || ''), ...(o.href ? { href: o.href } : { type: 'button', onclick: o.go }) }, h('span', { class: 'tic', 'aria-hidden': 'true' }, ic), h('span', {}, h('b', {}, t), h('span', { class: 'hs' }, s)));
+    art.append(h('div', { class: 'tools' },
+      tool('✎', 'Testy', 'Sestavte si test z kapitol i vlastních otázek a pošlete ho odkazem.', { href: '#/testy' }),
+      tool('♪', 'Sluch', 'Intervaly, akordy, diktáty a intonace na jednom místě.', { href: '#/sluch' }),
+      tool('?', 'Asistent', 'Provede vás stránkou, sestaví plán cvičení a najde, co hledáte.', { go: () => Asistent.open(), cls: ' homeas' }),
+      tool('★', 'Novinky', `Co se na stránce změnilo. Poslední úprava ${Novinky.posledni()}.`, { href: '#/novinky' })));
+    const left = new Set(PARTS.map(p => p.k));
+    const group = (t, keys, col) => {
+      const g = h('div', { class: 'subjs' }); keys.forEach(k => { const pi = PARTS.findIndex(p => p.k === k); if (pi >= 0) { left.delete(k); g.append(subject(PARTS[pi], pi, col)); } });
+      if (g.children.length) art.append(h('h2', { class: 'hh' }, t), g);
+    };
+    HGR.forEach(x => group(...x)); if (left.size) group('Ostatní', [...left], 'var(--mut)');
     art.append(h('div', { class: 'hint2' },
       h('h3', {}, 'Jak hrát'),
       h('ul', {},
@@ -199,7 +244,6 @@ const App = (() => {
         h('li', { html: '<b>Klávesnice počítače</b> – řada <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> jsou bílé klávesy od c¹, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd> <kbd>U</kbd> černé; <kbd>Q</kbd>/<kbd>X</kbd> posune o oktávu.' }),
         h('li', { html: '<b>MIDI klávesy</b> – zapněte v <a href="#/nastaveni">Nastavení</a> (Chrome nebo Edge).' }),
         h('li', { html: '<b>Mikrofon</b> – u cvičení se zpěvem; stránka rozpozná výšku jednoho zpívaného tónu.' }))));
-    art.append(h('a', { class: 'hcard htest', href: '#/novinky' }, h('b', {}, '★ Novinky a úpravy'), h('span', { class: 'hs' }, `Co se na stránce změnilo, s datem. Poslední úprava ${Novinky.posledni()}.`)));
     const nv = Navstevy.link(); if (nv) art.append(nv);
     main.append(art);
   }

@@ -2,6 +2,13 @@
 'use strict';
 const Novinky = (() => {
   const N = [
+    ['2026-12-22', [
+      'Nový vzhled celé učebnice v teplých barvách, světlý i tmavý režim. Nová úvodní stránka s klaviaturou a přehledem předmětů, v dlouhých kapitolách na širokém monitoru obsah po straně.',
+      '3D simulace (v menu položka 3D): housle, kytara, trubka, trombon, klarinet, flétna, křídlo a tympán. Modely se dají otáčet a přiblížit, části mají popisky a většinu nástrojů lze rozložit.',
+      'Simulace nástrojů v kapitolách: přepínač 2D nákres / 3D model.',
+      '3D akustika a harmonie: kmitání struny, chvění blány, šíření zvuku v sále, kvintová spirála a síť příbuzných akordů.',
+      'Orchestr na pódiu: 73 hráčů, americké a německé rozsazení, ukázka zvuku každé skupiny po klepnutí.',
+    ]],
     ['2026-12-14', [
       'Zápis not do osnovy (tón, interval, akord – ve cvičeních i testech): odpověď se vyhodnotí až tlačítkem Potvrdit nebo Enterem. Zapsanou notu jde klepnutím vybrat a posunout šipkami, změnit jí posuvku nebo ji smazat; dále Zpět, Smazat vše a klávesy Delete/Backspace.',
       'Celá učebnice teď vyká (výklady, zadání cvičení, testy, asistent).',

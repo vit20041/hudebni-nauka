@@ -119,7 +119,7 @@ Chapters.push({
           ];
           const [q, a] = pick(cases);
           const wrong = cases.map(x => x[1]).concat(['A B C D', 'A B C A B C', 'A B B C D', 'A B C D A B']).filter(x => x !== a);
-          return { html: `Zápis: <b style="font-family:Fraunces,serif;font-size:20px">${q}</b><br>Jak se to zahraje?`, choices: makeChoices(a, uniq(wrong), 4), answer: a, explain: a };
+          return { html: `Zápis: <b style="font-family:var(--fh);font-size:20px">${q}</b><br>Jak se to zahraje?`, choices: makeChoices(a, uniq(wrong), 4), answer: a, explain: a };
         }
       })));
   }
