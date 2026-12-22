@@ -864,3 +864,5 @@ body.t3lock { overflow: hidden; }
 @media (max-width: 600px) { .t3tx.lbl { font-size: 10.5px; padding: 1px 6px; } }
 .t3tx.mo { color: #fff6e4; text-shadow: 0 0 4px #4a2408, 0 0 2px #4a2408; }
 .t3tx[hidden] { display: none; }
+.t3tx.oc:not(.mo) { color: #2b1608; text-shadow: none; } .t3tx.oc.on { color: #fff; text-shadow: 0 0 4px #4a1006, 0 0 2px #4a1006; } .t3tx.oc.far { opacity: 0; }
+@media (max-width: 600px) { .t3b { flex-direction: row; } }

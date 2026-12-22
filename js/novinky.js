@@ -8,6 +8,8 @@ const Novinky = (() => {
       'Simulace nástrojů v kapitolách: přepínač 2D nákres / 3D model.',
       '3D akustika a harmonie: kmitání struny, chvění blány, šíření zvuku v sále, kvintová spirála a síť příbuzných akordů.',
       'Orchestr na pódiu: 73 hráčů, americké a německé rozsazení, ukázka zvuku každé skupiny po klepnutí.',
+      '3D dechové nástroje: proud vzduchu je dobře vidět i při stisknutých ventilech a zvýrazněné části. Nově u trubky, trombonu, klarinetu a flétny také tlak ve vzduchovém sloupci (stojatá vlna) pro různé přirozené tóny.',
+      '3D modely: věrnější kovy, dřevo a klapky, celý nástroj v záběru i po rozložení a plynulejší otáčení na slabších zařízeních.',
     ]],
     ['2026-12-14', [
       'Zápis not do osnovy (tón, interval, akord – ve cvičeních i testech): odpověď se vyhodnotí až tlačítkem Potvrdit nebo Enterem. Zapsanou notu jde klepnutím vybrat a posunout šipkami, změnit jí posuvku nebo ji smazat; dále Zpět, Smazat vše a klávesy Delete/Backspace.',

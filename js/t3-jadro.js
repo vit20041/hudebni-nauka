@@ -7,29 +7,31 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* ---------- materiály ---------- */
-function grain(base, dark, n = 90) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'); let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
-  x.fillStyle = base; x.fillRect(0, 0, 256, 512); x.strokeStyle = dark;
-  for (let i = 0; i < n; i++) { x.globalAlpha = .05 + R() * .16; x.lineWidth = .6 + R() * 2; const p = R() * 256, a = R() * 5; x.beginPath(); for (let y = 0; y <= 512; y += 32) x.lineTo(p + a * Math.sin(y / 512 * 2 * Math.PI + i), y); x.stroke(); }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+/* kresba dřeva: jemná rovná léta; flame = příčné žíhání javoru */
+function grain(base, dark, n = 90, flame = 0) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+  x.fillStyle = base; x.fillRect(0, 0, 512, 512); x.strokeStyle = x.fillStyle = dark;
+  for (let i = 0; i < n; i++) { x.globalAlpha = .05 + R() * .15; x.lineWidth = .5 + R() * 1.8; const p = (i + R()) / n * 512, a = R() * 3; for (const o of [0, 512, -512]) { if (o && p + o < -8 && p + o > 520) continue; x.beginPath(); for (let y = 0; y <= 512; y += 32) x.lineTo(p + o + a * Math.sin(y / 512 * 2 * Math.PI + i), y); x.stroke(); } }
+  if (flame) for (let i = 0; i < flame; i++) { const y = (i + R() * .5) / flame * 512, w = 512 / flame * (.35 + R() * .3); for (let k = 0; k < 5; k++) { x.globalAlpha = .05; x.beginPath(); for (let q = 0; q <= 512; q += 32) x.lineTo(q, y + 7 * Math.sin(q / 512 * 2 * Math.PI + i) + w * k / 10); for (let q = 512; q >= 0; q -= 32) x.lineTo(q, y + 7 * Math.sin(q / 512 * 2 * Math.PI + i) + w * (1 - k / 10)); x.fill(); } }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function materials() {
   const S = o => new THREE.MeshStandardMaterial(o), P = o => new THREE.MeshPhysicalMaterial(o), two = THREE.DoubleSide;
-  const g = (a, b, r) => { const t = grain(a, b); t.repeat.set(r, r); return t; };
+  const g = (a, b, r, n, f) => { const t = grain(a, b, n, f); t.repeat.set(r, r); return t; };
   return {
-    varnish: P({ map: g('#b4561f', '#4a1a06', .07), roughness: .38, clearcoat: .8, clearcoatRoughness: .18, side: two }),
-    back: P({ map: g('#a65a24', '#4a1e08', .09), roughness: .4, clearcoat: .7, clearcoatRoughness: .2, side: two }),
-    amber: P({ map: g('#d08434', '#7a3c10', .06), roughness: .36, clearcoat: .8, clearcoatRoughness: .16, side: two }),
-    spruce: P({ map: g('#e0b168', '#9a6a2c', .06), roughness: .45, clearcoat: .5, clearcoatRoughness: .25, side: two }),
+    varnish: P({ map: g('#b4561f', '#4a1a06', .07, 90, 16), roughness: .38, clearcoat: .8, clearcoatRoughness: .18, side: two }),
+    back: P({ map: g('#a65a24', '#4a1e08', .06, 100, 18), roughness: .4, clearcoat: .7, clearcoatRoughness: .2, side: two }),
+    amber: P({ map: g('#d08434', '#7a3c10', .06, 150), roughness: .36, clearcoat: .8, clearcoatRoughness: .16, side: two }),
+    spruce: P({ map: g('#e0b168', '#9a6a2c', .06, 150), roughness: .45, clearcoat: .5, clearcoatRoughness: .25, side: two }),
     rosewood: P({ map: g('#6b3420', '#1f0a04', .07), roughness: .4, clearcoat: .6, clearcoatRoughness: .2, side: two }),
-    raw: S({ map: g('#e6c993', '#a87d45', .1), roughness: .8, side: two }),
+    raw: S({ map: g('#d9b67c', '#a87d45', .06, 130), roughness: .8, side: two }),
     maple: S({ map: g('#c98e52', '#7d4a1e', .1), roughness: .5, side: two }),
     ebony: P({ color: '#1b1716', roughness: .42, clearcoat: .3, side: two }),
     lacquer: P({ color: '#0c0c10', roughness: .22, clearcoat: 1, clearcoatRoughness: .05, side: two }),
     black: S({ color: '#17171c', roughness: .6, side: two }),
-    brass: S({ color: '#f0bd58', metalness: 1, roughness: .22, side: two }),
+    brass: P({ color: '#eab755', metalness: 1, roughness: .2, clearcoat: .6, clearcoatRoughness: .06, side: two }),
     gold: S({ color: '#c99a3c', metalness: .85, roughness: .38, side: two }),
-    copper: S({ color: '#dd8150', metalness: 1, roughness: .26, side: two }),
+    copper: P({ color: '#e08a5a', metalness: 1, roughness: .24, clearcoat: .4, clearcoatRoughness: .1, side: two }),
     silver: S({ color: '#f1f1f2', metalness: 1, roughness: .2, side: two }),
     steel: S({ color: '#aab2bd', metalness: 1, roughness: .32, side: two }),
     ivory: S({ color: '#f6f2e6', roughness: .35 }),
@@ -51,6 +53,8 @@ export const geo = {
   },
   cyl: (r, len, r2 = r, n = 32) => new THREE.CylinderGeometry(r2, r, len, n),
   box: (x, y, z) => new THREE.BoxGeometry(x, y, z),
+  /* kvádr se zaoblenými hranami, aby na nich vznikl odlesk */
+  rbox(x, y, z, r = Math.min(x, y, z) * .16) { const g = new THREE.BoxGeometry(1, 1, 1, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, H = [x / 2, y / 2, z / 2], q = V(), d = V(); r = Math.min(r, ...H); for (let i = 0; i < p.count; i++) { [p.getX(i), p.getY(i), p.getZ(i)].forEach((a, k) => { const s = Math.sign(a), I = (H[k] - r) * s; q.setComponent(k, I); d.setComponent(k, Math.abs(a) > .4 ? s : 0); }); d.normalize(); p.setXYZ(i, q.x + d.x * r, q.y + d.y * r, q.z + d.z * r); n.setXYZ(i, d.x, d.y, d.z); u.setXY(i, q.x + d.x * r + q.z, q.y + d.y * r); } return g; },
   /* čára z přímek a oblouků v rovině: úseky ['l', bod] a ['a', střed, od°, do°, poloměr] v souřadnicích x, y; z stálé nebo funkce */
   path(segs, z = 0) { const o = []; segs.forEach(s => { if (s[0] === 'l') o.push(s[1]); else { const [, c, a, b, r] = s; for (let i = 0; i <= 14; i++) { const t = (a + (b - a) * i / 14) * Math.PI / 180; o.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]); } } }); const cp = new THREE.CurvePath(), P = o.map((p, i) => V(p[0], p[1], p[2] ?? (typeof z === 'function' ? z(i / (o.length - 1), p) : z))); for (let i = 1; i < P.length; i++) if (P[i].distanceTo(P[i - 1]) > 1e-4) cp.add(new THREE.LineCurve3(P[i - 1], P[i])); return cp; },
 };
@@ -67,14 +71,14 @@ geo.bar = (a, b, r, r2 = r, n = 10) => { const A = V(...a), B = V(...b), g = new
 /* ---------- plátno a ovládání ---------- */
 let env = null;
 function makeEnv(rn) { // světelné plochy pro odlesky na kovu a laku
-  const s = new THREE.Scene(), pm = new THREE.PMREMGenerator(rn); s.background = new THREE.Color('#a58c72');
-  [[0, 9, 0, 9, .2, 6, 9], [-9, 3, 3, .2, 6, 5, 5], [9, 2, -2, .2, 7, 3, 4], [0, 2, 9, 7, 3, .2, 2.4], [3, -9, 0, 12, .2, 12, .25], [0, 4, -9, 3, 8, .2, 3]].forEach(([x, y, z, a, b, c, k]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff4e0').multiplyScalar(k) })); m.position.set(x, y, z); s.add(m); });
+  const s = new THREE.Scene(), pm = new THREE.PMREMGenerator(rn); { const g = new THREE.SphereGeometry(40, 32, 24), p = g.attributes.position, C = [], a = new THREE.Color('#e2d0b4'), b = new THREE.Color('#c0a888'), d = new THREE.Color('#8a6b4c'), k = new THREE.Color(); for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 40; k.copy(b).lerp(y > 0 ? a : d, Math.min(1, Math.abs(y) * (y > 0 ? 1.3 : 2.6))); C.push(k.r, k.g, k.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: 1 }))); }
+  [[0, 9, 0, 9, .2, 6, 9], [-9, 3, 3, .2, 6, 5, 5], [9, 2, -2, .2, 7, 3, 4], [1, 2.5, 9, 6, 6, .2, 2.6], [3, -9, 0, 12, .2, 12, .25], [0, 4, -9, 3, 8, .2, 3]].forEach(([x, y, z, a, b, c, k]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff4e0').multiplyScalar(k) })); m.position.set(x, y, z); s.add(m); });
   const t = pm.fromScene(s, .03).texture; pm.dispose(); return t;
 }
 export function mount(host, d, build) {
   let rn; try { rn = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { throw Object.assign(new Error('WebGL'), { webgl: true }); }
   while (live.size >= MAXLIVE) [...live][0].close();
-  rn.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rn.toneMapping = THREE.ACESFilmicToneMapping; rn.toneMappingExposure = 1.05; rn.shadowMap.enabled = true; rn.shadowMap.type = THREE.PCFSoftShadowMap;
+  rn.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rn.toneMapping = THREE.ACESFilmicToneMapping; rn.toneMappingExposure = 1.05; rn.shadowMap.enabled = true; rn.shadowMap.type = THREE.PCFSoftShadowMap; rn.shadowMap.autoUpdate = false; // stíny se přepočítají, jen když se hne něco v modelu
   const cv = rn.domElement; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${d.t}, 3D model. Šipky otáčejí, plus a minus mění přiblížení.`);
   const ov = h('div', {}), hint = h('p', { class: 't3h' }, 'Tažením otáčíte.'), view = h('div', { class: 't3v' }, cv, ov, hint), box = h('div', { class: 't3' }, view);
   const ctl = h('div', { class: 't3c' }), sayEl = h('div', { class: 'wout', 'aria-live': 'polite' }), leg = h('div', {});
@@ -86,14 +90,14 @@ export function mount(host, d, build) {
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
 
   /* pohled: úhly, vzdálenost, střed; hodnoty plynule dojíždějí k cíli */
-  let raf = 0, last = 0, seen = true, occT = 0, occW = 0, dead = false, built = false;
+  let raf = 0, rafT = 0, last = 0, geoD = true, occN = true, frames = 0, ema = 16, low = 1, sharpT = 0, seen = true, occT = 0, occW = 0, dead = false, built = false;
   const cur = { a: .6, e: .35, r: 100, x: 0, y: 0, z: 0 }, to = { ...cur }; let R = 50, dirty = true, turned = false;
   const place = () => { cam.position.set(cur.x + cur.r * Math.cos(cur.e) * Math.sin(cur.a), cur.y + cur.r * Math.sin(cur.e), cur.z + cur.r * Math.cos(cur.e) * Math.cos(cur.a)); cam.lookAt(cur.x, cur.y, cur.z); cam.near = cur.r / 60; cam.far = cur.r * 8; cam.updateProjectionMatrix(); };
-  const dist = k => { const t = Math.tan(cam.fov * Math.PI / 360), [w, v] = c.fit; return R * k * 1.08 * Math.max(v / t, w / (t * cam.aspect)); };
+  const dist = k => { const t = Math.tan(cam.fov * Math.PI / 360), [w, v] = c.fit; return R * k * 1.08 * (1 + (c.k || 0) * c.xk) * Math.max(v / t, w / (t * cam.aspect)); };
   let zoom = 1;
   const c = {
     THREE, V, rn, scene, cam, root, geo, M: materials(), box, cv, parts: [], ticks: [], hits: [],
-    dirty: () => { dirty = true; wake(); },
+    dirty: () => { dirty = geoD = true; wake(); },
     /* střed a poloměr záběru, úhly ve stupních */
     frame(x, y, z, r, a, e, now) { R = r; Object.assign(to, { x, y, z, a: a * Math.PI / 180, e: e * Math.PI / 180 }); zoom = 1; to.r = dist(1); if (now || calm()) Object.assign(cur, to); c._home = c._home || [x, y, z, r, a, e]; c.dirty(); },
     ground(y, size) { const m = new THREE.Mesh(new THREE.CircleGeometry(size, 64), new THREE.ShadowMaterial({ color: '#3a1f0a', opacity: .3 })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; m.raycast = () => { }; scene.add(m); return m; },
@@ -106,9 +110,10 @@ export function mount(host, d, build) {
     part(g, name, text, at, ex = [0, 0, 0]) { const p = { g, name, text, at: V(...at), ex: V(...ex), p0: g.position.clone() }; g.userData.part = p; c.parts.push(p); return p; },
     /* text v prostoru */
     text(t, at, parent = root, cls = '') { const e = h('span', { class: 't3tx ' + cls }, t), o = { e, at: V(...at), parent }; ov.append(e); c.texts.push(o); return o; },
-    fit: [1, 1], texts: [], say: t => { sayEl.innerHTML = t; },
+    fit: [1, 1], xk: .42, /* oddálení při rozkladu */ texts: [], say: t => { sayEl.innerHTML = t; },
     hit(o, f) { o.userData.hit = f; c.hits.push(o); return o; },
-    tick(f) { c.ticks.push(f); return f; }, run(on) { c.moving = on; c.dirty(); },
+    tick(f) { c.ticks.push(f); return f; }, run(on, flat = false) { c.moving = on; c.flat = flat; c.dirty(); }, /* flat = pohyb, který nevrhá stín */
+    assemble() { const r = c._ex && c._ex.querySelector('input'); if (r) { r.value = 0; r.dispatchEvent(new Event('input', { bubbles: true })); } },
     ui: {
       row: (...k) => { const r = h('div', { class: 'wctl' }, ...k); ctl.append(r); return r; },
       chips: (vals, get, set) => { const r = SIM.chipRow(vals, get, v => { set(v); c.dirty(); }); ctl.append(r); return r; },
@@ -117,15 +122,16 @@ export function mount(host, d, build) {
       add: x => { ctl.append(x); return x; }, note: t => leg.append(h('p', { html: `<span class="mut">${t}</span>` })),
     },
     views(list) { c.ui.row(...list.map(([l, ...v]) => c.ui.btn(l, () => c.frame(...v)))); },
-    explode(l = 'Rozložit na části') { return c.ui.range(l, 0, 1, 0, .01, k => { c.k = k; c.parts.forEach(p => p.g.position.copy(p.p0).addScaledVector(p.ex, k)); if (c.onExplode) c.onExplode(k); }); },
+    explode(l = 'Rozložit na části') { return c._ex = c.ui.range(l, 0, 1, 0, .01, k => { c.k = k; to.r = dist(zoom); c.parts.forEach(p => p.g.position.copy(p.p0).addScaledVector(p.ex, k)); if (c.onExplode) c.onExplode(k); }); },
     calm, NZ, Snd, h, clamp,
   };
 
   /* ---------- otáčení, přiblížení, klepnutí ---------- */
   const pt = new Map(); let moved = 0, pinch = 0;
   const used = () => { if (!turned) { turned = true; hint.classList.add('off'); } };
-  const setZoom = z => { zoom = clamp(z, .3, 2.2); to.r = dist(zoom); used(); c.dirty(); };
-  const turn = (da, de) => { to.a += da; to.e = clamp(to.e + de, c.minE ?? -1.35, c.maxE ?? 1.5); c.dirty(); };
+  const look = () => { dirty = true; wake(); };
+  const setZoom = z => { zoom = clamp(z, .3, 2.2); to.r = dist(zoom); used(); look(); };
+  const turn = (da, de) => { to.a += da; to.e = clamp(to.e + de, c.minE ?? -1.35, c.maxE ?? 1.5); look(); };
   cv.addEventListener('pointerdown', e => { pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 1) moved = 0; try { cv.setPointerCapture(e.pointerId); } catch { } });
   cv.addEventListener('pointermove', e => {
     const p = pt.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pt.set(e.pointerId, [e.clientX, e.clientY]);
@@ -166,22 +172,25 @@ export function mount(host, d, build) {
   const hidden = p => { dir.copy(p).sub(cam.position); const L = dir.length(); ray.set(cam.position, dir.normalize()); const f = ray.intersectObjects(root.children, true).find(x => x.object.visible && !x.object.userData.ghost && !(x.object.material.transparent && x.object.material.opacity < .5)); return !!f && f.distance < L - R * .06; };
   function draw(now) {
     raf = 0; if (dead) return; if (!cv.isConnected) { close(); return; } if (!seen || document.hidden) return;
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    const gap = now - last, dt = clamp(gap / 1000, 0, .05); last = now; // první snímek může mít čas starší než klepnutí, záporný krok by shodil výpočty
+    if (gap > 0 && gap < 250) { ema += (gap - ema) * .1; if (++frames > 25 && ema > 27 && low > .55) { low *= .8; frames = 0; ema = 16; ratio(low); } } // pomalejší zařízení: při pohybu nižší rozlišení
     let mv = false; for (const k in to) { const s = to[k] - cur[k]; if (Math.abs(s) > 1e-4 * (k === 'r' ? R : 1)) { cur[k] += s * (calm() ? 1 : Math.min(1, dt * 11)); mv = true; } else cur[k] = to[k]; }
     if (c.moving || c.busy) c.ticks.forEach(f => f(dt, now / 1000));
     if (mv || dirty || c.moving || c.busy) {
-      dirty = false; place(); root.updateMatrixWorld(); rn.render(scene, cam);
-      const occ = !mv && now - occT > 400; if (occ) occT = now;
+      if (mv || geoD) occN = true; if (geoD || c.busy || (c.moving && !c.flat)) rn.shadowMap.needsUpdate = true; dirty = geoD = false; place(); root.updateMatrixWorld(); rn.render(scene, cam);
+      const occ = occN && !mv && now - occT > 400; if (occ) { occT = now; occN = false; }
       c.parts.forEach((p, i) => { const s = label(marks[i], p.at, p.g); if (occ) marks[i].classList.toggle('far', hidden(s)); });
       c.texts.forEach(t => { const s = label(t.e, t.at, t.parent, ' translate(-50%,-50%)'); t.y = (1 - w.y) / 2 * view.clientHeight; t.x = (w.x + 1) / 2 * view.clientWidth; t.e.classList.toggle('far', !!(c.fade && c.fade(s, cam))); });
       if (c.spread) { /* překrývající se popisky se posunou nad sebe */ const done = []; c.texts.filter(t => !t.e.hidden).sort((p, q) => q.y - p.y).forEach(t => { t.w = t.w || t.e.offsetWidth; t.h = t.h || t.e.offsetHeight; let y = t.y, k = 0, o; while (k++ < 20 && (o = done.find(d => Math.abs(d.x - t.x) < (d.w + t.w) / 2 + 3 && Math.abs(d.y - y) < (d.h + t.h) / 2 + 2))) y = o.y - (o.h + t.h) / 2 - 2.5; done.push({ x: t.x, y, w: t.w, h: t.h }); t.e.style.transform = `translate(${t.x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; }); }
-      if (!occ && c.parts.length && !occW) occW = setTimeout(() => { occW = 0; if (!dead) c.dirty(); }, 450);
+      if (occN && c.parts.length && !occW) occW = setTimeout(() => { occW = 0; if (!dead) look(); }, 450);
     }
-    if (mv || dirty || c.moving || c.busy) raf = requestAnimationFrame(draw);
+    if (mv || dirty || c.moving || c.busy) next(); else if (low < 1) { clearTimeout(sharpT); sharpT = setTimeout(() => { if (dead || raf) return; ratio(1); rn.render(scene, cam); }, 220); } // v klidu zase plná ostrost
   }
-  function wake() { if (built && !raf && !dead) { last = performance.now(); raf = requestAnimationFrame(draw); } }
+  const next = () => { rafT = performance.now(); raf = requestAnimationFrame(draw); };
+  const ratio = k => { rn.setPixelRatio(Math.max(1, Math.min(devicePixelRatio || 1, 2) * k)); };
+  function wake() { if (!built || dead) return; if (raf && performance.now() - rafT > 700) { cancelAnimationFrame(raf); raf = 0; } if (!raf) { last = performance.now(); if (low < 1) ratio(low); next(); } }
   const size = () => { const W = view.clientWidth, H = view.clientHeight; if (!W || !H) return; rn.setSize(W, H, false); cam.aspect = W / H; to.r = dist(zoom); if (!turned) cur.r = to.r; c.dirty(); };
-  const ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) c.dirty(); }); ro.observe(view); io.observe(view);
+  const ro = new ResizeObserver(size), io = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) look(); }); ro.observe(view); io.observe(view);
   const vis = () => { if (!document.hidden) c.dirty(); }; document.addEventListener('visibilitychange', vis);
   function close() {
     if (dead) return; dead = true; live.delete(me); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener('keydown', esc, true); document.removeEventListener('visibilitychange', vis); document.body.classList.remove('t3lock');

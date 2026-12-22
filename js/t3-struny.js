@@ -1,6 +1,6 @@
 /* 3D scény: housle a kytara. Osa y = délka nástroje (nahoře hlava), z = směrem k hráči/posluchači. Míry v cm podle běžných nástrojů. */
 const { THREE, geo } = await import('./t3-jadro.js' + new URL(import.meta.url).search); // stejná verze jako t3.js
-const { tube, box, cyl } = geo, sm = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const { tube, rbox: box, cyl } = geo, sm = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
 /* obrys korpusu: pravá polovina z Bézierových oblouků, y stále roste */
 function outline(start, segs, n = 22) { const o = [start]; let p = start; segs.forEach(([a, b, e]) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t; o.push([0, 1].map(k => u * u * u * p[k] + 3 * u * u * t * a[k] + 3 * u * t * t * b[k] + t * t * t * e[k])); } p = e; }); return o; }
@@ -74,7 +74,7 @@ function housle(c) {
   c.part(ST, 'struny', 'Laděné v kvintách g, d¹, a¹, e². Znějící délka je asi 32,5 cm.', [-1.2, 25, 6.8], [0, 0, 16]);
   const bow = c.group(); { const p = []; for (let i = 0; i <= 12; i++) { const t = i / 12; p.push([0, 73 * t, 1.7 - 1.15 * Math.sin(Math.PI * t) + .5 * t]); } c.mesh(tube(p, t => .42 - .14 * t, 80, 12), M.rosewood, bow); c.mesh(box(.12, 66, .9 * .2), M.white, bow, [0, 38.6, -.02]).scale.x = 7; c.mesh(box(1.1, 4.6, 1.7), M.ebony, bow, [0, 4.6, .75]); c.mesh(cyl(.45, 1.6), M.silver, bow, [0, -.6, 1.7]); c.mesh(loft([[71.4, .9, -.1, 1.9], [73.6, .8, .7, 2.2]], 2), M.ivory, bow); bow.position.set(17, -7, 1); }
   c.part(bow, 'smyčec', 'Prut z fernambuku nebo karbonu a pás koňských žíní, který se natírá kalafunou. Žíně strunu střídavě strhávají a pouštějí.', [0, 30, 1], [5, 0, 0]);
-  c.fit = [.62, 1]; root(c, 26); c.light(60); c.ground(-28.6, 90);
+  c.fit = [.66, 1.08]; root(c, 26); c.light(60); c.ground(-28.6, 90);
   c.explode(); c.views([['zepředu', 3, 0, 0, 35, 0, 8], ['ze strany', 0, 0, 0, 34, 78, 8], ['zezadu', 0, 0, 0, 34, 180, 8], ['kobylka zblízka', 0, -12, 5, 9, 30, 22]]);
   c.frame(3, 0, 0, 31, 32, 14, true);
   c.ui.note('Hlavní rozměry odpovídají celým houslím (délka korpusu 35,6 cm, struna asi 32,5 cm). Klenutí, šnek a drobné díly jsou zjednodušené. Kmitání struny je zpomalené a zvětšené.');
