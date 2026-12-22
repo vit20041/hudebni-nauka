@@ -12,6 +12,7 @@ const Novinky = (() => {
       '3D modely: věrnější kovy, dřevo a klapky, celý nástroj v záběru i po rozložení a plynulejší otáčení na slabších zařízeních.',
       '2D nákresy nástrojů: kov, dřevo, blány a tkáně mají světlo, stín a kresbu, rámečky méně ruší. Nově překreslený theremin, reproduktor Leslie, jazýčky, snímač, Rhodes, mbira a tympán.',
       'Nákresy trubky, rohu, tuby a trombonu reagují rychleji, popisky hmatů jsou na mobilu větší.',
+      'Jak vzniká tón: nově zpracované rty v nátrubku, jednoduchý plátek na hubičce, dvojitý plátek strojku a lámání proudu vzduchu o hranu. Jeden kmit je rozdělený na čtyři fáze, které lze krokovat, s grafem otvoru a tlaku a nastavitelnou silou dechu.',
     ]],
     ['2026-12-14', [
       'Zápis not do osnovy (tón, interval, akord – ve cvičeních i testech): odpověď se vyhodnotí až tlačítkem Potvrdit nebo Enterem. Zapsanou notu jde klepnutím vybrat a posunout šipkami, změnit jí posuvku nebo ji smazat; dále Zpět, Smazat vše a klávesy Delete/Backspace.',

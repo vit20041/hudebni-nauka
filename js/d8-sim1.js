@@ -136,26 +136,6 @@ const SIM = (() => {
     },
   });
 
-  /* ---------- co kmitá: rty, plátek, strojek, hrana ---------- */
-  const EXC = {
-    rty: ['Rty v nátrubku', [[70, 60, 'rty', 'Přetlak je rozevře, napětí a proudění je zase zavřou.'], [190, 60, 'kotlík nátrubku', 'Tvar a hloubka ovlivňují barvu.'], [300, 170, 'zúžení a dřík', 'Vede do ústní trubice.']], 'Z úst proudí vzduch, rty ho v rychlém sledu pouštějí a zastavují. Výsledkem nejsou jednotlivé bubliny, ale tlakové pulzy. Vzduchový sloupec je vrací zpátky a drží rty v rytmu jedné ze svých vlastních výšek.'],
-    platek: ['Jednoduchý plátek (klarinet, saxofon)', [[120, 206, 'plátek', 'Třtinový jazýček; tenký konec kmitá proti hubičce.'], [150, 60, 'hubička', 'Plátek je na ní připevněný strojkem (ligaturou).'], [250, 218, 'strojek hubičky', 'Objímka, která plátek drží. Také „ligatura“.']], 'Když tlak v ústech převýší tlak uvnitř, plátek se přimkne a průchod zúží. Vracející se tlaková vlna ho znovu otevře.'],
-    strojek: ['Dvojitý plátek (hoboj, fagot)', [[110, 70, 'dva plátky', 'Kmitají proti sobě, mezera mezi nimi je úzká.'], [250, 70, 'trubička strojku', 'U hoboje se plátky vážou na kovovou trubičku s korkem, u fagotu se strojek nasazuje na eso.']], 'Oba plátky se zároveň přibližují a vzdalují. Průchod je malý, proto je potřeba velký tlak, ale málo vzduchu.'],
-    hrana: ['Proud vzduchu a hrana (flétna, zobcová flétna, retné píšťaly)', [[90, 60, 'štěrbina nebo rty', 'U zobcové flétny usměrní proud kanálek, u příčné flétny sami hráčovy rty.'], [196, 190, 'hrana', 'Proud vzduchu se o ni střídavě láme dovnitř a ven.'], [380, 60, 'vzduchový sloupec', 'Určuje, jak rychle proud přeskakuje.']], 'Nic pevného tu nekmitá. Proud vzduchu střídavě vstupuje pod hranu a uniká nad ni, a tím rozkmitá sloupec v trubici.'],
-  };
-  function excPic(k, t) {
-    const o = 0.5 + 0.5 * Math.sin(t * 5);
-    const waves = (x0, y, hh) => { let d = ''; for (let x = x0; x < 476; x += 5) { const X = x + 8 * Math.sin((x - x0) * Math.PI / 30 - t * 5 + 1.5 * Math.PI); if (X > x0 - 2 && X < 478) d += `M${r1(X)} ${y - hh}V${y + hh}`; } return `<path class="pulse thin" d="${d}"/>`; };
-    if (k === 'rty') { const g = 2 + 10 * o; return `<path class="t1f" d="M110 70 H150 C210 74 230 108 260 112 H480 V136 H260 C230 140 210 174 150 178 H110 Z"/><path class="line" d="M110 70 H150 C210 74 230 108 260 112 H480 M480 136 H260 C230 140 210 174 150 178 H110"/><path class="skin" d="M0 40 H84 Q126 ${64 - g / 2} 112 ${124 - g} Q96 ${126 - g} 70 ${112 - g} Q40 100 0 100 Z"/><path class="skin" d="M0 208 H84 Q126 ${184 + g / 2} 112 ${124 + g} Q96 ${122 + g} 70 ${136 + g} Q40 148 0 148 Z"/>${air('M0 124 H112')}${waves(130, 124, 10)}`; }
-    if (k === 'platek') { const g = 3 + 13 * o; return `<path class="t1f" d="M60 150 L170 110 H480 V150 Z"/><path class="black" d="M40 150 Q60 120 190 60 H300 V76 H480 V106 H180 L64 148 Z"/><path class="reed" d="M60 ${150 + g} Q170 ${160 + g / 3} 230 160 L300 172 H300 V186 H220 Q140 178 60 ${153 + g} Z"/><path class="black" d="M214 160 H480 V186 H300 L230 160 Z"/><rect class="metal" x="226" y="52" width="16" height="140" rx="3" opacity=".75"/>${air(`M0 ${152 + g / 2} H66 L190 132`)}${waves(200, 130, 18)}`; }
-    if (k === 'strojek') { const g = 2 + 9 * o; return `<path class="t1f" d="M60 124 Q160 108 230 112 H480 V136 H230 Q160 140 60 124 Z"/><path class="reed" d="M60 ${124 - g} Q150 ${106 - g / 3} 236 104 V113 Q150 ${114 - g / 3} 60 ${126 - g} Z"/><path class="reed" d="M60 ${124 + g} Q150 ${142 + g / 3} 236 144 V135 Q150 ${134 + g / 3} 60 ${122 + g} Z"/><path class="metal" d="M226 98 H480 V112 H226 Z M226 136 H480 V150 H226 Z"/>${air('M0 124 H100')}${waves(130, 124, 10)}`; }
-    const y = 16 * Math.sin(t * 5); return `<path class="t1f" d="M130 124 H480 V190 H130 Z"/><path class="metal" d="M0 76 H120 V106 H0 Z M0 124 H120 V190 H0 Z"/><path class="metal" d="M0 190 H480 V206 H0 Z"/><path class="metal" d="M220 116 L300 92 H480 V124 H226 Z"/><path class="air jet" d="M0 115 H120 Q170 115 222 ${r1(116 + y)} T300 ${r1(116 + y * 2.6)}"/>${waves(240, 158, 26)}`;
-  }
-  Object.entries(EXC).forEach(([k, [title, parts, text]]) => reg('exc-' + k, {
-    title: 'Co kmitá: ' + title, ch: { rty: 'ni-natrubkove', platek: 'ni-jednoplatkove', strojek: 'ni-dvouplatkove', hrana: 'ni-hranove' }[k], W: 480, H: 236, parts, pic: () => excPic(k, 1),
-    wid() { const s = REG['exc-' + k], st = stage(s), b = loop(st, t => st.set(excPic(k, t))); return Wid(s.title, P_(text), st.el, st.legend, h('div', { class: 'row2' }, b), note('Pohyb je mnohonásobně zpomalený a výchylky zvětšené. Svislé čárky jsou vrstvy vzduchu: kde se nahustí, je vyšší tlak, a toto zhuštění postupuje trubicí. Samotné vrstvy se jen kývají sem a tam.')); },
-  }));
-
   /* ---------- hmaty dřevěných ---------- */
   // klapky: [id, popis, x, y, druh] (o = otvor/hlavní klapka, k = postranní); hmaty: zapsaný tón → seznam
   const main = (xs, y = 70) => xs.map(([id, x]) => [id, '', x, y, 'o']);
@@ -254,5 +234,5 @@ const SIM = (() => {
   };
   Object.entries(PRT).forEach(([k, [title, chp, H, pic, parts]]) => reg('cast-' + k, { title, ch: chp, W: 480, H: k === 'fagot' ? 550 : H, Y0: k === 'fagot' ? -60 : 0, parts, pic: () => pic(), wid() { const s = REG['cast-' + k], st = stage(s); let n = 2; st.set(pic(n)); return Wid(title, /sax|fagot/.test(k) ? chipRow([[1, 'základní tón'], [2, 'přefouknutí do oktávy'], [3, '3. harmonický']], () => n, x => { n = x; st.set(pic(n)); }) : null, st.el, st.legend); } }));
 
-  return { REG, reg, addHm, stage, loop, tube, air, snd, txt, r1, nm, chipRow, range, play, note, svgStr, marks, EXC };
+  return { REG, reg, addHm, stage, loop, tube, air, snd, txt, r1, nm, chipRow, range, play, note, svgStr, marks };
 })();
